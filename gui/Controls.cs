@@ -204,6 +204,7 @@ internal sealed class Choice : InkButton
             old.Dispose();
         }
         menu.Font=Font;
+        menu.MinimumSize=new Size(Width,0);
         for(int i=0;i<values.Length;i++) {
             int itemIndex=i;
             var item=new ToolStripMenuItem(values[i]) {
@@ -239,6 +240,12 @@ internal sealed class Choice : InkButton
         {
             using(var b=new SolidBrush(e.Item.Selected?Theme.Blue:Theme.Panel))
                 e.Graphics.FillRectangle(b,new Rectangle(Point.Empty,e.Item.Size));
+        }
+        protected override void OnRenderItemText(ToolStripItemTextRenderEventArgs e)
+        {
+            int margin=(int)(e.Item.Font.Size*16/17);
+            Theme.Label(e.Graphics,e.Text,e.Item.Font,e.Item.ForeColor,
+                new Rectangle(margin,0,e.Item.Width-margin*2,e.Item.Height));
         }
         protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
         {
