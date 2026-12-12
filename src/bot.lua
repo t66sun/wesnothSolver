@@ -47,6 +47,18 @@ local function decide(data,list)
     return list[chosen]
 end
 
+-- Optional GUI snapshots use the same state as the planner. No UI work
+-- or acknowledgements are required on the engine thread.
+local function snapshot(s)
+    local fields={'WD@',s.turn,s.bank,s.count,s.theirs}
+    for side,units in ipairs({s.ours,s.enemies}) do
+        for _,u in ipairs(units) do
+            fields[#fields+1]=table.concat({side,u.h.x,u.h.y,u.leader and 1 or 0},',')
+        end
+    end
+    std_print(table.concat(fields,' '))
+end
+
 function M:evaluation(cfg,data)
     data.began=now()
     local turn=wesnoth.current.turn
@@ -56,6 +68,8 @@ function M:evaluation(cfg,data)
     data.board=data.board or B.init()
     local function expired() return now()-data.began>=math.min(630,data.limit-370) end
     local s=B.capture(data)
+    if data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
+    if data.stream then snapshot(s) end
     if data.turn~=turn then
         data.turn=turn; data.reserved={}; data.calls=0; data.failures=0
         std_print(string.format('WD# turn=%d units=%d:%d villages=%d:%d gold=%d leader=%s:%s sides=%d fog=%s',
@@ -108,4 +122,3 @@ function M:execution(cfg,data)
     finish(data,note)
 end
 return M
-

@@ -11,7 +11,7 @@ using System.Threading;
 
 internal sealed class Program
 {
-    static readonly string[] Factions = {"Undead","Loyalists","Rebels","Northerners","Drakes","Knalgan Alliance"};
+    internal static readonly string[] Factions = {"Undead","Loyalists","Rebels","Northerners","Drakes","Knalgan Alliance"};
     static readonly Dictionary<string,string> Maps = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase) {
         {"freelands","multiplayer_The_Freelands"}, {"ruined","multiplayer_Ruined_Passage"},
         {"basilisk","WesDuel_Basilisk"}, {"statues","multiplayer_Basilisk"},
@@ -21,6 +21,13 @@ internal sealed class Program
     static readonly string Home = AppDomain.CurrentDomain.BaseDirectory;
     static readonly Assembly Bundle = Assembly.GetExecutingAssembly();
     string exe = Environment.GetEnvironmentVariable("WESNOTH_EXE");
+    readonly Action<string> observer;
+    volatile bool cancelled;
+    internal string Outcome { get; private set; }
+    internal int EndTurn { get { return endTurn; } }
+    internal bool TimedOut { get { return overruns > 0; } }
+
+    internal Program(Action<string> observer = null) { this.observer=observer; }
     string faction = "auto", enemy = "Loyalists", map = "freelands", opponent = "teacher";
     bool trace, quiet;
     int side = 1, turns = 60, seed = 1;
@@ -70,7 +77,7 @@ Uses full board information. Engine-checked actions only. No online play.");
         if (!int.TryParse(value,out n) || n<lo || n>hi) throw new ArgumentException("Expected "+lo+".."+hi+", got "+value);
         return n;
     }
-    void Parse(string[] args)
+    internal void Parse(string[] args)
     {
         if (args[0]!="play") throw new ArgumentException("Expected play or --help");
         for (int i=1;i<args.Length;i++) {
@@ -92,14 +99,20 @@ Uses full board information. Engine-checked actions only. No online play.");
             }
         }
         if (faction=="auto") faction=enemy=="Rebels" ? "Drakes" : "Undead";
-        if (String.IsNullOrEmpty(exe)) exe = new[] {
+        if (String.IsNullOrEmpty(exe)) exe=FindGame();
+        if (!File.Exists(exe)) throw new FileNotFoundException("Cannot find Wesnoth. Set --wesnoth PATH");
+        exe=Path.GetFullPath(exe);
+    }
+
+    internal static string FindGame()
+    {
+        return new[] {
+            Environment.GetEnvironmentVariable("WESNOTH_EXE"),
             Path.Combine(Home,"wesnoth.exe"),
             @"D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe",
             @"C:\Program Files (x86)\Steam\steamapps\common\wesnoth\wesnoth.exe",
             @"C:\Program Files\Battle for Wesnoth 1.18\wesnoth.exe"
         }.FirstOrDefault(File.Exists);
-        if (!File.Exists(exe)) throw new FileNotFoundException("Cannot find Wesnoth. Set --wesnoth PATH");
-        exe=Path.GetFullPath(exe);
     }
 
     void Install()
@@ -125,6 +138,7 @@ Uses full board information. Engine-checked actions only. No online play.");
                 }
             }
         }
+        if(observer!=null) File.WriteAllText(Path.Combine(ai,"stream.txt"),"1");
         reply=Path.Combine(ai,"answer.txt");
         File.WriteAllText(reply,"0 0\n");
     }
@@ -172,6 +186,10 @@ Uses full board information. Engine-checked actions only. No online play.");
 
     void Receive(string line)
     {
+        if(line.StartsWith("WD@ ")) {
+            if(observer!=null) observer(line);
+            return;
+        }
         if(line.StartsWith("WD> ")) {
             started=elapsed.ElapsedMilliseconds;
             pending=int.Parse(line.Substring(4));
@@ -205,6 +223,7 @@ Uses full board information. Engine-checked actions only. No online play.");
             if(f[4]=="local") fallbacks++;
             if(index!=++steps || pending!=budget) error=true;
             pending=0;
+            if(observer!=null) observer(line);
             if(trace && !quiet) Console.WriteLine(line);
         } else if(line.StartsWith("WD# ")) {
             try {
@@ -228,9 +247,17 @@ Uses full board information. Engine-checked actions only. No online play.");
 
     void Stop()
     {
-        try { if(!child.HasExited) child.Kill(); } catch(InvalidOperationException) {}
+        try { if(!child.HasExited) child.Kill(); }
+        catch(InvalidOperationException) { /* not started or already disposed */ }
+        catch(System.ComponentModel.Win32Exception) { if(!child.HasExited) throw; }
     }
-    int Run()
+    internal void Cancel()
+    {
+        cancelled=true;
+        Stop();
+    }
+
+    internal int Run()
     {
         try {
             Install();
@@ -239,7 +266,7 @@ Uses full board information. Engine-checked actions only. No online play.");
             elapsed.Start();
             watchdog=new Timer(CheckDeadline,null,Timeout.Infinite,Timeout.Infinite);
             child.Start();
-            Console.CancelKeyPress+=(s,e)=>{ e.Cancel=true; Stop(); };
+            if(cancelled) Stop();
             child.ErrorDataReceived+=(s,e)=>{if(e.Data!=null) Log(e.Data);};
             child.BeginErrorReadLine();
             string line;
@@ -259,6 +286,8 @@ Uses full board information. Engine-checked actions only. No online play.");
             }
             if(child.ExitCode!=0 || endTurn==0 || steps==0 || requests==0 || (winner==0 && !draw) || (winner!=0 && draw)) error=true;
             string result=error?"error":draw?"draw":winner==side?"win":"loss";
+            Outcome=cancelled?"cancelled":result;
+            if(observer!=null) return cancelled || error ? 2 : 0;
             var me=Process.GetCurrentProcess();
             Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} skipped={20}",
                 result,map,seed,side,faction.Replace(" ","_"),enemy.Replace(" ","_"),opponent,endTurn,steps,
@@ -278,7 +307,12 @@ Uses full board information. Engine-checked actions only. No online play.");
     {
         Thread.CurrentThread.CurrentCulture=CultureInfo.InvariantCulture;
         if(args.Length==0 || args[0]=="--help" || args[0]=="-h") { Help(); return 0; }
-        try { var app=new Program(); app.Parse(args); return app.Run(); }
+        try {
+            var app=new Program();
+            app.Parse(args);
+            Console.CancelKeyPress+=(s,e)=>{ e.Cancel=true; app.Cancel(); };
+            return app.Run();
+        }
         catch(Exception ex) { Console.Error.WriteLine(ex.Message); return 2; }
     }
 }
