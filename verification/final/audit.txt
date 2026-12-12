@@ -1,0 +1,26 @@
+
+Map      Seat Wins Losses Draws
+---      ---- ---- ------ -----
+basilisk 1       6      0     0
+basilisk 2       6      0     0
+ruined   1       5      1     0
+ruined   2       6      0     0
+
+
+Games          : 24
+Wins           : 23
+Steps          : 4958
+GameFirstMaxMs : 189
+TurnFirstMaxMs : 213
+RegularMaxMs   : 312
+GameFirstCount : 24
+TurnFirstCount : 495
+RegularCount   : 4439
+P95Ms          : 70
+MeanMs         : 35.85
+CliPeakMiB     : 32.5
+GamePeakMiB    : 161.6
+CliMeanCores   : 0.017
+TeacherActions : 3426
+Skipped        : 0
+

@@ -1,0 +1,199 @@
+WesDuel basilisk seed=90535 side=2 Undead vs teacher/Knalgan Alliance
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:41:42 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-849b1269da4b45388028f42fb027bd4c
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-849b1269da4b45388028f42fb027bd4c
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-849b1269da4b45388028f42fb027bd4c\cache
+20261212 15:41:48 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:41:48 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:41:52 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261212 15:41:52 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:6 villages=1:0 gold=100 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 1 110 10000 cli 1 recruit Ghost 24,20 
+WD! 2 37 1000 cli 1 recruit Dark Adept 24,19 
+WD! 3 31 1000 cli 1 recruit Skeleton 20,20 
+WD! 4 31 1000 cli 1 recruit Ghost 18,19 
+WD! 5 30 1000 cli 1 recruit Dark Adept 22,20 
+WD! 6 45 1000 cli 1 recruit Skeleton Archer 19,20 
+WD! 7 19 1000 cli 1 move Deathblade 21,21>25,22 
+WD! 8 12 1000 cli 1 end 
+turn=2 units=7:6 villages=2:4 gold=1 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 9 37 5000 cli 2 move Deathblade 25,22>21,21 
+WD! 10 35 1000 cli 2 move Dark Adept 22,20>25,17 
+WD! 11 41 1000 cli 2 move Ghost 24,20>29,20 
+WD! 12 35 1000 cli 2 move Ghost 18,19>17,15 
+WD! 13 31 1000 cli 2 move Skeleton 20,20>20,15 
+WD! 14 38 1000 cli 2 move Dark Adept 24,19>30,16 
+WD! 15 25 1000 cli 2 move Skeleton Archer 19,20>14,18 
+WD! 16 10 1000 cli 2 end 
+turn=3 units=7:6 villages=6:6 gold=9 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 17 38 5000 cli 3 move Dark Adept 30,16>31,16 
+WD! 18 36 1000 cli 3 move Skeleton Archer 14,18>10,17 
+WD! 19 40 1000 cli 3 move Ghost 29,20>25,15 
+WD! 20 31 1000 cli 3 move Dark Adept 25,17>25,14 
+WD! 21 27 1000 cli 3 end 
+turn=4 units=7:7 villages=8:8 gold=19 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 22 31 5000 cli 4 recruit Ghost 20,20 
+WD! 23 46 1000 cli 4 move Ghost 25,15>25,10 
+WD! 24 38 1000 cli 4 attack Dark Adept 25,14>25,15 Gryphon Rider@26,15 w1 hp=32/22
+WD! 25 53 1000 cli 4 move Skeleton Archer 10,17>13,14 
+WD! 26 30 1000 cli 4 end 
+turn=5 units=8:7 villages=8:8 gold=10 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 27 61 5000 cli 5 attack Dark Adept 25,15>28,19 Gryphon Rider@29,20 w1 hp=32/22
+WD! 28 43 1000 cli 5 attack Dark Adept 31,16>29,19 Gryphon Rider@29,20 w1 hp=32/10
+WD! 29 64 1000 cli 5 move Ghost 25,10>22,9 
+WD! 30 42 1000 cli 5 move Ghost 20,20>20,14 
+WD! 31 48 1000 cli 5 attack Skeleton Archer 13,14>11,13 Dwarvish Fighter@12,12 w2 hp=31/38
+WD! 32 33 1000 cli 5 move Skeleton 20,15>24,18 
+WD! 33 23 1000 cli 5 end 
+turn=6 units=8:8 villages=7:9 gold=19 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 34 34 5000 cli 6 recruit Dark Adept 20,20 
+WD! 35 51 1000 cli 6 attack Dark Adept 29,19>31,17 Gryphon Rider@31,16 w1 hp=32/0
+WD! 36 124 1000 cli 6 move Skeleton Archer 11,13>11,9 
+WD! 37 67 1000 cli 6 move Skeleton 24,18>29,20 
+WD! 38 92 1000 cli 6 move Dark Adept 28,19>31,16 
+WD! 39 37 1000 cli 6 move Ghost 22,9>17,8 
+WD! 40 26 1000 cli 6 move Ghost 20,14>20,15 
+WD! 41 58 1000 cli 6 move Ghost 17,15>12,10 
+WD! 42 13 1000 cli 6 end 
+turn=7 units=9:7 villages=8:8 gold=13 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 43 26 5000 cli 7 recruit Vampire Bat 22,20 
+WD! 44 54 1000 cli 7 move Ghost 12,10>13,5 
+WD! 45 40 1000 cli 7 attack Dark Adept 20,20>17,16 Dwarvish Fighter@17,15 w1 hp=32/15
+WD! 46 43 1000 cli 7 move Dark Adept 31,17>31,12 
+WD! 47 44 1000 cli 7 move Skeleton 29,20>24,19 
+WD! 48 47 1000 cli 7 move Ghost 20,15>23,11 
+WD! 49 35 1000 cli 7 move Dark Adept 31,16>25,19 
+WD! 50 24 1000 cli 7 end 
+turn=8 units=10:8 villages=9:7 gold=11 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 51 59 5000 cli 8 move Dark Adept 31,12>32,7 
+WD! 52 41 1000 cli 8 move Ghost 23,11>25,10 
+WD! 53 53 1000 cli 8 move Dark Adept 17,16>20,15 
+WD! 54 45 1000 cli 8 move Ghost 13,5>17,3 
+WD! 55 40 1000 cli 8 move Vampire Bat 22,20>14,18 
+WD! 56 45 1000 cli 8 move Dark Adept 25,19>19,16 
+WD! 57 39 1000 cli 8 move Skeleton 24,19>20,16 
+WD! 58 35 1000 cli 8 move Skeleton Archer 11,9>14,12 
+WD! 59 27 1000 cli 8 end 
+turn=9 units=9:8 villages=10:6 gold=23 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 60 78 5000 cli 9 recruit Ghost 20,20 
+WD! 61 55 1000 cli 9 move Vampire Bat 14,18>10,17 
+WD! 62 75 1000 cli 9 move Skeleton Archer 14,12>17,15 
+WD! 63 38 1000 cli 9 attack Dark Adept 20,15>20,15 Gryphon Rider@20,14 w1 hp=13/21
+WD! 64 38 1000 cli 9 move Ghost 25,10>22,9 
+WD! 65 53 1000 cli 9 attack Dark Adept 19,16>19,16 Dwarvish Fighter@18,16 w1 hp=18/17
+WD! 66 32 1000 cli 9 move Dark Adept 32,7>27,5 
+WD! 67 32 1000 cli 9 move Skeleton 20,16>19,17 
+WD! 68 17 1000 cli 9 end 
+turn=10 units=10:8 villages=11:5 gold=17 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 69 92 5000 cli 10 attack Dark Adept 19,16>14,14 Dwarvish Fighter@13,15 w1 hp=18/0
+WD! 70 50 1000 cli 10 recruit Skeleton 22,20 
+WD! 71 79 1000 cli 10 move Ghost 20,20>16,21 
+WD! 72 54 1000 cli 10 move Dark Adept 27,5>26,3 
+WD! 73 60 1000 cli 10 attack Dark Adept 20,15>24,17 Gryphon Rider@25,17 w1 hp=21/11
+WD! 74 41 1000 cli 10 move Vampire Bat 10,17>11,10 
+WD! 75 34 1000 cli 10 move Skeleton 19,17>24,18 
+WD! 76 57 1000 cli 10 move Skeleton Archer 17,15>20,15 
+WD! 77 41 1000 cli 10 move Ghost 22,9>25,14 
+WD! 78 23 1000 cli 10 end 
+turn=11 units=11:7 villages=11:5 gold=15 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 79 73 5000 cli 11 attack Dark Adept 24,17>30,16 Gryphon Rider@31,16 w1 hp=21/0
+WD! 80 46 1000 cli 11 attack Dark Adept 26,3>26,3 Dwarvish Steelclad@25,3 w1 hp=29/43
+WD! 81 49 1000 cli 11 recruit Skeleton 20,20 
+WD! 82 56 1000 cli 11 move Skeleton 22,20>25,17 
+WD! 83 44 1000 cli 11 move Vampire Bat 11,10>13,5 
+WD! 84 85 1000 cli 11 move Dark Adept 14,14>17,15 
+WD! 85 44 1000 cli 11 attack Ghost 17,8>17,8 Dwarvish Fighter@17,7 w2 hp=18/35
+WD! 86 44 1000 cli 11 attack Ghost 16,21>16,21 Dwarvish Fighter@17,22 w2 hp=18/26
+WD! 87 27 1000 cli 11 move Skeleton 24,18>29,17 
+WD! 88 29 1000 cli 11 move Ghost 25,14>25,10 
+WD! 89 38 1000 cli 11 move Skeleton Archer 20,15>21,20 
+WD! 90 9 1000 cli 11 end 
+turn=12 units=11:6 villages=12:4 gold=14 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 91 51 5000 cli 12 attack Dark Adept 26,3>22,4 Dwarvish Steelclad@21,4 w1 hp=32/32
+WD! 92 57 1000 cli 12 recruit Skeleton Archer 22,20 
+WD! 93 46 1000 cli 12 move Dark Adept 30,16>31,16 
+WD! 94 57 1000 cli 12 move Ghost 25,10>22,9 
+WD! 95 50 1000 cli 12 move Ghost 17,8>17,3 
+WD! 96 40 1000 cli 12 attack Skeleton Archer 21,20>19,21 Dwarvish Fighter@20,21 w2 hp=31/18
+WD! 97 68 1000 cli 12 move Skeleton 29,17>24,19 
+WD! 98 33 1000 cli 12 move Skeleton 25,17>21,20 
+WD! 99 50 1000 cli 12 move Dark Adept 17,15>20,15 
+WD! 100 32 1000 cli 12 move Skeleton 20,20>20,19 
+WD! 101 12 1000 cli 12 end 
+turn=13 units=12:6 villages=14:2 gold=16 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 102 51 5000 cli 13 attack Dark Adept 22,4>22,4 Dwarvish Steelclad@21,4 w1 hp=21/32
+WD! 103 63 1000 cli 13 recruit Dark Adept 20,20 
+WD! 104 85 1000 cli 13 attack Skeleton Archer 19,21>18,22 Dwarvish Fighter@19,23 w2 hp=31/18
+WD! 105 47 1000 cli 13 attack Dark Adept 20,15>19,14 Dwarvish Fighter@18,13 w1 hp=32/18
+WD! 106 60 1000 cli 13 move Dark Adept 31,16>29,20 
+WD! 107 46 1000 cli 13 attack Skeleton Archer 22,20>20,22 Dwarvish Fighter@19,23 w2 hp=31/8
+WD! 108 36 1000 cli 13 move Skeleton 24,19>21,22 
+WD! 109 59 1000 cli 13 move Skeleton 21,20>20,21 
+WD! 110 44 1000 cli 13 move Skeleton 20,19>19,22 
+WD! 111 55 1000 cli 13 move Ghost 16,21>19,21 
+WD! 112 31 1000 cli 13 end 
+turn=14 units=13:6 villages=14:2 gold=16 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 113 42 5000 cli 14 recruit Ghoul 22,20 
+WD! 114 65 1000 cli 14 attack Skeleton Archer 20,22>20,22 Dwarvish Fighter@19,23 w2 hp=31/2
+WD! 115 48 1000 cli 14 move Dark Adept 22,4>26,3 
+WD! 116 41 1000 cli 14 attack Skeleton Archer 18,22>18,22 Dwarvish Fighter@19,23 w2 hp=9/2
+WD! 117 61 1000 cli 14 attack Dark Adept 19,14>19,14 Dwarvish Fighter@18,13 w1 hp=25/11
+WD! 118 47 1000 cli 14 move Ghost 22,9>17,8 
+WD! 119 49 1000 cli 14 move Ghost 17,3>13,5 
+WD! 120 33 1000 cli 14 attack Skeleton 19,22>19,22 Dwarvish Fighter@19,23 w1 hp=12/0
+WD! 121 31 1000 cli 14 move Ghost 19,21>17,15 
+WD! 122 24 1000 cli 14 move Dark Adept 20,20>20,15 
+WD! 123 30 1000 cli 14 move Skeleton 21,22>22,17 
+WD! 124 25 1000 cli 14 move Dark Adept 29,20>31,16 
+WD! 125 20 1000 cli 14 move Skeleton 20,21>20,16 
+WD! 126 8 1000 cli 14 end 
+turn=15 units=14:5 villages=14:2 gold=16 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 127 42 5000 cli 15 recruit Dark Adept 18,19 
+WD! 128 65 1000 cli 15 attack Dark Adept 19,14>19,10 Dwarvish Fighter@18,9 w1 hp=25/0
+WD! 129 44 1000 cli 15 move Skeleton Archer 18,22>16,21 
+WD! 130 54 1000 cli 15 move Ghoul 22,20>19,17 
+WD! 131 49 1000 cli 15 move Dark Adept 31,16>28,11 
+WD! 132 52 1000 cli 15 move Ghost 17,15>17,10 
+WD! 133 46 1000 cli 15 move Skeleton 20,16>17,15 
+WD! 134 42 1000 cli 15 attack Ghost 13,5>13,5 Dwarvish Fighter@13,4 w2 hp=18/33
+WD! 135 55 1000 cli 15 move Skeleton Archer 20,22>18,20 
+WD! 136 39 1000 cli 15 move Skeleton 22,17>20,14 
+WD! 137 25 1000 cli 15 move Skeleton 19,22>22,20 
+WD! 138 36 1000 cli 15 move Dark Adept 20,15>19,14 
+WD! 139 23 1000 cli 15 end 
+turn=16 units=15:4 villages=12:4 gold=12 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 140 62 5000 cli 16 move Dark Adept 19,10>22,9 
+WD! 141 64 1000 cli 16 move Skeleton 22,20>25,22 
+WD! 142 74 1000 cli 16 attack Ghost 17,10>16,3 Dwarvish Steelclad@17,3 w2 hp=18/34
+WD! 143 38 1000 cli 16 attack Ghost 13,5>13,5 Dwarvish Fighter@13,4 w2 hp=18/27
+WD! 144 49 1000 cli 16 move Dark Adept 28,11>24,7 
+WD! 145 39 1000 cli 16 move Dark Adept 18,19>16,14 
+WD! 146 70 1000 cli 16 attack Ghost 17,8>17,4 Dwarvish Steelclad@17,3 w2 hp=18/28
+WD! 147 56 1000 cli 16 move Skeleton Archer 18,20>17,16 
+WD! 148 53 1000 cli 16 move Ghoul 19,17>15,14 
+WD! 149 48 1000 cli 16 move Skeleton 20,14>19,12 
+WD! 150 19 1000 cli 16 move Dark Adept 19,14>17,11 
+WD! 151 29 1000 cli 16 move Dark Adept 26,3>20,4 
+WD! 152 27 1000 cli 16 move Skeleton 17,15>18,12 
+WD! 153 21 1000 cli 16 move Skeleton Archer 16,21>16,16 
+WD! 154 6 1000 cli 16 end 
+turn=17 units=15:4 villages=13:3 gold=26 leader=Deathblade:Dwarvish Steelclad sides=2 fog=true
+WD! 155 23 5000 cli 17 recruit Ghost 20,20 
+WD! 156 67 1000 cli 17 attack Dark Adept 24,7>21,4 Dwarvish Steelclad@20,3 w1 hp=22/14
+WD! 157 52 1000 cli 17 attack Dark Adept 20,4>19,3 Dwarvish Steelclad@20,3 w1 hp=14/14
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 17
+WD! 158 72 1000 cli terminal
+RESULT win map=basilisk seed=90535 side=2 faction=Undead enemy=Knalgan_Alliance opponent=teacher turn=17 steps=158 first_ms=110 turn_ms=92 step_ms=124 over=0 fallback=0 wall_s=99.91 cli_cpu_ms=1938 cli_peak_mb=30.7 game_peak_mb=150.2 elapsed_ms=6981 teacher_actions=100 skipped=0

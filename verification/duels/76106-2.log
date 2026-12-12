@@ -1,0 +1,296 @@
+WesDuel basilisk seed=76106 side=2 Undead vs teacher/Drakes
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:32:07 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-2d72d12fd57f48f886618af2d38dfeb1
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-2d72d12fd57f48f886618af2d38dfeb1
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-2d72d12fd57f48f886618af2d38dfeb1\cache
+20261212 15:32:13 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:32:13 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:32:16 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261212 15:32:16 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:6 villages=1:0 gold=100 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 1 90 10000 cli 1 recruit Ghost 24,20 
+WD! 2 29 1000 cli 1 recruit Dark Adept 24,19 
+WD! 3 31 1000 cli 1 recruit Skeleton Archer 20,20 
+WD! 4 24 1000 cli 1 recruit Dark Adept 18,19 
+WD! 5 26 1000 cli 1 recruit Dark Adept 22,20 
+WD! 6 20 1000 cli 1 recruit Skeleton Archer 19,20 
+WD! 7 21 1000 cli 1 move Deathblade 21,21>25,22 
+WD! 8 20 1000 cli 1 end 
+turn=2 units=7:6 villages=2:5 gold=5 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 9 30 5000 cli 2 move Deathblade 25,22>21,21 
+WD! 10 39 1000 cli 2 move Skeleton Archer 20,20>20,15 
+WD! 11 37 1000 cli 2 move Dark Adept 22,20>25,17 
+WD! 12 23 1000 cli 2 move Ghost 24,20>29,20 
+WD! 13 24 1000 cli 2 move Dark Adept 18,19>17,15 
+WD! 14 40 1000 cli 2 move Skeleton Archer 19,20>14,18 
+WD! 15 24 1000 cli 2 move Dark Adept 24,19>29,17 
+WD! 16 12 1000 cli 2 end 
+turn=3 units=7:6 villages=6:7 gold=13 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 17 29 5000 cli 3 recruit Vampire Bat 18,19 
+WD! 18 32 1000 cli 3 move Skeleton Archer 14,18>10,17 
+WD! 19 33 1000 cli 3 move Dark Adept 29,17>31,16 
+WD! 20 38 1000 cli 3 move Ghost 29,20>25,15 
+WD! 21 42 1000 cli 3 move Dark Adept 17,15>13,11 
+WD! 22 23 1000 cli 3 move Dark Adept 25,17>25,14 
+WD! 23 21 1000 cli 3 move Skeleton Archer 20,15>23,14 
+WD! 24 14 1000 cli 3 end 
+turn=4 units=8:7 villages=8:8 gold=10 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 25 54 5000 cli 4 attack Dark Adept 13,11>10,9 Saurian Augur@11,9 w1 hp=17/9
+WD! 26 46 1000 cli 4 attack Dark Adept 31,16>29,14 Drake Clasher@30,13 w1 hp=33/31
+WD! 27 31 1000 cli 4 move Ghost 25,15>25,10 
+WD! 28 26 1000 cli 4 move Vampire Bat 18,19>22,13 
+WD! 29 33 1000 cli 4 move Skeleton Archer 23,14>26,15 
+WD! 30 21 1000 cli 4 move Dark Adept 25,14>27,15 
+WD! 31 22 1000 cli 4 move Skeleton Archer 10,17>11,14 
+WD! 32 19 1000 cli 4 end 
+turn=5 units=8:7 villages=7:9 gold=19 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 33 63 5000 cli 5 attack Dark Adept 29,14>30,15 Drake Clasher@31,16 w1 hp=33/12
+WD! 34 79 1000 cli 5 attack Dark Adept 27,15>31,15 Drake Clasher@31,16 w1 hp=31/0
+WD! 35 45 1000 cli 5 recruit Dark Adept 20,20 
+WD! 36 58 1000 cli 5 move Dark Adept 10,9>13,5 
+WD! 37 57 1000 cli 5 move Ghost 25,10>22,9 
+WD! 38 43 1000 cli 5 move Vampire Bat 22,13>17,8 
+WD! 39 32 1000 cli 5 move Skeleton Archer 26,15>23,16 
+WD! 40 34 1000 cli 5 move Skeleton Archer 11,14>16,15 
+WD! 41 12 1000 cli 5 end 
+turn=6 units=9:7 villages=7:9 gold=12 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 42 45 5000 cli 6 attack Dark Adept 20,20>17,16 Drake Fighter@17,15 w1 hp=23/4
+WD! 43 76 1000 cli 6 attack Skeleton Archer 16,15>16,15 Drake Fighter@17,15 w2 hp=31/0
+WD! 44 55 1000 cli 6 move Vampire Bat 17,8>11,9 
+WD! 45 44 1000 cli 6 move Dark Adept 30,15>31,16 
+WD! 46 35 1000 cli 6 move Skeleton Archer 23,16>20,15 
+WD! 47 33 1000 cli 6 move Dark Adept 13,5>17,3 
+WD! 48 43 1000 cli 6 move Ghost 22,9>22,11 
+WD! 49 22 1000 cli 6 move Dark Adept 31,15>27,14 
+WD! 50 19 1000 cli 6 end 
+turn=7 units=9:6 villages=7:9 gold=21 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 51 49 5000 cli 7 attack Dark Adept 17,16>17,21 Saurian Augur@16,21 w1 hp=23/0
+WD! 52 32 1000 cli 7 recruit Skeleton Archer 18,19 
+WD! 53 39 1000 cli 7 move Ghost 22,11>17,15 
+WD! 54 36 1000 cli 7 move Dark Adept 27,14>25,10 
+WD! 55 39 1000 cli 7 move Vampire Bat 11,9>11,17 
+WD! 56 18 1000 cli 7 move Skeleton Archer 16,15>16,20 
+WD! 57 21 1000 cli 7 move Dark Adept 31,16>31,12 
+WD! 58 19 1000 cli 7 end 
+turn=8 units=9:6 villages=8:8 gold=17 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 59 30 5000 cli 8 recruit Dark Adept 20,20 
+WD! 60 33 1000 cli 8 move Dark Adept 17,21>16,21 
+WD! 61 25 1000 cli 8 move Ghost 17,15>10,17 
+WD! 62 29 1000 cli 8 move Skeleton Archer 18,19>17,15 
+WD! 63 23 1000 cli 8 move Skeleton Archer 16,20>16,15 
+WD! 64 31 1000 cli 8 move Dark Adept 31,12>32,8 
+WD! 65 25 1000 cli 8 move Vampire Bat 11,17>10,9 
+WD! 66 21 1000 cli 8 move Skeleton Archer 20,15>16,14 
+WD! 67 20 1000 cli 8 end 
+turn=9 units=10:6 villages=9:7 gold=12 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 68 42 5000 cli 9 move Dark Adept 32,8>32,7 
+WD! 69 48 1000 cli 9 move Dark Adept 25,10>24,12 
+WD! 70 43 1000 cli 9 move Dark Adept 20,20>17,16 
+WD! 71 50 1000 cli 9 move Ghost 10,17>10,10 
+WD! 72 39 1000 cli 9 move Dark Adept 16,21>15,16 
+WD! 73 38 1000 cli 9 move Skeleton Archer 16,14>13,11 
+WD! 74 34 1000 cli 9 move Skeleton Archer 16,15>13,12 
+WD! 75 29 1000 cli 9 move Skeleton Archer 17,15>14,11 
+WD! 76 33 1000 cli 9 move Vampire Bat 10,9>10,11 
+WD! 77 11 1000 cli 9 end 
+turn=10 units=10:7 villages=9:7 gold=23 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 78 28 5000 cli 10 recruit Dark Adept 20,20 
+WD! 79 43 1000 cli 10 attack Skeleton Archer 13,11>10,9 Drake Clasher@11,9 w2 hp=31/42
+WD! 80 44 1000 cli 10 move Vampire Bat 10,11>13,5 
+WD! 81 30 1000 cli 10 attack Skeleton Archer 13,12>11,10 Drake Clasher@11,9 w2 hp=31/24
+WD! 82 37 1000 cli 10 attack Skeleton Archer 14,11>12,9 Drake Clasher@11,9 w2 hp=31/18
+WD! 83 28 1000 cli 10 move Dark Adept 24,12>25,13 
+WD! 84 32 1000 cli 10 move Dark Adept 17,16>12,13 
+WD! 85 25 1000 cli 10 attack Ghost 10,10>10,8 Drake Clasher@11,9 w2 hp=18/14
+WD! 86 20 1000 cli 10 move Dark Adept 15,16>11,14 
+WD! 87 10 1000 cli 10 end 
+turn=11 units=10:7 villages=10:6 gold=19 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 88 27 5000 cli 11 recruit Ghoul 22,20 
+WD! 89 49 1000 cli 11 attack Skeleton Archer 10,9>10,9 Drake Clasher@11,9 w2 hp=27/12
+WD! 90 39 1000 cli 11 attack Skeleton Archer 11,10>11,10 Drake Clasher@11,9 w2 hp=31/0
+WD! 91 43 1000 cli 11 attack Dark Adept 25,13>25,12 Drake Fighter@24,12 w1 hp=23/7
+WD! 92 37 1000 cli 11 attack Dark Adept 32,7>32,7 Drake Fighter@31,7 w1 hp=24/23
+WD! 93 34 1000 cli 11 attack Ghost 10,8>13,5 Saurian Augur@13,6 w1 hp=18/9
+WD! 94 35 1000 cli 11 attack Skeleton Archer 12,9>12,5 Saurian Augur@13,6 w2 hp=25/0
+WD! 95 22 1000 cli 11 move Dark Adept 11,14>11,9 
+WD! 96 21 1000 cli 11 move Dark Adept 12,13>17,15 
+WD! 97 19 1000 cli 11 move Dark Adept 20,20>20,15 
+WD! 98 15 1000 cli 11 end 
+turn=12 units=11:6 villages=11:5 gold=16 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 99 27 5000 cli 12 recruit Dark Adept 20,20 
+WD! 100 44 1000 cli 12 move Dark Adept 25,12>25,10 
+WD! 101 56 1000 cli 12 move Ghost 13,5>17,3 
+WD! 102 33 1000 cli 12 move Skeleton Archer 12,5>13,5 
+WD! 103 42 1000 cli 12 move Ghoul 22,20>22,15 
+WD! 104 36 1000 cli 12 attack Dark Adept 32,7>32,7 Drake Clasher@31,7 w1 hp=17/49
+WD! 105 34 1000 cli 12 move Skeleton Archer 10,9>13,6 
+WD! 106 47 1000 cli 12 move Skeleton Archer 11,10>12,5 
+WD! 107 29 1000 cli 12 move Dark Adept 11,9>12,4 
+WD! 108 12 1000 cli 12 end 
+turn=13 units=12:6 villages=13:3 gold=15 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 109 23 5000 cli 13 recruit Skeleton Archer 22,20 
+WD! 110 50 1000 cli 13 move Skeleton Archer 13,5>17,8 
+WD! 111 59 1000 cli 13 move Dark Adept 25,10>24,12 
+WD! 112 43 1000 cli 13 move Dark Adept 20,20>22,16 
+WD! 113 44 1000 cli 13 move Skeleton Archer 13,6>13,5 
+WD! 114 33 1000 cli 13 move Ghoul 22,15>25,13 
+WD! 115 36 1000 cli 13 move Skeleton Archer 12,5>14,8 
+WD! 116 44 1000 cli 13 move Dark Adept 12,4>13,4 
+WD! 117 29 1000 cli 13 attack Ghost 17,3>17,3 Saurian Augur@18,2 w1 hp=16/23
+WD! 118 13 1000 cli 13 end 
+turn=14 units=12:6 villages=12:4 gold=15 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 119 30 5000 cli 14 recruit Skeleton 20,20 
+WD! 120 38 1000 cli 14 move Dark Adept 24,12>25,17 
+WD! 121 65 1000 cli 14 attack Ghoul 25,13>24,11 Drake Fighter@23,12 w1 hp=6/13
+WD! 122 45 1000 cli 14 attack Dark Adept 22,16>23,13 Drake Fighter@23,12 w1 hp=29/2
+WD! 123 36 1000 cli 14 move Skeleton Archer 22,20>22,15 
+WD! 124 60 1000 cli 14 move Dark Adept 17,15>22,16 
+WD! 125 43 1000 cli 14 move Skeleton Archer 14,8>17,9 
+WD! 126 53 1000 cli 14 move Dark Adept 20,15>23,15 
+WD! 127 65 1000 cli 14 move Dark Adept 13,4>13,3 
+WD! 128 34 1000 cli 14 move Skeleton Archer 17,8>17,10 
+WD! 129 20 1000 cli 14 end 
+turn=15 units=12:6 villages=11:5 gold=13 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 130 34 5000 cli 15 recruit Vampire Bat 18,19 
+WD! 131 63 1000 cli 15 attack Dark Adept 23,15>24,11 Drake Fighter@24,10 w1 hp=25/17
+WD! 132 46 1000 cli 15 attack Dark Adept 23,13>23,11 Drake Fighter@24,10 w1 hp=25/6
+WD! 133 53 1000 cli 15 move Skeleton Archer 17,9>15,11 
+WD! 134 41 1000 cli 15 move Skeleton 20,20>20,15 
+WD! 135 46 1000 cli 15 move Dark Adept 22,16>24,12 
+WD! 136 45 1000 cli 15 move Dark Adept 13,3>12,4 
+WD! 137 59 1000 cli 15 attack Ghost 17,3>17,3 Saurian Augur@18,2 w1 hp=16/22
+WD! 138 30 1000 cli 15 move Skeleton Archer 22,15>23,12 
+WD! 139 37 1000 cli 15 move Skeleton Archer 17,10>16,8 
+WD! 140 13 1000 cli 15 end 
+turn=16 units=13:7 villages=10:6 gold=11 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 141 71 5000 cli 16 move Dark Adept 24,11>25,10 
+WD! 142 63 1000 cli 16 move Skeleton Archer 15,11>17,8 
+WD! 143 54 1000 cli 16 move Skeleton Archer 23,12>22,9 
+WD! 144 68 1000 cli 16 attack Skeleton Archer 16,8>19,5 Saurian Skirmisher@18,4 w2 hp=31/16
+WD! 145 46 1000 cli 16 attack Dark Adept 12,4>18,5 Saurian Skirmisher@18,4 w1 hp=19/4
+WD! 146 55 1000 cli 16 attack Ghost 17,3>17,5 Saurian Skirmisher@18,4 w2 hp=18/0
+WD! 147 36 1000 cli 16 attack Skeleton Archer 13,5>17,3 Saurian Augur@18,2 w2 hp=29/22
+WD! 148 41 1000 cli 16 attack Dark Adept 25,17>30,16 Drake Clasher@31,16 w1 hp=29/34
+WD! 149 31 1000 cli 16 move Vampire Bat 18,19>26,18 
+WD! 150 29 1000 cli 16 move Skeleton 20,15>23,16 
+WD! 151 32 1000 cli 16 move Dark Adept 24,12>24,11 
+WD! 152 25 1000 cli 16 end 
+turn=17 units=13:6 villages=12:4 gold=25 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 153 23 5000 cli 17 recruit Ghoul 24,19 
+WD! 154 84 1000 cli 17 attack Dark Adept 30,16>31,16 Drake Clasher@30,15 w1 hp=14/4
+WD! 155 53 1000 cli 17 attack Dark Adept 18,5>18,2 Saurian Augur@19,2 w1 hp=19/0
+WD! 156 78 1000 cli 17 attack Vampire Bat 26,18>30,16 Drake Clasher@30,15 w1 hp=13/0
+WD! 157 33 1000 cli 17 move Ghost 17,5>24,3 
+WD! 158 47 1000 cli 17 move Skeleton Archer 19,5>24,4 
+WD! 159 39 1000 cli 17 move Skeleton Archer 17,3>22,4 
+WD! 160 27 1000 cli 17 move Skeleton Archer 22,9>23,5 
+WD! 161 32 1000 cli 17 move Dark Adept 23,11>22,9 
+WD! 162 33 1000 cli 17 move Skeleton Archer 17,8>21,5 
+WD! 163 23 1000 cli 17 move Skeleton 23,16>25,17 
+WD! 164 22 1000 cli 17 move Dark Adept 25,10>24,5 
+WD! 165 24 1000 cli 17 move Dark Adept 24,11>25,10 
+WD! 166 11 1000 cli 17 end 
+turn=18 units=14:4 villages=12:4 gold=23 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 167 47 5000 cli 18 recruit Dark Adept 22,20 
+WD! 168 42 1000 cli 18 move Dark Adept 31,16>29,20 
+WD! 169 56 1000 cli 18 move Skeleton Archer 24,4>26,3 
+WD! 170 49 1000 cli 18 attack Ghost 24,3>30,4 Drake Fighter@31,5 w2 hp=18/0
+WD! 171 46 1000 cli 18 attack Skeleton 25,17>24,21 Drake Burner@25,22 w1 hp=28/24
+WD! 172 31 1000 cli 18 move Dark Adept 18,2>17,3 
+WD! 173 41 1000 cli 18 move Vampire Bat 30,16>23,21 
+WD! 174 29 1000 cli 18 move Skeleton Archer 21,5>25,6 
+WD! 175 23 1000 cli 18 move Skeleton Archer 23,5>27,4 
+WD! 176 26 1000 cli 18 move Skeleton Archer 22,4>26,4 
+WD! 177 37 1000 cli 18 move Ghoul 24,19>22,21 
+WD! 178 28 1000 cli 18 move Dark Adept 24,5>27,3 
+WD! 179 22 1000 cli 18 move Dark Adept 22,9>24,5 
+WD! 180 8 1000 cli 18 end 
+turn=19 units=15:3 villages=13:3 gold=22 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 181 56 5000 cli 19 attack Dark Adept 25,10>25,10 Drake Fighter@25,9 w1 hp=28/0
+WD! 182 48 1000 cli 19 recruit Dark Adept 20,20 
+WD! 183 52 1000 cli 19 attack Skeleton 24,21>24,17 Drake Burner@25,17 w1 hp=24/26
+WD! 184 58 1000 cli 19 attack Dark Adept 22,20>25,18 Drake Burner@25,17 w1 hp=21/12
+WD! 185 32 1000 cli 19 move Vampire Bat 23,21>25,22 
+WD! 186 31 1000 cli 19 move Ghost 30,4>32,7 
+WD! 187 39 1000 cli 19 move Dark Adept 17,3>20,7 
+WD! 188 27 1000 cli 19 move Ghoul 22,21>24,18 
+WD! 189 22 1000 cli 19 move Skeleton Archer 26,4>26,9 
+WD! 190 24 1000 cli 19 move Skeleton Archer 27,4>31,7 
+WD! 191 34 1000 cli 19 move Skeleton Archer 26,3>26,8 
+WD! 192 19 1000 cli 19 move Dark Adept 27,3>30,5 
+WD! 193 20 1000 cli 19 move Dark Adept 24,5>22,9 
+WD! 194 23 1000 cli 19 move Skeleton Archer 25,6>26,10 
+WD! 195 19 1000 cli 19 move Dark Adept 29,20>23,18 
+WD! 196 7 1000 cli 19 end 
+turn=20 units=16:2 villages=14:2 gold=22 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 197 36 5000 cli 20 recruit Dark Adept 24,19 
+WD! 198 37 1000 cli 20 move Dark Adept 25,18>25,17 
+WD! 199 51 1000 cli 20 move Skeleton 24,17>29,20 
+WD! 200 47 1000 cli 20 move Ghoul 24,18>23,16 
+WD! 201 38 1000 cli 20 move Skeleton Archer 26,10>24,11 
+WD! 202 34 1000 cli 20 move Dark Adept 20,7>25,9 
+WD! 203 36 1000 cli 20 move Dark Adept 20,20>24,20 
+WD! 204 37 1000 cli 20 move Dark Adept 30,5>31,8 
+WD! 205 32 1000 cli 20 move Vampire Bat 25,22>25,14 
+WD! 206 25 1000 cli 20 move Ghost 32,7>33,10 
+WD! 207 39 1000 cli 20 move Dark Adept 23,18>25,22 
+WD! 208 28 1000 cli 20 move Dark Adept 22,9>26,10 
+WD! 209 29 1000 cli 20 move Skeleton Archer 31,7>32,7 
+WD! 210 29 1000 cli 20 move Skeleton Archer 26,8>27,9 
+WD! 211 28 1000 cli 20 move Dark Adept 25,10>24,12 
+WD! 212 18 1000 cli 20 move Skeleton Archer 26,9>25,10 
+WD! 213 5 1000 cli 20 end 
+turn=21 units=17:2 villages=15:1 gold=23 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 214 41 5000 cli 21 attack Skeleton 29,20>29,20 Drake Burner@30,20 w1 hp=9/5
+WD! 215 63 1000 cli 21 attack Dark Adept 25,22>30,19 Drake Burner@30,20 w1 hp=31/0
+WD! 216 58 1000 cli 21 move Vampire Bat 25,14>31,16 
+WD! 217 38 1000 cli 21 move Dark Adept 26,10>30,12 
+WD! 218 34 1000 cli 21 move Dark Adept 31,8>30,11 
+WD! 219 37 1000 cli 21 move Ghost 33,10>31,15 
+WD! 220 24 1000 cli 21 move Dark Adept 25,9>29,13 
+WD! 221 24 1000 cli 21 move Skeleton Archer 27,9>29,12 
+WD! 222 19 1000 cli 21 move Skeleton Archer 25,10>28,12 
+WD! 223 26 1000 cli 21 move Dark Adept 24,12>25,10 
+WD! 224 29 1000 cli 21 move Dark Adept 24,20>27,18 
+WD! 225 19 1000 cli 21 move Ghoul 23,16>26,18 
+WD! 226 19 1000 cli 21 move Dark Adept 24,19>30,16 
+WD! 227 16 1000 cli 21 move Skeleton Archer 32,7>33,11 
+WD! 228 24 1000 cli 21 move Skeleton Archer 24,11>27,11 
+WD! 229 18 1000 cli 21 move Dark Adept 25,17>28,17 
+WD! 230 6 1000 cli 21 end 
+turn=22 units=17:1 villages=16:0 gold=41 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 231 49 5000 cli 22 attack Ghost 31,15>37,15 Drake Warrior@38,15 w2 hp=8/48
+WD! 232 33 1000 cli 22 move Vampire Bat 31,16>37,16 
+WD! 233 47 1000 cli 22 move Ghoul 26,18>31,16 
+WD! 234 32 1000 cli 22 move Dark Adept 30,16>36,15 
+WD! 235 49 1000 cli 22 move Dark Adept 29,13>35,15 
+WD! 236 34 1000 cli 22 move Skeleton Archer 28,12>33,14 
+WD! 237 24 1000 cli 22 move Dark Adept 28,17>32,14 
+WD! 238 22 1000 cli 22 move Dark Adept 27,18>32,15 
+WD! 239 29 1000 cli 22 move Skeleton Archer 29,12>32,13 
+WD! 240 19 1000 cli 22 move Skeleton Archer 27,11>31,13 
+WD! 241 22 1000 cli 22 move Dark Adept 30,11>33,13 
+WD! 242 19 1000 cli 22 move Dark Adept 25,10>30,11 
+WD! 243 17 1000 cli 22 move Dark Adept 30,19>36,18 
+WD! 244 17 1000 cli 22 move Dark Adept 30,12>33,15 
+WD! 245 20 1000 cli 22 move Skeleton Archer 33,11>34,14 
+WD! 246 5 1000 cli 22 end 
+turn=23 units=17:1 villages=16:0 gold=59 leader=Deathblade:Drake Warrior sides=2 fog=true
+WD! 247 42 5000 cli 23 attack Dark Adept 35,15>38,10 Drake Warrior@39,11 w1 hp=15/48
+WD! 248 32 1000 cli 23 attack Dark Adept 33,13>38,11 Drake Warrior@39,11 w1 hp=29/10
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 23
+WD! 249 48 1000 cli terminal
+RESULT win map=basilisk seed=76106 side=2 faction=Undead enemy=Drakes opponent=teacher turn=23 steps=249 first_ms=90 turn_ms=71 step_ms=84 over=0 fallback=0 wall_s=110.11 cli_cpu_ms=2297 cli_peak_mb=30.7 game_peak_mb=145.6 elapsed_ms=8634 teacher_actions=125 skipped=0

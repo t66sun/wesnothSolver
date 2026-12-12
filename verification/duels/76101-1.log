@@ -1,0 +1,229 @@
+WesDuel basilisk seed=76101 side=1 Undead vs teacher/Loyalists
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:23:05 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-2e150da124ad44569023b79d6c4eeaf9
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-2e150da124ad44569023b79d6c4eeaf9
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-2e150da124ad44569023b79d6c4eeaf9\cache
+20261212 15:23:10 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:23:10 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:23:13 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:23:13 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 1 87 10000 cli 1 recruit Ghost 18,4 
+WD! 2 21 1000 cli 1 recruit Skeleton 24,4 
+WD! 3 16 1000 cli 1 recruit Skeleton Archer 18,5 
+WD! 4 17 1000 cli 1 recruit Skeleton 22,4 
+WD! 5 19 1000 cli 1 recruit Dark Adept 24,5 
+WD! 6 14 1000 cli 1 recruit Skeleton 20,4 
+WD! 7 13 1000 cli 1 move Deathblade 21,4>17,3 
+WD! 8 4 1000 cli 1 end 
+turn=2 units=7:6 villages=1:1 gold=4 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 9 34 5000 cli 2 move Deathblade 17,3>21,4 
+WD! 10 33 1000 cli 2 move Skeleton 20,4>17,8 
+WD! 11 31 1000 cli 2 move Skeleton 22,4>26,3 
+WD! 12 25 1000 cli 2 move Ghost 18,4>13,5 
+WD! 13 26 1000 cli 2 move Dark Adept 24,5>22,9 
+WD! 14 31 1000 cli 2 move Skeleton 24,4>25,9 
+WD! 15 19 1000 cli 2 move Skeleton Archer 18,5>13,8 
+WD! 16 10 1000 cli 2 end 
+turn=3 units=7:6 villages=5:5 gold=10 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 17 25 5000 cli 3 move Skeleton 25,9>25,10 
+WD! 18 26 1000 cli 3 move Skeleton Archer 13,8>11,9 
+WD! 19 23 1000 cli 3 move Ghost 13,5>20,7 
+WD! 20 22 1000 cli 3 move Dark Adept 22,9>28,6 
+WD! 21 30 1000 cli 3 move Skeleton 26,3>26,8 
+WD! 22 20 1000 cli 3 move Skeleton 17,8>17,12 
+WD! 23 9 1000 cli 3 end 
+turn=4 units=7:6 villages=7:8 gold=19 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 24 23 5000 cli 4 recruit Skeleton Archer 20,4 
+WD! 25 40 1000 cli 4 move Dark Adept 28,6>32,7 
+WD! 26 34 1000 cli 4 move Ghost 20,7>17,13 
+WD! 27 23 1000 cli 4 move Skeleton 26,8>28,12 
+WD! 28 21 1000 cli 4 move Skeleton 25,10>29,13 
+WD! 29 27 1000 cli 4 move Skeleton 17,12>18,13 
+WD! 30 16 1000 cli 4 move Skeleton Archer 11,9>10,11 
+WD! 31 10 1000 cli 4 end 
+turn=5 units=8:7 villages=8:8 gold=15 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 32 23 5000 cli 5 recruit Skeleton 22,4 
+WD! 33 31 1000 cli 5 move Skeleton 18,13>20,15 
+WD! 34 41 1000 cli 5 attack Skeleton 29,13>31,15 Spearman@31,16 w1 hp=30/42
+WD! 35 29 1000 cli 5 move Skeleton Archer 20,4>20,9 
+WD! 36 36 1000 cli 5 move Dark Adept 32,7>29,12 
+WD! 37 24 1000 cli 5 move Skeleton 28,12>32,15 
+WD! 38 23 1000 cli 5 move Skeleton Archer 10,11>14,13 
+WD! 39 25 1000 cli 5 attack Skeleton 32,15>32,15 Spearman@31,16 w1 hp=28/42
+WD! 40 38 1000 cli 5 move Ghost 17,13>18,14 
+WD! 41 13 1000 cli 5 end 
+turn=6 units=9:7 villages=9:7 gold=11 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 42 43 5000 cli 6 move Skeleton 32,15>31,16 
+WD! 43 34 1000 cli 6 attack Skeleton Archer 14,13>11,13 Horseman@11,12 w2 hp=31/16
+WD! 44 199 1000 cli 6 attack Skeleton 20,15>20,15 Horseman@20,16 w1 hp=34/29
+WD! 45 35 1000 cli 6 move Ghost 18,14>17,8 
+WD! 46 28 1000 cli 6 move Skeleton 22,4>23,9 
+WD! 47 39 1000 cli 6 move Dark Adept 29,12>25,10 
+WD! 48 20 1000 cli 6 move Skeleton 31,15>27,14 
+WD! 49 20 1000 cli 6 move Skeleton Archer 20,9>22,9 
+WD! 50 11 1000 cli 6 end 
+turn=7 units=9:8 villages=9:7 gold=22 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 51 23 5000 cli 7 recruit Ghoul 20,4 
+WD! 52 41 1000 cli 7 attack Skeleton 31,16>31,16 Mage@30,16 w1 hp=24/10
+WD! 53 30 1000 cli 7 attack Skeleton 27,14>30,15 Mage@30,16 w1 hp=23/10
+WD! 54 32 1000 cli 7 attack Skeleton Archer 11,13>10,9 Horseman@11,9 w2 hp=31/9
+WD! 55 35 1000 cli 7 attack Ghost 17,8>11,8 Horseman@11,9 w2 hp=18/0
+WD! 56 21 1000 cli 7 move Skeleton 20,15>19,14 
+WD! 57 20 1000 cli 7 move Skeleton 23,9>18,6 
+WD! 58 30 1000 cli 7 move Dark Adept 25,10>20,6 
+WD! 59 18 1000 cli 7 move Skeleton Archer 22,9>19,6 
+WD! 60 7 1000 cli 7 end 
+turn=8 units=10:7 villages=8:8 gold=15 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 61 21 5000 cli 8 recruit Skeleton 22,4 
+WD! 62 37 1000 cli 8 move Skeleton Archer 10,9>11,9 
+WD! 63 34 1000 cli 8 move Skeleton 30,15>28,13 
+WD! 64 39 1000 cli 8 move Skeleton 31,16>28,12 
+WD! 65 26 1000 cli 8 move Skeleton Archer 19,6>22,9 
+WD! 66 26 1000 cli 8 move Ghost 11,8>10,14 
+WD! 67 35 1000 cli 8 move Ghoul 20,4>22,8 
+WD! 68 23 1000 cli 8 move Skeleton 18,6>23,9 
+WD! 69 24 1000 cli 8 move Dark Adept 20,6>25,9 
+WD! 70 33 1000 cli 8 move Skeleton 19,14>17,13 
+WD! 71 10 1000 cli 8 end 
+turn=9 units=11:8 villages=8:8 gold=8 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 72 39 5000 cli 9 move Ghost 10,14>10,17 
+WD! 73 27 1000 cli 9 move Skeleton 28,13>25,10 
+WD! 74 28 1000 cli 9 move Skeleton Archer 22,9>23,8 
+WD! 75 33 1000 cli 9 move Skeleton 23,9>24,8 
+WD! 76 26 1000 cli 9 attack Ghoul 22,8>22,10 Mage@23,11 w1 hp=26/25
+WD! 77 33 1000 cli 9 move Skeleton 22,4>22,9 
+WD! 78 22 1000 cli 9 move Skeleton 28,12>26,9 
+WD! 79 21 1000 cli 9 move Skeleton Archer 11,9>16,6 
+WD! 80 30 1000 cli 9 move Dark Adept 25,9>23,9 
+WD! 81 17 1000 cli 9 move Skeleton 17,13>17,10 
+WD! 82 8 1000 cli 9 end 
+turn=10 units=11:8 villages=9:7 gold=18 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 83 25 5000 cli 10 recruit Dark Adept 20,4 
+WD! 84 40 1000 cli 10 move Ghost 10,17>16,21 
+WD! 85 32 1000 cli 10 attack Skeleton Archer 23,8>26,10 Spearman@27,10 w2 hp=31/30
+WD! 86 45 1000 cli 10 attack Skeleton 26,9>26,9 Spearman@27,10 w1 hp=29/9
+WD! 87 26 1000 cli 10 attack Dark Adept 23,9>27,9 Spearman@27,10 w1 hp=32/0
+WD! 88 25 1000 cli 10 attack Skeleton 25,10>30,9 Horseman@31,9 w1 hp=23/24
+WD! 89 22 1000 cli 10 move Ghoul 22,10>25,10 
+WD! 90 28 1000 cli 10 attack Skeleton 17,10>17,10 Spearman@17,11 w1 hp=31/28
+WD! 91 18 1000 cli 10 move Skeleton 24,8>27,10 
+WD! 92 18 1000 cli 10 move Skeleton Archer 16,6>17,8 
+WD! 93 16 1000 cli 10 move Skeleton 22,9>26,8 
+WD! 94 17 1000 cli 10 end 
+turn=11 units=12:8 villages=9:7 gold=11 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 95 33 5000 cli 11 attack Dark Adept 27,9>31,7 Horseman@32,7 w1 hp=32/0
+WD! 96 26 1000 cli 11 move Skeleton 30,9>32,7 
+WD! 97 30 1000 cli 11 move Ghost 16,21>17,15 
+WD! 98 22 1000 cli 11 attack Skeleton 17,10>17,10 Spearman@17,11 w1 hp=25/10
+WD! 99 27 1000 cli 11 attack Skeleton Archer 17,8>19,9 Spearman@18,9 w2 hp=29/25
+WD! 100 19 1000 cli 11 move Skeleton 26,9>22,9 
+WD! 101 19 1000 cli 11 move Skeleton 27,10>22,8 
+WD! 102 17 1000 cli 11 move Skeleton 26,8>21,8 
+WD! 103 18 1000 cli 11 move Dark Adept 20,4>17,8 
+WD! 104 21 1000 cli 11 move Skeleton Archer 26,10>22,7 
+WD! 105 15 1000 cli 11 move Ghoul 25,10>21,7 
+WD! 106 7 1000 cli 11 end 
+turn=12 units=12:7 villages=10:6 gold=22 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 107 21 5000 cli 12 recruit Skeleton Archer 20,4 
+WD! 108 32 1000 cli 12 attack Dark Adept 17,8>17,9 Spearman@18,9 w1 hp=28/1
+WD! 109 36 1000 cli 12 attack Skeleton 17,10>17,13 Spearman@18,13 w1 hp=19/0
+WD! 110 27 1000 cli 12 attack Ghoul 21,7>19,10 Spearman@18,9 w1 hp=33/0
+WD! 111 29 1000 cli 12 move Ghost 17,15>20,15 
+WD! 112 20 1000 cli 12 move Dark Adept 31,7>29,12 
+WD! 113 18 1000 cli 12 move Skeleton 21,8>19,12 
+WD! 114 23 1000 cli 12 move Skeleton 32,7>29,11 
+WD! 115 18 1000 cli 12 move Skeleton Archer 19,9>19,13 
+WD! 116 17 1000 cli 12 move Skeleton 22,8>25,10 
+WD! 117 16 1000 cli 12 move Skeleton Archer 22,7>22,10 
+WD! 118 21 1000 cli 12 move Skeleton 22,9>22,11 
+WD! 119 7 1000 cli 12 end 
+turn=13 units=13:6 villages=10:6 gold=18 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 120 25 5000 cli 13 recruit Skeleton 22,4 
+WD! 121 30 1000 cli 13 move Dark Adept 29,12>31,16 
+WD! 122 37 1000 cli 13 move Ghost 20,15>25,17 
+WD! 123 24 1000 cli 13 move Skeleton Archer 22,10>22,9 
+WD! 124 23 1000 cli 13 move Skeleton 17,13>17,12 
+WD! 125 30 1000 cli 13 move Skeleton Archer 20,4>22,8 
+WD! 126 28 1000 cli 13 move Skeleton 29,11>30,15 
+WD! 127 21 1000 cli 13 move Skeleton Archer 19,13>21,13 
+WD! 128 27 1000 cli 13 move Dark Adept 17,9>17,8 
+WD! 129 16 1000 cli 13 move Skeleton 22,11>21,12 
+WD! 130 18 1000 cli 13 move Skeleton 19,12>19,14 
+WD! 131 19 1000 cli 13 move Ghoul 19,10>19,13 
+WD! 132 10 1000 cli 13 end 
+turn=14 units=13:6 villages=11:5 gold=15 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 133 19 5000 cli 14 recruit Skeleton 20,4 
+WD! 134 28 1000 cli 14 move Skeleton 30,15>29,20 
+WD! 135 28 1000 cli 14 move Skeleton 19,14>20,13 
+WD! 136 25 1000 cli 14 move Skeleton 22,4>23,9 
+WD! 137 31 1000 cli 14 move Skeleton Archer 22,8>22,11 
+WD! 138 24 1000 cli 14 move Ghoul 19,13>20,12 
+WD! 139 21 1000 cli 14 move Skeleton 17,12>19,11 
+WD! 140 28 1000 cli 14 move Dark Adept 17,8>17,11 
+WD! 141 13 1000 cli 14 end 
+turn=15 units=14:7 villages=11:5 gold=11 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 142 38 5000 cli 15 attack Skeleton 19,11>19,14 Spearman@20,14 w1 hp=19/36
+WD! 143 41 1000 cli 15 move Skeleton 29,20>29,22 
+WD! 144 31 1000 cli 15 move Dark Adept 31,16>28,11 
+WD! 145 34 1000 cli 15 move Skeleton Archer 22,11>24,8 
+WD! 146 24 1000 cli 15 attack Skeleton Archer 21,13>21,14 Spearman@20,14 w2 hp=28/21
+WD! 147 24 1000 cli 15 attack Skeleton 20,13>20,13 Spearman@20,14 w1 hp=22/6
+WD! 148 29 1000 cli 15 move Skeleton 20,4>22,8 
+WD! 149 23 1000 cli 15 move Dark Adept 17,11>18,13 
+WD! 150 22 1000 cli 15 move Ghoul 20,12>21,13 
+WD! 151 30 1000 cli 15 move Skeleton 23,9>25,9 
+WD! 152 14 1000 cli 15 end 
+turn=16 units=14:7 villages=8:8 gold=16 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 153 24 5000 cli 16 recruit Dark Adept 20,4 
+WD! 154 28 1000 cli 16 attack Skeleton 19,14>16,16 Spearman@16,17 w1 hp=19/0
+WD! 155 26 1000 cli 16 move Skeleton 20,13>20,15 
+WD! 156 32 1000 cli 16 move Dark Adept 18,13>17,15 
+WD! 157 24 1000 cli 16 attack Skeleton Archer 22,9>23,11 Heavy Infantryman@24,10 w2 hp=31/18
+WD! 158 26 1000 cli 16 move Skeleton 25,10>22,9 
+WD! 159 23 1000 cli 16 attack Dark Adept 28,11>25,10 Heavy Infantryman@24,10 w1 hp=32/0
+WD! 160 20 1000 cli 16 move Skeleton 25,9>24,11 
+WD! 161 23 1000 cli 16 move Skeleton Archer 21,14>20,17 
+WD! 162 17 1000 cli 16 move Skeleton 22,8>22,11 
+WD! 163 18 1000 cli 16 move Skeleton 21,12>23,15 
+WD! 164 16 1000 cli 16 move Skeleton Archer 24,8>24,10 
+WD! 165 23 1000 cli 16 move Skeleton 29,22>27,21 
+WD! 166 15 1000 cli 16 move Ghoul 21,13>19,14 
+WD! 167 6 1000 cli 16 end 
+turn=17 units=15:6 villages=9:7 gold=6 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 168 38 5000 cli 17 attack Dark Adept 20,4>14,5 Mage@13,5 w1 hp=31/0
+WD! 169 41 1000 cli 17 attack Dark Adept 25,10>28,11 Mage@29,12 w1 hp=17/25
+WD! 170 33 1000 cli 17 attack Skeleton 23,15>23,17 Spearman@24,17 w1 hp=32/30
+WD! 171 41 1000 cli 17 attack Skeleton 20,15>23,18 Spearman@24,17 w1 hp=26/12
+WD! 172 30 1000 cli 17 attack Skeleton Archer 20,17>24,18 Spearman@24,17 w2 hp=26/5
+WD! 173 39 1000 cli 17 move Skeleton 27,21>29,20 
+WD! 174 29 1000 cli 17 move Skeleton 16,16>16,21 
+WD! 175 25 1000 cli 17 move Skeleton Archer 24,10>23,14 
+WD! 176 19 1000 cli 17 move Skeleton 24,11>23,15 
+WD! 177 16 1000 cli 17 move Dark Adept 17,15>18,19 
+WD! 178 18 1000 cli 17 move Ghoul 19,14>20,15 
+WD! 179 17 1000 cli 17 move Skeleton 22,11>21,13 
+WD! 180 27 1000 cli 17 move Skeleton Archer 23,11>23,13 
+WD! 181 17 1000 cli 17 move Skeleton 22,9>25,10 
+WD! 182 7 1000 cli 17 end 
+turn=18 units=15:5 villages=11:5 gold=16 leader=Deathblade:Pikeman sides=2 fog=true
+WD! 183 24 5000 cli 18 recruit Skeleton Archer 20,4 
+WD! 184 33 1000 cli 18 attack Dark Adept 18,19>22,20 Pikeman@21,21 w1 hp=33/31
+WD! 185 47 1000 cli 18 attack Skeleton 16,21>20,20 Pikeman@21,21 w1 hp=25/13
+WD! 186 32 1000 cli 18 attack Skeleton 23,18>22,21 Pikeman@21,21 w1 hp=23/4
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 18
+WD! 187 40 1000 cli terminal
+RESULT win map=basilisk seed=76101 side=1 faction=Undead enemy=Loyalists opponent=teacher turn=18 steps=187 first_ms=87 turn_ms=43 step_ms=199 over=0 fallback=0 wall_s=78.73 cli_cpu_ms=1406 cli_peak_mb=30.7 game_peak_mb=147.5 elapsed_ms=4890 teacher_actions=112 skipped=0

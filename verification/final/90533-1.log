@@ -1,0 +1,291 @@
+WesDuel basilisk seed=90533 side=1 Undead vs teacher/Northerners
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:37:14 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-334902d08fad4822858d04495956f21e
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-334902d08fad4822858d04495956f21e
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-334902d08fad4822858d04495956f21e\cache
+20261212 15:37:19 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:37:19 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:37:23 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:37:23 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 1 76 10000 cli 1 recruit Ghost 18,4 
+WD! 2 20 1000 cli 1 recruit Skeleton Archer 24,4 
+WD! 3 16 1000 cli 1 recruit Skeleton 18,5 
+WD! 4 26 1000 cli 1 recruit Ghost 22,4 
+WD! 5 11 1000 cli 1 recruit Ghost 24,5 
+WD! 6 13 1000 cli 1 recruit Skeleton Archer 20,4 
+WD! 7 16 1000 cli 1 move Bone Shooter 21,4>17,3 
+WD! 8 6 1000 cli 1 end 
+turn=2 units=7:8 villages=1:1 gold=-2 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 9 39 5000 cli 2 move Bone Shooter 17,3>21,4 
+WD! 10 33 1000 cli 2 move Skeleton Archer 20,4>17,8 
+WD! 11 46 1000 cli 2 move Ghost 22,4>26,3 
+WD! 12 29 1000 cli 2 move Ghost 18,4>13,5 
+WD! 13 25 1000 cli 2 move Ghost 24,5>25,10 
+WD! 14 36 1000 cli 2 move Skeleton Archer 24,4>23,9 
+WD! 15 35 1000 cli 2 move Skeleton 18,5>13,8 
+WD! 16 20 1000 cli 2 end 
+turn=3 units=7:8 villages=5:6 gold=4 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 17 31 5000 cli 3 move Ghost 26,3>32,7 
+WD! 18 42 1000 cli 3 move Skeleton 13,8>11,9 
+WD! 19 48 1000 cli 3 move Skeleton Archer 23,9>22,9 
+WD! 20 34 1000 cli 3 move Ghost 13,5>12,11 
+WD! 21 39 1000 cli 3 move Ghost 25,10>30,14 
+WD! 22 32 1000 cli 3 move Skeleton Archer 17,8>17,12 
+WD! 23 20 1000 cli 3 end 
+turn=4 units=7:9 villages=8:7 gold=14 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 24 37 5000 cli 4 recruit Skeleton Archer 20,4 
+WD! 25 76 1000 cli 4 move Ghost 12,11>17,15 
+WD! 26 64 1000 cli 4 attack Ghost 30,14>30,12 Orcish Grunt@31,13 w2 hp=18/30
+WD! 27 44 1000 cli 4 attack Ghost 32,7>31,12 Orcish Grunt@31,13 w2 hp=18/24
+WD! 28 51 1000 cli 4 move Skeleton 11,9>13,13 
+WD! 29 28 1000 cli 4 move Skeleton Archer 22,9>25,10 
+WD! 30 25 1000 cli 4 move Skeleton Archer 17,12>17,13 
+WD! 31 34 1000 cli 4 end 
+turn=5 units=8:9 villages=9:7 gold=11 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 32 94 5000 cli 5 attack Skeleton Archer 25,10>25,10 Wolf Rider@26,10 w2 hp=31/12
+WD! 33 77 1000 cli 5 attack Ghost 31,12>26,9 Wolf Rider@26,10 w2 hp=15/4
+WD! 34 54 1000 cli 5 attack Ghost 30,12>27,10 Wolf Rider@26,10 w2 hp=18/0
+WD! 35 32 1000 cli 5 move Ghost 17,15>20,15 
+WD! 36 79 1000 cli 5 attack Skeleton Archer 17,13>17,15 Goblin Spearman@17,16 w2 hp=31/5
+WD! 37 39 1000 cli 5 move Skeleton Archer 20,4>22,8 
+WD! 38 26 1000 cli 5 move Skeleton 13,13>16,14 
+WD! 39 24 1000 cli 5 attack Skeleton 16,14>16,14 Orcish Grunt@16,15 w1 hp=34/34
+WD! 40 15 1000 cli 5 end 
+turn=6 units=8:9 villages=8:8 gold=21 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 41 43 5000 cli 6 recruit Dark Adept 20,4 
+WD! 42 60 1000 cli 6 attack Skeleton Archer 17,15>17,15 Orcish Grunt@17,16 w2 hp=31/26
+WD! 43 60 1000 cli 6 attack Skeleton Archer 25,10>23,9 Orcish Grunt@22,9 w2 hp=31/26
+WD! 44 47 1000 cli 6 move Skeleton Archer 22,8>25,10 
+WD! 45 59 1000 cli 6 move Ghost 20,15>25,16 
+WD! 46 39 1000 cli 6 move Ghost 26,9>30,14 
+WD! 47 52 1000 cli 6 move Ghost 27,10>22,8 
+WD! 48 32 1000 cli 6 attack Skeleton 16,14>12,12 Orcish Grunt@11,13 w1 hp=27/23
+WD! 49 20 1000 cli 6 end 
+turn=7 units=9:10 villages=7:9 gold=13 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 50 42 5000 cli 7 recruit Vampire Bat 22,4 
+WD! 51 58 1000 cli 7 move Ghost 30,14>31,16 
+WD! 52 78 1000 cli 7 attack Skeleton Archer 17,15>17,15 Orcish Grunt@16,15 w2 hp=31/22
+WD! 53 70 1000 cli 7 move Ghost 25,16>25,17 
+WD! 54 51 1000 cli 7 attack Skeleton 12,12>10,9 Orcish Grunt@11,10 w1 hp=17/9
+WD! 55 43 1000 cli 7 move Dark Adept 20,4>23,8 
+WD! 56 65 1000 cli 7 move Ghost 22,8>24,8 
+WD! 57 46 1000 cli 7 attack Skeleton Archer 23,9>23,9 Orcish Grunt@22,9 w2 hp=23/20
+WD! 58 20 1000 cli 7 end 
+turn=8 units=10:11 villages=8:8 gold=10 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 59 104 5000 cli 8 attack Dark Adept 23,8>21,7 Orcish Grunt@22,7 w1 hp=17/12
+WD! 60 56 1000 cli 8 attack Skeleton Archer 23,9>23,7 Orcish Grunt@22,7 w2 hp=23/2
+WD! 61 77 1000 cli 8 attack Ghost 24,8>21,8 Orcish Grunt@22,7 w2 hp=18/0
+WD! 62 51 1000 cli 8 move Vampire Bat 22,4>22,9 
+WD! 63 62 1000 cli 8 move Ghost 31,16>29,20 
+WD! 64 41 1000 cli 8 attack Skeleton Archer 17,15>17,15 Orcish Grunt@17,16 w2 hp=31/12
+WD! 65 54 1000 cli 8 move Skeleton 10,9>11,9 
+WD! 66 52 1000 cli 8 attack Ghost 25,17>25,17 Orcish Grunt@25,18 w2 hp=18/31
+WD! 67 42 1000 cli 8 move Skeleton Archer 25,10>29,9 
+WD! 68 46 1000 cli 8 end 
+turn=9 units=10:10 villages=7:9 gold=18 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 69 70 5000 cli 9 recruit Skeleton 20,4 
+WD! 70 70 1000 cli 9 attack Skeleton Archer 17,15>17,15 Orcish Grunt@16,15 w2 hp=31/2
+WD! 71 70 1000 cli 9 move Skeleton 11,9>13,5 
+WD! 72 69 1000 cli 9 move Skeleton Archer 29,9>32,7 
+WD! 73 51 1000 cli 9 attack Dark Adept 21,7>17,4 Orcish Grunt@17,3 w1 hp=17/1
+WD! 74 70 1000 cli 9 attack Ghost 21,8>16,3 Orcish Grunt@17,3 w2 hp=18/0
+WD! 75 108 1000 cli 9 move Ghost 29,20>25,22 
+WD! 76 56 1000 cli 9 attack Ghost 25,17>25,17 Orcish Grunt@24,17 w2 hp=18/30
+WD! 77 44 1000 cli 9 move Vampire Bat 22,9>18,3 
+WD! 78 59 1000 cli 9 move Skeleton Archer 23,7>25,10 
+WD! 79 20 1000 cli 9 end 
+turn=10 units=11:10 villages=9:7 gold=14 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 80 76 5000 cli 10 recruit Skeleton Archer 22,4 
+WD! 81 84 1000 cli 10 move Dark Adept 17,4>17,3 
+WD! 82 56 1000 cli 10 attack Skeleton Archer 17,15>17,15 Goblin Spearman@16,15 w2 hp=31/7
+WD! 83 72 1000 cli 10 move Vampire Bat 18,3>26,3 
+WD! 84 52 1000 cli 10 attack Skeleton Archer 25,10>25,10 Orcish Grunt@25,9 w2 hp=31/20
+WD! 85 67 1000 cli 10 move Ghost 25,22>30,17 
+WD! 86 38 1000 cli 10 move Ghost 16,3>12,8 
+WD! 87 59 1000 cli 10 move Skeleton 13,5>11,9 
+WD! 88 36 1000 cli 10 move Skeleton 20,4>24,7 
+WD! 89 28 1000 cli 10 move Skeleton Archer 32,7>28,9 
+WD! 90 20 1000 cli 10 end 
+turn=11 units=12:10 villages=10:6 gold=12 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 91 70 5000 cli 11 attack Skeleton Archer 22,4>27,5 Orcish Grunt@28,4 w2 hp=31/0
+WD! 92 68 1000 cli 11 move Ghost 30,17>31,16 
+WD! 93 96 1000 cli 11 attack Skeleton Archer 17,15>17,15 Orcish Grunt@17,16 w2 hp=31/26
+WD! 94 90 1000 cli 11 move Ghost 25,17>20,15 
+WD! 95 66 1000 cli 11 move Vampire Bat 26,3>27,11 
+WD! 96 50 1000 cli 11 move Dark Adept 17,3>17,8 
+WD! 97 53 1000 cli 11 move Ghost 12,8>10,14 
+WD! 98 47 1000 cli 11 move Skeleton 24,7>28,10 
+WD! 99 47 1000 cli 11 move Skeleton Archer 28,9>28,13 
+WD! 100 28 1000 cli 11 move Skeleton Archer 25,10>29,13 
+WD! 101 28 1000 cli 11 move Skeleton 11,9>10,12 
+WD! 102 16 1000 cli 11 end 
+turn=12 units=12:10 villages=11:5 gold=25 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 103 31 5000 cli 12 recruit Ghost 20,4 
+WD! 104 92 1000 cli 12 attack Ghost 10,14>9,17 Orcish Grunt@10,17 w2 hp=24/0
+WD! 105 68 1000 cli 12 attack Skeleton Archer 29,13>32,16 Orcish Grunt@31,17 w2 hp=31/19
+WD! 106 40 1000 cli 12 attack Ghost 31,16>31,16 Orcish Grunt@31,17 w2 hp=18/15
+WD! 107 60 1000 cli 12 attack Skeleton Archer 28,13>30,16 Orcish Grunt@31,17 w2 hp=31/0
+WD! 108 52 1000 cli 12 attack Skeleton 10,12>10,13 Orcish Assassin@11,14 w1 hp=28/32
+WD! 109 34 1000 cli 12 move Ghost 20,15>25,16 
+WD! 110 49 1000 cli 12 move Vampire Bat 27,11>28,18 
+WD! 111 27 1000 cli 12 move Skeleton Archer 27,5>26,9 
+WD! 112 28 1000 cli 12 move Skeleton 28,10>27,14 
+WD! 113 28 1000 cli 12 move Dark Adept 17,8>15,10 
+WD! 114 29 1000 cli 12 end 
+turn=13 units=13:8 villages=10:6 gold=16 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 115 34 5000 cli 13 recruit Ghoul 22,4 
+WD! 116 75 1000 cli 13 attack Shadow 9,17>11,16 Orcish Assassin@10,16 w1 hp=20/12
+WD! 117 54 1000 cli 13 attack Skeleton Archer 32,16>28,17 Orcish Grunt@27,18 w2 hp=31/8
+WD! 118 59 1000 cli 13 attack Ghost 25,16>26,18 Orcish Grunt@27,18 w2 hp=18/5
+WD! 119 42 1000 cli 13 move Vampire Bat 28,18>29,20 
+WD! 120 58 1000 cli 13 attack Skeleton Archer 30,16>28,18 Orcish Grunt@27,18 w2 hp=31/0
+WD! 121 34 1000 cli 13 attack Skeleton 10,13>9,16 Orcish Assassin@10,16 w1 hp=28/12
+WD! 122 40 1000 cli 13 move Ghost 31,16>25,17 
+WD! 123 30 1000 cli 13 attack Skeleton Archer 17,15>17,15 Orcish Grunt@17,16 w2 hp=31/33
+WD! 124 29 1000 cli 13 move Ghost 20,4>13,8 
+WD! 125 37 1000 cli 13 move Dark Adept 15,10>12,12 
+WD! 126 23 1000 cli 13 move Skeleton 27,14>26,16 
+WD! 127 21 1000 cli 13 move Skeleton Archer 26,9>24,11 
+WD! 128 12 1000 cli 13 end 
+turn=14 units=14:8 villages=12:4 gold=13 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 129 36 5000 cli 14 recruit Vampire Bat 20,4 
+WD! 130 88 1000 cli 14 attack Skeleton Archer 17,15>17,15 Orcish Grunt@17,16 w2 hp=31/13
+WD! 131 87 1000 cli 14 attack Shadow 11,16>13,15 Orcish Grunt@12,15 w1 hp=9/13
+WD! 132 84 1000 cli 14 attack Dark Adept 12,12>11,15 Orcish Grunt@12,15 w1 hp=27/5
+WD! 133 65 1000 cli 14 move Skeleton 9,16>10,17 
+WD! 134 63 1000 cli 14 move Ghost 26,18>25,22 
+WD! 135 43 1000 cli 14 move Ghost 25,17>20,15 
+WD! 136 54 1000 cli 14 attack Ghost 13,8>12,14 Orcish Grunt@12,15 w1 hp=18/0
+WD! 137 31 1000 cli 14 attack Skeleton Archer 28,18>24,20 Orcish Grunt@24,19 w2 hp=31/24
+WD! 138 37 1000 cli 14 move Ghoul 22,4>22,9 
+WD! 139 29 1000 cli 14 move Skeleton Archer 24,11>25,15 
+WD! 140 29 1000 cli 14 move Skeleton Archer 28,17>25,17 
+WD! 141 45 1000 cli 14 move Skeleton 26,16>26,20 
+WD! 142 29 1000 cli 14 move Vampire Bat 29,20>21,23 
+WD! 143 15 1000 cli 14 end 
+turn=15 units=15:7 villages=14:2 gold=16 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 144 27 5000 cli 15 recruit Skeleton 19,5 
+WD! 145 75 1000 cli 15 attack Dark Adept 11,15>10,18 Orcish Grunt@11,18 w1 hp=27/20
+WD! 146 85 1000 cli 15 attack Skeleton 10,17>10,17 Orcish Grunt@11,18 w1 hp=34/20
+WD! 147 74 1000 cli 15 attack Skeleton Archer 24,20>22,20 Goblin Spearman@21,21 w2 hp=31/17
+WD! 148 67 1000 cli 15 attack Shadow 13,15>12,17 Orcish Grunt@11,18 w1 hp=9/0
+WD! 149 46 1000 cli 15 attack Skeleton 26,20>22,21 Goblin Spearman@21,21 w1 hp=28/7
+WD! 150 63 1000 cli 15 attack Skeleton Archer 25,17>21,20 Goblin Spearman@21,21 w2 hp=30/0
+WD! 151 41 1000 cli 15 attack Skeleton Archer 17,15>18,19 Orcish Grunt@18,20 w2 hp=31/8
+WD! 152 56 1000 cli 15 attack Ghost 20,15>17,20 Orcish Grunt@18,20 w1 hp=15/8
+WD! 153 31 1000 cli 15 move Ghost 12,14>17,19 
+WD! 154 28 1000 cli 15 move Vampire Bat 20,4>20,12 
+WD! 155 38 1000 cli 15 move Skeleton Archer 25,15>24,19 
+WD! 156 23 1000 cli 15 attack Ghost 25,22>21,22 Troll@20,22 w2 hp=18/49
+WD! 157 24 1000 cli 15 move Vampire Bat 21,23>22,22 
+WD! 158 16 1000 cli 15 move Ghoul 22,9>23,11 
+WD! 159 9 1000 cli 15 end 
+turn=16 units=16:5 villages=13:3 gold=15 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 160 31 5000 cli 16 recruit Skeleton 18,5 
+WD! 161 86 1000 cli 16 attack Shadow 12,17>14,18 Orcish Assassin@13,18 w1 hp=6/0
+WD! 162 74 1000 cli 16 attack Dark Adept 10,18>14,21 Orcish Grunt@15,22 w1 hp=27/0
+WD! 163 43 1000 cli 16 attack Skeleton Archer 18,19>15,21 Goblin Spearman@16,21 w2 hp=31/7
+WD! 164 53 1000 cli 16 attack Ghost 17,20>15,22 Goblin Spearman@16,21 w1 hp=12/0
+WD! 165 36 1000 cli 16 move Ghost 17,19>16,21 
+WD! 166 28 1000 cli 16 move Skeleton Archer 24,19>29,20 
+WD! 167 47 1000 cli 16 attack Skeleton Archer 21,20>19,22 Troll@19,23 w2 hp=30/50
+WD! 168 24 1000 cli 16 attack Skeleton Archer 22,20>20,22 Troll@19,23 w2 hp=31/40
+WD! 169 27 1000 cli 16 attack Ghost 21,22>18,22 Troll@19,23 w2 hp=18/37
+WD! 170 32 1000 cli 16 move Vampire Bat 20,12>20,20 
+WD! 171 19 1000 cli 16 move Skeleton 10,17>14,20 
+WD! 172 20 1000 cli 16 move Skeleton 19,5>19,9 
+WD! 173 17 1000 cli 16 move Skeleton 22,21>25,22 
+WD! 174 14 1000 cli 16 move Ghoul 23,11>23,14 
+WD! 175 15 1000 cli 16 move Vampire Bat 22,22>20,21 
+WD! 176 5 1000 cli 16 end 
+turn=17 units=17:2 villages=15:1 gold=17 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 177 34 5000 cli 17 attack Skeleton Archer 29,20>29,20 Orcish Grunt@30,19 w2 hp=31/18
+WD! 178 35 1000 cli 17 attack Skeleton 25,22>29,19 Orcish Grunt@30,19 w1 hp=34/0
+WD! 179 30 1000 cli 17 attack Skeleton Archer 20,22>20,22 Troll@19,23 w2 hp=31/42
+WD! 180 33 1000 cli 17 attack Ghost 18,22>18,22 Troll@19,23 w2 hp=18/34
+WD! 181 25 1000 cli 17 move Skeleton Archer 19,22>21,21 
+WD! 182 35 1000 cli 17 attack Skeleton Archer 15,21>19,22 Troll@19,23 w2 hp=31/22
+WD! 183 27 1000 cli 17 move Shadow 14,18>10,17 
+WD! 184 22 1000 cli 17 move Ghoul 23,14>22,18 
+WD! 185 20 1000 cli 17 move Skeleton 14,20>17,22 
+WD! 186 25 1000 cli 17 move Skeleton 18,5>17,8 
+WD! 187 20 1000 cli 17 move Ghost 15,22>18,21 
+WD! 188 19 1000 cli 17 move Dark Adept 14,21>17,21 
+WD! 189 20 1000 cli 17 move Skeleton 19,9>19,13 
+WD! 190 19 1000 cli 17 move Ghost 16,21>19,21 
+WD! 191 14 1000 cli 17 move Vampire Bat 20,20>21,22 
+WD! 192 11 1000 cli 17 move Vampire Bat 20,21>16,21 
+WD! 193 5 1000 cli 17 end 
+turn=18 units=17:1 villages=15:1 gold=34 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 194 34 5000 cli 18 attack Skeleton Archer 19,22>19,22 Troll@19,23 w2 hp=31/30
+WD! 195 38 1000 cli 18 move Skeleton 29,19>31,16 
+WD! 196 39 1000 cli 18 attack Ghost 18,22>18,22 Troll@19,23 w2 hp=18/22
+WD! 197 23 1000 cli 18 move Skeleton Archer 20,22>22,21 
+WD! 198 37 1000 cli 18 attack Ghost 19,21>20,22 Troll@19,23 w2 hp=18/18
+WD! 199 24 1000 cli 18 move Skeleton Archer 21,21>25,22 
+WD! 200 23 1000 cli 18 move Shadow 10,17>17,15 
+WD! 201 30 1000 cli 18 move Skeleton 19,13>20,15 
+WD! 202 18 1000 cli 18 move Ghoul 22,18>19,21 
+WD! 203 20 1000 cli 18 move Skeleton Archer 29,20>24,20 
+WD! 204 25 1000 cli 18 move Dark Adept 17,21>20,21 
+WD! 205 21 1000 cli 18 move Skeleton 17,8>17,12 
+WD! 206 18 1000 cli 18 move Vampire Bat 16,21>21,23 
+WD! 207 16 1000 cli 18 move Ghost 18,21>16,21 
+WD! 208 15 1000 cli 18 move Vampire Bat 21,22>18,21 
+WD! 209 14 1000 cli 18 move Skeleton 17,22>18,20 
+WD! 210 4 1000 cli 18 end 
+turn=19 units=17:1 villages=16:0 gold=52 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 211 39 5000 cli 19 attack Skeleton Archer 19,22>19,22 Troll@19,23 w2 hp=31/21
+WD! 212 32 1000 cli 19 attack Ghost 18,22>18,22 Troll@19,23 w2 hp=18/18
+WD! 213 35 1000 cli 19 attack Ghost 20,22>20,22 Troll@19,23 w2 hp=18/15
+WD! 214 27 1000 cli 19 move Shadow 17,15>17,22 
+WD! 215 28 1000 cli 19 move Skeleton 20,15>20,20 
+WD! 216 28 1000 cli 19 move Skeleton Archer 22,21>25,18 
+WD! 217 26 1000 cli 19 move Skeleton 31,16>26,18 
+WD! 218 19 1000 cli 19 move Skeleton Archer 24,20>21,22 
+WD! 219 21 1000 cli 19 move Skeleton 17,12>19,14 
+WD! 220 25 1000 cli 19 move Ghost 16,21>17,21 
+WD! 221 18 1000 cli 19 move Skeleton 18,20>16,21 
+WD! 222 21 1000 cli 19 move Ghoul 19,21>21,21 
+WD! 223 20 1000 cli 19 move Vampire Bat 21,23>19,21 
+WD! 224 16 1000 cli 19 move Vampire Bat 18,21>21,23 
+WD! 225 16 1000 cli 19 move Dark Adept 20,21>18,21 
+WD! 226 4 1000 cli 19 end 
+turn=20 units=16:1 villages=16:0 gold=70 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 227 34 5000 cli 20 recruit Ghost 19,5 
+WD! 228 42 1000 cli 20 attack Dark Adept 18,21>19,22 Troll@19,23 w1 hp=27/15
+WD! 229 24 1000 cli 20 move Skeleton Archer 25,18>25,17 
+WD! 230 28 1000 cli 20 attack Ghost 18,22>18,22 Troll@19,23 w2 hp=18/11
+WD! 231 29 1000 cli 20 attack Ghost 20,22>20,22 Troll@19,23 w2 hp=18/9
+WD! 232 22 1000 cli 20 move Skeleton 26,18>22,20 
+WD! 233 20 1000 cli 20 move Ghost 17,21>20,21 
+WD! 234 21 1000 cli 20 move Skeleton 19,14>20,15 
+WD! 235 17 1000 cli 20 move Skeleton Archer 25,22>22,22 
+WD! 236 20 1000 cli 20 move Skeleton Archer 21,22>18,21 
+WD! 237 18 1000 cli 20 move Shadow 17,22>21,22 
+WD! 238 15 1000 cli 20 move Skeleton 20,20>22,21 
+WD! 239 21 1000 cli 20 move Vampire Bat 19,21>17,22 
+WD! 240 20 1000 cli 20 move Ghoul 21,21>19,21 
+WD! 241 13 1000 cli 20 move Vampire Bat 21,23>21,21 
+WD! 242 12 1000 cli 20 move Skeleton 16,21>18,20 
+WD! 243 3 1000 cli 20 end 
+turn=21 units=17:1 villages=16:0 gold=69 leader=Bone Shooter:Troll sides=2 fog=true
+WD! 244 33 5000 cli 21 attack Dark Adept 19,22>19,22 Troll@19,23 w1 hp=16/9
+WD! 245 41 1000 cli 21 attack Ghost 18,22>18,22 Troll@19,23 w1 hp=13/3
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 21
+WD! 246 57 1000 cli terminal
+RESULT win map=basilisk seed=90533 side=1 faction=Undead enemy=Northerners opponent=teacher turn=21 steps=246 first_ms=76 turn_ms=104 step_ms=108 over=0 fallback=0 wall_s=121.21 cli_cpu_ms=1938 cli_peak_mb=31.1 game_peak_mb=152.6 elapsed_ms=9649 teacher_actions=128 skipped=0

@@ -1,0 +1,274 @@
+WesDuel ruined seed=76111 side=1 Undead vs teacher/Knalgan Alliance
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:39:54 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-adbd2bc839c14e1f8e1ffadca8f1811b
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-adbd2bc839c14e1f8e1ffadca8f1811b
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-adbd2bc839c14e1f8e1ffadca8f1811b\cache
+20261212 15:39:59 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:39:59 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:40:01 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:40:01 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 1 124 10000 cli 1 recruit Ghost 3,24 
+WD! 2 36 1000 cli 1 recruit Dark Adept 2,23 
+WD! 3 29 1000 cli 1 recruit Skeleton 3,25 
+WD! 4 15 1000 cli 1 recruit Ghost 1,24 
+WD! 5 25 1000 cli 1 recruit Dark Adept 2,25 
+WD! 6 33 1000 cli 1 recruit Skeleton Archer 1,25 
+WD! 7 4 1000 cli 1 end 
+turn=2 units=7:6 villages=0:1 gold=-3 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 8 52 5000 cli 2 move Ghost 1,24>2,17 
+WD! 9 46 1000 cli 2 move Ghost 3,24>9,25 
+WD! 10 46 1000 cli 2 move Dark Adept 2,25>7,22 
+WD! 11 68 1000 cli 2 move Skeleton Archer 1,25>6,22 
+WD! 12 25 1000 cli 2 move Skeleton 3,25>7,23 
+WD! 13 41 1000 cli 2 move Dark Adept 2,23>7,24 
+WD! 14 23 1000 cli 2 end 
+turn=3 units=7:6 villages=2:3 gold=-3 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 15 93 5000 cli 3 move Dark Adept 7,22>13,19 
+WD! 16 61 1000 cli 3 move Ghost 9,25>16,22 
+WD! 17 83 1000 cli 3 move Ghost 2,17>8,13 
+WD! 18 90 1000 cli 3 move Skeleton Archer 6,22>11,20 
+WD! 19 40 1000 cli 3 move Dark Adept 7,24>12,22 
+WD! 20 38 1000 cli 3 move Skeleton 7,23>10,19 
+WD! 21 21 1000 cli 3 end 
+turn=4 units=7:6 villages=2:4 gold=-3 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 22 42 5000 cli 4 move Dark Adept 13,19>17,19 
+WD! 23 77 1000 cli 4 move Ghost 16,22>19,21 
+WD! 24 48 1000 cli 4 move Ghost 8,13>10,11 
+WD! 25 24 1000 cli 4 move Skeleton 10,19>14,16 
+WD! 26 50 1000 cli 4 move Skeleton Archer 11,20>16,18 
+WD! 27 29 1000 cli 4 move Dark Adept 12,22>16,21 
+WD! 28 19 1000 cli 4 end 
+turn=5 units=7:6 villages=5:6 gold=3 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 29 46 5000 cli 5 move Skeleton 14,16>16,13 
+WD! 30 37 1000 cli 5 move Ghost 19,21>21,17 
+WD! 31 42 1000 cli 5 move Ghost 10,11>15,16 
+WD! 32 33 1000 cli 5 move Dark Adept 16,21>21,22 
+WD! 33 28 1000 cli 5 move Skeleton Archer 16,18>20,16 
+WD! 34 40 1000 cli 5 move Dark Adept 17,19>19,16 
+WD! 35 11 1000 cli 5 end 
+turn=6 units=7:7 villages=7:8 gold=12 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 36 63 5000 cli 6 move Dark Adept 21,22>25,20 
+WD! 37 60 1000 cli 6 move Ghost 15,16>21,12 
+WD! 38 39 1000 cli 6 move Dark Adept 19,16>21,11 
+WD! 39 48 1000 cli 6 move Skeleton Archer 20,16>20,11 
+WD! 40 36 1000 cli 6 move Skeleton 16,13>18,9 
+WD! 41 36 1000 cli 6 move Ghost 21,17>23,16 
+WD! 42 35 1000 cli 6 end 
+turn=7 units=7:7 villages=8:8 gold=22 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 43 38 5000 cli 7 recruit Ghost 3,24 
+WD! 44 64 1000 cli 7 attack Dark Adept 21,11>21,11 Gryphon Rider@20,10 w1 hp=18/11
+WD! 45 56 1000 cli 7 attack Skeleton Archer 20,11>20,11 Gryphon Rider@20,10 w2 hp=31/0
+WD! 46 39 1000 cli 7 attack Dark Adept 25,20>25,20 Gryphon Rider@26,19 w1 hp=28/33
+WD! 47 54 1000 cli 7 move Ghost 21,12>23,7 
+WD! 48 32 1000 cli 7 move Ghost 23,16>21,17 
+WD! 49 30 1000 cli 7 move Skeleton 18,9>22,10 
+WD! 50 15 1000 cli 7 end 
+turn=8 units=8:7 villages=8:8 gold=13 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 51 35 5000 cli 8 recruit Vampire Bat 2,23 
+WD! 52 46 1000 cli 8 move Ghost 23,7>30,5 
+WD! 53 54 1000 cli 8 move Skeleton 22,10>27,10 
+WD! 54 47 1000 cli 8 attack Dark Adept 25,20>20,21 Gryphon Rider@19,21 w1 hp=28/23
+WD! 55 68 1000 cli 8 move Dark Adept 21,11>16,13 
+WD! 56 32 1000 cli 8 move Ghost 3,24>10,21 
+WD! 57 31 1000 cli 8 move Skeleton Archer 20,11>19,15 
+WD! 58 45 1000 cli 8 move Ghost 21,17>20,15 
+WD! 59 12 1000 cli 8 end 
+turn=9 units=9:8 villages=7:9 gold=9 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 60 59 5000 cli 9 move Dark Adept 20,21>19,21 
+WD! 61 49 1000 cli 9 attack Skeleton Archer 19,15>16,18 Gryphon Rider@17,19 w2 hp=31/26
+WD! 62 54 1000 cli 9 move Vampire Bat 2,23>8,21 
+WD! 63 53 1000 cli 9 move Ghost 10,21>16,19 
+WD! 64 36 1000 cli 9 move Ghost 30,5>30,11 
+WD! 65 52 1000 cli 9 attack Ghost 16,19>16,19 Gryphon Rider@17,19 w2 hp=18/20
+WD! 66 48 1000 cli 9 move Skeleton 27,10>24,12 
+WD! 67 32 1000 cli 9 end 
+turn=10 units=8:8 villages=6:10 gold=17 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 68 27 5000 cli 10 recruit Dark Adept 3,24 
+WD! 69 55 1000 cli 10 move Ghost 30,11>32,13 
+WD! 70 39 1000 cli 10 move Ghost 20,15>21,17 
+WD! 71 40 1000 cli 10 move Ghost 16,19>15,19 
+WD! 72 31 1000 cli 10 move Skeleton 24,12>24,11 
+WD! 73 37 1000 cli 10 move Vampire Bat 8,21>14,18 
+WD! 74 25 1000 cli 10 move Skeleton Archer 16,18>14,19 
+WD! 75 14 1000 cli 10 end 
+turn=11 units=8:9 villages=7:9 gold=10 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 76 59 5000 cli 11 move Ghost 15,19>17,19 
+WD! 77 57 1000 cli 11 move Ghost 32,13>38,15 
+WD! 78 55 1000 cli 11 move Skeleton 24,11>27,10 
+WD! 79 41 1000 cli 11 attack Skeleton Archer 14,19>14,18 Dwarvish Guardsman@15,18 w2 hp=31/35
+WD! 80 44 1000 cli 11 attack Ghost 21,17>21,17 Dwarvish Fighter@22,17 w2 hp=18/31
+WD! 81 25 1000 cli 11 move Dark Adept 3,24>9,21 
+WD! 82 17 1000 cli 11 end 
+turn=12 units=8:9 villages=7:9 gold=19 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 83 48 5000 cli 12 attack Dark Adept 9,21>10,24 Gryphon Rider@9,25 w1 hp=31/0
+WD! 84 37 1000 cli 12 recruit Dark Adept 3,24 
+WD! 85 44 1000 cli 12 attack Dark Adept 16,13>16,13 Dwarvish Guardsman@16,14 w1 hp=25/15
+WD! 86 50 1000 cli 12 attack Skeleton Archer 14,18>15,15 Dwarvish Guardsman@16,14 w2 hp=29/5
+WD! 87 42 1000 cli 12 attack Ghost 21,17>16,15 Dwarvish Guardsman@16,14 w2 hp=18/0
+WD! 88 29 1000 cli 12 move Ghost 38,15>35,10 
+WD! 89 41 1000 cli 12 attack Skeleton 27,10>27,10 Dwarvish Fighter@27,11 w1 hp=23/16
+WD! 90 26 1000 cli 12 attack Ghost 17,19>21,17 Dwarvish Fighter@22,17 w2 hp=18/27
+WD! 91 10 1000 cli 12 end 
+turn=13 units=9:8 villages=8:8 gold=13 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 92 26 5000 cli 13 recruit Vampire Bat 2,23 
+WD! 93 80 1000 cli 13 attack Dark Adept 16,13>19,17 Dwarvish Fighter@20,17 w1 hp=31/39
+WD! 94 48 1000 cli 13 move Dark Adept 3,24>9,25 
+WD! 95 47 1000 cli 13 move Ghost 35,10>32,13 
+WD! 96 33 1000 cli 13 attack Skeleton Archer 15,15>19,18 Dwarvish Fighter@20,17 w2 hp=29/27
+WD! 97 30 1000 cli 13 attack Skeleton 27,10>27,10 Thief@27,9 w1 hp=31/12
+WD! 98 64 1000 cli 13 attack Ghost 21,17>21,17 Dwarvish Fighter@22,17 w2 hp=18/23
+WD! 99 37 1000 cli 13 attack Ghost 16,15>22,16 Dwarvish Fighter@22,17 w2 hp=18/14
+WD! 100 24 1000 cli 13 move Dark Adept 10,24>16,23 
+WD! 101 13 1000 cli 13 end 
+turn=14 units=10:8 villages=9:7 gold=11 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 102 56 5000 cli 14 attack Dark Adept 19,17>22,17 Dwarvish Fighter@23,17 w1 hp=15/7
+WD! 103 61 1000 cli 14 attack Skeleton Archer 19,18>20,17 Dwarvish Fighter@20,16 w2 hp=29/12
+WD! 104 40 1000 cli 14 attack Ghost 21,17>21,17 Dwarvish Fighter@20,16 w2 hp=18/9
+WD! 105 56 1000 cli 14 attack Ghost 22,16>24,16 Dwarvish Fighter@23,17 w1 hp=11/0
+WD! 106 29 1000 cli 14 move Dark Adept 16,23>19,21 
+WD! 107 45 1000 cli 14 attack Skeleton 27,10>23,8 Thief@23,7 w1 hp=32/12
+WD! 108 33 1000 cli 14 move Ghost 32,13>27,18 
+WD! 109 23 1000 cli 14 move Vampire Bat 2,23>10,19 
+WD! 110 24 1000 cli 14 move Dark Adept 9,25>13,21 
+WD! 111 15 1000 cli 14 end 
+turn=15 units=10:8 villages=8:8 gold=21 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 112 38 5000 cli 15 recruit Ghost 3,24 
+WD! 113 63 1000 cli 15 attack Dark Adept 22,17>17,15 Dwarvish Fighter@16,14 w1 hp=15/0
+WD! 114 54 1000 cli 15 move Ghost 24,16>25,20 
+WD! 115 38 1000 cli 15 move Vampire Bat 10,19>18,15 
+WD! 116 41 1000 cli 15 move Dark Adept 13,21>17,17 
+WD! 117 35 1000 cli 15 move Dark Adept 19,21>24,18 
+WD! 118 39 1000 cli 15 move Skeleton Archer 20,17>24,15 
+WD! 119 31 1000 cli 15 move Ghost 21,17>27,13 
+WD! 120 30 1000 cli 15 move Skeleton 23,8>22,7 
+WD! 121 36 1000 cli 15 move Ghost 27,18>30,15 
+WD! 122 10 1000 cli 15 end 
+turn=16 units=11:7 villages=8:8 gold=11 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 123 60 5000 cli 16 move Skeleton 22,7>23,7 
+WD! 124 69 1000 cli 16 move Ghost 30,15>32,13 
+WD! 125 58 1000 cli 16 move Dark Adept 17,15>17,19 
+WD! 126 45 1000 cli 16 move Skeleton Archer 24,15>21,17 
+WD! 127 49 1000 cli 16 move Ghost 3,24>10,20 
+WD! 128 43 1000 cli 16 move Vampire Bat 18,15>20,8 
+WD! 129 31 1000 cli 16 move Dark Adept 24,18>20,17 
+WD! 130 38 1000 cli 16 move Ghost 25,20>26,16 
+WD! 131 22 1000 cli 16 move Dark Adept 17,17>19,15 
+WD! 132 14 1000 cli 16 end 
+turn=17 units=10:8 villages=10:6 gold=23 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 133 35 5000 cli 17 recruit Ghost 3,24 
+WD! 134 81 1000 cli 17 attack Skeleton 23,7>23,7 Thief@24,7 w1 hp=32/23
+WD! 135 87 1000 cli 17 move Ghost 32,13>35,14 
+WD! 136 78 1000 cli 17 move Dark Adept 17,19>19,21 
+WD! 137 86 1000 cli 17 move Ghost 10,20>17,17 
+WD! 138 78 1000 cli 17 move Ghost 26,16>25,20 
+WD! 139 38 1000 cli 17 move Vampire Bat 20,8>22,6 
+WD! 140 40 1000 cli 17 move Dark Adept 19,15>20,18 
+WD! 141 51 1000 cli 17 move Dark Adept 20,17>21,19 
+WD! 142 19 1000 cli 17 end 
+turn=18 units=11:8 villages=9:7 gold=15 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 143 41 5000 cli 18 recruit Skeleton 2,23 
+WD! 144 124 1000 cli 18 attack Skeleton Archer 21,17>21,17 Dwarvish Fighter@21,16 w2 hp=31/28
+WD! 145 104 1000 cli 18 attack Dark Adept 21,19>20,16 Dwarvish Fighter@21,16 w1 hp=31/17
+WD! 146 90 1000 cli 18 attack Dark Adept 20,18>20,15 Dwarvish Fighter@21,16 w1 hp=27/0
+WD! 147 49 1000 cli 18 move Vampire Bat 22,6>30,5 
+WD! 148 94 1000 cli 18 attack Skeleton 23,7>22,6 Thief@21,6 w1 hp=34/0
+WD! 149 64 1000 cli 18 move Ghost 35,14>38,15 
+WD! 150 61 1000 cli 18 attack Ghost 25,20>25,20 Dwarvish Fighter@26,19 w2 hp=18/35
+WD! 151 34 1000 cli 18 move Ghost 3,24>10,20 
+WD! 152 33 1000 cli 18 move Ghost 17,17>24,14 
+WD! 153 45 1000 cli 18 move Dark Adept 19,21>23,21 
+WD! 154 13 1000 cli 18 end 
+turn=19 units=12:7 villages=10:6 gold=12 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 155 95 5000 cli 19 attack Dark Adept 23,21>25,19 Dwarvish Fighter@26,19 w1 hp=31/26
+WD! 156 88 1000 cli 19 attack Dark Adept 20,16>26,18 Dwarvish Fighter@26,19 w1 hp=31/4
+WD! 157 97 1000 cli 19 attack Ghost 25,20>25,20 Dwarvish Fighter@26,19 w1 hp=18/0
+WD! 158 48 1000 cli 19 move Ghost 24,14>27,10 
+WD! 159 66 1000 cli 19 move Ghost 38,15>32,13 
+WD! 160 45 1000 cli 19 move Ghost 10,20>17,22 
+WD! 161 53 1000 cli 19 move Skeleton 2,23>7,22 
+WD! 162 37 1000 cli 19 move Dark Adept 20,15>18,11 
+WD! 163 46 1000 cli 19 move Skeleton Archer 21,17>25,18 
+WD! 164 58 1000 cli 19 move Vampire Bat 30,5>30,7 
+WD! 165 35 1000 cli 19 end 
+turn=20 units=12:6 villages=11:5 gold=25 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 166 41 5000 cli 20 recruit Dark Adept 3,24 
+WD! 167 99 1000 cli 20 attack Ghost 25,20>25,20 Dwarvish Guardsman@26,19 w1 hp=25/37
+WD! 168 89 1000 cli 20 move Skeleton 22,6>23,7 
+WD! 169 72 1000 cli 20 attack Dark Adept 25,19>26,20 Dwarvish Guardsman@26,19 w1 hp=31/29
+WD! 170 65 1000 cli 20 move Ghost 32,13>35,10 
+WD! 171 61 1000 cli 20 attack Skeleton Archer 25,18>25,19 Dwarvish Guardsman@26,19 w2 hp=31/17
+WD! 172 86 1000 cli 20 attack Dark Adept 26,18>26,18 Dwarvish Guardsman@26,19 w1 hp=21/1
+WD! 173 69 1000 cli 20 move Ghost 27,10>31,12 
+WD! 174 62 1000 cli 20 move Vampire Bat 30,7>34,7 
+WD! 175 26 1000 cli 20 move Ghost 17,22>24,19 
+WD! 176 32 1000 cli 20 move Skeleton 7,22>12,19 
+WD! 177 57 1000 cli 20 move Dark Adept 18,11>22,15 
+WD! 178 25 1000 cli 20 attack Ghost 31,12>31,12 Dwarvish Fighter@32,12 w2 hp=18/35
+WD! 179 27 1000 cli 20 end 
+turn=21 units=13:6 villages=11:5 gold=21 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 180 33 5000 cli 21 recruit Ghost 2,23 
+WD! 181 173 1000 cli 21 attack Ghost 24,19>26,19 Dwarvish Guardsman@27,20 w2 hp=18/0
+WD! 182 79 1000 cli 21 move Ghost 35,10>38,15 
+WD! 183 83 1000 cli 21 move Dark Adept 26,18>21,17 
+WD! 184 80 1000 cli 21 move Vampire Bat 34,7>33,6 
+WD! 185 78 1000 cli 21 move Ghost 31,12>33,7 
+WD! 186 64 1000 cli 21 move Dark Adept 3,24>9,21 
+WD! 187 48 1000 cli 21 move Wraith 25,20>26,13 
+WD! 188 41 1000 cli 21 move Dark Adept 26,20>25,20 
+WD! 189 32 1000 cli 21 attack Ghost 33,7>33,7 Rogue@34,6 w1 hp=15/34
+WD! 190 43 1000 cli 21 move Dark Adept 22,15>26,12 
+WD! 191 29 1000 cli 21 move Skeleton Archer 25,19>26,15 
+WD! 192 32 1000 cli 21 move Skeleton 12,19>17,17 
+WD! 193 29 1000 cli 21 attack Vampire Bat 33,6>33,6 Rogue@34,6 w1 hp=11/34
+WD! 194 43 1000 cli 21 attack Skeleton 23,7>23,7 Dwarvish Fighter@23,6 w1 hp=22/25
+WD! 195 9 1000 cli 21 end 
+turn=22 units=13:5 villages=10:6 gold=12 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 196 71 5000 cli 22 move Vampire Bat 33,6>30,5 
+WD! 197 66 1000 cli 22 move Wraith 26,13>32,13 
+WD! 198 62 1000 cli 22 attack Dark Adept 26,12>28,10 Footpad@27,10 w1 hp=27/23
+WD! 199 67 1000 cli 22 move Ghost 2,23>9,20 
+WD! 200 59 1000 cli 22 move Dark Adept 9,21>15,18 
+WD! 201 43 1000 cli 22 move Ghost 26,19>29,15 
+WD! 202 56 1000 cli 22 move Ghost 38,15>36,10 
+WD! 203 39 1000 cli 22 move Skeleton 17,17>22,14 
+WD! 204 43 1000 cli 22 move Dark Adept 25,20>29,16 
+WD! 205 45 1000 cli 22 move Ghost 33,7>36,9 
+WD! 206 26 1000 cli 22 move Skeleton Archer 26,15>30,12 
+WD! 207 30 1000 cli 22 move Dark Adept 21,17>26,14 
+WD! 208 38 1000 cli 22 attack Ghost 36,9>36,9 Rogue@35,10 w1 hp=10/31
+WD! 209 14 1000 cli 22 end 
+turn=23 units=13:5 villages=10:6 gold=22 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 210 29 5000 cli 23 recruit Skeleton 3,24 
+WD! 211 96 1000 cli 23 attack Wraith 32,13>36,8 Rogue@37,9 w1 hp=21/26
+WD! 212 87 1000 cli 23 attack Dark Adept 26,14>32,13 Dwarvish Fighter@33,14 w1 hp=29/19
+WD! 213 79 1000 cli 23 attack Dark Adept 29,16>32,14 Dwarvish Fighter@33,14 w1 hp=29/10
+WD! 214 91 1000 cli 23 attack Skeleton Archer 30,12>33,15 Dwarvish Fighter@33,14 w2 hp=31/5
+WD! 215 88 1000 cli 23 attack Ghost 36,10>34,14 Dwarvish Fighter@33,14 w2 hp=18/2
+WD! 216 51 1000 cli 23 move Ghost 36,9>35,10 
+WD! 217 48 1000 cli 23 move Dark Adept 28,10>27,10 
+WD! 218 40 1000 cli 23 move Ghost 29,15>35,11 
+WD! 219 57 1000 cli 23 move Ghost 9,20>16,16 
+WD! 220 49 1000 cli 23 move Dark Adept 15,18>21,15 
+WD! 221 40 1000 cli 23 move Skeleton 22,14>27,13 
+WD! 222 26 1000 cli 23 move Vampire Bat 30,5>38,1 
+WD! 223 11 1000 cli 23 end 
+turn=24 units=14:6 villages=11:5 gold=18 leader=Bone Shooter:Rogue sides=2 fog=true
+WD! 224 42 5000 cli 24 recruit Ghoul 2,23 
+WD! 225 112 1000 cli 24 attack Wraith 36,8>40,4 Rogue@40,5 w1 hp=25/5
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 24
+WD! 226 128 1000 cli terminal
+RESULT win map=ruined seed=76111 side=1 faction=Undead enemy=Knalgan_Alliance opponent=teacher turn=24 steps=226 first_ms=124 turn_ms=95 step_ms=173 over=0 fallback=0 wall_s=145.10 cli_cpu_ms=2719 cli_peak_mb=31.9 game_peak_mb=148.5 elapsed_ms=10891 teacher_actions=161 skipped=0

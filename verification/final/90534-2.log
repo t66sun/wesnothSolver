@@ -1,0 +1,298 @@
+WesDuel basilisk seed=90534 side=2 Undead vs teacher/Undead
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:39:26 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-939e532c49dd4737941bc1478bc22b3b
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-939e532c49dd4737941bc1478bc22b3b
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-939e532c49dd4737941bc1478bc22b3b\cache
+20261212 15:39:31 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:39:31 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:39:34 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261212 15:39:34 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:7 villages=1:0 gold=100 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 1 60 10000 cli 1 recruit Ghost 24,20 
+WD! 2 26 1000 cli 1 recruit Dark Adept 24,19 
+WD! 3 20 1000 cli 1 recruit Skeleton 20,20 
+WD! 4 23 1000 cli 1 recruit Dark Adept 18,19 
+WD! 5 24 1000 cli 1 recruit Skeleton Archer 22,20 
+WD! 6 33 1000 cli 1 recruit Dark Adept 19,20 
+WD! 7 18 1000 cli 1 move Dark Sorcerer 21,21>25,22 
+WD! 8 9 1000 cli 1 end 
+turn=2 units=7:7 villages=2:5 gold=4 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 9 24 5000 cli 2 move Dark Sorcerer 25,22>21,21 
+WD! 10 31 1000 cli 2 move Skeleton 20,20>20,15 
+WD! 11 23 1000 cli 2 move Skeleton Archer 22,20>25,17 
+WD! 12 24 1000 cli 2 move Ghost 24,20>29,20 
+WD! 13 30 1000 cli 2 move Dark Adept 18,19>17,15 
+WD! 14 23 1000 cli 2 move Dark Adept 24,19>30,16 
+WD! 15 16 1000 cli 2 move Dark Adept 19,20>14,18 
+WD! 16 9 1000 cli 2 end 
+turn=3 units=7:7 villages=6:7 gold=12 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 17 31 5000 cli 3 move Dark Adept 14,18>10,17 
+WD! 18 25 1000 cli 3 move Ghost 29,20>31,16 
+WD! 19 35 1000 cli 3 move Skeleton Archer 25,17>25,14 
+WD! 20 33 1000 cli 3 move Dark Adept 30,16>25,17 
+WD! 21 11 1000 cli 3 end 
+turn=4 units=7:8 villages=8:8 gold=22 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 22 33 5000 cli 4 recruit Skeleton 20,20 
+WD! 23 48 1000 cli 4 move Dark Adept 17,15>12,14 
+WD! 24 37 1000 cli 4 move Ghost 31,16>26,15 
+WD! 25 25 1000 cli 4 move Dark Adept 25,17>24,12 
+WD! 26 23 1000 cli 4 move Skeleton Archer 25,14>24,11 
+WD! 27 23 1000 cli 4 end 
+turn=5 units=8:9 villages=6:10 gold=14 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 28 19 5000 cli 5 recruit Skeleton Archer 22,20 
+WD! 29 40 1000 cli 5 move Skeleton Archer 24,11>25,10 
+WD! 30 52 1000 cli 5 move Ghost 26,15>24,10 
+WD! 31 38 1000 cli 5 move Dark Adept 12,14>12,10 
+WD! 32 39 1000 cli 5 move Skeleton 20,20>20,16 
+WD! 33 33 1000 cli 5 move Dark Adept 24,12>22,16 
+WD! 34 21 1000 cli 5 end 
+turn=6 units=9:10 villages=5:11 gold=4 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 35 67 5000 cli 6 attack Dark Adept 22,16>23,16 Ghost@22,15 w2 hp=20/8
+WD! 36 100 1000 cli 6 attack Skeleton 20,15>20,15 Dark Adept@19,16 w1 hp=34/14
+WD! 37 84 1000 cli 6 attack Skeleton Archer 22,20>22,16 Ghost@22,15 w2 hp=29/0
+WD! 38 65 1000 cli 6 move Dark Adept 12,10>11,9 
+WD! 39 63 1000 cli 6 attack Skeleton 20,16>20,16 Dark Adept@19,16 w1 hp=14/0
+WD! 40 35 1000 cli 6 attack Skeleton Archer 25,10>25,10 Skeleton@25,9 w2 hp=31/31
+WD! 41 40 1000 cli 6 move Dark Adept 10,17>15,18 
+WD! 42 62 1000 cli 6 end 
+turn=7 units=8:9 villages=5:11 gold=9 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 43 58 5000 cli 7 attack Skeleton 20,15>20,15 Dark Adept@19,16 w1 hp=34/20
+WD! 44 88 1000 cli 7 attack Skeleton Archer 25,10>25,10 Walking Corpse@25,9 w2 hp=31/0
+WD! 45 56 1000 cli 7 attack Dark Adept 15,18>18,16 Dark Adept@19,16 w1 hp=23/10
+WD! 46 65 1000 cli 7 attack Dark Adept 23,16>19,17 Dark Adept@19,16 w1 hp=20/0
+WD! 47 36 1000 cli 7 move Dark Adept 11,9>13,5 
+WD! 48 27 1000 cli 7 attack Ghost 24,10>26,10 Vampire Bat@26,9 w1 hp=18/4
+WD! 49 21 1000 cli 7 move Skeleton Archer 22,16>17,16 
+WD! 50 28 1000 cli 7 end 
+turn=8 units=8:8 villages=6:10 gold=16 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 51 177 5000 cli 8 attack Skeleton 20,15>20,15 Dark Adept@20,16 w1 hp=30/17
+WD! 52 66 1000 cli 8 recruit Skeleton 20,20 
+WD! 53 67 1000 cli 8 move Dark Adept 19,17>17,15 
+WD! 54 37 1000 cli 8 move Dark Adept 13,5>17,3 
+WD! 55 41 1000 cli 8 attack Skeleton Archer 17,16>19,16 Dark Adept@20,16 w2 hp=17/12
+WD! 56 48 1000 cli 8 attack Dark Adept 18,16>19,17 Dark Adept@20,16 w1 hp=15/4
+WD! 57 40 1000 cli 8 move Ghost 26,10>32,7 
+WD! 58 36 1000 cli 8 attack Skeleton Archer 25,10>25,10 Walking Corpse@25,9 w2 hp=31/1
+WD! 59 14 1000 cli 8 end 
+turn=9 units=9:8 villages=9:7 gold=12 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 60 82 5000 cli 9 attack Dark Adept 17,15>20,19 Skeleton@21,20 w2 hp=28/14
+WD! 61 81 1000 cli 9 attack Dark Sorcerer 21,21>21,21 Skeleton@21,20 w3 hp=43/6
+WD! 62 77 1000 cli 9 attack Skeleton 20,20>20,20 Skeleton@21,20 w1 hp=31/6
+WD! 63 65 1000 cli 9 attack Skeleton 20,15>21,19 Skeleton@21,20 w1 hp=34/0
+WD! 64 53 1000 cli 9 attack Dark Adept 17,3>17,3 Revenant@17,4 w2 hp=33/35
+WD! 65 37 1000 cli 9 move Ghost 32,7>26,3 
+WD! 66 23 1000 cli 9 move Dark Adept 19,17>17,15 
+WD! 67 25 1000 cli 9 move Skeleton Archer 19,16>20,15 
+WD! 68 39 1000 cli 9 attack Skeleton Archer 25,10>25,10 Skeleton@26,9 w2 hp=31/26
+WD! 69 13 1000 cli 9 end 
+turn=10 units=8:7 villages=8:8 gold=22 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 70 28 5000 cli 10 recruit Dark Adept 18,19 
+WD! 71 33 1000 cli 10 move Dark Adept 20,19>25,22 
+WD! 72 40 1000 cli 10 move Skeleton 21,19>25,17 
+WD! 73 27 1000 cli 10 move Dark Adept 17,3>17,8 
+WD! 74 28 1000 cli 10 move Skeleton 20,20>25,19 
+WD! 75 38 1000 cli 10 attack Skeleton Archer 25,10>22,8 Walking Corpse@22,9 w2 hp=31/3
+WD! 76 25 1000 cli 10 move Skeleton Archer 20,15>24,18 
+WD! 77 26 1000 cli 10 move Dark Adept 17,15>20,15 
+WD! 78 10 1000 cli 10 end 
+turn=11 units=9:7 villages=8:8 gold=16 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 79 29 5000 cli 11 recruit Ghoul 19,20 
+WD! 80 40 1000 cli 11 attack Skeleton 25,19>30,16 Dark Adept@31,16 w1 hp=31/0
+WD! 81 29 1000 cli 11 move Skeleton Archer 24,18>29,20 
+WD! 82 25 1000 cli 11 move Dark Adept 17,8>13,5 
+WD! 83 32 1000 cli 11 attack Skeleton Archer 22,8>21,9 Walking Corpse@22,9 w2 hp=13/0
+WD! 84 22 1000 cli 11 move Dark Adept 18,19>24,19 
+WD! 85 19 1000 cli 11 move Dark Adept 25,22>29,18 
+WD! 86 9 1000 cli 11 end 
+turn=12 units=9:7 villages=10:6 gold=12 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 87 46 5000 cli 12 move Skeleton 30,16>31,16 
+WD! 88 28 1000 cli 12 attack Dark Adept 24,19>24,15 Skeleton Archer@23,16 w2 hp=20/21
+WD! 89 35 1000 cli 12 move Dark Adept 13,5>17,3 
+WD! 90 26 1000 cli 12 attack Dark Adept 20,15>22,15 Skeleton Archer@23,16 w2 hp=19/21
+WD! 91 27 1000 cli 12 move Ghoul 19,20>20,15 
+WD! 92 23 1000 cli 12 move Dark Adept 29,18>24,17 
+WD! 93 17 1000 cli 12 move Skeleton Archer 29,20>24,18 
+WD! 94 10 1000 cli 12 end 
+turn=13 units=9:7 villages=9:7 gold=23 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 95 36 5000 cli 13 recruit Ghost 20,20 
+WD! 96 30 1000 cli 13 attack Skeleton 25,17>23,16 Skeleton Archer@23,15 w1 hp=30/13
+WD! 97 27 1000 cli 13 attack Dark Adept 22,15>22,15 Skeleton Archer@23,15 w2 hp=13/13
+WD! 98 35 1000 cli 13 attack Dark Adept 24,15>24,15 Skeleton Archer@23,15 w2 hp=17/0
+WD! 99 25 1000 cli 13 move Skeleton Archer 24,18>25,15 
+WD! 100 32 1000 cli 13 move Dark Adept 24,17>18,16 
+WD! 101 26 1000 cli 13 move Skeleton 31,16>31,12 
+WD! 102 11 1000 cli 13 end 
+turn=14 units=10:7 villages=7:9 gold=11 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 103 34 5000 cli 14 move Ghost 20,20>17,15 
+WD! 104 28 1000 cli 14 move Dark Adept 22,15>25,17 
+WD! 105 33 1000 cli 14 attack Dark Adept 18,16>16,20 Vampire Bat@16,21 w1 hp=32/6
+WD! 106 24 1000 cli 14 move Dark Adept 24,15>20,18 
+WD! 107 22 1000 cli 14 move Skeleton 23,16>19,19 
+WD! 108 27 1000 cli 14 move Ghoul 20,15>18,19 
+WD! 109 19 1000 cli 14 move Skeleton Archer 25,15>23,18 
+WD! 110 19 1000 cli 14 move Skeleton 31,12>31,8 
+WD! 111 12 1000 cli 14 end 
+turn=15 units=9:8 villages=6:10 gold=17 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 112 22 5000 cli 15 recruit Dark Adept 20,20 
+WD! 113 38 1000 cli 15 move Dark Adept 20,18>16,21 
+WD! 114 49 1000 cli 15 move Skeleton 31,8>32,7 
+WD! 115 35 1000 cli 15 attack Dark Adept 16,20>11,18 Vampire Bat@10,17 w1 hp=32/4
+WD! 116 44 1000 cli 15 attack Ghost 17,15>10,16 Vampire Bat@10,17 w2 hp=18/0
+WD! 117 22 1000 cli 15 move Dark Adept 25,17>25,22 
+WD! 118 19 1000 cli 15 move Skeleton 19,19>17,15 
+WD! 119 30 1000 cli 15 move Skeleton Archer 23,18>18,20 
+WD! 120 15 1000 cli 15 move Ghoul 18,19>13,18 
+WD! 121 8 1000 cli 15 end 
+turn=16 units=10:8 villages=8:8 gold=10 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 122 34 5000 cli 16 move Ghoul 13,18>10,17 
+WD! 123 33 1000 cli 16 move Ghost 10,16>10,9 
+WD! 124 41 1000 cli 16 move Dark Adept 20,20>20,15 
+WD! 125 32 1000 cli 16 move Dark Adept 25,22>25,17 
+WD! 126 33 1000 cli 16 move Dark Adept 11,18>13,13 
+WD! 127 34 1000 cli 16 move Skeleton Archer 18,20>21,17 
+WD! 128 23 1000 cli 16 move Dark Adept 16,21>20,17 
+WD! 129 19 1000 cli 16 move Skeleton 32,7>28,9 
+WD! 130 19 1000 cli 16 end 
+turn=17 units=10:9 villages=9:7 gold=21 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 131 24 5000 cli 17 recruit Skeleton 20,20 
+WD! 132 39 1000 cli 17 move Skeleton 28,9>25,10 
+WD! 133 44 1000 cli 17 move Dark Adept 13,13>11,9 
+WD! 134 45 1000 cli 17 move Ghost 10,9>13,5 
+WD! 135 32 1000 cli 17 move Dark Adept 20,17>23,13 
+WD! 136 29 1000 cli 17 move Ghoul 10,17>13,14 
+WD! 137 32 1000 cli 17 move Skeleton Archer 21,17>20,14 
+WD! 138 25 1000 cli 17 move Dark Adept 25,17>23,14 
+WD! 139 14 1000 cli 17 end 
+turn=18 units=10:9 villages=11:5 gold=19 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 140 30 5000 cli 18 recruit Ghost 22,20 
+WD! 141 39 1000 cli 18 attack Skeleton 25,10>22,9 Walking Corpse@23,9 w1 hp=34/0
+WD! 142 53 1000 cli 18 attack Dark Adept 20,15>19,14 Skeleton@18,13 w2 hp=33/24
+WD! 143 32 1000 cli 18 attack Dark Adept 11,9>12,4 Vampire Bat@13,5 w1 hp=32/0
+WD! 144 41 1000 cli 18 move Skeleton 20,20>20,15 
+WD! 145 24 1000 cli 18 move Ghoul 13,14>16,14 
+WD! 146 25 1000 cli 18 move Dark Adept 23,14>21,15 
+WD! 147 19 1000 cli 18 move Skeleton Archer 20,14>16,15 
+WD! 148 19 1000 cli 18 move Dark Adept 23,13>22,11 
+WD! 149 19 1000 cli 18 end 
+turn=19 units=10:8 villages=11:5 gold=13 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 150 24 5000 cli 19 recruit Vampire Bat 20,20 
+WD! 151 40 1000 cli 19 attack Dark Adept 19,14>19,14 Skeleton@18,13 w2 hp=19/18
+WD! 152 31 1000 cli 19 move Ghost 22,20>19,16 
+WD! 153 26 1000 cli 19 move Dark Adept 22,11>25,10 
+WD! 154 39 1000 cli 19 move Dark Adept 21,15>20,14 
+WD! 155 25 1000 cli 19 move Skeleton Archer 16,15>18,14 
+WD! 156 34 1000 cli 19 move Ghoul 16,14>16,15 
+WD! 157 24 1000 cli 19 end 
+turn=20 units=11:8 villages=11:5 gold=13 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 158 22 5000 cli 20 recruit Vampire Bat 22,20 
+WD! 159 47 1000 cli 20 attack Skeleton 22,9>22,9 Walking Corpse@22,8 w1 hp=28/0
+WD! 160 34 1000 cli 20 attack Dark Adept 20,14>20,13 Skeleton@19,13 w2 hp=33/12
+WD! 161 40 1000 cli 20 attack Ghost 19,16>18,13 Skeleton@19,13 w1 hp=12/0
+WD! 162 26 1000 cli 20 move Vampire Bat 20,20>16,14 
+WD! 163 22 1000 cli 20 move Dark Adept 19,14>20,16 
+WD! 164 31 1000 cli 20 move Skeleton 20,15>19,14 
+WD! 165 24 1000 cli 20 move Skeleton Archer 18,14>15,13 
+WD! 166 24 1000 cli 20 move Ghoul 16,15>18,14 
+WD! 167 14 1000 cli 20 end 
+turn=21 units=12:7 villages=11:5 gold=13 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 168 42 5000 cli 21 move Vampire Bat 16,14>11,9 
+WD! 169 29 1000 cli 21 move Dark Adept 25,10>30,8 
+WD! 170 38 1000 cli 21 move Dark Adept 20,16>20,15 
+WD! 171 32 1000 cli 21 move Vampire Bat 22,20>20,14 
+WD! 172 27 1000 cli 21 move Ghost 18,13>17,11 
+WD! 173 34 1000 cli 21 move Ghoul 18,14>17,12 
+WD! 174 29 1000 cli 21 move Skeleton 19,14>17,13 
+WD! 175 26 1000 cli 21 move Skeleton Archer 15,13>15,11 
+WD! 176 24 1000 cli 21 move Skeleton 17,15>19,14 
+WD! 177 33 1000 cli 21 move Dark Adept 20,13>18,13 
+WD! 178 10 1000 cli 21 end 
+turn=22 units=11:7 villages=10:6 gold=25 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 179 24 5000 cli 22 recruit Dark Adept 20,20 
+WD! 180 54 1000 cli 22 move Vampire Bat 11,9>13,5 
+WD! 181 35 1000 cli 22 move Dark Adept 20,15>17,15 
+WD! 182 41 1000 cli 22 move Dark Adept 30,8>29,4 
+WD! 183 35 1000 cli 22 move Vampire Bat 20,14>15,9 
+WD! 184 23 1000 cli 22 move Skeleton Archer 15,11>16,9 
+WD! 185 34 1000 cli 22 move Ghost 17,11>15,10 
+WD! 186 20 1000 cli 22 move Skeleton 19,14>17,11 
+WD! 187 18 1000 cli 22 move Skeleton 17,13>17,10 
+WD! 188 17 1000 cli 22 move Dark Adept 18,13>17,13 
+WD! 189 16 1000 cli 22 move Ghoul 17,12>17,9 
+WD! 190 28 1000 cli 22 end 
+turn=23 units=12:8 villages=11:5 gold=22 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 191 27 5000 cli 23 recruit Skeleton 22,20 
+WD! 192 35 1000 cli 23 move Dark Adept 29,4>26,3 
+WD! 193 54 1000 cli 23 move Vampire Bat 15,9>16,14 
+WD! 194 29 1000 cli 23 move Ghoul 17,9>17,12 
+WD! 195 42 1000 cli 23 move Vampire Bat 13,5>13,3 
+WD! 196 28 1000 cli 23 move Dark Adept 17,15>20,15 
+WD! 197 27 1000 cli 23 attack Dark Adept 17,13>17,9 Skeleton@16,8 w2 hp=33/0
+WD! 198 39 1000 cli 23 move Dark Adept 20,20>17,16 
+WD! 199 25 1000 cli 23 move Ghost 15,10>17,15 
+WD! 200 20 1000 cli 23 move Skeleton Archer 16,9>15,11 
+WD! 201 15 1000 cli 23 end 
+turn=24 units=13:7 villages=11:5 gold=20 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 202 34 5000 cli 24 recruit Dark Adept 24,19 
+WD! 203 55 1000 cli 24 attack Dark Adept 17,9>17,9 Walking Corpse@17,8 w1 hp=33/0
+WD! 204 43 1000 cli 24 attack Dark Adept 17,16>22,15 Skeleton@23,15 w2 hp=31/24
+WD! 205 43 1000 cli 24 move Ghoul 17,12>17,8 
+WD! 206 36 1000 cli 24 move Vampire Bat 13,3>17,3 
+WD! 207 36 1000 cli 24 attack Dark Adept 20,15>23,16 Skeleton@23,15 w2 hp=33/14
+WD! 208 26 1000 cli 24 attack Dark Adept 26,3>26,3 Revenant@25,3 w2 hp=15/27
+WD! 209 28 1000 cli 24 move Vampire Bat 16,14>20,15 
+WD! 210 30 1000 cli 24 move Ghost 17,15>22,11 
+WD! 211 20 1000 cli 24 move Skeleton 22,20>22,16 
+WD! 212 19 1000 cli 24 move Skeleton Archer 15,11>16,8 
+WD! 213 16 1000 cli 24 move Skeleton 17,11>17,7 
+WD! 214 15 1000 cli 24 move Skeleton 17,10>18,7 
+WD! 215 14 1000 cli 24 end 
+turn=25 units=13:6 villages=11:5 gold=17 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 216 43 5000 cli 25 recruit Dark Adept 23,20 
+WD! 217 50 1000 cli 25 attack Dark Adept 23,16>24,12 Skeleton@25,12 w2 hp=33/6
+WD! 218 83 1000 cli 25 attack Skeleton 18,7>18,7 Dark Adept@18,6 w1 hp=18/24
+WD! 219 46 1000 cli 25 attack Skeleton 17,7>18,5 Dark Adept@18,6 w1 hp=34/10
+WD! 220 61 1000 cli 25 attack Dark Adept 17,9>17,7 Dark Adept@18,6 w1 hp=23/0
+WD! 221 44 1000 cli 25 move Ghost 22,11>25,10 
+WD! 222 41 1000 cli 25 move Ghoul 17,8>13,5 
+WD! 223 46 1000 cli 25 move Vampire Bat 20,15>22,9 
+WD! 224 35 1000 cli 25 move Skeleton 22,16>23,13 
+WD! 225 32 1000 cli 25 move Dark Adept 24,19>25,17 
+WD! 226 53 1000 cli 25 move Dark Adept 22,15>23,12 
+WD! 227 27 1000 cli 25 move Skeleton Archer 16,8>17,8 
+WD! 228 39 1000 cli 25 move Vampire Bat 17,3>24,2 
+WD! 229 16 1000 cli 25 end 
+turn=26 units=14:6 villages=13:3 gold=16 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 230 27 5000 cli 26 recruit Dark Adept 20,20 
+WD! 231 83 1000 cli 26 attack Dark Adept 17,7>20,4 Revenant@21,4 w2 hp=23/21
+WD! 232 63 1000 cli 26 attack Dark Adept 24,12>25,12 Skeleton@24,11 w2 hp=33/0
+WD! 233 66 1000 cli 26 move Vampire Bat 24,2>26,3 
+WD! 234 50 1000 cli 26 attack Ghoul 13,5>13,5 Dark Adept@12,4 w1 hp=33/24
+WD! 235 39 1000 cli 26 move Skeleton 18,7>22,4 
+WD! 236 54 1000 cli 26 attack Skeleton 22,4>22,4 Revenant@21,4 w1 hp=10/18
+WD! 237 39 1000 cli 26 move Ghost 25,10>21,5 
+WD! 238 47 1000 cli 26 move Dark Adept 23,12>25,10 
+WD! 239 37 1000 cli 26 move Dark Adept 23,20>20,15 
+WD! 240 42 1000 cli 26 attack Ghost 21,5>21,5 Revenant@21,4 w1 hp=18/6
+WD! 241 38 1000 cli 26 move Vampire Bat 22,9>22,5 
+WD! 242 33 1000 cli 26 move Dark Adept 25,17>25,13 
+WD! 243 48 1000 cli 26 move Skeleton 18,5>23,5 
+WD! 244 25 1000 cli 26 move Skeleton 23,13>23,11 
+WD! 245 10 1000 cli 26 end 
+turn=27 units=14:5 villages=14:2 gold=16 leader=Dark Sorcerer:Revenant sides=2 fog=true
+WD! 246 43 5000 cli 27 recruit Skeleton Archer 19,20 
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 27
+WD! 247 124 1000 cli terminal
+RESULT win map=basilisk seed=90534 side=2 faction=Undead enemy=Undead opponent=teacher turn=27 steps=247 first_ms=60 turn_ms=177 step_ms=124 over=0 fallback=0 wall_s=134.56 cli_cpu_ms=2375 cli_peak_mb=31.9 game_peak_mb=142.0 elapsed_ms=8558 teacher_actions=198 skipped=0

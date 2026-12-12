@@ -1,0 +1,11 @@
+# Keep the original training archive and private upstream environment details local.
+/new_teacher_20261107_c8fa714.tar.gz
+/verification/teacher_search_20261107/
+
+# Local development and ad hoc benchmark runs.
+/scratch/
+/verification/run-*/
+/.codegraph/
+/.vs/
+*.user
+*.pdb

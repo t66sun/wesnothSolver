@@ -1,0 +1,181 @@
+WesDuel freelands seed=1 side=1 Undead vs teacher/Loyalists
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:46:04 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-3d2c1aef30f248258c5bbdfa4e0c639e
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-3d2c1aef30f248258c5bbdfa4e0c639e
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-3d2c1aef30f248258c5bbdfa4e0c639e\cache
+20261212 15:46:11 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:46:11 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:46:14 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:46:14 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Revenant:Longbowman sides=2 fog=true
+WD! 1 84 10000 cli 1 recruit Ghost 20,3 
+WD! 2 19 1000 cli 1 recruit Skeleton 19,5 
+WD! 3 34 1000 cli 1 recruit Skeleton Archer 17,5 
+WD! 4 16 1000 cli 1 recruit Skeleton 20,4 
+WD! 5 26 1000 cli 1 recruit Dark Adept 18,4 
+WD! 6 17 1000 cli 1 recruit Skeleton 18,3 
+WD! 7 17 1000 cli 1 move Revenant 19,4>22,2 
+WD! 8 5 1000 cli 1 end 
+turn=2 units=7:6 villages=1:1 gold=4 leader=Revenant:Longbowman sides=2 fog=true
+WD! 9 48 5000 cli 2 move Revenant 22,2>19,4 
+WD! 10 38 1000 cli 2 move Ghost 20,3>24,7 
+WD! 11 53 1000 cli 2 move Skeleton 19,5>18,9 
+WD! 12 54 1000 cli 2 move Dark Adept 18,4>12,2 
+WD! 13 33 1000 cli 2 move Skeleton Archer 17,5>12,5 
+WD! 14 35 1000 cli 2 move Skeleton 20,4>25,4 
+WD! 15 22 1000 cli 2 move Skeleton 18,3>14,6 
+WD! 16 8 1000 cli 2 end 
+turn=3 units=7:6 villages=5:4 gold=10 leader=Revenant:Longbowman sides=2 fog=true
+WD! 17 25 5000 cli 3 move Skeleton 14,6>11,9 
+WD! 18 33 1000 cli 3 move Skeleton 25,4>28,5 
+WD! 19 27 1000 cli 3 move Dark Adept 12,2>8,5 
+WD! 20 36 1000 cli 3 move Ghost 24,7>25,12 
+WD! 21 33 1000 cli 3 move Skeleton Archer 12,5>12,10 
+WD! 22 24 1000 cli 3 move Skeleton 18,9>16,13 
+WD! 23 14 1000 cli 3 end 
+turn=4 units=7:6 villages=8:7 gold=20 leader=Revenant:Longbowman sides=2 fog=true
+WD! 24 23 5000 cli 4 recruit Skeleton Archer 19,5 
+WD! 25 59 1000 cli 4 attack Skeleton 16,13>11,15 Spearman@11,14 w1 hp=31/23
+WD! 26 39 1000 cli 4 attack Skeleton Archer 12,10>10,13 Spearman@11,14 w2 hp=31/11
+WD! 27 47 1000 cli 4 attack Skeleton 11,9>11,13 Spearman@11,14 w1 hp=25/4
+WD! 28 55 1000 cli 4 move Dark Adept 8,5>11,9 
+WD! 29 35 1000 cli 4 move Ghost 25,12>27,18 
+WD! 30 27 1000 cli 4 move Skeleton 28,5>24,7 
+WD! 31 20 1000 cli 4 end 
+turn=5 units=8:7 villages=8:8 gold=16 leader=Revenant:Longbowman sides=2 fog=true
+WD! 32 26 5000 cli 5 recruit Skeleton 18,4 
+WD! 33 60 1000 cli 5 attack Skeleton 11,13>9,14 Spearman@9,15 w1 hp=21/30
+WD! 34 41 1000 cli 5 attack Skeleton Archer 10,13>11,14 Spearman@10,14 w2 hp=26/0
+WD! 35 47 1000 cli 5 attack Dark Adept 11,9>10,14 Spearman@9,15 w1 hp=31/6
+WD! 36 40 1000 cli 5 attack Skeleton 11,15>8,14 Spearman@9,15 w1 hp=29/0
+WD! 37 31 1000 cli 5 move Ghost 27,18>27,16 
+WD! 38 30 1000 cli 5 attack Skeleton 24,7>23,10 Horseman@23,11 w1 hp=28/25
+WD! 39 24 1000 cli 5 move Skeleton Archer 19,5>23,8 
+WD! 40 9 1000 cli 5 end 
+turn=6 units=9:5 villages=8:8 gold=11 leader=Revenant:Longbowman sides=2 fog=true
+WD! 41 33 5000 cli 6 move Dark Adept 10,14>10,19 
+WD! 42 42 1000 cli 6 move Skeleton Archer 11,14>14,17 
+WD! 43 33 1000 cli 6 move Ghost 27,16>26,19 
+WD! 44 36 1000 cli 6 attack Skeleton Archer 23,8>19,9 Horseman@18,9 w2 hp=31/34
+WD! 45 22 1000 cli 6 move Skeleton 23,10>24,7 
+WD! 46 23 1000 cli 6 move Skeleton 18,4>19,8 
+WD! 47 35 1000 cli 6 move Skeleton 8,14>11,14 
+WD! 48 19 1000 cli 6 move Skeleton 9,14>13,12 
+WD! 49 9 1000 cli 6 end 
+turn=7 units=9:6 villages=10:6 gold=23 leader=Revenant:Longbowman sides=2 fog=true
+WD! 50 29 5000 cli 7 recruit Ghoul 19,5 
+WD! 51 34 1000 cli 7 move Ghost 26,19>26,22 
+WD! 52 39 1000 cli 7 attack Skeleton Archer 19,9>18,8 Horseman@18,9 w2 hp=21/30
+WD! 53 24 1000 cli 7 move Dark Adept 10,19>16,22 
+WD! 54 28 1000 cli 7 move Skeleton 13,12>11,9 
+WD! 55 36 1000 cli 7 attack Skeleton 19,8>19,10 Horseman@18,9 w1 hp=30/24
+WD! 56 22 1000 cli 7 move Skeleton 24,7>19,9 
+WD! 57 27 1000 cli 7 attack Skeleton Archer 14,17>19,16 Horseman@20,15 w2 hp=31/26
+WD! 58 26 1000 cli 7 move Skeleton 11,14>14,17 
+WD! 59 36 1000 cli 7 attack Skeleton 19,9>19,9 Horseman@18,9 w1 hp=26/18
+WD! 60 10 1000 cli 7 end 
+turn=8 units=10:6 villages=11:5 gold=20 leader=Revenant:Longbowman sides=2 fog=true
+WD! 61 29 5000 cli 8 recruit Dark Adept 18,4 
+WD! 62 43 1000 cli 8 move Skeleton Archer 18,8>18,9 
+WD! 63 49 1000 cli 8 attack Skeleton 19,10>16,12 Horseman@16,13 w1 hp=25/18
+WD! 64 42 1000 cli 8 move Skeleton 19,9>24,7 
+WD! 65 47 1000 cli 8 move Skeleton Archer 19,16>20,16 
+WD! 66 29 1000 cli 8 move Ghoul 19,5>18,8 
+WD! 67 30 1000 cli 8 attack Skeleton Archer 20,16>20,16 Horseman@20,15 w2 hp=23/24
+WD! 68 32 1000 cli 8 end 
+turn=9 units=9:7 villages=11:5 gold=17 leader=Revenant:Longbowman sides=2 fog=true
+WD! 69 22 5000 cli 9 recruit Skeleton Archer 19,5 
+WD! 70 36 1000 cli 9 move Dark Adept 16,22>12,23 
+WD! 71 27 1000 cli 9 attack Skeleton 14,17>14,17 Horseman@13,18 w1 hp=29/6
+WD! 72 33 1000 cli 9 move Dark Adept 18,4>23,8 
+WD! 73 21 1000 cli 9 move Skeleton 24,7>27,11 
+WD! 74 23 1000 cli 9 move Skeleton 11,9>11,14 
+WD! 75 30 1000 cli 9 move Skeleton 16,12>13,16 
+WD! 76 19 1000 cli 9 move Ghoul 18,8>17,13 
+WD! 77 20 1000 cli 9 move Skeleton Archer 18,9>16,13 
+WD! 78 20 1000 cli 9 end 
+turn=10 units=10:7 villages=9:7 gold=14 leader=Revenant:Longbowman sides=2 fog=true
+WD! 79 25 5000 cli 10 recruit Skeleton Archer 18,4 
+WD! 80 40 1000 cli 10 attack Dark Adept 12,23>10,20 Horseman@10,19 w1 hp=31/0
+WD! 81 28 1000 cli 10 attack Skeleton Archer 16,13>16,13 Horseman@16,14 w2 hp=19/29
+WD! 82 28 1000 cli 10 move Skeleton 13,16>10,19 
+WD! 83 30 1000 cli 10 move Skeleton 27,11>27,16 
+WD! 84 25 1000 cli 10 attack Skeleton 11,14>15,15 Horseman@16,14 w1 hp=30/17
+WD! 85 29 1000 cli 10 attack Skeleton 14,17>15,14 Horseman@16,14 w1 hp=30/11
+WD! 86 24 1000 cli 10 move Skeleton Archer 19,5>18,9 
+WD! 87 21 1000 cli 10 move Dark Adept 23,8>19,11 
+WD! 88 18 1000 cli 10 move Ghoul 17,13>15,13 
+WD! 89 10 1000 cli 10 end 
+turn=11 units=11:7 villages=10:6 gold=12 leader=Revenant:Longbowman sides=2 fog=true
+WD! 90 36 5000 cli 11 attack Skeleton Archer 16,13>14,16 Horseman@14,17 w2 hp=19/2
+WD! 91 33 1000 cli 11 attack Skeleton 27,16>27,16 Mage@26,15 w1 hp=13/2
+WD! 92 30 1000 cli 11 attack Skeleton 15,14>13,17 Horseman@14,17 w1 hp=30/0
+WD! 93 37 1000 cli 11 attack Skeleton 10,19>10,19 Spearman@11,20 w1 hp=31/35
+WD! 94 22 1000 cli 11 attack Skeleton 15,15>12,17 Spearman@11,18 w1 hp=30/28
+WD! 95 22 1000 cli 11 move Ghoul 15,13>14,17 
+WD! 96 28 1000 cli 11 move Dark Adept 10,20>4,19 
+WD! 97 19 1000 cli 11 move Skeleton Archer 18,4>19,9 
+WD! 98 18 1000 cli 11 move Dark Adept 19,11>20,13 
+WD! 99 17 1000 cli 11 move Skeleton Archer 18,9>16,13 
+WD! 100 18 1000 cli 11 end 
+turn=12 units=11:6 villages=11:5 gold=25 leader=Revenant:Longbowman sides=2 fog=true
+WD! 101 20 5000 cli 12 recruit Ghost 19,5 
+WD! 102 34 1000 cli 12 attack Dark Adept 20,13>25,10 Mage@26,9 w1 hp=27/0
+WD! 103 39 1000 cli 12 attack Skeleton 13,17>10,14 Spearman@11,14 w1 hp=26/10
+WD! 104 32 1000 cli 12 attack Ghoul 14,17>11,15 Spearman@11,14 w1 hp=25/10
+WD! 105 34 1000 cli 12 attack Skeleton Archer 14,16>12,13 Spearman@11,14 w2 hp=19/10
+WD! 106 26 1000 cli 12 attack Skeleton 27,16>27,16 Spearman@27,17 w1 hp=17/30
+WD! 107 26 1000 cli 12 attack Skeleton 12,17>12,14 Spearman@11,14 w1 hp=28/0
+WD! 108 27 1000 cli 12 move Dark Adept 4,19>10,17 
+WD! 109 17 1000 cli 12 move Skeleton Archer 19,9>20,12 
+WD! 110 15 1000 cli 12 move Skeleton Archer 16,13>19,15 
+WD! 111 9 1000 cli 12 end 
+turn=13 units=12:5 villages=11:5 gold=19 leader=Revenant:Longbowman sides=2 fog=true
+WD! 112 33 5000 cli 13 recruit Skeleton 18,4 
+WD! 113 33 1000 cli 13 attack Skeleton 10,19>10,19 Spearman@10,20 w1 hp=31/21
+WD! 114 34 1000 cli 13 move Skeleton Archer 20,12>20,15 
+WD! 115 27 1000 cli 13 attack Skeleton 27,16>27,16 Spearman@28,15 w1 hp=19/39
+WD! 116 31 1000 cli 13 attack Dark Adept 10,17>9,20 Spearman@10,20 w1 hp=1/11
+WD! 117 23 1000 cli 13 move Skeleton 10,14>14,17 
+WD! 118 26 1000 cli 13 move Dark Adept 25,10>20,13 
+WD! 119 21 1000 cli 13 move Ghost 19,5>18,11 
+WD! 120 20 1000 cli 13 move Skeleton Archer 12,13>15,17 
+WD! 121 29 1000 cli 13 move Skeleton 12,14>16,17 
+WD! 122 22 1000 cli 13 attack Ghoul 11,15>11,20 Spearman@10,20 w1 hp=19/3
+WD! 123 17 1000 cli 13 move Skeleton Archer 19,15>18,19 
+WD! 124 15 1000 cli 13 attack Skeleton Archer 18,19>18,19 Spearman@19,20 w2 hp=29/31
+WD! 125 9 1000 cli 13 end 
+turn=14 units=13:5 villages=12:4 gold=18 leader=Revenant:Longbowman sides=2 fog=true
+WD! 126 21 5000 cli 14 recruit Skeleton 19,5 
+WD! 127 45 1000 cli 14 attack Ghoul 11,20>11,23 Spearman@12,23 w1 hp=12/0
+WD! 128 32 1000 cli 14 attack Skeleton 16,17>18,21 Longbowman@19,21 w1 hp=22/41
+WD! 129 42 1000 cli 14 attack Skeleton Archer 18,19>20,21 Longbowman@19,21 w2 hp=29/31
+WD! 130 28 1000 cli 14 attack Skeleton Archer 15,17>18,20 Longbowman@19,21 w2 hp=19/31
+WD! 131 25 1000 cli 14 attack Skeleton Archer 20,15>19,20 Longbowman@19,21 w2 hp=21/16
+WD! 132 39 1000 cli 14 attack Skeleton 27,16>27,16 Spearman@27,17 w1 hp=21/33
+WD! 133 23 1000 cli 14 move Dark Adept 20,13>20,15 
+WD! 134 21 1000 cli 14 move Dark Adept 9,20>10,14 
+WD! 135 20 1000 cli 14 move Ghost 18,11>18,17 
+WD! 136 19 1000 cli 14 move Skeleton 18,4>19,9 
+WD! 137 30 1000 cli 14 move Skeleton 14,17>18,19 
+WD! 138 9 1000 cli 14 end 
+turn=15 units=14:4 villages=12:4 gold=16 leader=Revenant:Longbowman sides=2 fog=true
+WD! 139 21 5000 cli 15 recruit Skeleton 18,4 
+WD! 140 46 1000 cli 15 attack Dark Adept 20,15>20,20 Longbowman@19,21 w1 hp=8/8
+WD! 141 37 1000 cli 15 attack Skeleton Archer 18,20>18,20 Longbowman@19,21 w2 hp=9/8
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 15
+WD! 142 51 1000 cli terminal
+RESULT win map=freelands seed=1 side=1 faction=Undead enemy=Loyalists opponent=teacher turn=15 steps=142 first_ms=84 turn_ms=48 step_ms=60 over=0 fallback=0 wall_s=82.25 cli_cpu_ms=1297 cli_peak_mb=30.7 game_peak_mb=145.9 elapsed_ms=4115 teacher_actions=92 skipped=0

@@ -1,0 +1,175 @@
+WesDuel basilisk seed=90532 side=1 Drakes vs teacher/Rebels
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:35:48 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-b0b03f1ac6a74735b15dec92cb34a511
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-b0b03f1ac6a74735b15dec92cb34a511
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-b0b03f1ac6a74735b15dec92cb34a511\cache
+20261212 15:35:54 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:35:54 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:35:58 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:35:58 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 1 72 10000 cli 1 recruit Drake Fighter 18,4 
+WD! 2 30 1000 cli 1 recruit Drake Fighter 24,4 
+WD! 3 25 1000 cli 1 recruit Drake Burner 18,5 
+WD! 4 25 1000 cli 1 recruit Saurian Augur 22,4 
+WD! 5 17 1000 cli 1 recruit Drake Fighter 24,5 
+WD! 6 4 1000 cli 1 end 
+turn=2 units=6:7 villages=0:1 gold=9 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 7 34 5000 cli 2 move Saurian Augur 22,4>26,3 
+WD! 8 25 1000 cli 2 move Drake Fighter 24,4>25,10 
+WD! 9 27 1000 cli 2 move Drake Fighter 24,5>22,9 
+WD! 10 34 1000 cli 2 move Drake Burner 18,5>17,8 
+WD! 11 21 1000 cli 2 move Drake Fighter 18,4>17,3 
+WD! 12 9 1000 cli 2 end 
+turn=3 units=6:7 villages=5:6 gold=16 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 13 34 5000 cli 3 recruit Saurian Skirmisher 18,5 
+WD! 14 24 1000 cli 3 move Drake Fighter 25,10>32,7 
+WD! 15 30 1000 cli 3 move Drake Burner 17,8>13,5 
+WD! 16 20 1000 cli 3 move Saurian Augur 26,3>19,5 
+WD! 17 26 1000 cli 3 move Drake Fighter 22,9>17,8 
+WD! 18 19 1000 cli 3 move Drake Fighter 17,3>13,7 
+WD! 19 14 1000 cli 3 end 
+turn=4 units=7:7 villages=7:7 gold=10 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 20 24 5000 cli 4 move Drake Fighter 13,7>11,9 
+WD! 21 31 1000 cli 4 move Saurian Augur 19,5>19,12 
+WD! 22 22 1000 cli 4 move Saurian Skirmisher 18,5>17,11 
+WD! 23 30 1000 cli 4 move Drake Fighter 32,7>25,10 
+WD! 24 20 1000 cli 4 move Drake Burner 13,5>12,10 
+WD! 25 16 1000 cli 4 move Drake Fighter 17,8>15,11 
+WD! 26 13 1000 cli 4 end 
+turn=5 units=7:8 villages=8:8 gold=20 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 27 28 5000 cli 5 recruit Drake Fighter 20,4 
+WD! 28 64 1000 cli 5 move Saurian Augur 19,12>17,15 
+WD! 29 46 1000 cli 5 move Saurian Skirmisher 17,11>19,14 
+WD! 30 54 1000 cli 5 attack Drake Burner 12,10>10,13 Elvish Fighter@11,14 w2 hp=37/18
+WD! 31 35 1000 cli 5 attack Drake Fighter 11,9>11,13 Elvish Fighter@11,14 w1 hp=35/12
+WD! 32 47 1000 cli 5 attack Drake Fighter 15,11>12,13 Elvish Fighter@11,14 w1 hp=30/0
+WD! 33 24 1000 cli 5 attack Drake Fighter 25,10>24,11 Mage@24,12 w1 hp=33/30
+WD! 34 13 1000 cli 5 end 
+turn=6 units=8:7 villages=8:8 gold=13 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 35 52 5000 cli 6 attack Drake Fighter 12,13>12,13 Elvish Archer@11,14 w1 hp=20/7
+WD! 36 53 1000 cli 6 attack Saurian Augur 17,15>11,15 Elvish Archer@11,14 w2 hp=6/1
+WD! 37 32 1000 cli 6 attack Drake Burner 10,13>10,13 Elvish Archer@11,14 w2 hp=30/0
+WD! 38 27 1000 cli 6 move Saurian Skirmisher 19,14>20,15 
+WD! 39 31 1000 cli 6 move Drake Fighter 11,13>10,17 
+WD! 40 36 1000 cli 6 move Drake Fighter 24,11>22,9 
+WD! 41 21 1000 cli 6 move Drake Fighter 20,4>25,9 
+WD! 42 18 1000 cli 6 attack Saurian Skirmisher 20,15>20,15 Elvish Fighter@20,16 w2 hp=27/24
+WD! 43 8 1000 cli 6 end 
+turn=7 units=8:7 villages=9:7 gold=24 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 44 36 5000 cli 7 recruit Drake Burner 20,4 
+WD! 45 56 1000 cli 7 move Saurian Augur 11,15>11,9 
+WD! 46 41 1000 cli 7 move Drake Fighter 25,9>32,7 
+WD! 47 52 1000 cli 7 move Saurian Skirmisher 20,15>17,13 
+WD! 48 36 1000 cli 7 move Drake Fighter 12,13>16,9 
+WD! 49 33 1000 cli 7 move Drake Burner 10,13>15,14 
+WD! 50 29 1000 cli 7 end 
+turn=8 units=9:7 villages=8:8 gold=13 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 51 49 5000 cli 8 move Drake Fighter 16,9>17,8 
+WD! 52 39 1000 cli 8 move Drake Burner 15,14>15,13 
+WD! 53 34 1000 cli 8 move Drake Fighter 32,7>31,14 
+WD! 54 38 1000 cli 8 move Drake Burner 20,4>24,8 
+WD! 55 48 1000 cli 8 attack Drake Fighter 22,9>22,11 Wose@23,12 w2 hp=37/34
+WD! 56 28 1000 cli 8 move Saurian Augur 11,9>10,14 
+WD! 57 25 1000 cli 8 end 
+turn=9 units=9:8 villages=8:8 gold=23 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 58 58 5000 cli 9 recruit Drake Clasher 20,4 
+WD! 59 44 1000 cli 9 move Drake Burner 15,13>17,15 
+WD! 60 69 1000 cli 9 move Drake Fighter 31,14>31,16 
+WD! 61 48 1000 cli 9 move Saurian Skirmisher 17,13>20,15 
+WD! 62 69 1000 cli 9 move Drake Fighter 22,11>20,10 
+WD! 63 36 1000 cli 9 move Drake Burner 24,8>22,9 
+WD! 64 44 1000 cli 9 move Drake Fighter 17,8>17,3 
+WD! 65 32 1000 cli 9 move Saurian Augur 10,14>12,18 
+WD! 66 13 1000 cli 9 end 
+turn=10 units=10:8 villages=10:6 gold=16 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 67 54 5000 cli 10 recruit Saurian Augur 22,4 
+WD! 68 64 1000 cli 10 move Drake Fighter 31,16>29,20 
+WD! 69 67 1000 cli 10 move Saurian Skirmisher 20,15>19,14 
+WD! 70 50 1000 cli 10 move Saurian Augur 12,18>6,15 
+WD! 71 52 1000 cli 10 move Drake Fighter 20,10>17,8 
+WD! 72 61 1000 cli 10 move Drake Clasher 20,4>25,3 
+WD! 73 46 1000 cli 10 move Drake Fighter 17,3>23,2 
+WD! 74 39 1000 cli 10 end 
+turn=11 units=11:8 villages=10:6 gold=12 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 75 75 5000 cli 11 attack Drake Clasher 25,3>26,3 Elvish Shaman@25,4 w1 hp=47/25
+WD! 76 57 1000 cli 11 attack Drake Fighter 23,2>24,3 Elvish Shaman@25,4 w1 hp=34/19
+WD! 77 58 1000 cli 11 move Drake Fighter 29,20>25,22 
+WD! 78 52 1000 cli 11 move Drake Burner 22,9>25,10 
+WD! 79 42 1000 cli 11 move Saurian Augur 22,4>17,3 
+WD! 80 47 1000 cli 11 move Drake Fighter 17,8>22,9 
+WD! 81 30 1000 cli 11 move Saurian Skirmisher 19,14>18,9 
+WD! 82 45 1000 cli 11 attack Drake Burner 17,15>19,14 Wose@20,14 w2 hp=41/23
+WD! 83 31 1000 cli 11 move Saurian Augur 6,15>7,9 
+WD! 84 19 1000 cli 11 end 
+turn=12 units=11:9 villages=12:4 gold=26 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 85 19 5000 cli 12 recruit Drake Burner 24,5 
+WD! 86 54 1000 cli 12 attack Drake Burner 25,10>25,10 Elvish Fighter@25,9 w2 hp=34/13
+WD! 87 55 1000 cli 12 attack Drake Fighter 24,3>27,3 Elvish Shaman@28,3 w1 hp=32/7
+WD! 88 30 1000 cli 12 attack Drake Clasher 26,3>29,4 Elvish Shaman@28,3 w1 hp=47/2
+WD! 89 39 1000 cli 12 move Drake Fighter 25,22>25,17 
+WD! 90 27 1000 cli 12 attack Saurian Skirmisher 18,9>24,8 Elvish Fighter@25,9 w2 hp=23/8
+WD! 91 29 1000 cli 12 attack Drake Fighter 22,9>25,8 Elvish Fighter@25,9 w1 hp=33/0
+WD! 92 35 1000 cli 12 attack Drake Burner 19,14>20,14 Wose@20,15 w2 hp=41/10
+WD! 93 21 1000 cli 12 move Saurian Augur 7,9>11,9 
+WD! 94 22 1000 cli 12 move Saurian Augur 17,3>23,5 
+WD! 95 22 1000 cli 12 end 
+turn=13 units=11:8 villages=11:5 gold=18 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 96 28 5000 cli 13 recruit Drake Fighter 20,4 
+WD! 97 50 1000 cli 13 attack Saurian Augur 23,5>28,3 Elvish Shaman@29,3 w2 hp=23/0
+WD! 98 51 1000 cli 13 attack Drake Fighter 25,17>21,15 Mage@20,15 w1 hp=33/0
+WD! 99 44 1000 cli 13 move Drake Burner 20,14>20,15 
+WD! 100 31 1000 cli 13 move Drake Fighter 27,3>26,3 
+WD! 101 37 1000 cli 13 move Drake Fighter 25,8>22,9 
+WD! 102 28 1000 cli 13 move Drake Burner 24,5>20,9 
+WD! 103 27 1000 cli 13 move Saurian Skirmisher 24,8>22,11 
+WD! 104 33 1000 cli 13 move Drake Burner 25,10>23,13 
+WD! 105 26 1000 cli 13 move Saurian Augur 11,9>17,8 
+WD! 106 21 1000 cli 13 move Drake Clasher 29,4>29,5 
+WD! 107 20 1000 cli 13 end 
+turn=14 units=12:6 villages=9:7 gold=10 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 108 46 5000 cli 14 attack Drake Burner 23,13>19,17 Wose@19,18 w2 hp=42/0
+WD! 109 41 1000 cli 14 move Drake Fighter 21,15>17,15 
+WD! 110 27 1000 cli 14 move Drake Clasher 29,5>32,7 
+WD! 111 32 1000 cli 14 move Saurian Augur 17,8>19,14 
+WD! 112 35 1000 cli 14 move Drake Fighter 20,4>20,10 
+WD! 113 23 1000 cli 14 move Saurian Augur 28,3>26,8 
+WD! 114 24 1000 cli 14 move Drake Fighter 26,3>26,9 
+WD! 115 26 1000 cli 14 move Drake Burner 20,9>20,13 
+WD! 116 31 1000 cli 14 attack Drake Burner 20,15>20,20 Elvish Hero@21,21 w2 hp=26/35
+WD! 117 22 1000 cli 14 move Saurian Skirmisher 22,11>20,14 
+WD! 118 24 1000 cli 14 move Drake Fighter 22,9>21,13 
+WD! 119 19 1000 cli 14 end 
+turn=15 units=12:6 villages=9:7 gold=19 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 120 31 5000 cli 15 recruit Drake Fighter 24,5 
+WD! 121 59 1000 cli 15 move Drake Burner 20,20>16,21 
+WD! 122 43 1000 cli 15 attack Drake Clasher 32,7>28,10 Elvish Fighter@28,11 w2 hp=39/0
+WD! 123 56 1000 cli 15 attack Drake Burner 19,17>18,19 Elvish Fighter@19,20 w2 hp=30/33
+WD! 124 37 1000 cli 15 move Drake Fighter 26,9>28,14 
+WD! 125 39 1000 cli 15 move Saurian Augur 26,8>24,11 
+WD! 126 27 1000 cli 15 move Saurian Skirmisher 20,14>23,16 
+WD! 127 39 1000 cli 15 move Drake Fighter 20,10>22,14 
+WD! 128 26 1000 cli 15 move Drake Fighter 21,13>24,15 
+WD! 129 28 1000 cli 15 move Drake Burner 20,13>22,16 
+WD! 130 24 1000 cli 15 move Saurian Augur 19,14>20,15 
+WD! 131 38 1000 cli 15 move Drake Fighter 17,15>22,15 
+WD! 132 11 1000 cli 15 end 
+turn=16 units=13:5 villages=9:7 gold=10 leader=Drake Thrasher:Elvish Hero sides=2 fog=true
+WD! 133 45 5000 cli 16 attack Drake Burner 18,19>24,22 Elvish Hero@25,22 w2 hp=23/25
+WD! 134 43 1000 cli 16 attack Drake Burner 22,16>25,21 Elvish Hero@25,22 w2 hp=31/13
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 16
+WD! 135 46 1000 cli terminal
+RESULT win map=basilisk seed=90532 side=1 faction=Drakes enemy=Rebels opponent=teacher turn=16 steps=135 first_ms=72 turn_ms=75 step_ms=69 over=0 fallback=0 wall_s=85.70 cli_cpu_ms=1625 cli_peak_mb=30.7 game_peak_mb=140.6 elapsed_ms=4772 teacher_actions=102 skipped=0

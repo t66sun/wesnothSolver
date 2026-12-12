@@ -1,0 +1,305 @@
+WesDuel basilisk seed=90531 side=1 Undead vs teacher/Loyalists
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:35:48 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-c0121ee4004a4f8e84afda575d5c1634
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-c0121ee4004a4f8e84afda575d5c1634
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-c0121ee4004a4f8e84afda575d5c1634\cache
+20261212 15:35:54 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:35:54 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:35:57 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:35:57 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 1 97 10000 cli 1 recruit Ghost 18,4 
+WD! 2 22 1000 cli 1 recruit Skeleton 24,4 
+WD! 3 20 1000 cli 1 recruit Skeleton Archer 18,5 
+WD! 4 22 1000 cli 1 recruit Skeleton 22,4 
+WD! 5 24 1000 cli 1 recruit Dark Adept 24,5 
+WD! 6 15 1000 cli 1 recruit Skeleton 20,4 
+WD! 7 13 1000 cli 1 move Dark Sorcerer 21,4>17,3 
+WD! 8 4 1000 cli 1 end 
+turn=2 units=7:6 villages=1:1 gold=4 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 9 41 5000 cli 2 move Dark Sorcerer 17,3>21,4 
+WD! 10 35 1000 cli 2 move Skeleton 20,4>17,8 
+WD! 11 36 1000 cli 2 move Skeleton 22,4>26,3 
+WD! 12 36 1000 cli 2 move Ghost 18,4>13,5 
+WD! 13 24 1000 cli 2 move Dark Adept 24,5>22,9 
+WD! 14 40 1000 cli 2 move Skeleton 24,4>25,9 
+WD! 15 26 1000 cli 2 move Skeleton Archer 18,5>13,8 
+WD! 16 11 1000 cli 2 end 
+turn=3 units=7:6 villages=5:6 gold=10 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 17 36 5000 cli 3 move Skeleton 25,9>25,10 
+WD! 18 27 1000 cli 3 move Skeleton Archer 13,8>11,9 
+WD! 19 34 1000 cli 3 move Ghost 13,5>12,11 
+WD! 20 34 1000 cli 3 move Dark Adept 22,9>27,7 
+WD! 21 27 1000 cli 3 move Skeleton 26,3>26,8 
+WD! 22 29 1000 cli 3 move Skeleton 17,8>17,12 
+WD! 23 29 1000 cli 3 end 
+turn=4 units=7:6 villages=7:8 gold=19 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 24 25 5000 cli 4 recruit Skeleton Archer 20,4 
+WD! 25 60 1000 cli 4 move Ghost 12,11>17,15 
+WD! 26 36 1000 cli 4 move Dark Adept 27,7>32,7 
+WD! 27 29 1000 cli 4 move Skeleton 26,8>28,12 
+WD! 28 30 1000 cli 4 move Skeleton 17,12>19,14 
+WD! 29 58 1000 cli 4 move Skeleton Archer 11,9>13,13 
+WD! 30 18 1000 cli 4 end 
+turn=5 units=8:7 villages=9:7 gold=16 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 31 24 5000 cli 5 recruit Skeleton 22,4 
+WD! 32 57 1000 cli 5 attack Skeleton Archer 13,13>10,16 Horseman@10,17 w2 hp=31/30
+WD! 33 63 1000 cli 5 move Skeleton 28,12>31,16 
+WD! 34 44 1000 cli 5 move Ghost 17,15>16,21 
+WD! 35 34 1000 cli 5 move Skeleton Archer 20,4>22,8 
+WD! 36 43 1000 cli 5 attack Skeleton 25,10>29,12 Spearman@30,12 w1 hp=30/10
+WD! 37 23 1000 cli 5 move Dark Adept 32,7>31,11 
+WD! 38 13 1000 cli 5 end 
+turn=6 units=8:7 villages=8:8 gold=11 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 39 37 5000 cli 6 attack Skeleton Archer 22,8>22,8 Horseman@22,9 w2 hp=31/19
+WD! 40 36 1000 cli 6 attack Skeleton 31,16>34,15 Spearman@35,15 w1 hp=28/1
+WD! 41 29 1000 cli 6 attack Skeleton 22,4>23,9 Horseman@22,9 w1 hp=34/5
+WD! 42 26 1000 cli 6 move Skeleton Archer 10,16>10,17 
+WD! 43 27 1000 cli 6 move Skeleton 19,14>20,15 
+WD! 44 39 1000 cli 6 move Skeleton 29,12>25,10 
+WD! 45 25 1000 cli 6 move Dark Adept 31,11>26,9 
+WD! 46 15 1000 cli 6 end 
+turn=7 units=8:8 villages=10:6 gold=23 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 47 46 5000 cli 7 recruit Ghost 20,4 
+WD! 48 36 1000 cli 7 move Skeleton Archer 22,8>22,9 
+WD! 49 79 1000 cli 7 attack Skeleton 34,15>36,11 Spearman@36,10 w1 hp=22/1
+WD! 50 36 1000 cli 7 move Skeleton 20,15>19,14 
+WD! 51 28 1000 cli 7 move Dark Adept 26,9>28,13 
+WD! 52 38 1000 cli 7 move Skeleton 25,10>29,13 
+WD! 53 27 1000 cli 7 move Skeleton 23,9>19,9 
+WD! 54 19 1000 cli 7 end 
+turn=8 units=9:8 villages=8:8 gold=14 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 55 37 5000 cli 8 recruit Skeleton Archer 22,4 
+WD! 56 47 1000 cli 8 attack Skeleton 36,11>32,8 Spearman@32,7 w1 hp=22/0
+WD! 57 59 1000 cli 8 attack Skeleton 19,9>18,7 Horseman@17,8 w1 hp=29/5
+WD! 58 45 1000 cli 8 attack Ghost 20,4>17,7 Horseman@17,8 w1 hp=13/0
+WD! 59 49 1000 cli 8 move Skeleton 19,14>17,15 
+WD! 60 26 1000 cli 8 move Skeleton 29,13>31,9 
+WD! 61 29 1000 cli 8 move Dark Adept 28,13>31,16 
+WD! 62 28 1000 cli 8 move Skeleton Archer 22,9>18,6 
+WD! 63 26 1000 cli 8 end 
+turn=9 units=9:7 villages=8:8 gold=10 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 64 38 5000 cli 9 move Skeleton 32,8>32,7 
+WD! 65 36 1000 cli 9 move Skeleton 18,7>17,8 
+WD! 66 43 1000 cli 9 move Dark Adept 31,16>29,20 
+WD! 67 33 1000 cli 9 move Ghost 17,7>22,9 
+WD! 68 55 1000 cli 9 move Skeleton 31,9>29,13 
+WD! 69 22 1000 cli 9 move Skeleton Archer 22,4>23,9 
+WD! 70 32 1000 cli 9 move Skeleton Archer 18,6>17,10 
+WD! 71 27 1000 cli 9 end 
+turn=10 units=8:7 villages=10:6 gold=22 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 72 26 5000 cli 10 recruit Skeleton 20,4 
+WD! 73 46 1000 cli 10 move Dark Adept 29,20>25,22 
+WD! 74 37 1000 cli 10 move Ghost 22,9>21,14 
+WD! 75 42 1000 cli 10 move Skeleton Archer 17,10>18,13 
+WD! 76 32 1000 cli 10 move Skeleton Archer 23,9>25,10 
+WD! 77 24 1000 cli 10 move Skeleton 17,8>17,12 
+WD! 78 30 1000 cli 10 move Skeleton 29,13>27,14 
+WD! 79 22 1000 cli 10 move Skeleton 32,7>29,11 
+WD! 80 14 1000 cli 10 end 
+turn=11 units=9:7 villages=11:5 gold=20 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 81 28 5000 cli 11 recruit Ghoul 22,4 
+WD! 82 63 1000 cli 11 move Skeleton 27,14>25,17 
+WD! 83 38 1000 cli 11 move Skeleton Archer 18,13>17,15 
+WD! 84 48 1000 cli 11 move Ghost 21,14>20,15 
+WD! 85 42 1000 cli 11 attack Dark Adept 25,22>22,20 White Mage@21,21 w1 hp=21/23
+WD! 86 26 1000 cli 11 move Skeleton 20,4>17,8 
+WD! 87 44 1000 cli 11 move Skeleton 29,11>30,15 
+WD! 88 20 1000 cli 11 move Skeleton 17,12>18,13 
+WD! 89 24 1000 cli 11 move Skeleton Archer 25,10>24,12 
+WD! 90 27 1000 cli 11 end 
+turn=12 units=10:7 villages=13:3 gold=19 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 91 30 5000 cli 12 recruit Dark Adept 18,5 
+WD! 92 43 1000 cli 12 move Dark Adept 22,20>25,22 
+WD! 93 35 1000 cli 12 attack Skeleton Archer 17,15>17,15 Spearman@16,15 w2 hp=31/39
+WD! 94 43 1000 cli 12 attack Skeleton 25,17>22,20 Spearman@21,20 w1 hp=32/23
+WD! 95 33 1000 cli 12 move Skeleton 30,15>29,20 
+WD! 96 39 1000 cli 12 move Skeleton Archer 24,12>23,16 
+WD! 97 28 1000 cli 12 move Ghoul 22,4>17,6 
+WD! 98 28 1000 cli 12 move Skeleton 17,8>13,5 
+WD! 99 35 1000 cli 12 move Skeleton 18,13>18,14 
+WD! 100 16 1000 cli 12 end 
+turn=13 units=11:7 villages=13:3 gold=18 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 101 22 5000 cli 13 recruit Skeleton 19,5 
+WD! 102 32 1000 cli 13 move Skeleton 22,20>22,22 
+WD! 103 35 1000 cli 13 move Dark Adept 25,22>25,17 
+WD! 104 50 1000 cli 13 attack Skeleton Archer 17,15>17,15 Spearman@16,14 w2 hp=29/19
+WD! 105 36 1000 cli 13 move Dark Adept 18,5>17,8 
+WD! 106 47 1000 cli 13 move Skeleton 29,20>24,20 
+WD! 107 31 1000 cli 13 move Ghoul 17,6>16,8 
+WD! 108 25 1000 cli 13 move Skeleton Archer 23,16>19,16 
+WD! 109 23 1000 cli 13 move Skeleton 18,14>17,13 
+WD! 110 30 1000 cli 13 end 
+turn=14 units=12:8 villages=13:3 gold=18 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 111 26 5000 cli 14 recruit Skeleton Archer 20,4 
+WD! 112 50 1000 cli 14 move Dark Adept 25,17>25,22 
+WD! 113 57 1000 cli 14 move Skeleton 13,5>11,9 
+WD! 114 52 1000 cli 14 move Skeleton Archer 19,16>19,14 
+WD! 115 45 1000 cli 14 move Ghost 20,15>18,14 
+WD! 116 56 1000 cli 14 move Skeleton 24,20>24,22 
+WD! 117 38 1000 cli 14 move Skeleton 22,22>23,24 
+WD! 118 37 1000 cli 14 move Skeleton Archer 17,15>18,13 
+WD! 119 38 1000 cli 14 move Dark Adept 17,8>13,5 
+WD! 120 25 1000 cli 14 attack Dark Adept 13,5>13,5 Horseman@12,4 w1 hp=33/31
+WD! 121 23 1000 cli 14 move Skeleton 19,5>17,3 
+WD! 122 34 1000 cli 14 end 
+turn=15 units=13:8 villages=11:5 gold=16 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 123 28 5000 cli 15 recruit Skeleton 22,4 
+WD! 124 56 1000 cli 15 move Skeleton 24,22>26,22 
+WD! 125 40 1000 cli 15 move Dark Adept 25,22>29,20 
+WD! 126 52 1000 cli 15 move Ghost 18,14>22,10 
+WD! 127 32 1000 cli 15 move Skeleton Archer 20,4>17,8 
+WD! 128 34 1000 cli 15 move Skeleton Archer 19,14>21,13 
+WD! 129 41 1000 cli 15 move Skeleton 17,3>15,4 
+WD! 130 30 1000 cli 15 move Dark Adept 13,5>17,3 
+WD! 131 42 1000 cli 15 move Skeleton Archer 18,13>17,12 
+WD! 132 15 1000 cli 15 end 
+turn=16 units=13:8 villages=9:7 gold=9 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 133 43 5000 cli 16 attack Dark Adept 17,3>14,4 Horseman@13,5 w1 hp=24/11
+WD! 134 55 1000 cli 16 attack Skeleton 15,4>13,4 Horseman@13,5 w1 hp=30/0
+WD! 135 32 1000 cli 16 move Skeleton Archer 17,8>13,5 
+WD! 136 50 1000 cli 16 attack Dark Adept 29,20>29,20 Spearman@28,19 w1 hp=27/19
+WD! 137 31 1000 cli 16 move Skeleton 26,22>27,22 
+WD! 138 32 1000 cli 16 move Ghost 22,10>22,9 
+WD! 139 36 1000 cli 16 move Skeleton 22,4>20,8 
+WD! 140 26 1000 cli 16 move Ghoul 16,8>17,11 
+WD! 141 26 1000 cli 16 move Skeleton Archer 17,12>18,13 
+WD! 142 45 1000 cli 16 move Skeleton Archer 21,13>19,14 
+WD! 143 13 1000 cli 16 end 
+turn=17 units=13:8 villages=8:8 gold=15 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 144 24 5000 cli 17 recruit Skeleton 20,4 
+WD! 145 65 1000 cli 17 attack Dark Adept 14,4>11,8 Mage@11,9 w1 hp=19/0
+WD! 146 46 1000 cli 17 attack Skeleton 13,4>10,5 Mage@10,6 w1 hp=30/25
+WD! 147 70 1000 cli 17 attack Dark Adept 29,20>29,20 Spearman@28,19 w1 hp=28/18
+WD! 148 36 1000 cli 17 attack Skeleton 27,22>28,20 Spearman@28,19 w1 hp=20/9
+WD! 149 34 1000 cli 17 move Skeleton Archer 13,5>11,9 
+WD! 150 29 1000 cli 17 move Skeleton 20,8>18,12 
+WD! 151 52 1000 cli 17 move Ghost 22,9>25,10 
+WD! 152 24 1000 cli 17 move Ghoul 17,11>19,13 
+WD! 153 24 1000 cli 17 move Skeleton Archer 19,14>20,13 
+WD! 154 30 1000 cli 17 move Skeleton Archer 18,13>19,14 
+WD! 155 57 1000 cli 17 move Skeleton 17,13>18,13 
+WD! 156 14 1000 cli 17 end 
+turn=18 units=14:7 villages=9:7 gold=7 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 157 53 5000 cli 18 attack Skeleton 10,5>6,7 Mage@7,8 w1 hp=25/16
+WD! 158 58 1000 cli 18 attack Dark Adept 11,8>8,8 Mage@7,8 w1 hp=14/0
+WD! 159 50 1000 cli 18 attack Dark Adept 29,20>29,20 Spearman@29,19 w1 hp=20/3
+WD! 160 33 1000 cli 18 move Skeleton Archer 20,13>17,15 
+WD! 161 44 1000 cli 18 attack Skeleton 28,20>30,19 Spearman@29,19 w1 hp=20/0
+WD! 162 32 1000 cli 18 move Skeleton 18,13>20,15 
+WD! 163 44 1000 cli 18 attack Skeleton Archer 11,9>12,12 Spearman@13,12 w2 hp=31/23
+WD! 164 22 1000 cli 18 move Skeleton 20,4>20,9 
+WD! 165 25 1000 cli 18 move Ghost 25,10>25,15 
+WD! 166 27 1000 cli 18 move Ghoul 19,13>20,14 
+WD! 167 21 1000 cli 18 move Skeleton 18,12>17,13 
+WD! 168 38 1000 cli 18 move Skeleton Archer 19,14>20,17 
+WD! 169 14 1000 cli 18 end 
+turn=19 units=14:6 villages=10:6 gold=16 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 170 30 5000 cli 19 recruit Skeleton 20,4 
+WD! 171 78 1000 cli 19 attack Dark Adept 29,20>29,20 Spearman@28,19 w1 hp=17/27
+WD! 172 81 1000 cli 19 move Skeleton 30,19>31,16 
+WD! 173 69 1000 cli 19 attack Skeleton Archer 12,12>10,9 Spearman@11,9 w2 hp=29/17
+WD! 174 55 1000 cli 19 attack Dark Adept 8,8>10,8 Spearman@11,9 w1 hp=8/0
+WD! 175 74 1000 cli 19 move Skeleton 6,7>11,9 
+WD! 176 51 1000 cli 19 move Ghost 25,15>25,17 
+WD! 177 58 1000 cli 19 move Skeleton Archer 20,17>19,20 
+WD! 178 50 1000 cli 19 move Skeleton 20,9>19,13 
+WD! 179 26 1000 cli 19 move Skeleton Archer 17,15>17,20 
+WD! 180 28 1000 cli 19 move Skeleton 17,13>17,15 
+WD! 181 30 1000 cli 19 move Ghoul 20,14>20,19 
+WD! 182 13 1000 cli 19 end 
+turn=20 units=14:5 villages=12:4 gold=14 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 183 25 5000 cli 20 recruit Skeleton Archer 24,5 
+WD! 184 50 1000 cli 20 move Ghoul 20,19>16,21 
+WD! 185 60 1000 cli 20 move Dark Adept 10,8>13,5 
+WD! 186 52 1000 cli 20 move Skeleton Archer 19,20>18,19 
+WD! 187 53 1000 cli 20 move Skeleton 20,4>22,8 
+WD! 188 40 1000 cli 20 attack Skeleton 31,16>31,16 Spearman@30,16 w1 hp=24/0
+WD! 189 57 1000 cli 20 move Skeleton Archer 10,9>14,12 
+WD! 190 39 1000 cli 20 move Skeleton 19,13>20,14 
+WD! 191 29 1000 cli 20 move Skeleton 11,9>13,12 
+WD! 192 72 1000 cli 20 move Skeleton Archer 17,20>18,20 
+WD! 193 28 1000 cli 20 move Skeleton 23,24>23,23 
+WD! 194 29 1000 cli 20 end 
+turn=21 units=14:4 villages=12:4 gold=13 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 195 30 5000 cli 21 recruit Vampire Bat 23,5 
+WD! 196 44 1000 cli 21 attack Skeleton Archer 18,19>18,19 Spearman@19,19 w2 hp=27/18
+WD! 197 112 1000 cli 21 attack Skeleton Archer 18,20>19,20 Spearman@19,19 w2 hp=30/3
+WD! 198 54 1000 cli 21 attack Ghoul 16,21>18,18 Spearman@19,19 w1 hp=33/0
+WD! 199 50 1000 cli 21 move Skeleton 23,23>25,22 
+WD! 200 40 1000 cli 21 attack Skeleton 31,16>31,16 White Mage@30,16 w1 hp=10/25
+WD! 201 28 1000 cli 21 move Skeleton Archer 24,5>25,10 
+WD! 202 26 1000 cli 21 move Skeleton 13,12>11,16 
+WD! 203 43 1000 cli 21 move Skeleton 20,14>23,16 
+WD! 204 39 1000 cli 21 move Skeleton Archer 14,12>17,16 
+WD! 205 23 1000 cli 21 move Skeleton 22,8>26,10 
+WD! 206 18 1000 cli 21 move Skeleton 17,15>21,18 
+WD! 207 20 1000 cli 21 move Skeleton 20,15>23,17 
+WD! 208 11 1000 cli 21 end 
+turn=22 units=14:3 villages=12:4 gold=14 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 209 29 5000 cli 22 recruit Skeleton Archer 24,5 
+WD! 210 36 1000 cli 22 move Skeleton 11,16>10,17 
+WD! 211 41 1000 cli 22 move Skeleton 23,17>25,17 
+WD! 212 31 1000 cli 22 move Dark Adept 13,5>17,8 
+WD! 213 31 1000 cli 22 move Vampire Bat 23,5>27,10 
+WD! 214 36 1000 cli 22 move Skeleton Archer 17,16>20,15 
+WD! 215 30 1000 cli 22 move Ghoul 18,18>23,20 
+WD! 216 34 1000 cli 22 move Skeleton Archer 19,20>24,19 
+WD! 217 20 1000 cli 22 move Skeleton 21,18>24,17 
+WD! 218 36 1000 cli 22 move Skeleton Archer 18,19>22,20 
+WD! 219 28 1000 cli 22 move Skeleton 23,16>26,16 
+WD! 220 24 1000 cli 22 move Skeleton 26,10>29,14 
+WD! 221 17 1000 cli 22 move Skeleton Archer 25,10>28,13 
+WD! 222 8 1000 cli 22 end 
+turn=23 units=15:3 villages=14:2 gold=16 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 223 39 5000 cli 23 recruit Dark Adept 23,5 
+WD! 224 50 1000 cli 23 attack Skeleton Archer 22,20>26,21 Spearman@27,21 w2 hp=27/27
+WD! 225 48 1000 cli 23 attack Skeleton 25,22>27,22 Spearman@27,21 w1 hp=34/9
+WD! 226 90 1000 cli 23 move Skeleton Archer 28,13>31,16 
+WD! 227 40 1000 cli 23 attack Skeleton 24,17>26,20 Spearman@27,21 w1 hp=32/0
+WD! 228 53 1000 cli 23 attack Skeleton Archer 24,19>28,20 Spearman@29,20 w2 hp=30/33
+WD! 229 48 1000 cli 23 move Vampire Bat 27,10>31,15 
+WD! 230 54 1000 cli 23 move Skeleton Archer 24,5>25,10 
+WD! 231 41 1000 cli 23 move Skeleton 10,17>15,19 
+WD! 232 32 1000 cli 23 move Ghoul 23,20>28,19 
+WD! 233 27 1000 cli 23 move Skeleton Archer 20,15>24,18 
+WD! 234 30 1000 cli 23 move Skeleton 29,14>31,18 
+WD! 235 19 1000 cli 23 move Skeleton 25,17>27,20 
+WD! 236 17 1000 cli 23 move Skeleton 26,16>29,17 
+WD! 237 42 1000 cli 23 move Dark Adept 17,8>21,8 
+WD! 238 17 1000 cli 23 end 
+turn=24 units=16:2 villages=15:1 gold=17 leader=Dark Sorcerer:White Mage sides=2 fog=true
+WD! 239 35 5000 cli 24 recruit Skeleton 24,5 
+WD! 240 95 1000 cli 24 attack Skeleton 31,18>34,20 White Mage@35,21 w1 hp=24/7
+WD! 241 50 1000 cli 24 attack Vampire Bat 31,15>34,21 White Mage@35,21 w1 hp=7/2
+WD! 242 56 1000 cli 24 attack Skeleton 29,17>32,18 Spearman@33,19 w1 hp=32/41
+WD! 243 43 1000 cli 24 move Skeleton Archer 26,21>29,20 
+WD! 244 32 1000 cli 24 attack Skeleton Archer 31,16>33,18 Spearman@33,19 w2 hp=29/27
+WD! 245 55 1000 cli 24 attack Skeleton 27,20>32,19 Spearman@33,19 w1 hp=32/27
+WD! 246 31 1000 cli 24 attack Skeleton Archer 28,20>33,20 Spearman@33,19 w2 hp=28/20
+WD! 247 26 1000 cli 24 move Ghoul 28,19>33,21 
+WD! 248 27 1000 cli 24 move Dark Adept 23,5>22,9 
+WD! 249 26 1000 cli 24 move Skeleton 15,19>20,20 
+WD! 250 29 1000 cli 24 move Skeleton 26,20>31,20 
+WD! 251 23 1000 cli 24 move Skeleton Archer 24,18>29,19 
+WD! 252 14 1000 cli 24 move Skeleton Archer 25,10>28,13 
+WD! 253 23 1000 cli 24 move Dark Adept 21,8>25,10 
+WD! 254 16 1000 cli 24 move Skeleton 27,22>30,20 
+WD! 255 7 1000 cli 24 end 
+turn=25 units=17:2 villages=16:0 gold=20 leader=Dark Sorcerer:White Mage sides=2 fog=true
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 25
+WD! 256 65 5000 cli terminal
+RESULT win map=basilisk seed=90531 side=1 faction=Undead enemy=Loyalists opponent=teacher turn=25 steps=256 first_ms=97 turn_ms=65 step_ms=112 over=0 fallback=0 wall_s=116.63 cli_cpu_ms=2453 cli_peak_mb=30.6 game_peak_mb=152.8 elapsed_ms=9330 teacher_actions=135 skipped=0

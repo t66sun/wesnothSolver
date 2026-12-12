@@ -1,0 +1,543 @@
+WesDuel ruined seed=76107 side=2 Undead vs teacher/Loyalists
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:32:36 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-12f9869577f94fd7ac3df82890622915
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-12f9869577f94fd7ac3df82890622915
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-12f9869577f94fd7ac3df82890622915\cache
+20261212 15:32:42 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:32:42 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:32:45 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261212 15:32:45 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:6 villages=1:0 gold=100 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 1 77 10000 cli 1 recruit Ghost 40,6 
+WD! 2 20 1000 cli 1 recruit Skeleton 39,6 
+WD! 3 27 1000 cli 1 recruit Skeleton Archer 41,6 
+WD! 4 16 1000 cli 1 recruit Skeleton 39,5 
+WD! 5 20 1000 cli 1 recruit Dark Adept 41,5 
+WD! 6 16 1000 cli 1 recruit Skeleton 40,4 
+WD! 7 12 1000 cli 1 end 
+turn=2 units=7:6 villages=1:2 gold=4 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 8 28 5000 cli 2 move Ghost 40,6>45,9 
+WD! 9 30 1000 cli 2 move Skeleton 39,6>36,9 
+WD! 10 23 1000 cli 2 move Skeleton Archer 41,6>36,5 
+WD! 11 24 1000 cli 2 move Skeleton 40,4>35,5 
+WD! 12 27 1000 cli 2 move Skeleton 39,5>38,9 
+WD! 13 19 1000 cli 2 move Dark Adept 41,5>41,10 
+WD! 14 8 1000 cli 2 end 
+turn=3 units=7:6 villages=2:2 gold=4 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 15 51 5000 cli 3 move Skeleton 35,5>30,5 
+WD! 16 47 1000 cli 3 move Skeleton 38,9>35,10 
+WD! 17 34 1000 cli 3 move Ghost 45,9>40,13 
+WD! 18 42 1000 cli 3 move Skeleton Archer 36,5>31,8 
+WD! 19 30 1000 cli 3 move Dark Adept 41,10>36,12 
+WD! 20 27 1000 cli 3 move Skeleton 36,9>31,9 
+WD! 21 11 1000 cli 3 end 
+turn=4 units=7:6 villages=4:5 gold=8 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 22 41 5000 cli 4 move Dark Adept 36,12>38,15 
+WD! 23 43 1000 cli 4 move Skeleton 31,9>27,10 
+WD! 24 32 1000 cli 4 move Ghost 40,13>33,14 
+WD! 25 34 1000 cli 4 move Skeleton 35,10>30,8 
+WD! 26 28 1000 cli 4 move Skeleton Archer 31,8>26,6 
+WD! 27 26 1000 cli 4 move Skeleton 30,5>28,9 
+WD! 28 9 1000 cli 4 end 
+turn=5 units=7:6 villages=6:8 gold=16 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 29 34 5000 cli 5 recruit Skeleton Archer 39,6 
+WD! 30 32 1000 cli 5 move Skeleton Archer 26,6>23,7 
+WD! 31 42 1000 cli 5 move Ghost 33,14>32,13 
+WD! 32 28 1000 cli 5 move Skeleton 30,8>26,10 
+WD! 33 29 1000 cli 5 move Skeleton 28,9>25,11 
+WD! 34 35 1000 cli 5 move Dark Adept 38,15>34,16 
+WD! 35 23 1000 cli 5 move Skeleton 27,10>24,11 
+WD! 36 10 1000 cli 5 end 
+turn=6 units=8:7 villages=8:8 gold=12 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 37 65 5000 cli 6 move Dark Adept 34,16>31,18 
+WD! 38 30 1000 cli 6 move Skeleton Archer 39,6>36,9 
+WD! 39 40 1000 cli 6 attack Ghost 32,13>27,16 Spearman@27,17 w2 hp=18/30
+WD! 40 27 1000 cli 6 move Skeleton 26,10>27,15 
+WD! 41 34 1000 cli 6 move Skeleton 24,11>27,13 
+WD! 42 25 1000 cli 6 move Skeleton 25,11>27,14 
+WD! 43 20 1000 cli 6 move Skeleton Archer 23,7>26,10 
+WD! 44 22 1000 cli 6 end 
+turn=7 units=8:7 villages=8:8 gold=22 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 45 22 5000 cli 7 recruit Skeleton 39,6 
+WD! 46 46 1000 cli 7 attack Skeleton 27,13>32,14 Spearman@33,15 w1 hp=32/3
+WD! 47 33 1000 cli 7 attack Dark Adept 31,18>29,18 Horseman@30,17 w1 hp=3/32
+WD! 48 45 1000 cli 7 attack Skeleton 27,15>29,17 Horseman@30,17 w1 hp=31/25
+WD! 49 32 1000 cli 7 attack Ghost 27,16>33,14 Spearman@33,15 w2 hp=18/0
+WD! 50 36 1000 cli 7 attack Skeleton 27,14>30,16 Horseman@30,17 w1 hp=28/18
+WD! 51 21 1000 cli 7 move Skeleton Archer 26,10>28,14 
+WD! 52 17 1000 cli 7 move Skeleton Archer 36,9>31,12 
+WD! 53 9 1000 cli 7 end 
+turn=8 units=9:7 villages=6:10 gold=13 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 54 48 5000 cli 8 recruit Vampire Bat 40,6 
+WD! 55 41 1000 cli 8 move Dark Adept 29,18>25,20 
+WD! 56 50 1000 cli 8 move Ghost 33,14>26,16 
+WD! 57 34 1000 cli 8 move Skeleton 29,17>24,18 
+WD! 58 34 1000 cli 8 move Skeleton 30,16>32,13 
+WD! 59 27 1000 cli 8 move Skeleton Archer 28,14>28,10 
+WD! 60 33 1000 cli 8 move Skeleton 32,14>31,13 
+WD! 61 33 1000 cli 8 move Skeleton 39,6>34,5 
+WD! 62 31 1000 cli 8 move Skeleton Archer 31,12>27,12 
+WD! 63 15 1000 cli 8 end 
+turn=9 units=10:8 villages=4:12 gold=2 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 64 53 5000 cli 9 move Ghost 26,16>21,17 
+WD! 65 68 1000 cli 9 move Skeleton 34,5>30,5 
+WD! 66 48 1000 cli 9 move Vampire Bat 40,6>34,1 
+WD! 67 57 1000 cli 9 move Skeleton Archer 27,12>31,9 
+WD! 68 41 1000 cli 9 move Skeleton Archer 28,10>32,8 
+WD! 69 40 1000 cli 9 move Skeleton 31,13>31,8 
+WD! 70 50 1000 cli 9 move Skeleton 24,18>28,17 
+WD! 71 20 1000 cli 9 end 
+turn=10 units=10:9 villages=6:10 gold=8 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 72 74 5000 cli 10 move Skeleton Archer 31,9>35,10 
+WD! 73 54 1000 cli 10 move Ghost 21,17>17,19 
+WD! 74 59 1000 cli 10 move Skeleton 31,8>27,10 
+WD! 75 44 1000 cli 10 move Skeleton Archer 32,8>33,7 
+WD! 76 75 1000 cli 10 move Vampire Bat 34,1>34,5 
+WD! 77 43 1000 cli 10 move Skeleton 28,17>32,14 
+WD! 78 40 1000 cli 10 attack Skeleton 32,13>33,14 Horseman@33,15 w1 hp=29/29
+WD! 79 59 1000 cli 10 move Dark Adept 25,20>20,21 
+WD! 80 19 1000 cli 10 end 
+turn=11 units=10:9 villages=9:7 gold=19 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 81 53 5000 cli 11 recruit Ghoul 39,6 
+WD! 82 67 1000 cli 11 attack Skeleton 30,5>30,5 Mage@29,5 w1 hp=11/9
+WD! 83 80 1000 cli 11 attack Skeleton 27,10>29,6 Mage@29,5 w1 hp=34/0
+WD! 84 50 1000 cli 11 move Dark Adept 20,21>19,21 
+WD! 85 78 1000 cli 11 move Ghost 17,19>16,13 
+WD! 86 50 1000 cli 11 attack Skeleton 32,14>32,14 Horseman@32,15 w1 hp=23/17
+WD! 87 61 1000 cli 11 attack Skeleton 33,14>31,15 Horseman@32,15 w1 hp=21/0
+WD! 88 31 1000 cli 11 attack Skeleton Archer 33,7>32,8 Spearman@32,7 w2 hp=21/27
+WD! 89 29 1000 cli 11 attack Skeleton Archer 35,10>31,8 Spearman@32,7 w2 hp=31/15
+WD! 90 41 1000 cli 11 move Vampire Bat 34,5>31,9 
+WD! 91 13 1000 cli 11 end 
+turn=12 units=11:8 villages=9:7 gold=14 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 92 69 5000 cli 12 recruit Skeleton Archer 40,6 
+WD! 93 93 1000 cli 12 attack Skeleton Archer 32,8>34,9 Spearman@35,10 w2 hp=19/8
+WD! 94 109 1000 cli 12 attack Skeleton Archer 31,8>34,10 Spearman@35,10 w2 hp=31/0
+WD! 95 53 1000 cli 12 move Vampire Bat 31,9>23,7 
+WD! 96 64 1000 cli 12 move Ghost 16,13>10,11 
+WD! 97 40 1000 cli 12 move Skeleton 32,14>32,13 
+WD! 98 63 1000 cli 12 move Dark Adept 19,21>21,17 
+WD! 99 46 1000 cli 12 move Skeleton 29,6>33,9 
+WD! 100 55 1000 cli 12 move Ghoul 39,6>42,9 
+WD! 101 56 1000 cli 12 move Skeleton 31,15>35,16 
+WD! 102 26 1000 cli 12 move Skeleton 30,5>35,7 
+WD! 103 23 1000 cli 12 end 
+turn=13 units=12:7 villages=8:8 gold=8 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 104 47 5000 cli 13 move Skeleton 35,7>35,10 
+WD! 105 43 1000 cli 13 move Skeleton 35,16>38,15 
+WD! 106 64 1000 cli 13 attack Skeleton Archer 40,6>45,8 Horseman@45,9 w2 hp=31/26
+WD! 107 39 1000 cli 13 move Dark Adept 21,17>21,22 
+WD! 108 60 1000 cli 13 move Ghost 10,11>9,10 
+WD! 109 36 1000 cli 13 move Vampire Bat 23,7>31,9 
+WD! 110 45 1000 cli 13 move Skeleton 33,9>38,9 
+WD! 111 32 1000 cli 13 move Skeleton Archer 34,9>39,8 
+WD! 112 31 1000 cli 13 move Skeleton Archer 34,10>39,9 
+WD! 113 37 1000 cli 13 move Ghoul 42,9>44,8 
+WD! 114 31 1000 cli 13 move Skeleton 32,13>36,12 
+WD! 115 13 1000 cli 13 end 
+turn=14 units=12:8 villages=8:8 gold=16 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 116 57 5000 cli 14 recruit Dark Adept 39,6 
+WD! 117 75 1000 cli 14 move Dark Adept 21,22>19,21 
+WD! 118 63 1000 cli 14 attack Skeleton Archer 45,8>45,8 Horseman@45,9 w2 hp=15/16
+WD! 119 47 1000 cli 14 move Ghost 9,10>13,7 
+WD! 120 52 1000 cli 14 move Vampire Bat 31,9>38,8 
+WD! 121 36 1000 cli 14 move Skeleton Archer 39,8>44,10 
+WD! 122 36 1000 cli 14 move Skeleton 36,12>41,11 
+WD! 123 52 1000 cli 14 move Skeleton 38,9>42,10 
+WD! 124 36 1000 cli 14 move Skeleton Archer 39,9>42,11 
+WD! 125 27 1000 cli 14 move Skeleton 38,15>41,12 
+WD! 126 44 1000 cli 14 move Skeleton 35,10>40,8 
+WD! 127 34 1000 cli 14 move Ghoul 44,8>42,9 
+WD! 128 20 1000 cli 14 end 
+turn=15 units=13:8 villages=8:8 gold=7 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 129 45 5000 cli 15 move Skeleton Archer 44,10>45,9 
+WD! 130 50 1000 cli 15 move Ghost 13,7>10,11 
+WD! 131 48 1000 cli 15 move Skeleton Archer 45,8>40,6 
+WD! 132 47 1000 cli 15 move Skeleton 41,12>43,10 
+WD! 133 33 1000 cli 15 move Skeleton 40,8>44,6 
+WD! 134 33 1000 cli 15 move Dark Adept 39,6>40,7 
+WD! 135 40 1000 cli 15 move Skeleton Archer 42,11>43,9 
+WD! 136 27 1000 cli 15 move Skeleton 41,11>44,9 
+WD! 137 37 1000 cli 15 move Vampire Bat 38,8>41,8 
+WD! 138 21 1000 cli 15 move Skeleton 42,10>44,8 
+WD! 139 27 1000 cli 15 move Ghoul 42,9>40,8 
+WD! 140 29 1000 cli 15 end 
+turn=16 units=12:9 villages=9:7 gold=17 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 141 48 5000 cli 16 recruit Dark Adept 39,6 
+WD! 142 59 1000 cli 16 attack Skeleton Archer 40,6>39,3 Horseman@39,2 w2 hp=15/24
+WD! 143 42 1000 cli 16 move Skeleton 43,10>40,6 
+WD! 144 54 1000 cli 16 move Skeleton 44,6>41,3 
+WD! 145 38 1000 cli 16 move Skeleton 44,8>41,5 
+WD! 146 55 1000 cli 16 move Skeleton Archer 43,9>41,6 
+WD! 147 46 1000 cli 16 move Skeleton 44,9>41,7 
+WD! 148 50 1000 cli 16 move Ghoul 40,8>40,3 
+WD! 149 44 1000 cli 16 move Vampire Bat 41,8>40,2 
+WD! 150 44 1000 cli 16 move Dark Adept 40,7>40,4 
+WD! 151 37 1000 cli 16 move Skeleton Archer 45,9>42,6 
+WD! 152 43 1000 cli 16 end 
+turn=17 units=12:9 villages=7:9 gold=7 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 153 47 5000 cli 17 move Skeleton 41,3>39,2 
+WD! 154 55 1000 cli 17 move Vampire Bat 40,2>32,3 
+WD! 155 46 1000 cli 17 move Skeleton Archer 39,3>42,5 
+WD! 156 35 1000 cli 17 move Dark Adept 39,6>33,6 
+WD! 157 46 1000 cli 17 move Skeleton 40,6>35,5 
+WD! 158 35 1000 cli 17 move Skeleton Archer 41,6>36,5 
+WD! 159 46 1000 cli 17 move Skeleton Archer 42,6>37,6 
+WD! 160 31 1000 cli 17 move Skeleton 41,5>36,2 
+WD! 161 44 1000 cli 17 move Skeleton 41,7>37,5 
+WD! 162 30 1000 cli 17 move Dark Adept 40,4>36,4 
+WD! 163 31 1000 cli 17 move Ghoul 40,3>37,3 
+WD! 164 33 1000 cli 17 end 
+turn=18 units=12:10 villages=7:9 gold=13 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 165 51 5000 cli 18 attack Dark Adept 33,6>30,4 Horseman@30,5 w1 hp=27/20
+WD! 166 46 1000 cli 18 attack Dark Adept 36,4>31,5 Horseman@30,5 w1 hp=33/20
+WD! 167 48 1000 cli 18 move Skeleton Archer 42,5>45,9 
+WD! 168 44 1000 cli 18 move Skeleton Archer 36,5>32,4 
+WD! 169 33 1000 cli 18 move Skeleton 36,2>31,4 
+WD! 170 48 1000 cli 18 move Ghoul 37,3>33,4 
+WD! 171 34 1000 cli 18 move Skeleton Archer 37,6>33,5 
+WD! 172 44 1000 cli 18 move Skeleton 37,5>32,5 
+WD! 173 38 1000 cli 18 move Skeleton 39,2>34,2 
+WD! 174 51 1000 cli 18 move Skeleton 35,5>32,6 
+WD! 175 31 1000 cli 18 move Vampire Bat 32,3>29,5 
+WD! 176 32 1000 cli 18 end 
+turn=19 units=12:10 villages=4:12 gold=13 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 177 59 5000 cli 19 move Skeleton 32,6>30,5 
+WD! 178 51 1000 cli 19 move Vampire Bat 29,5>21,3 
+WD! 179 54 1000 cli 19 move Dark Adept 30,4>29,1 
+WD! 180 55 1000 cli 19 move Skeleton 32,5>27,5 
+WD! 181 34 1000 cli 19 move Skeleton Archer 32,4>27,4 
+WD! 182 50 1000 cli 19 move Skeleton 34,2>29,4 
+WD! 183 45 1000 cli 19 move Skeleton Archer 33,5>28,4 
+WD! 184 41 1000 cli 19 move Dark Adept 31,5>28,3 
+WD! 185 30 1000 cli 19 move Ghoul 33,4>30,4 
+WD! 186 37 1000 cli 19 move Skeleton 31,4>29,5 
+WD! 187 20 1000 cli 19 end 
+turn=20 units=12:11 villages=4:12 gold=13 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 188 74 5000 cli 20 move Skeleton 27,5>31,5 
+WD! 189 76 1000 cli 20 move Skeleton Archer 28,4>30,3 
+WD! 190 52 1000 cli 20 move Skeleton 29,5>31,4 
+WD! 191 57 1000 cli 20 move Dark Adept 28,3>31,3 
+WD! 192 62 1000 cli 20 move Skeleton 30,5>32,3 
+WD! 193 37 1000 cli 20 move Vampire Bat 21,3>27,2 
+WD! 194 48 1000 cli 20 move Skeleton 29,4>32,2 
+WD! 195 41 1000 cli 20 move Ghoul 30,4>32,1 
+WD! 196 45 1000 cli 20 move Skeleton Archer 27,4>30,4 
+WD! 197 29 1000 cli 20 move Dark Adept 29,1>30,2 
+WD! 198 31 1000 cli 20 move Skeleton Archer 45,9>41,9 
+WD! 199 40 1000 cli 20 end 
+turn=21 units=12:12 villages=2:14 gold=9 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 200 78 5000 cli 21 move Vampire Bat 27,2>23,7 
+WD! 201 70 1000 cli 21 attack Skeleton Archer 30,3>27,2 Horseman@26,2 w2 hp=27/31
+WD! 202 57 1000 cli 21 move Dark Adept 30,2>31,2 
+WD! 203 65 1000 cli 21 move Skeleton Archer 30,4>33,2 
+WD! 204 68 1000 cli 21 move Skeleton 31,5>34,2 
+WD! 205 45 1000 cli 21 move Skeleton 31,4>33,1 
+WD! 206 59 1000 cli 21 move Dark Adept 31,3>35,3 
+WD! 207 39 1000 cli 21 move Skeleton 32,3>34,1 
+WD! 208 48 1000 cli 21 move Skeleton 32,2>31,1 
+WD! 209 39 1000 cli 21 move Ghoul 32,1>35,2 
+WD! 210 75 1000 cli 21 move Skeleton Archer 41,9>40,6 
+WD! 211 33 1000 cli 21 end 
+turn=22 units=11:13 villages=1:15 gold=4 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 212 88 5000 cli 22 move Vampire Bat 23,7>27,10 
+WD! 213 103 1000 cli 22 move Skeleton Archer 27,2>30,5 
+WD! 214 69 1000 cli 22 move Dark Adept 35,3>35,1 
+WD! 215 106 1000 cli 22 move Skeleton 34,2>36,1 
+WD! 216 58 1000 cli 22 move Skeleton Archer 33,2>37,1 
+WD! 217 70 1000 cli 22 attack Skeleton 33,1>34,2 Mage@33,3 w1 hp=27/13
+WD! 218 47 1000 cli 22 attack Skeleton 31,1>33,2 Mage@33,3 w1 hp=27/0
+WD! 219 49 1000 cli 22 move Skeleton Archer 40,6>40,2 
+WD! 220 78 1000 cli 22 move Ghoul 35,2>37,2 
+WD! 221 48 1000 cli 22 move Skeleton 34,1>35,2 
+WD! 222 60 1000 cli 22 end 
+turn=23 units=11:13 villages=3:13 gold=3 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 223 78 5000 cli 23 attack Skeleton Archer 40,2>39,2 Spearman@38,2 w2 hp=31/25
+WD! 224 69 1000 cli 23 attack Skeleton Archer 37,1>37,3 Spearman@38,2 w2 hp=23/13
+WD! 225 55 1000 cli 23 attack Skeleton 34,2>38,1 Spearman@38,2 w1 hp=21/13
+WD! 226 58 1000 cli 23 move Vampire Bat 27,10>32,13 
+WD! 227 32 1000 cli 23 attack Skeleton Archer 30,5>30,5 Spearman@29,6 w2 hp=31/41
+WD! 228 49 1000 cli 23 attack Bone Shooter 40,5>40,5 Spearman@41,6 w2 hp=37/15
+WD! 229 30 1000 cli 23 move Skeleton 33,2>36,2 
+WD! 230 47 1000 cli 23 move Dark Adept 35,1>37,1 
+WD! 231 29 1000 cli 23 move Skeleton 35,2>35,1 
+WD! 232 39 1000 cli 23 end 
+turn=24 units=11:14 villages=3:13 gold=2 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 233 78 5000 cli 24 attack Skeleton Archer 39,2>39,2 Spearman@39,3 w2 hp=31/0
+WD! 234 78 1000 cli 24 attack Skeleton 35,1>35,1 Spearman@34,1 w1 hp=34/12
+WD! 235 69 1000 cli 24 attack Skeleton Archer 37,3>35,2 Spearman@34,1 w2 hp=21/5
+WD! 236 75 1000 cli 24 attack Ghoul 37,2>34,2 Spearman@34,1 w1 hp=22/0
+WD! 237 72 1000 cli 24 move Vampire Bat 32,13>35,10 
+WD! 238 51 1000 cli 24 attack Skeleton Archer 30,5>27,5 Spearman@28,4 w2 hp=29/41
+WD! 239 48 1000 cli 24 move Skeleton 36,2>41,5 
+WD! 240 66 1000 cli 24 move Skeleton 38,1>40,4 
+WD! 241 45 1000 cli 24 move Dark Adept 37,1>35,3 
+WD! 242 54 1000 cli 24 move Skeleton 36,1>31,3 
+WD! 243 25 1000 cli 24 end 
+turn=25 units=11:13 villages=2:14 gold=-1 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 244 58 5000 cli 25 attack Skeleton Archer 27,5>30,4 Horseman@30,5 w2 hp=29/21
+WD! 245 67 1000 cli 25 attack Skeleton Archer 35,2>31,5 Horseman@30,5 w2 hp=21/3
+WD! 246 74 1000 cli 25 move Vampire Bat 35,10>38,15 
+WD! 247 46 1000 cli 25 attack Skeleton 31,3>29,5 Horseman@30,5 w1 hp=13/0
+WD! 248 50 1000 cli 25 move Ghoul 34,2>30,5 
+WD! 249 32 1000 cli 25 attack Skeleton 41,5>45,8 Spearman@45,9 w1 hp=23/5
+WD! 250 33 1000 cli 25 move Skeleton 35,1>31,4 
+WD! 251 43 1000 cli 25 move Skeleton 40,4>44,7 
+WD! 252 30 1000 cli 25 move Skeleton Archer 39,2>41,5 
+WD! 253 26 1000 cli 25 move Dark Adept 35,3>39,2 
+WD! 254 34 1000 cli 25 end 
+turn=26 units=11:12 villages=3:13 gold=-2 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 255 59 5000 cli 26 move Skeleton 44,7>45,9 
+WD! 256 63 1000 cli 26 attack Skeleton Archer 30,4>28,6 Spearman@29,6 w2 hp=27/31
+WD! 257 43 1000 cli 26 attack Ghoul 30,5>30,5 Spearman@29,6 w1 hp=20/27
+WD! 258 67 1000 cli 26 attack Skeleton 31,4>28,5 Spearman@29,6 w1 hp=28/20
+WD! 259 38 1000 cli 26 move Vampire Bat 38,15>44,15 
+WD! 260 51 1000 cli 26 move Skeleton Archer 31,5>27,5 
+WD! 261 34 1000 cli 26 move Skeleton 29,5>24,6 
+WD! 262 38 1000 cli 26 attack Skeleton 45,8>42,11 Spearman@41,12 w1 hp=23/0
+WD! 263 47 1000 cli 26 move Skeleton Archer 41,5>39,5 
+WD! 264 19 1000 cli 26 end 
+turn=27 units=11:11 villages=3:13 gold=-3 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 265 66 5000 cli 27 move Skeleton Archer 28,6>23,7 
+WD! 266 51 1000 cli 27 attack Skeleton 28,5>29,6 Spearman@29,7 w1 hp=24/0
+WD! 267 50 1000 cli 27 move Vampire Bat 44,15>44,8 
+WD! 268 34 1000 cli 27 move Skeleton 42,11>37,13 
+WD! 269 50 1000 cli 27 move Skeleton Archer 27,5>22,7 
+WD! 270 39 1000 cli 27 move Skeleton 24,6>20,8 
+WD! 271 31 1000 cli 27 move Skeleton Archer 39,5>36,6 
+WD! 272 47 1000 cli 27 move Dark Adept 39,2>39,6 
+WD! 273 22 1000 cli 27 end 
+turn=28 units=11:11 villages=4:12 gold=-2 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 274 61 5000 cli 28 move Skeleton 29,6>27,10 
+WD! 275 71 1000 cli 28 move Skeleton 37,13>38,15 
+WD! 276 53 1000 cli 28 move Skeleton Archer 36,6>35,10 
+WD! 277 57 1000 cli 28 attack Skeleton 45,9>45,9 Horseman@45,10 w1 hp=34/24
+WD! 278 45 1000 cli 28 attack Ghoul 30,5>30,5 Cavalryman@31,5 w1 hp=26/25
+WD! 279 42 1000 cli 28 attack Skeleton Archer 23,7>27,4 Spearman@28,4 w2 hp=19/28
+WD! 280 50 1000 cli 28 move Skeleton Archer 22,7>23,7 
+WD! 281 39 1000 cli 28 move Skeleton 20,8>16,11 
+WD! 282 46 1000 cli 28 move Dark Adept 39,6>44,7 
+WD! 283 33 1000 cli 28 move Vampire Bat 44,8>44,9 
+WD! 284 22 1000 cli 28 end 
+turn=29 units=10:13 villages=6:10 gold=4 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 285 60 5000 cli 29 attack Bone Shooter 40,5>42,6 Horseman@43,7 w2 hp=42/0
+WD! 286 69 1000 cli 29 move Skeleton 16,11>16,13 
+WD! 287 67 1000 cli 29 attack Ghoul 30,5>30,5 Spearman@30,4 w1 hp=28/28
+WD! 288 67 1000 cli 29 attack Skeleton Archer 27,4>29,5 Spearman@30,4 w2 hp=19/16
+WD! 289 43 1000 cli 29 move Vampire Bat 44,9>36,13 
+WD! 290 71 1000 cli 29 move Skeleton 45,9>41,6 
+WD! 291 38 1000 cli 29 move Skeleton 27,10>27,15 
+WD! 292 44 1000 cli 29 move Skeleton Archer 35,10>38,6 
+WD! 293 34 1000 cli 29 move Skeleton 38,15>37,11 
+WD! 294 35 1000 cli 29 move Skeleton Archer 23,7>28,4 
+WD! 295 38 1000 cli 29 end 
+turn=30 units=10:13 villages=7:9 gold=12 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 296 49 5000 cli 30 move Bone Shooter 42,6>40,5 
+WD! 297 60 1000 cli 30 attack Skeleton Archer 29,5>32,2 Cavalryman@33,2 w2 hp=19/0
+WD! 298 64 1000 cli 30 attack Skeleton Archer 28,4>31,8 Spearman@32,7 w2 hp=18/9
+WD! 299 40 1000 cli 30 attack Skeleton Archer 38,6>33,7 Spearman@32,7 w2 hp=29/2
+WD! 300 63 1000 cli 30 attack Ghoul 30,5>31,7 Spearman@32,7 w1 hp=29/0
+WD! 301 36 1000 cli 30 move Vampire Bat 36,13>32,13 
+WD! 302 56 1000 cli 30 attack Skeleton 16,13>16,13 Fencer@15,13 w1 hp=19/0
+WD! 303 32 1000 cli 30 move Skeleton 27,15>26,19 
+WD! 304 34 1000 cli 30 move Skeleton 37,11>38,6 
+WD! 305 36 1000 cli 30 move Skeleton 41,6>36,7 
+WD! 306 47 1000 cli 30 end 
+turn=31 units=10:10 villages=8:8 gold=22 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 307 29 5000 cli 31 recruit Ghost 39,6 
+WD! 308 45 1000 cli 31 move Skeleton 26,19>25,20 
+WD! 309 41 1000 cli 31 move Skeleton Archer 32,2>30,5 
+WD! 310 58 1000 cli 31 move Skeleton Archer 31,8>35,10 
+WD! 311 39 1000 cli 31 move Vampire Bat 32,13>34,7 
+WD! 312 50 1000 cli 31 move Ghoul 31,7>27,10 
+WD! 313 35 1000 cli 31 move Skeleton 36,7>31,10 
+WD! 314 35 1000 cli 31 move Skeleton 38,6>33,9 
+WD! 315 56 1000 cli 31 move Skeleton Archer 33,7>28,9 
+WD! 316 23 1000 cli 31 end 
+turn=32 units=11:11 villages=9:7 gold=14 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 317 77 5000 cli 32 recruit Skeleton Archer 40,6 
+WD! 318 75 1000 cli 32 move Ghost 39,6>39,2 
+WD! 319 83 1000 cli 32 move Vampire Bat 34,7>27,12 
+WD! 320 111 1000 cli 32 move Skeleton 31,10>26,12 
+WD! 321 48 1000 cli 32 move Skeleton 33,9>28,11 
+WD! 322 75 1000 cli 32 move Skeleton Archer 28,9>24,11 
+WD! 323 45 1000 cli 32 move Skeleton 25,20>20,21 
+WD! 324 57 1000 cli 32 move Skeleton Archer 35,10>30,12 
+WD! 325 37 1000 cli 32 move Skeleton Archer 30,5>26,7 
+WD! 326 42 1000 cli 32 move Ghoul 27,10>25,12 
+WD! 327 39 1000 cli 32 end 
+turn=33 units=12:11 villages=10:6 gold=12 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 328 64 5000 cli 33 move Skeleton 20,21>19,21 
+WD! 329 62 1000 cli 33 move Ghost 39,2>33,6 
+WD! 330 51 1000 cli 33 move Skeleton Archer 26,7>23,7 
+WD! 331 72 1000 cli 33 move Vampire Bat 27,12>24,17 
+WD! 332 60 1000 cli 33 move Skeleton Archer 30,12>27,10 
+WD! 333 46 1000 cli 33 move Skeleton Archer 40,6>35,8 
+WD! 334 79 1000 cli 33 move Skeleton 28,11>24,12 
+WD! 335 63 1000 cli 33 move Skeleton 26,12>23,12 
+WD! 336 67 1000 cli 33 move Ghoul 25,12>23,10 
+WD! 337 62 1000 cli 33 move Skeleton Archer 24,11>23,11 
+WD! 338 33 1000 cli 33 end 
+turn=34 units=12:11 villages=11:5 gold=25 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 339 36 5000 cli 34 recruit Dark Adept 39,6 
+WD! 340 75 1000 cli 34 move Skeleton 19,21>21,17 
+WD! 341 78 1000 cli 34 attack Skeleton 23,12>23,12 Spearman@22,12 w1 hp=31/37
+WD! 342 59 1000 cli 34 move Ghost 33,6>26,9 
+WD! 343 76 1000 cli 34 move Skeleton Archer 35,8>30,10 
+WD! 344 57 1000 cli 34 move Vampire Bat 24,17>19,21 
+WD! 345 70 1000 cli 34 move Ghoul 23,10>24,11 
+WD! 346 44 1000 cli 34 move Skeleton Archer 27,10>25,12 
+WD! 347 48 1000 cli 34 move Skeleton 24,12>27,10 
+WD! 348 63 1000 cli 34 move Skeleton Archer 23,11>24,12 
+WD! 349 35 1000 cli 34 move Skeleton Archer 23,7>25,11 
+WD! 350 31 1000 cli 34 end 
+turn=35 units=13:11 villages=12:4 gold=23 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 351 44 5000 cli 35 recruit Ghost 40,6 
+WD! 352 72 1000 cli 35 attack Skeleton 21,17>21,17 Spearman@22,16 w1 hp=31/23
+WD! 353 82 1000 cli 35 attack Skeleton 23,12>23,12 Spearman@22,12 w1 hp=25/14
+WD! 354 71 1000 cli 35 attack Skeleton 27,10>23,13 Spearman@22,12 w1 hp=28/7
+WD! 355 78 1000 cli 35 attack Ghoul 24,11>22,11 Spearman@22,12 w1 hp=47/0
+WD! 356 48 1000 cli 35 attack Skeleton Archer 25,12>23,16 Spearman@22,16 w2 hp=29/5
+WD! 357 69 1000 cli 35 attack Skeleton Archer 24,12>21,16 Spearman@22,16 w2 hp=27/0
+WD! 358 38 1000 cli 35 move Vampire Bat 19,21>12,24 
+WD! 359 48 1000 cli 35 move Dark Adept 39,6>34,8 
+WD! 360 36 1000 cli 35 move Skeleton Archer 30,10>25,13 
+WD! 361 40 1000 cli 35 move Ghost 26,9>23,11 
+WD! 362 49 1000 cli 35 attack Skeleton 16,13>16,13 Mage@16,12 w1 hp=27/21
+WD! 363 29 1000 cli 35 move Skeleton Archer 25,11>23,10 
+WD! 364 18 1000 cli 35 end 
+turn=36 units=14:9 villages=11:5 gold=15 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 365 38 5000 cli 36 recruit Skeleton 39,6 
+WD! 366 92 1000 cli 36 attack Skeleton 16,13>16,13 Mage@16,12 w1 hp=39/3
+WD! 367 71 1000 cli 36 attack Necrophage 22,11>22,10 Spearman@21,11 w1 hp=43/15
+WD! 368 90 1000 cli 36 attack Skeleton Archer 23,10>22,11 Spearman@21,11 w2 hp=31/1
+WD! 369 69 1000 cli 36 move Vampire Bat 12,24>9,25 
+WD! 370 58 1000 cli 36 move Skeleton 21,17>17,19 
+WD! 371 84 1000 cli 36 attack Ghost 23,11>17,12 Mage@16,12 w1 hp=18/0
+WD! 372 71 1000 cli 36 attack Skeleton 23,12>18,12 Spearman@17,13 w1 hp=19/12
+WD! 373 67 1000 cli 36 attack Skeleton Archer 23,16>18,13 Spearman@17,13 w2 hp=29/0
+WD! 374 57 1000 cli 36 attack Skeleton Archer 21,16>21,12 Spearman@21,11 w2 hp=27/0
+WD! 375 52 1000 cli 36 move Ghost 40,6>33,10 
+WD! 376 54 1000 cli 36 move Skeleton 23,13>21,17 
+WD! 377 33 1000 cli 36 move Dark Adept 34,8>29,11 
+WD! 378 25 1000 cli 36 move Skeleton Archer 25,13>20,14 
+WD! 379 16 1000 cli 36 end 
+turn=37 units=15:7 villages=12:4 gold=11 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 380 77 5000 cli 37 attack Deathblade 16,13>12,16 Spearman@13,17 w1 hp=37/17
+WD! 381 71 1000 cli 37 attack Skeleton 17,19>14,16 Spearman@13,17 w1 hp=30/8
+WD! 382 107 1000 cli 37 attack Ghost 17,12>14,17 Spearman@13,17 w2 hp=16/0
+WD! 383 48 1000 cli 37 move Skeleton 21,17>19,21 
+WD! 384 51 1000 cli 37 move Skeleton 18,12>16,13 
+WD! 385 42 1000 cli 37 move Ghost 33,10>29,15 
+WD! 386 91 1000 cli 37 move Skeleton Archer 21,12>21,17 
+WD! 387 42 1000 cli 37 move Skeleton 39,6>36,9 
+WD! 388 83 1000 cli 37 move Skeleton Archer 22,11>17,14 
+WD! 389 32 1000 cli 37 move Skeleton Archer 20,14>16,17 
+WD! 390 39 1000 cli 37 move Skeleton Archer 18,13>16,16 
+WD! 391 47 1000 cli 37 move Dark Adept 29,11>24,13 
+WD! 392 29 1000 cli 37 move Necrophage 22,10>19,14 
+WD! 393 18 1000 cli 37 end 
+turn=38 units=15:6 villages=12:4 gold=22 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 394 36 5000 cli 38 recruit Ghoul 39,6 
+WD! 395 78 1000 cli 38 attack Deathblade 12,16>11,12 Spearman@11,11 w1 hp=28/33
+WD! 396 58 1000 cli 38 move Ghost 29,15>25,20 
+WD! 397 76 1000 cli 38 attack Skeleton Archer 17,14>16,18 Spearman@17,19 w2 hp=31/33
+WD! 398 85 1000 cli 38 attack Skeleton Archer 16,16>16,19 Spearman@17,19 w2 hp=27/21
+WD! 399 59 1000 cli 38 attack Skeleton Archer 21,17>17,18 Spearman@17,19 w2 hp=31/9
+WD! 400 50 1000 cli 38 attack Necrophage 19,14>18,18 Spearman@17,19 w1 hp=44/0
+WD! 401 74 1000 cli 38 move Ghost 14,17>17,19 
+WD! 402 53 1000 cli 38 attack Skeleton 19,21>21,22 Spearman@20,22 w1 hp=31/25
+WD! 403 53 1000 cli 38 move Dark Adept 24,13>21,17 
+WD! 404 30 1000 cli 38 move Skeleton 36,9>31,12 
+WD! 405 29 1000 cli 38 move Skeleton 14,16>12,19 
+WD! 406 37 1000 cli 38 move Skeleton Archer 16,17>11,20 
+WD! 407 37 1000 cli 38 end 
+turn=39 units=16:5 villages=13:3 gold=18 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 408 31 5000 cli 39 recruit Dark Adept 40,6 
+WD! 409 78 1000 cli 39 attack Dark Adept 21,17>20,20 Spearman@19,21 w1 hp=33/9
+WD! 410 78 1000 cli 39 attack Necrophage 18,18>20,21 Spearman@19,21 w1 hp=39/0
+WD! 411 55 1000 cli 39 move Skeleton 21,22>19,21 
+WD! 412 68 1000 cli 39 attack Skeleton Archer 17,18>17,13 Spearman@17,12 w2 hp=31/37
+WD! 413 46 1000 cli 39 move Deathblade 11,12>6,15 
+WD! 414 57 1000 cli 39 move Ghost 25,20>18,23 
+WD! 415 43 1000 cli 39 move Ghost 17,19>10,22 
+WD! 416 48 1000 cli 39 move Ghoul 39,6>34,8 
+WD! 417 38 1000 cli 39 move Skeleton 31,12>26,14 
+WD! 418 47 1000 cli 39 move Skeleton Archer 16,18>11,19 
+WD! 419 57 1000 cli 39 move Skeleton Archer 16,19>13,19 
+WD! 420 35 1000 cli 39 move Skeleton Archer 11,20>6,22 
+WD! 421 28 1000 cli 39 move Skeleton 12,19>7,22 
+WD! 422 24 1000 cli 39 move Skeleton 16,13>14,16 
+WD! 423 17 1000 cli 39 end 
+turn=40 units=16:4 villages=13:3 gold=13 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 424 44 5000 cli 40 recruit Vampire Bat 39,6 
+WD! 425 54 1000 cli 40 attack Skeleton Archer 6,22>9,25 Spearman@10,24 w2 hp=31/19
+WD! 426 90 1000 cli 40 move Deathblade 6,15>2,17 
+WD! 427 62 1000 cli 40 attack Skeleton Archer 11,19>10,23 Spearman@10,24 w2 hp=28/19
+WD! 428 64 1000 cli 40 attack Skeleton 7,22>2,23 Longbowman@2,24 w1 hp=30/46
+WD! 429 39 1000 cli 40 move Necrophage 20,21>17,19 
+WD! 430 46 1000 cli 40 attack Skeleton Archer 17,13>15,12 Spearman@15,13 w2 hp=16/25
+WD! 431 37 1000 cli 40 move Ghost 18,23>11,24 
+WD! 432 34 1000 cli 40 move Ghost 10,22>3,24 
+WD! 433 45 1000 cli 40 move Dark Adept 40,6>35,10 
+WD! 434 27 1000 cli 40 move Skeleton 14,16>11,20 
+WD! 435 28 1000 cli 40 move Ghoul 34,8>29,11 
+WD! 436 25 1000 cli 40 move Skeleton 26,14>21,16 
+WD! 437 39 1000 cli 40 move Skeleton Archer 13,19>8,21 
+WD! 438 21 1000 cli 40 move Dark Adept 20,20>16,21 
+WD! 439 20 1000 cli 40 move Skeleton 19,21>15,21 
+WD! 440 18 1000 cli 40 attack Ghost 3,24>3,24 Longbowman@2,24 w1 hp=14/43
+WD! 441 9 1000 cli 40 end 
+turn=41 units=16:4 villages=14:2 gold=13 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 442 51 5000 cli 41 attack Necrophage 17,19>17,19 Spearman@17,18 w1 hp=37/10
+WD! 443 49 1000 cli 41 attack Skeleton Archer 9,25>9,25 Spearman@10,25 w2 hp=31/13
+WD! 444 44 1000 cli 41 attack Dark Adept 16,21>16,17 Spearman@17,18 w1 hp=27/10
+WD! 445 55 1000 cli 41 attack Skeleton Archer 10,23>10,24 Spearman@10,25 w2 hp=26/1
+WD! 446 39 1000 cli 41 attack Bone Shooter 15,12>15,12 Spearman@14,11 w2 hp=40/2
+WD! 447 61 1000 cli 41 attack Skeleton 11,20>16,18 Spearman@17,18 w1 hp=31/0
+WD! 448 31 1000 cli 41 attack Ghost 11,24>11,25 Spearman@10,25 w2 hp=18/0
+WD! 449 27 1000 cli 41 attack Skeleton 2,23>2,23 Longbowman@2,24 w1 hp=25/40
+WD! 450 39 1000 cli 41 attack Skeleton Archer 8,21>3,24 Longbowman@2,24 w2 hp=15/28
+WD! 451 24 1000 cli 41 move Vampire Bat 39,6>31,10 
+WD! 452 19 1000 cli 41 move Skeleton 15,21>10,20 
+WD! 453 17 1000 cli 41 move Ghoul 29,11>24,13 
+WD! 454 17 1000 cli 41 move Dark Adept 35,10>29,13 
+WD! 455 15 1000 cli 41 move Skeleton 21,16>17,17 
+WD! 456 22 1000 cli 41 move Deathblade 2,17>3,23 
+WD! 457 5 1000 cli 41 end 
+turn=42 units=16:3 villages=14:2 gold=26 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 458 21 5000 cli 42 recruit Ghost 39,5 
+WD! 459 42 1000 cli 42 attack Deathblade 3,23>2,24 Longbowman@1,24 w1 hp=20/8
+WD! 460 33 1000 cli 42 attack Skeleton 2,23>2,23 Longbowman@1,24 w1 hp=25/8
+WD! 461 45 1000 cli 42 attack Skeleton Archer 3,24>1,23 Longbowman@1,24 w2 hp=12/8
+WD! 462 37 1000 cli 42 attack Bone Shooter 15,12>11,11 Spearman@10,11 w2 hp=40/2
+WD! 463 38 1000 cli 42 move Dark Adept 16,17>16,13 
+WD! 464 29 1000 cli 42 move Ghost 11,25>4,23 
+WD! 465 26 1000 cli 42 move Vampire Bat 31,10>23,14 
+WD! 466 32 1000 cli 42 move Dark Adept 29,13>23,15 
+WD! 467 18 1000 cli 42 move Skeleton 17,17>12,19 
+WD! 468 18 1000 cli 42 move Skeleton 10,20>5,23 
+WD! 469 21 1000 cli 42 move Skeleton Archer 10,24>5,24 
+WD! 470 15 1000 cli 42 move Skeleton 16,18>11,20 
+WD! 471 17 1000 cli 42 move Ghoul 24,13>19,16 
+WD! 472 27 1000 cli 42 move Skeleton Archer 9,25>4,24 
+WD! 473 13 1000 cli 42 move Necrophage 17,19>13,19 
+WD! 474 6 1000 cli 42 end 
+turn=43 units=17:3 villages=15:1 gold=21 leader=Bone Shooter:Longbowman sides=2 fog=true
+WD! 475 41 5000 cli 43 attack Deathblade 2,24>2,25 Longbowman@1,25 w1 hp=16/8
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 43
+WD! 476 64 1000 cli terminal
+RESULT win map=ruined seed=76107 side=2 faction=Undead enemy=Loyalists opponent=teacher turn=43 steps=476 first_ms=77 turn_ms=88 step_ms=111 over=0 fallback=0 wall_s=257.20 cli_cpu_ms=3422 cli_peak_mb=30.7 game_peak_mb=161.9 elapsed_ms=21715 teacher_actions=329 skipped=0

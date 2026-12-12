@@ -1,0 +1,111 @@
+local B=wesnoth.require '~add-ons/WesDuel/board.lua'
+local recruit=wesnoth.require '~add-ons/WesDuel/recruit.lua'
+local tactics=wesnoth.require '~add-ons/WesDuel/tactics.lua'
+local movement=wesnoth.require '~add-ons/WesDuel/movement.lua'
+local now=wesnoth.ms_since_init
+local M={}
+local function pos(h) return h.x..','..h.y end
+local function label(a)
+    if not a then return 'end' end
+    if a.kind=='recruit' then return 'recruit '..a.type..' '..pos(a.to) end
+    local desc=a.kind..' '..a.actor.type..' '..pos(a.actor.h)..'>'..pos(a.to)
+    if a.target then desc=desc..' '..a.target.type..'@'..pos(a.target.h)..' w'..a.weapon end
+    return desc
+end
+local function finish(data,detail)
+    local ms=now()-data.began
+    std_print(table.concat({'WD!',data.seq,ms,data.limit,data.mode,data.turn,data.desc,detail or ''},' '))
+    data.action=nil
+end
+
+-- One message per decision. Only numeric data crosses this boundary. The file
+-- is a sequenced acknowledgement, never loaded as code or as a file name.
+local function decide(data,list)
+    local msg={'WD? '..data.seq..' '}
+    local chosen,score=0,0
+    for i,a in ipairs(list) do
+        if a.score>score then chosen=i;score=a.score end
+        local value=math.floor(a.score*100)
+        if a.target then
+            local e=a.target
+            msg[#msg+1]=table.concat({value,a.actor.h.k,a.to.k,e.h.k,e.hp,e.leader and 1 or 0,
+                math.floor(a.damage*100),math.floor(a.kill*1000),math.floor(a.isolated*100)},',')..';'
+        else msg[#msg+1]=value..';' end
+    end
+    std_print(table.concat(msg))
+    local untilTime=math.min(now()+180,data.began+data.limit-180)
+    local pattern='^'..data.seq..' (%d+)\n$'
+    local tries=0
+    while now()<untilTime do
+        local ok,str=pcall(filesystem.read_file,'~add-ons/WesDuel/answer.txt')
+        local n=ok and tonumber(str:match(pattern))
+        if n and (n==0 or list[n]) then data.mode='cli'; return list[n] end
+        tries=tries+1
+        if tries>2 then wesnoth.interface.delay(1) end
+    end
+    data.mode='local'
+    return list[chosen]
+end
+
+function M:evaluation(cfg,data)
+    data.began=now()
+    local turn=wesnoth.current.turn
+    data.limit=not data.seq and 10000 or data.turn~=turn and 5000 or 1000
+    std_print('WD> '..data.limit)
+    data.seq=(data.seq or 0)+1
+    data.board=data.board or B.init()
+    local function expired() return now()-data.began>=math.min(630,data.limit-370) end
+    local s=B.capture(data)
+    if data.turn~=turn then
+        data.turn=turn; data.reserved={}; data.calls=0; data.failures=0
+        std_print(string.format('WD# turn=%d units=%d:%d villages=%d:%d gold=%d leader=%s:%s sides=%d fog=%s',
+            turn,#s.ours,#s.enemies,s.count,s.theirs,s.bank,s.leader and s.leader.type or '-',
+            s.king and s.king.type or '-',#wesnoth.sides,tostring(s.team.fog)))
+    end
+    data.calls=data.calls+1
+    local list={}
+    if s.leader and s.king and data.calls<=150 and data.failures<2 then
+        B.prepare(s,expired)
+        if not expired() then list[1]=recruit(s,expired) end
+        if not list[1] or s.threats[s.leader.h.k] then
+            if not expired() then tactics(s,list,expired) end
+            if not expired() then list[#list+1]=movement(s,data,expired) end
+        end
+    end
+    data.action=decide(data,list)
+    data.desc=label(data.action)
+    if not data.action then finish(data); return 0 end
+    return 100000
+end
+
+function M:execution(cfg,data)
+    local a=data.action
+    local h=a.to
+    local changed=false
+    local note=''
+    local function within() return now()-data.began<data.limit-100 end
+    if a.kind=='recruit' then
+        if within() and ai.check_recruit(a.type,h).ok then changed=ai.recruit(a.type,h).ok end
+    else
+        local u=a.actor.raw
+        if a.actor.h~=h and within() and ai.check_move(u,h.x,h.y).ok then
+            local r=ai.move_full(u,h)
+            changed=r.ok or r.gamestate_changed
+            if a.goal and a.goal.village and u.valid and B.distance(h,a.goal)<=a.actor.speed then
+                data.reserved[a.goal.k]=true
+            end
+        end
+        if a.target and within() and u.valid and u.x==h.x and u.y==h.y then
+            local e=a.target.raw
+            if e.valid and ai.check_attack(u,e,a.weapon).ok then
+                local r=ai.attack(u,e,a.weapon)
+                changed=changed or r.ok
+                note='hp='..(u.valid and u.hitpoints or 0)..'/'..(e.valid and e.hitpoints or 0)
+            end
+        end
+    end
+    if not changed then data.failures=data.failures+1;note='skipped' end
+    finish(data,note)
+end
+return M
+

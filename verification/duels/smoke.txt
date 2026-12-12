@@ -1,0 +1,19 @@
+PASS end turn
+PASS reject losses
+PASS recruit
+PASS focus fire
+PASS same attacker
+PASS same hex
+PASS different enemies
+PASS lone attacker risk
+PASS leader priority
+PASS frozen teacher
+PASS five invalid command lines
+PASS RESULT draw map=freelands seed=1 side=1 faction=Undead enemy=Loyalists opponent=default turn=3 steps=16 first_ms=68 turn_ms=20 step_ms=26 over=0 fallback=0 wall_s=15.51 cli_cpu_ms=328 cli_peak_mb=23.1 game_peak_mb=132.1 elapsed_ms=265 teacher_actions=0 skipped=0
+PASS RESULT draw map=statues seed=1 side=2 faction=Loyalists enemy=Loyalists opponent=teacher turn=3 steps=16 first_ms=53 turn_ms=22 step_ms=33 over=0 fallback=0 wall_s=18.18 cli_cpu_ms=563 cli_peak_mb=30.7 game_peak_mb=148.8 elapsed_ms=408 teacher_actions=13 skipped=0
+PASS RESULT draw map=weldyn seed=1 side=1 faction=Rebels enemy=Loyalists opponent=teacher turn=3 steps=14 first_ms=55 turn_ms=23 step_ms=28 over=0 fallback=0 wall_s=14.04 cli_cpu_ms=500 cli_peak_mb=30.7 game_peak_mb=131.0 elapsed_ms=269 teacher_actions=10 skipped=0
+PASS RESULT draw map=hamlets seed=1 side=2 faction=Northerners enemy=Loyalists opponent=teacher turn=3 steps=15 first_ms=52 turn_ms=30 step_ms=29 over=0 fallback=0 wall_s=14.58 cli_cpu_ms=500 cli_peak_mb=30.8 game_peak_mb=138.8 elapsed_ms=376 teacher_actions=10 skipped=0
+PASS RESULT draw map=sullas seed=1 side=1 faction=Drakes enemy=Loyalists opponent=teacher turn=3 steps=8 first_ms=52 turn_ms=18 step_ms=23 over=0 fallback=0 wall_s=14.03 cli_cpu_ms=438 cli_peak_mb=30.6 game_peak_mb=132.8 elapsed_ms=163 teacher_actions=11 skipped=0
+PASS RESULT draw map=den seed=1 side=2 faction=Knalgan_Alliance enemy=Loyalists opponent=teacher turn=3 steps=12 first_ms=54 turn_ms=29 step_ms=35 over=0 fallback=0 wall_s=14.02 cli_cpu_ms=469 cli_peak_mb=30.8 game_peak_mb=143.3 elapsed_ms=316 teacher_actions=9 skipped=0
+PASS RESULT draw map=basilisk seed=1 side=1 faction=Undead enemy=Loyalists opponent=teacher turn=3 steps=16 first_ms=79 turn_ms=25 step_ms=33 over=0 fallback=0 wall_s=14.85 cli_cpu_ms=500 cli_peak_mb=30.7 game_peak_mb=137.2 elapsed_ms=351 teacher_actions=10 skipped=0
+PASS RESULT draw map=ruined seed=1 side=2 faction=Loyalists enemy=Loyalists opponent=teacher turn=3 steps=14 first_ms=58 turn_ms=26 step_ms=29 over=0 fallback=0 wall_s=14.01 cli_cpu_ms=391 cli_peak_mb=30.7 game_peak_mb=141.4 elapsed_ms=332 teacher_actions=10 skipped=0

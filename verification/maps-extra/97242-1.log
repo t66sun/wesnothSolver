@@ -1,0 +1,13 @@
+WesDuel statues seed=97242 side=1 Drakes vs teacher/Rebels
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:49:19 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-ed2689b420ac4ba586877c6acba48a13
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-ed2689b420ac4ba586877c6acba48a13
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-ed2689b420ac4ba586877c6acba48a13\cache
+20261212 15:49:24 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:49:24 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:49:26 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:49:26 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'

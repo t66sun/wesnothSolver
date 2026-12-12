@@ -1,0 +1,181 @@
+WesDuel basilisk seed=888 side=1 Undead vs teacher/Drakes
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:32:43 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-ae121ca5d0494bcbb62684b3fe751857
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-ae121ca5d0494bcbb62684b3fe751857
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-ae121ca5d0494bcbb62684b3fe751857\cache
+20261212 15:32:48 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:32:48 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:32:51 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:32:51 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 1 82 10000 cli 1 recruit Ghost 18,4 
+WD! 2 18 1000 cli 1 recruit Dark Adept 24,4 
+WD! 3 18 1000 cli 1 recruit Skeleton Archer 18,5 
+WD! 4 16 1000 cli 1 recruit Dark Adept 22,4 
+WD! 5 13 1000 cli 1 recruit Dark Adept 24,5 
+WD! 6 14 1000 cli 1 recruit Skeleton Archer 20,4 
+WD! 7 13 1000 cli 1 move Revenant 21,4>17,3 
+WD! 8 4 1000 cli 1 end 
+turn=2 units=7:6 villages=1:1 gold=3 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 9 31 5000 cli 2 move Revenant 17,3>21,4 
+WD! 10 28 1000 cli 2 move Skeleton Archer 20,4>17,8 
+WD! 11 31 1000 cli 2 move Dark Adept 22,4>26,3 
+WD! 12 23 1000 cli 2 move Dark Adept 24,4>25,10 
+WD! 13 27 1000 cli 2 move Ghost 18,4>13,5 
+WD! 14 31 1000 cli 2 move Dark Adept 24,5>22,9 
+WD! 15 20 1000 cli 2 move Skeleton Archer 18,5>13,8 
+WD! 16 11 1000 cli 2 end 
+turn=3 units=7:6 villages=6:5 gold=11 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 17 26 5000 cli 3 move Skeleton Archer 13,8>11,9 
+WD! 18 21 1000 cli 3 move Ghost 13,5>12,11 
+WD! 19 30 1000 cli 3 move Dark Adept 22,9>28,6 
+WD! 20 21 1000 cli 3 move Dark Adept 26,3>26,9 
+WD! 21 20 1000 cli 3 move Dark Adept 25,10>30,13 
+WD! 22 18 1000 cli 3 move Skeleton Archer 17,8>17,12 
+WD! 23 18 1000 cli 3 end 
+turn=4 units=7:6 villages=7:7 gold=20 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 24 25 5000 cli 4 recruit Dark Adept 20,4 
+WD! 25 46 1000 cli 4 move Dark Adept 28,6>32,7 
+WD! 26 28 1000 cli 4 move Ghost 12,11>10,17 
+WD! 27 30 1000 cli 4 move Dark Adept 30,13>33,17 
+WD! 28 21 1000 cli 4 move Skeleton Archer 17,12>19,14 
+WD! 29 23 1000 cli 4 move Dark Adept 26,9>25,10 
+WD! 30 36 1000 cli 4 move Skeleton Archer 11,9>13,13 
+WD! 31 11 1000 cli 4 end 
+turn=5 units=8:7 villages=9:7 gold=15 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 32 24 5000 cli 5 recruit Skeleton Archer 22,4 
+WD! 33 66 1000 cli 5 attack Dark Adept 33,17>33,16 Saurian Augur@32,16 w1 hp=5/11
+WD! 34 53 1000 cli 5 move Skeleton Archer 13,13>17,15 
+WD! 35 43 1000 cli 5 move Skeleton Archer 19,14>20,15 
+WD! 36 36 1000 cli 5 attack Ghost 10,17>10,17 Drake Fighter@11,18 w2 hp=16/32
+WD! 37 37 1000 cli 5 move Dark Adept 20,4>24,8 
+WD! 38 29 1000 cli 5 attack Dark Adept 25,10>24,12 Drake Burner@25,13 w1 hp=22/7
+WD! 39 26 1000 cli 5 move Dark Adept 32,7>29,12 
+WD! 40 11 1000 cli 5 end 
+turn=6 units=9:7 villages=11:5 gold=14 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 41 37 5000 cli 6 recruit Skeleton Archer 20,4 
+WD! 42 55 1000 cli 6 attack Dark Adept 24,12>25,15 Drake Clasher@24,15 w1 hp=22/6
+WD! 43 61 1000 cli 6 attack Skeleton Archer 20,15>23,15 Drake Clasher@24,15 w2 hp=31/0
+WD! 44 41 1000 cli 6 move Dark Adept 33,16>31,16 
+WD! 45 46 1000 cli 6 attack Ghost 10,17>10,17 Drake Clasher@10,16 w2 hp=18/30
+WD! 46 29 1000 cli 6 move Skeleton Archer 22,4>22,9 
+WD! 47 24 1000 cli 6 move Dark Adept 24,8>28,12 
+WD! 48 34 1000 cli 6 move Dark Adept 29,12>29,13 
+WD! 49 31 1000 cli 6 end 
+turn=7 units=9:7 villages=11:5 gold=13 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 50 30 5000 cli 7 recruit Vampire Bat 22,4 
+WD! 51 43 1000 cli 7 attack Dark Adept 29,13>31,16 Saurian Augur@30,15 w1 hp=26/0
+WD! 52 38 1000 cli 7 move Dark Adept 25,15>25,17 
+WD! 53 28 1000 cli 7 attack Ghost 10,17>10,17 Drake Clasher@10,16 w2 hp=18/22
+WD! 54 37 1000 cli 7 move Skeleton Archer 23,15>21,13 
+WD! 55 24 1000 cli 7 move Dark Adept 28,12>30,17 
+WD! 56 24 1000 cli 7 move Skeleton Archer 20,4>20,9 
+WD! 57 25 1000 cli 7 move Skeleton Archer 22,9>19,10 
+WD! 58 27 1000 cli 7 end 
+turn=8 units=10:6 villages=12:4 gold=14 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 59 29 5000 cli 8 recruit Skeleton Archer 24,5 
+WD! 60 37 1000 cli 8 attack Dark Adept 25,17>25,17 Fire Drake@25,18 w1 hp=12/63
+WD! 61 34 1000 cli 8 move Dark Adept 30,17>29,20 
+WD! 62 46 1000 cli 8 move Skeleton Archer 21,13>20,15 
+WD! 63 33 1000 cli 8 attack Skeleton Archer 17,15>17,15 Drake Fighter@17,16 w2 hp=15/28
+WD! 64 41 1000 cli 8 move Vampire Bat 22,4>24,11 
+WD! 65 26 1000 cli 8 move Skeleton Archer 19,10>18,13 
+WD! 66 24 1000 cli 8 move Skeleton Archer 20,9>18,12 
+WD! 67 19 1000 cli 8 end 
+turn=9 units=11:6 villages=14:2 gold=16 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 68 28 5000 cli 9 recruit Dark Adept 20,4 
+WD! 69 41 1000 cli 9 move Skeleton Archer 20,15>19,14 
+WD! 70 50 1000 cli 9 attack Skeleton Archer 17,15>17,15 Drake Fighter@16,14 w2 hp=17/30
+WD! 71 47 1000 cli 9 move Skeleton Archer 24,5>22,9 
+WD! 72 41 1000 cli 9 move Vampire Bat 24,11>20,14 
+WD! 73 37 1000 cli 9 move Skeleton Archer 18,12>18,14 
+WD! 74 31 1000 cli 9 move Dark Adept 31,16>28,19 
+WD! 75 30 1000 cli 9 move Skeleton Archer 18,13>17,13 
+WD! 76 31 1000 cli 9 end 
+turn=10 units=12:6 villages=14:2 gold=16 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 77 25 5000 cli 10 recruit Dark Adept 22,4 
+WD! 78 53 1000 cli 10 move Dark Adept 25,17>25,22 
+WD! 79 41 1000 cli 10 move Dark Adept 28,19>31,16 
+WD! 80 46 1000 cli 10 attack Skeleton Archer 17,15>17,15 Drake Fighter@16,14 w2 hp=5/5
+WD! 81 42 1000 cli 10 move Dark Adept 20,4>17,8 
+WD! 82 42 1000 cli 10 move Vampire Bat 20,14>17,21 
+WD! 83 56 1000 cli 10 attack Ghost 10,17>10,17 Drake Clasher@11,18 w2 hp=18/15
+WD! 84 34 1000 cli 10 move Skeleton Archer 18,14>18,13 
+WD! 85 36 1000 cli 10 move Skeleton Archer 22,9>19,11 
+WD! 86 31 1000 cli 10 move Skeleton Archer 19,14>18,14 
+WD! 87 33 1000 cli 10 move Skeleton Archer 17,13>19,14 
+WD! 88 16 1000 cli 10 end 
+turn=11 units=11:6 villages=14:2 gold=16 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 89 31 5000 cli 11 recruit Ghoul 18,5 
+WD! 90 41 1000 cli 11 attack Dark Adept 25,22>24,17 Drake Burner@25,17 w1 hp=32/0
+WD! 91 50 1000 cli 11 attack Ghost 10,17>10,17 Drake Clasher@11,18 w2 hp=18/0
+WD! 92 33 1000 cli 11 attack Skeleton Archer 19,14>17,15 Drake Fighter@16,14 w2 hp=31/14
+WD! 93 45 1000 cli 11 move Dark Adept 29,20>25,17 
+WD! 94 41 1000 cli 11 move Dark Adept 31,16>29,20 
+WD! 95 30 1000 cli 11 move Dark Adept 22,4>22,9 
+WD! 96 22 1000 cli 11 move Dark Adept 17,8>18,12 
+WD! 97 47 1000 cli 11 move Skeleton Archer 19,11>17,13 
+WD! 98 25 1000 cli 11 move Skeleton Archer 18,14>20,15 
+WD! 99 23 1000 cli 11 end 
+turn=12 units=12:4 villages=14:2 gold=16 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 100 25 5000 cli 12 recruit Dark Adept 19,5 
+WD! 101 47 1000 cli 12 attack Ghost 10,17>10,16 Drake Fighter@10,15 w2 hp=16/8
+WD! 102 27 1000 cli 12 move Dark Adept 24,17>18,20 
+WD! 103 30 1000 cli 12 move Dark Adept 25,17>21,21 
+WD! 104 34 1000 cli 12 move Dark Adept 29,20>25,22 
+WD! 105 24 1000 cli 12 move Ghoul 18,5>13,8 
+WD! 106 26 1000 cli 12 move Skeleton Archer 20,15>20,20 
+WD! 107 24 1000 cli 12 move Skeleton Archer 18,13>20,15 
+WD! 108 36 1000 cli 12 move Dark Adept 18,12>19,14 
+WD! 109 20 1000 cli 12 move Dark Adept 22,9>23,11 
+WD! 110 9 1000 cli 12 end 
+turn=13 units=13:4 villages=12:4 gold=14 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 111 29 5000 cli 13 recruit Skeleton Archer 18,5 
+WD! 112 53 1000 cli 13 attack Dark Adept 19,5>14,5 Drake Fighter@13,5 w1 hp=33/0
+WD! 113 68 1000 cli 13 attack Ghost 10,16>10,16 Drake Fighter@10,17 w1 hp=18/0
+WD! 114 34 1000 cli 13 attack Dark Adept 18,20>15,21 Fire Drake@14,21 w1 hp=11/35
+WD! 115 30 1000 cli 13 move Ghoul 13,8>13,5 
+WD! 116 44 1000 cli 13 move Dark Adept 21,21>16,21 
+WD! 117 25 1000 cli 13 move Dark Adept 25,22>19,20 
+WD! 118 24 1000 cli 13 move Skeleton Archer 20,15>18,19 
+WD! 119 33 1000 cli 13 move Skeleton Archer 20,20>18,20 
+WD! 120 24 1000 cli 13 move Dark Adept 19,14>20,15 
+WD! 121 29 1000 cli 13 move Dark Adept 23,11>23,14 
+WD! 122 34 1000 cli 13 attack Skeleton Archer 17,15>12,14 Drake Fighter@11,14 w2 hp=23/15
+WD! 123 24 1000 cli 13 move Skeleton Archer 17,13>17,15 
+WD! 124 8 1000 cli 13 end 
+turn=14 units=14:2 villages=14:2 gold=16 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 125 34 5000 cli 14 recruit Skeleton 19,5 
+WD! 126 51 1000 cli 14 attack Skeleton Archer 12,14>11,14 Drake Fighter@12,13 w2 hp=18/0
+WD! 127 32 1000 cli 14 move Dark Adept 14,5>11,9 
+WD! 128 38 1000 cli 14 move Ghost 10,16>10,17 
+WD! 129 39 1000 cli 14 move Dark Adept 15,21>21,21 
+WD! 130 19 1000 cli 14 move Dark Adept 23,14>20,17 
+WD! 131 29 1000 cli 14 move Skeleton Archer 18,5>13,8 
+WD! 132 32 1000 cli 14 move Dark Adept 20,15>15,18 
+WD! 133 27 1000 cli 14 move Ghoul 13,5>12,9 
+WD! 134 26 1000 cli 14 move Dark Adept 19,20>16,19 
+WD! 135 18 1000 cli 14 move Skeleton Archer 17,15>16,18 
+WD! 136 27 1000 cli 14 move Skeleton Archer 18,20>15,21 
+WD! 137 21 1000 cli 14 move Skeleton Archer 18,19>16,20 
+WD! 138 18 1000 cli 14 move Dark Adept 16,21>14,22 
+WD! 139 5 1000 cli 14 end 
+turn=15 units=14:1 villages=16:0 gold=19 leader=Revenant:Fire Drake sides=2 fog=true
+WD! 140 38 5000 cli 15 recruit Dark Adept 18,5 
+WD! 141 38 1000 cli 15 attack Dark Adept 16,19>10,17 Fire Drake@9,18 w1 hp=13/9
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 15
+WD! 142 46 1000 cli terminal
+RESULT win map=basilisk seed=888 side=1 faction=Undead enemy=Drakes opponent=teacher turn=15 steps=142 first_ms=82 turn_ms=38 step_ms=68 over=0 fallback=0 wall_s=69.09 cli_cpu_ms=1547 cli_peak_mb=30.6 game_peak_mb=143.7 elapsed_ms=4480 teacher_actions=73 skipped=0

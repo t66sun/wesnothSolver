@@ -1,0 +1,233 @@
+WesDuel ruined seed=90539 side=1 Undead vs teacher/Northerners
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:45:05 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-a0012320aeff493fa94e1736f2782e58
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-a0012320aeff493fa94e1736f2782e58
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-a0012320aeff493fa94e1736f2782e58\cache
+20261212 15:45:10 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:45:10 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:45:13 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:45:13 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 1 136 10000 cli 1 recruit Ghost 3,24 
+WD! 2 34 1000 cli 1 recruit Skeleton Archer 2,23 
+WD! 3 37 1000 cli 1 recruit Skeleton 3,25 
+WD! 4 29 1000 cli 1 recruit Ghost 1,24 
+WD! 5 13 1000 cli 1 recruit Ghost 2,25 
+WD! 6 13 1000 cli 1 recruit Skeleton Archer 1,25 
+WD! 7 6 1000 cli 1 end 
+turn=2 units=7:7 villages=0:1 gold=-4 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 8 39 5000 cli 2 move Ghost 1,24>2,17 
+WD! 9 58 1000 cli 2 move Ghost 2,25>9,25 
+WD! 10 35 1000 cli 2 move Ghost 3,24>10,20 
+WD! 11 57 1000 cli 2 move Skeleton Archer 2,23>2,18 
+WD! 12 24 1000 cli 2 move Skeleton 3,25>8,24 
+WD! 13 23 1000 cli 2 move Skeleton Archer 1,25>2,20 
+WD! 14 23 1000 cli 2 end 
+turn=3 units=7:8 villages=2:3 gold=-4 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 15 48 5000 cli 3 move Ghost 10,20>17,19 
+WD! 16 32 1000 cli 3 move Ghost 2,17>8,13 
+WD! 17 48 1000 cli 3 move Ghost 9,25>16,22 
+WD! 18 37 1000 cli 3 move Skeleton 8,24>12,21 
+WD! 19 41 1000 cli 3 move Skeleton Archer 2,18>6,15 
+WD! 20 27 1000 cli 3 move Skeleton Archer 2,20>7,19 
+WD! 21 21 1000 cli 3 end 
+turn=4 units=7:8 villages=3:5 gold=-2 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 22 57 5000 cli 4 move Ghost 8,13>10,11 
+WD! 23 38 1000 cli 4 move Ghost 16,22>19,21 
+WD! 24 70 1000 cli 4 move Ghost 17,19>16,13 
+WD! 25 45 1000 cli 4 move Skeleton Archer 7,19>12,19 
+WD! 26 50 1000 cli 4 move Skeleton Archer 6,15>11,14 
+WD! 27 32 1000 cli 4 move Skeleton 12,21>17,22 
+WD! 28 18 1000 cli 4 end 
+turn=5 units=7:9 villages=6:8 gold=6 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 29 46 5000 cli 5 move Ghost 19,21>21,17 
+WD! 30 66 1000 cli 5 move Skeleton Archer 12,19>17,19 
+WD! 31 38 1000 cli 5 move Ghost 10,11>17,10 
+WD! 32 47 1000 cli 5 move Skeleton Archer 11,14>16,11 
+WD! 33 49 1000 cli 5 move Skeleton 17,22>22,21 
+WD! 34 33 1000 cli 5 move Ghost 16,13>23,10 
+WD! 35 37 1000 cli 5 end 
+turn=6 units=7:10 villages=7:8 gold=15 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 36 32 5000 cli 6 recruit Skeleton 3,24 
+WD! 37 61 1000 cli 6 move Ghost 23,10>23,7 
+WD! 38 49 1000 cli 6 move Skeleton 22,21>25,20 
+WD! 39 42 1000 cli 6 attack Skeleton Archer 16,11>17,9 Wolf Rider@18,9 w2 hp=31/27
+WD! 40 55 1000 cli 6 attack Ghost 17,10>17,10 Wolf Rider@18,9 w2 hp=15/19
+WD! 41 39 1000 cli 6 move Skeleton Archer 17,19>17,14 
+WD! 42 49 1000 cli 6 move Ghost 21,17>24,11 
+WD! 43 16 1000 cli 6 end 
+turn=7 units=8:10 villages=8:8 gold=10 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 44 65 5000 cli 7 attack Skeleton 25,20>25,20 Orcish Assassin@26,19 w1 hp=34/25
+WD! 45 59 1000 cli 7 move Ghost 24,11>27,10 
+WD! 46 47 1000 cli 7 move Ghost 23,7>30,5 
+WD! 47 45 1000 cli 7 attack Skeleton Archer 17,14>20,16 Wolf Rider@21,17 w2 hp=31/5
+WD! 48 45 1000 cli 7 move Ghost 17,10>24,12 
+WD! 49 32 1000 cli 7 move Skeleton 3,24>8,21 
+WD! 50 42 1000 cli 7 move Skeleton Archer 17,9>20,12 
+WD! 51 16 1000 cli 7 end 
+turn=8 units=8:11 villages=8:8 gold=20 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 52 50 5000 cli 8 recruit Dark Adept 3,24 
+WD! 53 72 1000 cli 8 attack Skeleton Archer 20,16>20,17 Orcish Grunt@19,17 w2 hp=24/25
+WD! 54 57 1000 cli 8 move Ghost 27,10>32,13 
+WD! 55 69 1000 cli 8 attack Skeleton Archer 20,12>20,16 Orcish Grunt@19,17 w2 hp=31/19
+WD! 56 44 1000 cli 8 attack Skeleton 25,20>25,20 Orcish Assassin@24,19 w1 hp=30/16
+WD! 57 63 1000 cli 8 attack Ghost 30,5>30,5 Goblin Spearman@31,5 w2 hp=16/14
+WD! 58 40 1000 cli 8 move Ghost 24,12>31,11 
+WD! 59 42 1000 cli 8 move Skeleton 8,21>13,19 
+WD! 60 18 1000 cli 8 end 
+turn=9 units=9:12 villages=8:8 gold=14 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 61 60 5000 cli 9 recruit Skeleton Archer 2,23 
+WD! 62 175 1000 cli 9 move Skeleton Archer 20,17>21,17 
+WD! 63 117 1000 cli 9 move Ghost 31,11>35,10 
+WD! 64 312 1000 cli 9 move Skeleton Archer 20,16>17,19 
+WD! 65 78 1000 cli 9 move Ghost 32,13>38,15 
+WD! 66 86 1000 cli 9 attack Skeleton 25,20>25,20 Orcish Grunt@24,20 w1 hp=30/26
+WD! 67 73 1000 cli 9 attack Ghost 30,5>30,5 Goblin Spearman@29,6 w2 hp=17/17
+WD! 68 54 1000 cli 9 move Dark Adept 3,24>9,21 
+WD! 69 41 1000 cli 9 move Skeleton 13,19>17,22 
+WD! 70 21 1000 cli 9 end 
+turn=10 units=10:12 villages=11:5 gold=13 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 71 45 5000 cli 10 recruit Vampire Bat 3,24 
+WD! 72 93 1000 cli 10 attack Skeleton Archer 17,19>17,19 Orcish Grunt@18,18 w2 hp=31/9
+WD! 73 95 1000 cli 10 attack Skeleton 17,22>18,19 Orcish Grunt@18,18 w1 hp=34/0
+WD! 74 80 1000 cli 10 attack Skeleton Archer 21,17>21,17 Orcish Grunt@21,18 w2 hp=31/35
+WD! 75 108 1000 cli 10 attack Ghost 30,5>30,5 Goblin Spearman@29,6 w1 hp=16/14
+WD! 76 72 1000 cli 10 attack Skeleton 25,20>25,20 Orcish Grunt@26,20 w1 hp=34/34
+WD! 77 45 1000 cli 10 attack Ghost 35,10>35,10 Orcish Grunt@35,9 w2 hp=18/32
+WD! 78 68 1000 cli 10 move Ghost 38,15>43,11 
+WD! 79 43 1000 cli 10 move Skeleton Archer 2,23>5,20 
+WD! 80 45 1000 cli 10 move Dark Adept 9,21>13,18 
+WD! 81 42 1000 cli 10 end 
+turn=11 units=11:11 villages=11:5 gold=13 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 82 47 5000 cli 11 recruit Vampire Bat 2,23 
+WD! 83 125 1000 cli 11 attack Dark Adept 13,18>13,18 Wolf Rider@12,18 w1 hp=23/9
+WD! 84 150 1000 cli 11 attack Skeleton Archer 17,19>12,19 Wolf Rider@12,18 w2 hp=31/3
+WD! 85 162 1000 cli 11 attack Skeleton 18,19>13,19 Wolf Rider@12,18 w1 hp=34/0
+WD! 86 105 1000 cli 11 move Ghost 43,11>45,9 
+WD! 87 76 1000 cli 11 attack Skeleton Archer 21,17>21,17 Orcish Grunt@21,18 w2 hp=31/35
+WD! 88 63 1000 cli 11 attack Skeleton 25,20>25,20 Orcish Grunt@26,20 w1 hp=28/34
+WD! 89 74 1000 cli 11 attack Ghost 30,5>30,5 Goblin Spearman@29,6 w1 hp=15/10
+WD! 90 41 1000 cli 11 attack Ghost 35,10>35,10 Orcish Grunt@34,9 w2 hp=18/27
+WD! 91 54 1000 cli 11 move Vampire Bat 3,24>5,17 
+WD! 92 27 1000 cli 11 move Skeleton Archer 5,20>10,17 
+WD! 93 13 1000 cli 11 end 
+turn=12 units=12:10 villages=11:5 gold=13 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 94 83 5000 cli 12 attack Dark Adept 13,18>16,19 Orcish Assassin@17,19 w1 hp=11/12
+WD! 95 85 1000 cli 12 attack Skeleton 13,19>17,20 Orcish Assassin@17,19 w1 hp=29/1
+WD! 96 65 1000 cli 12 attack Skeleton Archer 12,19>16,18 Orcish Assassin@17,19 w2 hp=25/1
+WD! 97 98 1000 cli 12 move Vampire Bat 5,17>10,11 
+WD! 98 57 1000 cli 12 attack Skeleton Archer 21,17>21,17 Orcish Grunt@20,17 w2 hp=24/18
+WD! 99 89 1000 cli 12 attack Skeleton 25,20>25,20 Orcish Grunt@26,20 w1 hp=26/16
+WD! 100 60 1000 cli 12 attack Ghost 35,10>35,10 Orcish Grunt@35,9 w2 hp=18/17
+WD! 101 63 1000 cli 12 attack Ghost 30,5>30,5 Goblin Spearman@30,4 w2 hp=16/13
+WD! 102 36 1000 cli 12 attack Ghost 45,9>45,9 Orcish Crossbowman@45,8 w1 hp=14/25
+WD! 103 34 1000 cli 12 move Vampire Bat 2,23>11,21 
+WD! 104 47 1000 cli 12 move Skeleton Archer 10,17>13,14 
+WD! 105 16 1000 cli 12 end 
+turn=13 units=12:11 villages=12:4 gold=27 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 106 37 5000 cli 13 recruit Ghost 3,24 
+WD! 107 79 1000 cli 13 attack Skeleton Archer 21,17>21,17 Orcish Grunt@21,18 w2 hp=24/32
+WD! 108 93 1000 cli 13 attack Ghost 35,10>35,10 Orcish Grunt@35,9 w2 hp=18/3
+WD! 109 79 1000 cli 13 move Dark Adept 16,19>19,21 
+WD! 110 78 1000 cli 13 move Skeleton Archer 13,14>16,13 
+WD! 111 62 1000 cli 13 attack Ghost 30,5>34,9 Orcish Grunt@35,9 w2 hp=18/0
+WD! 112 54 1000 cli 13 attack Skeleton Archer 16,18>20,18 Orcish Grunt@21,18 w2 hp=25/25
+WD! 113 42 1000 cli 13 attack Skeleton 25,20>27,20 Orcish Grunt@28,20 w1 hp=26/0
+WD! 114 58 1000 cli 13 move Vampire Bat 11,21>20,20 
+WD! 115 40 1000 cli 13 move Vampire Bat 10,11>15,13 
+WD! 116 46 1000 cli 13 move Ghost 45,9>41,5 
+WD! 117 15 1000 cli 13 end 
+turn=14 units=13:9 villages=11:5 gold=21 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 118 40 5000 cli 14 recruit Ghost 2,23 
+WD! 119 77 1000 cli 14 attack Skeleton Archer 16,13>16,13 Orcish Grunt@17,14 w2 hp=31/23
+WD! 120 88 1000 cli 14 attack Skeleton Archer 21,17>21,17 Orcish Grunt@22,17 w2 hp=31/19
+WD! 121 66 1000 cli 14 attack Ghost 34,9>39,5 Orcish Crossbowman@40,4 w1 hp=12/21
+WD! 122 87 1000 cli 14 attack Skeleton Archer 20,18>18,14 Orcish Grunt@17,14 w2 hp=25/5
+WD! 123 101 1000 cli 14 attack Dark Adept 19,21>21,18 Orcish Grunt@22,17 w1 hp=3/19
+WD! 124 71 1000 cli 14 attack Skeleton 17,20>17,15 Orcish Grunt@17,14 w1 hp=31/0
+WD! 125 63 1000 cli 14 move Ghost 41,5>39,2 
+WD! 126 48 1000 cli 14 move Vampire Bat 15,13>17,19 
+WD! 127 35 1000 cli 14 move Skeleton 27,20>25,20 
+WD! 128 30 1000 cli 14 move Ghost 3,24>10,20 
+WD! 129 43 1000 cli 14 move Vampire Bat 20,20>20,17 
+WD! 130 27 1000 cli 14 end 
+turn=15 units=14:8 villages=12:4 gold=16 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 131 27 5000 cli 15 recruit Ghoul 3,24 
+WD! 132 65 1000 cli 15 attack Dark Adept 21,18>26,16 Orcish Grunt@27,17 w1 hp=3/3
+WD! 133 70 1000 cli 15 attack Skeleton Archer 21,17>26,17 Orcish Grunt@27,17 w2 hp=31/0
+WD! 134 70 1000 cli 15 attack Ghost 39,2>39,2 Orcish Crossbowman@40,2 w1 hp=11/18
+WD! 135 47 1000 cli 15 attack Ghost 35,10>35,10 Goblin Spearman@35,9 w1 hp=14/15
+WD! 136 56 1000 cli 15 move Ghost 39,5>40,10 
+WD! 137 40 1000 cli 15 move Vampire Bat 17,19>23,14 
+WD! 138 32 1000 cli 15 move Vampire Bat 20,17>25,11 
+WD! 139 29 1000 cli 15 move Ghost 10,20>17,17 
+WD! 140 32 1000 cli 15 move Ghost 2,23>9,20 
+WD! 141 25 1000 cli 15 move Skeleton Archer 18,14>21,17 
+WD! 142 21 1000 cli 15 move Skeleton 17,15>22,12 
+WD! 143 32 1000 cli 15 move Skeleton Archer 16,13>21,12 
+WD! 144 22 1000 cli 15 move Skeleton 25,20>27,16 
+WD! 145 11 1000 cli 15 end 
+turn=16 units=14:7 villages=10:6 gold=11 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 146 75 5000 cli 16 move Vampire Bat 25,11>30,5 
+WD! 147 52 1000 cli 16 attack Skeleton 22,12>24,11 Orcish Assassin@24,10 w1 hp=28/10
+WD! 148 46 1000 cli 16 attack Skeleton Archer 21,12>23,11 Orcish Assassin@24,10 w2 hp=30/5
+WD! 149 56 1000 cli 16 attack Vampire Bat 23,14>23,10 Orcish Assassin@24,10 w1 hp=17/0
+WD! 150 51 1000 cli 16 move Ghost 40,10>45,9 
+WD! 151 39 1000 cli 16 move Ghost 35,10>32,13 
+WD! 152 39 1000 cli 16 move Dark Adept 26,16>25,20 
+WD! 153 32 1000 cli 16 move Ghost 17,17>24,13 
+WD! 154 27 1000 cli 16 move Ghost 9,20>16,16 
+WD! 155 26 1000 cli 16 move Ghoul 3,24>8,21 
+WD! 156 31 1000 cli 16 move Skeleton Archer 26,17>27,13 
+WD! 157 21 1000 cli 16 move Skeleton 27,16>27,11 
+WD! 158 20 1000 cli 16 move Skeleton Archer 21,17>21,12 
+WD! 159 10 1000 cli 16 end 
+turn=17 units=14:7 villages=12:4 gold=25 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 160 28 5000 cli 17 recruit Ghost 3,24 
+WD! 161 58 1000 cli 17 move Skeleton 24,11>27,10 
+WD! 162 53 1000 cli 17 attack Skeleton Archer 23,11>24,7 Orcish Grunt@23,7 w2 hp=30/20
+WD! 163 49 1000 cli 17 attack Skeleton Archer 21,12>23,8 Orcish Grunt@23,7 w2 hp=31/14
+WD! 164 53 1000 cli 17 move Ghost 16,16>20,11 
+WD! 165 52 1000 cli 17 move Ghost 24,13>23,9 
+WD! 166 39 1000 cli 17 move Skeleton Archer 27,13>24,9 
+WD! 167 45 1000 cli 17 move Skeleton 27,11>24,8 
+WD! 168 41 1000 cli 17 move Ghoul 8,21>13,19 
+WD! 169 50 1000 cli 17 move Vampire Bat 23,10>22,7 
+WD! 170 36 1000 cli 17 move Ghost 32,13>33,7 
+WD! 171 33 1000 cli 17 end 
+turn=18 units=15:7 villages=12:4 gold=20 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 172 23 5000 cli 18 recruit Ghost 3,25 
+WD! 173 57 1000 cli 18 attack Ghost 45,9>45,9 Orcish Crossbowman@45,8 w1 hp=14/10
+WD! 174 55 1000 cli 18 attack Skeleton Archer 23,8>27,5 Orcish Grunt@27,4 w2 hp=31/15
+WD! 175 56 1000 cli 18 attack Skeleton Archer 24,7>28,4 Orcish Grunt@27,4 w2 hp=30/1
+WD! 176 48 1000 cli 18 move Ghost 33,7>35,10 
+WD! 177 49 1000 cli 18 move Vampire Bat 30,5>39,2 
+WD! 178 32 1000 cli 18 move Ghost 20,11>23,7 
+WD! 179 41 1000 cli 18 attack Ghost 23,9>26,3 Orcish Grunt@27,4 w2 hp=18/0
+WD! 180 28 1000 cli 18 attack Skeleton 27,10>30,8 Goblin Spearman@31,8 w1 hp=31/19
+WD! 181 30 1000 cli 18 move Ghost 3,24>10,20 
+WD! 182 24 1000 cli 18 move Vampire Bat 22,7>28,7 
+WD! 183 20 1000 cli 18 move Skeleton Archer 24,9>27,10 
+WD! 184 18 1000 cli 18 move Ghoul 13,19>17,19 
+WD! 185 24 1000 cli 18 move Skeleton 24,8>28,8 
+WD! 186 17 1000 cli 18 move Dark Adept 25,20>30,16 
+WD! 187 8 1000 cli 18 end 
+turn=19 units=16:6 villages=14:2 gold=17 leader=Dark Sorcerer:Orcish Crossbowman sides=2 fog=true
+WD! 188 21 5000 cli 19 recruit Skeleton 3,24 
+WD! 189 68 1000 cli 19 attack Ghost 45,9>41,6 Orcish Crossbowman@40,5 w1 hp=10/5
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 19
+WD! 190 88 1000 cli terminal
+RESULT win map=ruined seed=90539 side=1 faction=Undead enemy=Northerners opponent=teacher turn=19 steps=190 first_ms=136 turn_ms=83 step_ms=312 over=0 fallback=0 wall_s=134.78 cli_cpu_ms=1891 cli_peak_mb=30.6 game_peak_mb=160.0 elapsed_ms=9786 teacher_actions=151 skipped=0

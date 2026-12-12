@@ -1,0 +1,212 @@
+WesDuel basilisk seed=76102 side=1 Drakes vs teacher/Rebels
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:23:05 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-57c46c8d80db47e4be7ed42a126eadcd
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-57c46c8d80db47e4be7ed42a126eadcd
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-57c46c8d80db47e4be7ed42a126eadcd\cache
+20261212 15:23:10 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:23:10 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:23:13 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:23:13 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 1 66 10000 cli 1 recruit Drake Fighter 18,4 
+WD! 2 23 1000 cli 1 recruit Drake Burner 24,4 
+WD! 3 21 1000 cli 1 recruit Drake Fighter 18,5 
+WD! 4 23 1000 cli 1 recruit Drake Burner 22,4 
+WD! 5 23 1000 cli 1 recruit Saurian Augur 24,5 
+WD! 6 13 1000 cli 1 move Drake Flare 21,4>17,3 
+WD! 7 3 1000 cli 1 end 
+turn=2 units=6:7 villages=1:1 gold=7 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 8 29 5000 cli 2 move Drake Flare 17,3>21,4 
+WD! 9 23 1000 cli 2 move Drake Burner 22,4>26,3 
+WD! 10 25 1000 cli 2 move Drake Burner 24,4>22,9 
+WD! 11 27 1000 cli 2 move Saurian Augur 24,5>25,10 
+WD! 12 16 1000 cli 2 move Drake Fighter 18,4>17,8 
+WD! 13 19 1000 cli 2 move Drake Fighter 18,5>13,5 
+WD! 14 7 1000 cli 2 end 
+turn=3 units=6:7 villages=6:6 gold=15 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 15 23 5000 cli 3 recruit Saurian Skirmisher 18,5 
+WD! 16 19 1000 cli 3 move Drake Fighter 13,5>11,9 
+WD! 17 27 1000 cli 3 move Drake Burner 22,9>28,9 
+WD! 18 21 1000 cli 3 move Saurian Augur 25,10>29,14 
+WD! 19 19 1000 cli 3 move Drake Burner 26,3>26,8 
+WD! 20 24 1000 cli 3 move Drake Fighter 17,8>12,10 
+WD! 21 7 1000 cli 3 end 
+turn=4 units=7:7 villages=7:7 gold=9 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 22 39 5000 cli 4 move Drake Burner 28,9>32,7 
+WD! 23 31 1000 cli 4 move Drake Fighter 12,10>16,14 
+WD! 24 19 1000 cli 4 move Saurian Skirmisher 18,5>17,11 
+WD! 25 23 1000 cli 4 move Drake Burner 26,8>28,12 
+WD! 26 30 1000 cli 4 move Saurian Augur 29,14>33,16 
+WD! 27 17 1000 cli 4 move Drake Fighter 11,9>9,13 
+WD! 28 8 1000 cli 4 end 
+turn=5 units=7:8 villages=8:8 gold=19 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 29 21 5000 cli 5 recruit Drake Clasher 20,4 
+WD! 30 36 1000 cli 5 move Drake Fighter 16,14>17,15 
+WD! 31 32 1000 cli 5 move Saurian Augur 33,16>29,20 
+WD! 32 32 1000 cli 5 move Drake Burner 28,12>31,16 
+WD! 33 21 1000 cli 5 move Saurian Skirmisher 17,11>19,14 
+WD! 34 21 1000 cli 5 move Drake Fighter 9,13>9,17 
+WD! 35 26 1000 cli 5 move Drake Burner 32,7>34,12 
+WD! 36 7 1000 cli 5 end 
+turn=6 units=7:8 villages=10:6 gold=12 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 37 38 5000 cli 6 move Drake Fighter 17,15>20,15 
+WD! 38 38 1000 cli 6 move Drake Burner 34,12>31,12 
+WD! 39 27 1000 cli 6 move Drake Burner 31,16>30,11 
+WD! 40 34 1000 cli 6 move Drake Clasher 20,4>24,5 
+WD! 41 28 1000 cli 6 move Saurian Skirmisher 19,14>19,11 
+WD! 42 14 1000 cli 6 end 
+turn=7 units=7:8 villages=8:8 gold=22 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 43 39 5000 cli 7 recruit Saurian Augur 20,4 
+WD! 44 59 1000 cli 7 move Drake Burner 30,11>25,10 
+WD! 45 40 1000 cli 7 move Drake Burner 31,12>32,7 
+WD! 46 32 1000 cli 7 attack Drake Clasher 24,5>25,6 Mage@26,6 w2 hp=44/6
+WD! 47 26 1000 cli 7 move Drake Fighter 20,15>19,12 
+WD! 48 32 1000 cli 7 move Drake Fighter 9,17>12,12 
+WD! 49 20 1000 cli 7 move Saurian Skirmisher 19,11>22,11 
+WD! 50 11 1000 cli 7 end 
+turn=8 units=8:9 villages=6:10 gold=13 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 51 43 5000 cli 8 attack Drake Clasher 25,6>25,3 Mage@26,3 w1 hp=44/6
+WD! 52 37 1000 cli 8 attack Saurian Augur 20,4>25,4 Mage@26,3 w2 hp=17/0
+WD! 53 27 1000 cli 8 attack Drake Burner 25,10>27,11 Elvish Fighter@28,11 w2 hp=35/15
+WD! 54 33 1000 cli 8 move Saurian Skirmisher 22,11>22,9 
+WD! 55 21 1000 cli 8 move Drake Fighter 12,12>10,17 
+WD! 56 20 1000 cli 8 move Drake Burner 32,7>27,5 
+WD! 57 19 1000 cli 8 move Drake Fighter 19,12>17,9 
+WD! 58 14 1000 cli 8 end 
+turn=9 units=7:8 villages=5:11 gold=19 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 59 17 5000 cli 9 recruit Drake Fighter 20,4 
+WD! 60 29 1000 cli 9 move Drake Burner 27,5>26,3 
+WD! 61 20 1000 cli 9 move Drake Fighter 17,9>17,8 
+WD! 62 22 1000 cli 9 move Drake Burner 27,11>25,10 
+WD! 63 24 1000 cli 9 move Saurian Augur 25,4>27,4 
+WD! 64 18 1000 cli 9 move Saurian Skirmisher 22,9>24,4 
+WD! 65 16 1000 cli 9 move Drake Clasher 25,3>27,3 
+WD! 66 7 1000 cli 9 end 
+turn=10 units=8:9 villages=5:11 gold=7 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 67 28 5000 cli 10 move Drake Fighter 20,4>13,4 
+WD! 68 29 1000 cli 10 move Saurian Augur 27,4>22,3 
+WD! 69 26 1000 cli 10 move Saurian Skirmisher 24,4>18,4 
+WD! 70 25 1000 cli 10 move Drake Clasher 27,3>22,4 
+WD! 71 16 1000 cli 10 move Drake Burner 25,10>22,9 
+WD! 72 19 1000 cli 10 move Drake Burner 26,3>20,3 
+WD! 73 25 1000 cli 10 move Drake Fighter 17,8>14,4 
+WD! 74 17 1000 cli 10 attack Drake Fighter 14,4>14,4 Elvish Archer@13,5 w1 hp=39/14
+WD! 75 18 1000 cli 10 attack Drake Fighter 13,4>13,4 Elvish Archer@13,5 w1 hp=37/7
+WD! 76 9 1000 cli 10 end 
+turn=11 units=8:10 villages=4:12 gold=10 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 77 37 5000 cli 11 attack Saurian Augur 22,3>18,7 Elvish Archer@17,8 w2 hp=13/0
+WD! 78 31 1000 cli 11 move Drake Burner 20,3>17,8 
+WD! 79 25 1000 cli 11 move Drake Fighter 14,4>13,5 
+WD! 80 32 1000 cli 11 move Drake Fighter 13,4>11,9 
+WD! 81 23 1000 cli 11 attack Drake Burner 22,9>23,12 Wose@24,11 w2 hp=47/31
+WD! 82 20 1000 cli 11 move Saurian Skirmisher 18,4>16,8 
+WD! 83 18 1000 cli 11 move Drake Clasher 22,4>26,3 
+WD! 84 15 1000 cli 11 end 
+turn=12 units=8:9 villages=5:11 gold=15 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 85 43 5000 cli 12 recruit Saurian Skirmisher 20,4 
+WD! 86 39 1000 cli 12 attack Saurian Skirmisher 16,8>18,9 Elvish Archer@17,10 w1 hp=31/14
+WD! 87 51 1000 cli 12 attack Saurian Augur 18,7>16,9 Elvish Archer@17,10 w2 hp=3/2
+WD! 88 32 1000 cli 12 attack Drake Fighter 13,5>17,9 Elvish Archer@17,10 w1 hp=44/0
+WD! 89 25 1000 cli 12 move Drake Burner 23,12>24,12 
+WD! 90 32 1000 cli 12 move Drake Fighter 11,9>16,8 
+WD! 91 13 1000 cli 12 end 
+turn=13 units=9:9 villages=5:11 gold=4 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 92 50 5000 cli 13 attack Drake Clasher 26,3>22,3 Elvish Fighter@22,4 w2 hp=36/12
+WD! 93 56 1000 cli 13 attack Drake Burner 17,8>21,5 Elvish Fighter@22,4 w2 hp=32/0
+WD! 94 32 1000 cli 13 move Drake Fighter 16,8>22,9 
+WD! 95 26 1000 cli 13 move Drake Burner 24,12>25,14 
+WD! 96 34 1000 cli 13 move Saurian Augur 16,9>17,8 
+WD! 97 24 1000 cli 13 move Drake Fighter 17,9>21,10 
+WD! 98 20 1000 cli 13 move Saurian Skirmisher 20,4>20,9 
+WD! 99 20 1000 cli 13 move Saurian Skirmisher 18,9>23,9 
+WD! 100 15 1000 cli 13 end 
+turn=14 units=9:9 villages=5:11 gold=8 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 101 45 5000 cli 14 attack Drake Burner 21,5>22,10 Wose@23,11 w2 hp=32/22
+WD! 102 32 1000 cli 14 attack Drake Burner 25,14>24,11 Wose@23,11 w2 hp=15/0
+WD! 103 41 1000 cli 14 attack Drake Fighter 21,10>19,12 Mage@18,12 w1 hp=38/0
+WD! 104 26 1000 cli 14 attack Drake Fighter 22,9>26,9 Elvish Shaman@25,10 w1 hp=35/18
+WD! 105 23 1000 cli 14 move Drake Clasher 22,3>26,3 
+WD! 106 28 1000 cli 14 move Saurian Augur 17,8>22,9 
+WD! 107 20 1000 cli 14 move Saurian Skirmisher 23,9>23,11 
+WD! 108 17 1000 cli 14 move Saurian Skirmisher 20,9>21,10 
+WD! 109 7 1000 cli 14 end 
+turn=15 units=8:8 villages=4:12 gold=11 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 110 48 5000 cli 15 attack Drake Burner 22,10>22,9 Elvish Fighter@23,9 w2 hp=24/24
+WD! 111 44 1000 cli 15 move Drake Flare 21,4>21,3 
+WD! 112 31 1000 cli 15 move Drake Burner 24,11>24,10 
+WD! 113 38 1000 cli 15 attack Drake Fighter 19,12>22,8 Elvish Fighter@23,9 w1 hp=23/24
+WD! 114 27 1000 cli 15 move Drake Fighter 26,9>26,10 
+WD! 115 38 1000 cli 15 move Saurian Skirmisher 23,11>22,10 
+WD! 116 146 1000 cli 15 end 
+turn=16 units=8:9 villages=2:14 gold=10 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 117 34 5000 cli 16 move Drake Flare 21,3>23,2 
+WD! 118 31 1000 cli 16 move Drake Fighter 22,8>25,10 
+WD! 119 36 1000 cli 16 attack Saurian Skirmisher 22,10>23,5 Elvish Fighter@24,4 w2 hp=22/24
+WD! 120 29 1000 cli 16 attack Saurian Skirmisher 21,10>24,5 Elvish Fighter@24,4 w2 hp=25/20
+WD! 121 32 1000 cli 16 attack Drake Burner 22,9>25,5 Elvish Fighter@24,4 w2 hp=20/14
+WD! 122 19 1000 cli 16 move Drake Burner 24,10>22,9 
+WD! 123 25 1000 cli 16 attack Drake Fighter 26,10>25,4 Elvish Fighter@24,4 w1 hp=17/0
+WD! 124 15 1000 cli 16 move Drake Clasher 26,3>24,4 
+WD! 125 14 1000 cli 16 end 
+turn=17 units=8:9 villages=3:13 gold=11 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 126 39 5000 cli 17 move Drake Flare 23,2>21,4 
+WD! 127 29 1000 cli 17 move Saurian Skirmisher 23,5>17,3 
+WD! 128 32 1000 cli 17 move Drake Burner 22,9>26,6 
+WD! 129 27 1000 cli 17 move Drake Burner 25,5>26,3 
+WD! 130 32 1000 cli 17 attack Saurian Skirmisher 24,5>29,8 Elvish Shaman@29,9 w1 hp=22/31
+WD! 131 22 1000 cli 17 move Drake Fighter 25,4>26,10 
+WD! 132 17 1000 cli 17 move Drake Clasher 24,4>19,7 
+WD! 133 18 1000 cli 17 move Drake Fighter 25,10>22,9 
+WD! 134 15 1000 cli 17 end 
+turn=18 units=8:10 villages=3:13 gold=12 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 135 56 5000 cli 18 attack Saurian Skirmisher 17,3>22,4 Elvish Fighter@21,5 w1 hp=15/2
+WD! 136 30 1000 cli 18 move Drake Flare 21,4>22,3 
+WD! 137 41 1000 cli 18 attack Drake Burner 26,3>21,4 Elvish Fighter@21,5 w2 hp=28/0
+WD! 138 23 1000 cli 18 move Saurian Skirmisher 29,8>32,7 
+WD! 139 21 1000 cli 18 move Drake Burner 26,6>26,3 
+WD! 140 27 1000 cli 18 move Drake Clasher 19,7>17,8 
+WD! 141 19 1000 cli 18 move Drake Fighter 22,9>27,10 
+WD! 142 18 1000 cli 18 move Drake Fighter 26,10>27,11 
+WD! 143 8 1000 cli 18 end 
+turn=19 units=8:10 villages=3:13 gold=13 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 144 37 5000 cli 19 move Drake Fighter 27,11>31,16 
+WD! 145 28 1000 cli 19 move Drake Fighter 27,10>25,10 
+WD! 146 26 1000 cli 19 move Drake Clasher 17,8>13,5 
+WD! 147 30 1000 cli 19 move Drake Burner 21,4>16,3 
+WD! 148 21 1000 cli 19 move Drake Flare 22,3>22,2 
+WD! 149 21 1000 cli 19 move Saurian Skirmisher 22,4>18,2 
+WD! 150 20 1000 cli 19 move Saurian Skirmisher 32,7>29,8 
+WD! 151 25 1000 cli 19 attack Saurian Skirmisher 18,2>18,2 Elvish Archer@17,3 w1 hp=8/21
+WD! 152 14 1000 cli 19 end 
+turn=20 units=7:10 villages=5:11 gold=19 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 153 48 5000 cli 20 move Drake Flare 22,2>23,2 
+WD! 154 37 1000 cli 20 move Drake Fighter 31,16>29,20 
+WD! 155 42 1000 cli 20 attack Drake Burner 26,3>23,3 Elvish Scout@22,3 w2 hp=34/14
+WD! 156 30 1000 cli 20 move Drake Burner 16,3>13,3 
+WD! 157 21 1000 cli 20 move Drake Clasher 13,5>12,3 
+WD! 158 21 1000 cli 20 move Saurian Skirmisher 29,8>24,8 
+WD! 159 21 1000 cli 20 end 
+turn=21 units=7:11 villages=5:11 gold=25 leader=Drake Flare:Elvish Sorceress sides=2 fog=true
+WD! 160 30 5000 cli 21 move Drake Flare 23,2>28,3 
+WD! 161 37 1000 cli 21 move Saurian Skirmisher 24,8>22,9 
+WD! 162 36 1000 cli 21 move Drake Burner 13,3>17,3 
+WD! 163 31 1000 cli 21 move Drake Burner 23,3>26,3 
+WD! 164 26 1000 cli 21 attack Drake Fighter 25,10>30,7 Elvish Scout@31,7 w1 hp=32/14
+WD! 165 29 1000 cli 21 move Drake Fighter 29,20>25,22 
+WD! 166 19 1000 cli 21 move Drake Clasher 12,3>13,4 
+WD! 167 11 1000 cli 21 end 
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 21
+RESULT loss map=basilisk seed=76102 side=1 faction=Drakes enemy=Rebels opponent=teacher turn=21 steps=167 first_ms=66 turn_ms=56 step_ms=146 over=0 fallback=0 wall_s=121.04 cli_cpu_ms=1328 cli_peak_mb=30.6 game_peak_mb=147.5 elapsed_ms=4532 teacher_actions=169 skipped=0

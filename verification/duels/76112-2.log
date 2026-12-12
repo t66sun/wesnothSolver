@@ -1,0 +1,211 @@
+WesDuel ruined seed=76112 side=2 Undead vs teacher/Drakes
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:43:09 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-eaeb31c04ebd45988e815402bfbfb65a
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-eaeb31c04ebd45988e815402bfbfb65a
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-eaeb31c04ebd45988e815402bfbfb65a\cache
+20261212 15:43:15 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:43:15 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:43:19 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261212 15:43:19 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:6 villages=1:0 gold=100 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 1 96 10000 cli 1 recruit Ghost 40,6 
+WD! 2 28 1000 cli 1 recruit Dark Adept 39,6 
+WD! 3 25 1000 cli 1 recruit Skeleton Archer 41,6 
+WD! 4 26 1000 cli 1 recruit Dark Adept 39,5 
+WD! 5 21 1000 cli 1 recruit Dark Adept 41,5 
+WD! 6 32 1000 cli 1 recruit Skeleton Archer 40,4 
+WD! 7 7 1000 cli 1 end 
+turn=2 units=7:6 villages=1:2 gold=3 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 8 31 5000 cli 2 move Dark Adept 41,5>45,9 
+WD! 9 30 1000 cli 2 move Ghost 40,6>35,10 
+WD! 10 26 1000 cli 2 move Dark Adept 39,6>34,5 
+WD! 11 22 1000 cli 2 move Skeleton Archer 41,6>41,11 
+WD! 12 28 1000 cli 2 move Dark Adept 39,5>38,9 
+WD! 13 23 1000 cli 2 move Skeleton Archer 40,4>39,9 
+WD! 14 7 1000 cli 2 end 
+turn=3 units=7:6 villages=3:2 gold=5 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 15 35 5000 cli 3 move Dark Adept 34,5>30,5 
+WD! 16 45 1000 cli 3 move Ghost 35,10>32,13 
+WD! 17 27 1000 cli 3 move Dark Adept 38,9>37,14 
+WD! 18 26 1000 cli 3 move Skeleton Archer 39,9>35,10 
+WD! 19 31 1000 cli 3 move Skeleton Archer 41,11>36,12 
+WD! 20 22 1000 cli 3 move Dark Adept 45,9>40,6 
+WD! 21 8 1000 cli 3 end 
+turn=4 units=7:6 villages=5:5 gold=11 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 22 28 5000 cli 4 move Skeleton Archer 36,12>38,15 
+WD! 23 22 1000 cli 4 move Ghost 32,13>27,10 
+WD! 24 26 1000 cli 4 move Dark Adept 40,6>34,6 
+WD! 25 21 1000 cli 4 move Skeleton Archer 35,10>30,8 
+WD! 26 24 1000 cli 4 move Dark Adept 37,14>33,11 
+WD! 27 29 1000 cli 4 move Dark Adept 30,5>25,6 
+WD! 28 10 1000 cli 4 end 
+turn=5 units=7:6 villages=7:8 gold=20 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 29 20 5000 cli 5 recruit Dark Adept 39,6 
+WD! 30 47 1000 cli 5 move Dark Adept 25,6>23,7 
+WD! 31 36 1000 cli 5 move Dark Adept 33,11>28,13 
+WD! 32 29 1000 cli 5 move Dark Adept 34,6>28,9 
+WD! 33 35 1000 cli 5 move Skeleton Archer 38,15>33,15 
+WD! 34 25 1000 cli 5 move Skeleton Archer 30,8>27,12 
+WD! 35 26 1000 cli 5 attack Ghost 27,10>27,13 Drake Burner@26,13 w1 hp=18/32
+WD! 36 20 1000 cli 5 end 
+turn=6 units=8:7 villages=8:8 gold=14 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 37 29 5000 cli 6 recruit Skeleton Archer 40,6 
+WD! 38 53 1000 cli 6 attack Dark Adept 28,13>30,17 Drake Fighter@31,18 w1 hp=33/6
+WD! 39 59 1000 cli 6 attack Ghost 27,13>30,18 Drake Fighter@31,18 w2 hp=18/0
+WD! 40 27 1000 cli 6 move Dark Adept 23,7>27,8 
+WD! 41 29 1000 cli 6 move Skeleton Archer 27,12>27,17 
+WD! 42 33 1000 cli 6 move Skeleton Archer 33,15>28,17 
+WD! 43 29 1000 cli 6 move Dark Adept 39,6>34,8 
+WD! 44 26 1000 cli 6 move Dark Adept 28,9>30,5 
+WD! 45 9 1000 cli 6 end 
+turn=7 units=9:7 villages=6:10 gold=6 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 46 44 5000 cli 7 move Skeleton Archer 27,17>25,20 
+WD! 47 51 1000 cli 7 attack Dark Adept 27,8>24,7 Drake Burner@23,7 w1 hp=33/0
+WD! 48 36 1000 cli 7 move Ghost 30,18>23,17 
+WD! 49 36 1000 cli 7 move Skeleton Archer 40,6>35,8 
+WD! 50 26 1000 cli 7 move Dark Adept 34,8>30,8 
+WD! 51 22 1000 cli 7 move Skeleton Archer 28,17>28,13 
+WD! 52 25 1000 cli 7 move Dark Adept 30,17>28,17 
+WD! 53 31 1000 cli 7 attack Dark Adept 30,5>27,9 Saurian Augur@27,10 w1 hp=21/0
+WD! 54 8 1000 cli 7 end 
+turn=8 units=9:5 villages=7:9 gold=14 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 55 34 5000 cli 8 recruit Skeleton Archer 39,6 
+WD! 56 39 1000 cli 8 attack Dark Adept 24,7>25,10 Drake Clasher@26,9 w1 hp=33/33
+WD! 57 42 1000 cli 8 attack Dark Adept 30,8>28,10 Drake Clasher@27,10 w1 hp=33/16
+WD! 58 48 1000 cli 8 attack Skeleton Archer 28,13>26,10 Drake Clasher@26,9 w2 hp=31/27
+WD! 59 40 1000 cli 8 move Dark Adept 27,9>23,7 
+WD! 60 25 1000 cli 8 move Ghost 23,17>16,13 
+WD! 61 31 1000 cli 8 move Dark Adept 28,17>28,12 
+WD! 62 25 1000 cli 8 move Skeleton Archer 25,20>27,16 
+WD! 63 19 1000 cli 8 move Skeleton Archer 35,8>30,8 
+WD! 64 9 1000 cli 8 end 
+turn=9 units=10:6 villages=9:7 gold=11 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 65 78 5000 cli 9 attack Dark Adept 23,7>27,5 Drake Clasher@27,6 w1 hp=17/5
+WD! 66 65 1000 cli 9 attack Skeleton Archer 26,10>27,7 Drake Clasher@27,6 w2 hp=31/0
+WD! 67 49 1000 cli 9 attack Dark Adept 28,10>28,6 Drake Clasher@29,6 w1 hp=33/2
+WD! 68 56 1000 cli 9 attack Skeleton Archer 30,8>28,5 Drake Clasher@29,6 w2 hp=31/0
+WD! 69 50 1000 cli 9 move Dark Adept 28,12>27,10 
+WD! 70 41 1000 cli 9 move Ghost 16,13>17,19 
+WD! 71 26 1000 cli 9 move Skeleton Archer 39,6>34,8 
+WD! 72 22 1000 cli 9 move Dark Adept 25,10>23,14 
+WD! 73 22 1000 cli 9 move Skeleton Archer 27,16>23,17 
+WD! 74 7 1000 cli 9 end 
+turn=10 units=10:4 villages=10:6 gold=23 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 75 31 5000 cli 10 recruit Dark Adept 39,6 
+WD! 76 30 1000 cli 10 move Skeleton Archer 23,17>21,17 
+WD! 77 38 1000 cli 10 move Ghost 17,19>19,21 
+WD! 78 29 1000 cli 10 move Dark Adept 27,5>23,7 
+WD! 79 24 1000 cli 10 move Skeleton Archer 28,5>24,8 
+WD! 80 38 1000 cli 10 move Skeleton Archer 34,8>29,11 
+WD! 81 25 1000 cli 10 move Skeleton Archer 27,7>23,9 
+WD! 82 24 1000 cli 10 move Dark Adept 28,6>24,7 
+WD! 83 34 1000 cli 10 move Dark Adept 27,10>24,13 
+WD! 84 18 1000 cli 10 move Dark Adept 23,14>20,16 
+WD! 85 10 1000 cli 10 end 
+turn=11 units=11:5 villages=11:5 gold=20 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 86 25 5000 cli 11 recruit Ghoul 40,6 
+WD! 87 52 1000 cli 11 attack Dark Adept 20,16>19,15 Drake Fighter@19,16 w1 hp=17/44
+WD! 88 40 1000 cli 11 attack Dark Adept 24,13>20,15 Drake Fighter@19,16 w1 hp=30/44
+WD! 89 45 1000 cli 11 attack Skeleton Archer 21,17>20,16 Drake Fighter@19,16 w2 hp=27/30
+WD! 90 33 1000 cli 11 attack Ghost 19,21>15,22 Saurian Augur@16,21 w1 hp=18/18
+WD! 91 34 1000 cli 11 move Dark Adept 39,6>33,9 
+WD! 92 31 1000 cli 11 move Skeleton Archer 23,9>21,13 
+WD! 93 26 1000 cli 11 move Skeleton Archer 24,8>21,12 
+WD! 94 25 1000 cli 11 move Dark Adept 24,7>21,11 
+WD! 95 33 1000 cli 11 move Skeleton Archer 29,11>24,13 
+WD! 96 19 1000 cli 11 move Dark Adept 23,7>22,11 
+WD! 97 9 1000 cli 11 end 
+turn=12 units=12:5 villages=10:6 gold=15 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 98 39 5000 cli 12 recruit Skeleton 39,6 
+WD! 99 50 1000 cli 12 move Dark Adept 19,15>16,13 
+WD! 100 72 1000 cli 12 move Ghost 15,22>9,25 
+WD! 101 40 1000 cli 12 move Skeleton Archer 20,16>17,19 
+WD! 102 36 1000 cli 12 move Dark Adept 20,15>15,18 
+WD! 103 33 1000 cli 12 move Dark Adept 33,9>27,12 
+WD! 104 37 1000 cli 12 move Dark Adept 22,11>17,15 
+WD! 105 24 1000 cli 12 move Ghoul 40,6>35,8 
+WD! 106 23 1000 cli 12 move Skeleton Archer 21,13>16,15 
+WD! 107 31 1000 cli 12 move Dark Adept 21,11>17,14 
+WD! 108 27 1000 cli 12 move Skeleton Archer 24,13>21,17 
+WD! 109 23 1000 cli 12 move Skeleton Archer 21,12>18,14 
+WD! 110 21 1000 cli 12 end 
+turn=13 units=13:5 villages=12:4 gold=14 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 111 26 5000 cli 13 recruit Skeleton Archer 40,6 
+WD! 112 49 1000 cli 13 attack Dark Adept 17,15>14,18 Drake Fighter@15,19 w1 hp=19/2
+WD! 113 47 1000 cli 13 attack Ghost 9,25>2,23 Drake Arbiter@2,24 w2 hp=18/51
+WD! 114 50 1000 cli 13 attack Skeleton Archer 16,15>16,18 Drake Fighter@15,19 w2 hp=31/0
+WD! 115 35 1000 cli 13 move Skeleton Archer 21,17>19,21 
+WD! 116 31 1000 cli 13 move Skeleton 39,6>34,8 
+WD! 117 31 1000 cli 13 move Dark Adept 17,14>14,17 
+WD! 118 26 1000 cli 13 move Ghoul 35,8>30,10 
+WD! 119 32 1000 cli 13 move Dark Adept 27,12>21,15 
+WD! 120 23 1000 cli 13 move Skeleton Archer 18,14>14,16 
+WD! 121 29 1000 cli 13 move Skeleton Archer 17,19>12,19 
+WD! 122 25 1000 cli 13 move Dark Adept 15,18>17,19 
+WD! 123 21 1000 cli 13 end 
+turn=14 units=14:5 villages=11:5 gold=11 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 124 56 5000 cli 14 attack Dark Adept 17,19>20,16 Saurian Augur@21,17 w1 hp=21/2
+WD! 125 55 1000 cli 14 attack Dark Adept 21,15>20,17 Saurian Augur@21,17 w1 hp=27/0
+WD! 126 50 1000 cli 14 attack Ghost 2,23>1,23 Drake Arbiter@1,24 w2 hp=18/39
+WD! 127 37 1000 cli 14 move Skeleton Archer 19,21>21,17 
+WD! 128 32 1000 cli 14 move Dark Adept 14,18>17,19 
+WD! 129 45 1000 cli 14 move Skeleton Archer 40,6>36,9 
+WD! 130 33 1000 cli 14 move Skeleton Archer 16,18>11,20 
+WD! 131 31 1000 cli 14 move Ghoul 30,10>28,14 
+WD! 132 29 1000 cli 14 move Skeleton 34,8>31,12 
+WD! 133 29 1000 cli 14 move Skeleton Archer 14,16>11,19 
+WD! 134 31 1000 cli 14 move Dark Adept 16,13>13,16 
+WD! 135 30 1000 cli 14 move Skeleton Archer 12,19>7,21 
+WD! 136 17 1000 cli 14 move Dark Adept 14,17>10,19 
+WD! 137 20 1000 cli 14 end 
+turn=15 units=14:4 villages=11:5 gold=22 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 138 27 5000 cli 15 recruit Dark Adept 39,5 
+WD! 139 43 1000 cli 15 move Ghost 1,23>2,17 
+WD! 140 51 1000 cli 15 attack Skeleton Archer 11,20>11,21 Drake Fighter@10,20 w2 hp=27/23
+WD! 141 57 1000 cli 15 attack Dark Adept 13,16>11,20 Drake Fighter@10,20 w1 hp=25/1
+WD! 142 52 1000 cli 15 attack Skeleton Archer 7,21>9,20 Drake Fighter@10,20 w2 hp=31/0
+WD! 143 49 1000 cli 15 attack Skeleton Archer 11,19>9,22 Saurian Augur@9,23 w2 hp=29/18
+WD! 144 47 1000 cli 15 attack Dark Adept 10,19>8,22 Saurian Augur@9,23 w1 hp=11/0
+WD! 145 34 1000 cli 15 move Dark Adept 20,16>16,13 
+WD! 146 39 1000 cli 15 move Dark Adept 20,17>14,19 
+WD! 147 30 1000 cli 15 move Skeleton 31,12>29,16 
+WD! 148 25 1000 cli 15 move Skeleton Archer 36,9>31,12 
+WD! 149 25 1000 cli 15 move Ghoul 28,14>27,19 
+WD! 150 25 1000 cli 15 move Dark Adept 17,19>12,19 
+WD! 151 39 1000 cli 15 move Skeleton Archer 21,17>17,19 
+WD! 152 6 1000 cli 15 end 
+turn=16 units=15:2 villages=11:5 gold=16 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 153 34 5000 cli 16 recruit Dark Adept 39,6 
+WD! 154 50 1000 cli 16 attack Dark Adept 8,22>3,24 Drake Arbiter@2,24 w1 hp=11/19
+WD! 155 52 1000 cli 16 move Ghoul 27,19>25,20 
+WD! 156 37 1000 cli 16 move Skeleton Archer 11,21>9,25 
+WD! 157 61 1000 cli 16 move Skeleton Archer 17,19>19,21 
+WD! 158 40 1000 cli 16 attack Ghost 2,17>1,24 Drake Arbiter@2,24 w2 hp=17/16
+WD! 159 44 1000 cli 16 move Dark Adept 14,19>8,21 
+WD! 160 40 1000 cli 16 move Dark Adept 39,5>34,8 
+WD! 161 28 1000 cli 16 move Skeleton Archer 9,22>4,23 
+WD! 162 31 1000 cli 16 move Skeleton Archer 9,20>5,23 
+WD! 163 34 1000 cli 16 move Dark Adept 12,19>6,22 
+WD! 164 25 1000 cli 16 move Dark Adept 11,20>7,22 
+WD! 165 18 1000 cli 16 move Skeleton 29,16>24,17 
+WD! 166 26 1000 cli 16 move Skeleton Archer 31,12>26,14 
+WD! 167 10 1000 cli 16 end 
+turn=17 units=16:2 villages=13:3 gold=13 leader=Dark Sorcerer:Drake Arbiter sides=2 fog=true
+WD! 168 36 5000 cli 17 recruit Vampire Bat 40,6 
+WD! 169 55 1000 cli 17 attack Dark Adept 7,22>2,24 Drake Arbiter@1,25 w1 hp=25/12
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 17
+WD! 170 82 1000 cli terminal
+RESULT win map=ruined seed=76112 side=2 faction=Undead enemy=Drakes opponent=teacher turn=17 steps=170 first_ms=96 turn_ms=78 step_ms=82 over=0 fallback=0 wall_s=72.80 cli_cpu_ms=1766 cli_peak_mb=30.7 game_peak_mb=145.9 elapsed_ms=5596 teacher_actions=91 skipped=0

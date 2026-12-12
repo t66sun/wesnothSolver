@@ -1,0 +1,221 @@
+WesDuel ruined seed=90538 side=1 Drakes vs teacher/Rebels
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:43:22 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-e4c345a2286a493990a4310f34faf074
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-e4c345a2286a493990a4310f34faf074
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-e4c345a2286a493990a4310f34faf074\cache
+20261212 15:43:28 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:43:28 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:43:31 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:43:31 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 1 62 10000 cli 1 recruit Drake Fighter 3,24 
+WD! 2 32 1000 cli 1 recruit Drake Fighter 2,23 
+WD! 3 20 1000 cli 1 recruit Drake Burner 3,25 
+WD! 4 23 1000 cli 1 recruit Saurian Augur 1,24 
+WD! 5 19 1000 cli 1 recruit Drake Fighter 2,25 
+WD! 6 5 1000 cli 1 end 
+turn=2 units=6:7 villages=0:1 gold=9 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 7 23 5000 cli 2 move Drake Fighter 2,25>9,25 
+WD! 8 32 1000 cli 2 move Drake Fighter 2,23>2,17 
+WD! 9 39 1000 cli 2 move Drake Fighter 3,24>9,22 
+WD! 10 20 1000 cli 2 move Saurian Augur 1,24>7,23 
+WD! 11 26 1000 cli 2 move Drake Burner 3,25>8,22 
+WD! 12 12 1000 cli 2 end 
+turn=3 units=6:7 villages=2:2 gold=10 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 13 34 5000 cli 3 move Drake Fighter 9,25>15,21 
+WD! 14 31 1000 cli 3 move Drake Fighter 9,22>15,20 
+WD! 15 28 1000 cli 3 move Saurian Augur 7,23>7,17 
+WD! 16 24 1000 cli 3 move Drake Fighter 2,17>7,14 
+WD! 17 18 1000 cli 3 move Drake Burner 8,22>13,20 
+WD! 18 18 1000 cli 3 end 
+turn=4 units=6:7 villages=2:3 gold=11 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 19 28 5000 cli 4 move Drake Fighter 7,14>10,11 
+WD! 20 28 1000 cli 4 move Drake Burner 13,20>17,19 
+WD! 21 27 1000 cli 4 move Drake Fighter 15,20>19,21 
+WD! 22 26 1000 cli 4 move Drake Fighter 15,21>21,17 
+WD! 23 20 1000 cli 4 move Saurian Augur 7,17>12,14 
+WD! 24 19 1000 cli 4 end 
+turn=5 units=6:7 villages=6:6 gold=19 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 25 29 5000 cli 5 recruit Drake Fighter 3,24 
+WD! 26 33 1000 cli 5 move Drake Fighter 10,11>16,13 
+WD! 27 28 1000 cli 5 move Drake Fighter 19,21>25,20 
+WD! 28 37 1000 cli 5 move Saurian Augur 12,14>17,11 
+WD! 29 23 1000 cli 5 move Drake Burner 17,19>21,16 
+WD! 30 29 1000 cli 5 move Drake Fighter 21,17>24,15 
+WD! 31 18 1000 cli 5 end 
+turn=6 units=7:7 villages=8:7 gold=12 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 32 68 5000 cli 6 move Drake Fighter 24,15>27,10 
+WD! 33 45 1000 cli 6 move Drake Fighter 3,24>9,20 
+WD! 34 34 1000 cli 6 move Saurian Augur 17,11>22,8 
+WD! 35 42 1000 cli 6 move Drake Fighter 16,13>20,9 
+WD! 36 25 1000 cli 6 move Drake Burner 21,16>21,12 
+WD! 37 11 1000 cli 6 end 
+turn=7 units=7:8 villages=9:7 gold=23 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 38 40 5000 cli 7 recruit Drake Burner 3,24 
+WD! 39 67 1000 cli 7 attack Saurian Augur 22,8>22,8 Elvish Fighter@21,8 w2 hp=21/15
+WD! 40 55 1000 cli 7 attack Drake Burner 21,12>21,9 Elvish Fighter@21,8 w2 hp=37/0
+WD! 41 53 1000 cli 7 move Drake Fighter 27,10>30,5 
+WD! 42 28 1000 cli 7 move Drake Fighter 9,20>16,17 
+WD! 43 25 1000 cli 7 attack Drake Fighter 25,20>25,20 Elvish Archer@26,19 w1 hp=22/18
+WD! 44 23 1000 cli 7 move Drake Fighter 20,9>22,7 
+WD! 45 24 1000 cli 7 end 
+turn=8 units=8:7 villages=8:8 gold=12 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 46 51 5000 cli 8 attack Saurian Augur 22,8>22,6 Elvish Shaman@23,7 w2 hp=21/12
+WD! 47 51 1000 cli 8 attack Drake Burner 21,9>24,7 Elvish Shaman@23,7 w2 hp=41/0
+WD! 48 42 1000 cli 8 move Drake Fighter 22,7>23,7 
+WD! 49 36 1000 cli 8 attack Drake Fighter 16,17>20,16 Elvish Archer@21,17 w1 hp=33/18
+WD! 50 38 1000 cli 8 move Drake Burner 3,24>8,22 
+WD! 51 18 1000 cli 8 end 
+turn=9 units=8:7 villages=8:8 gold=22 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 52 29 5000 cli 9 recruit Drake Clasher 3,24 
+WD! 53 48 1000 cli 9 attack Drake Fighter 23,7>23,7 Elvish Fighter@24,6 w1 hp=25/2
+WD! 54 57 1000 cli 9 attack Saurian Augur 22,6>23,6 Elvish Fighter@24,6 w2 hp=18/0
+WD! 55 35 1000 cli 9 move Drake Burner 24,7>27,10 
+WD! 56 39 1000 cli 9 move Drake Fighter 20,16>21,17 
+WD! 57 27 1000 cli 9 move Drake Fighter 30,5>32,10 
+WD! 58 20 1000 cli 9 move Drake Fighter 25,20>19,21 
+WD! 59 20 1000 cli 9 move Drake Burner 8,22>13,20 
+WD! 60 17 1000 cli 9 end 
+turn=10 units=9:6 villages=8:8 gold=13 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 61 62 5000 cli 10 attack Drake Burner 27,10>29,6 Wose@30,5 w2 hp=39/30
+WD! 62 46 1000 cli 10 move Drake Burner 13,20>17,19 
+WD! 63 40 1000 cli 10 move Drake Fighter 32,10>32,13 
+WD! 64 37 1000 cli 10 move Drake Fighter 23,7>27,10 
+WD! 65 42 1000 cli 10 move Saurian Augur 23,6>23,7 
+WD! 66 33 1000 cli 10 move Drake Clasher 3,24>6,20 
+WD! 67 33 1000 cli 10 move Drake Fighter 21,17>28,17 
+WD! 68 31 1000 cli 10 move Drake Fighter 19,21>21,17 
+WD! 69 8 1000 cli 10 end 
+turn=11 units=9:7 villages=9:7 gold=24 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 70 37 5000 cli 11 recruit Drake Burner 3,24 
+WD! 71 80 1000 cli 11 attack Drake Burner 29,6>30,5 Wose@30,4 w2 hp=39/11
+WD! 72 66 1000 cli 11 attack Drake Fighter 32,13>32,13 Mage@32,12 w1 hp=38/17
+WD! 73 192 1000 cli 11 attack Saurian Augur 23,7>29,4 Wose@30,4 w2 hp=26/6
+WD! 74 79 1000 cli 11 move Drake Fighter 21,17>16,13 
+WD! 75 82 1000 cli 11 attack Drake Fighter 28,17>31,13 Mage@32,12 w1 hp=38/0
+WD! 76 33 1000 cli 11 move Drake Clasher 6,20>7,17 
+WD! 77 50 1000 cli 11 move Drake Burner 17,19>16,15 
+WD! 78 39 1000 cli 11 end 
+turn=12 units=10:7 villages=11:5 gold=16 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 79 33 5000 cli 12 recruit Saurian Skirmisher 2,23 
+WD! 80 63 1000 cli 12 attack Drake Burner 30,5>33,3 Wose@34,3 w2 hp=43/7
+WD! 81 51 1000 cli 12 move Drake Fighter 31,13>38,15 
+WD! 82 61 1000 cli 12 move Saurian Augur 29,4>30,5 
+WD! 83 47 1000 cli 12 move Drake Fighter 32,13>35,10 
+WD! 84 44 1000 cli 12 attack Drake Fighter 16,13>16,13 Elvish Archer@15,13 w1 hp=44/19
+WD! 85 31 1000 cli 12 move Drake Burner 3,24>6,20 
+WD! 86 27 1000 cli 12 move Drake Burner 16,15>12,13 
+WD! 87 28 1000 cli 12 move Drake Clasher 7,17>11,15 
+WD! 88 20 1000 cli 12 end 
+turn=13 units=10:7 villages=12:4 gold=15 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 89 30 5000 cli 13 recruit Saurian Skirmisher 3,24 
+WD! 90 60 1000 cli 13 attack Saurian Augur 30,5>24,6 Elvish Fighter@23,7 w2 hp=17/12
+WD! 91 51 1000 cli 13 move Drake Burner 12,13>10,11 
+WD! 92 34 1000 cli 13 move Saurian Skirmisher 2,23>8,19 
+WD! 93 43 1000 cli 13 move Drake Fighter 38,15>42,10 
+WD! 94 41 1000 cli 13 move Drake Burner 6,20>8,16 
+WD! 95 32 1000 cli 13 move Drake Clasher 11,15>16,12 
+WD! 96 30 1000 cli 13 end 
+turn=14 units=9:7 villages=11:5 gold=13 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 97 43 5000 cli 14 move Drake Fighter 42,10>45,9 
+WD! 98 49 1000 cli 14 move Saurian Skirmisher 3,24>7,19 
+WD! 99 59 1000 cli 14 move Saurian Skirmisher 8,19>12,14 
+WD! 100 63 1000 cli 14 attack Drake Clasher 16,12>16,12 Elvish Archer@17,12 w2 hp=25/13
+WD! 101 44 1000 cli 14 move Drake Burner 8,16>13,15 
+WD! 102 43 1000 cli 14 move Drake Burner 10,11>15,12 
+WD! 103 34 1000 cli 14 attack Drake Fighter 27,10>24,7 Elvish Fighter@23,7 w1 hp=40/0
+WD! 104 11 1000 cli 14 end 
+turn=15 units=9:6 villages=10:6 gold=25 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 105 36 5000 cli 15 recruit Saurian Augur 3,24 
+WD! 106 59 1000 cli 15 attack Drake Clasher 16,12>19,16 Elvish Archer@20,16 w2 hp=21/6
+WD! 107 59 1000 cli 15 attack Drake Fighter 16,13>20,15 Elvish Archer@20,16 w1 hp=44/0
+WD! 108 34 1000 cli 15 move Drake Fighter 24,7>23,7 
+WD! 109 41 1000 cli 15 move Saurian Skirmisher 12,14>19,12 
+WD! 110 38 1000 cli 15 move Saurian Skirmisher 7,19>14,18 
+WD! 111 32 1000 cli 15 move Drake Fighter 45,9>40,4 
+WD! 112 26 1000 cli 15 move Drake Burner 15,12>20,11 
+WD! 113 33 1000 cli 15 move Drake Burner 13,15>16,13 
+WD! 114 10 1000 cli 15 end 
+turn=16 units=10:6 villages=11:5 gold=22 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 115 26 5000 cli 16 recruit Drake Fighter 3,25 
+WD! 116 47 1000 cli 16 move Drake Fighter 40,4>39,2 
+WD! 117 36 1000 cli 16 move Drake Clasher 19,16>21,17 
+WD! 118 66 1000 cli 16 move Saurian Augur 3,24>10,20 
+WD! 119 49 1000 cli 16 move Saurian Skirmisher 14,18>20,16 
+WD! 120 51 1000 cli 16 move Drake Fighter 20,15>26,13 
+WD! 121 37 1000 cli 16 move Saurian Skirmisher 19,12>24,11 
+WD! 122 30 1000 cli 16 move Drake Burner 16,13>21,12 
+WD! 123 38 1000 cli 16 move Drake Burner 20,11>25,11 
+WD! 124 23 1000 cli 16 end 
+turn=17 units=11:6 villages=11:5 gold=18 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 125 23 5000 cli 17 recruit Drake Fighter 3,24 
+WD! 126 61 1000 cli 17 move Drake Burner 25,11>27,10 
+WD! 127 55 1000 cli 17 move Drake Fighter 26,13>32,13 
+WD! 128 47 1000 cli 17 move Saurian Augur 10,20>15,16 
+WD! 129 53 1000 cli 17 move Drake Fighter 3,25>10,21 
+WD! 130 44 1000 cli 17 move Saurian Skirmisher 20,16>27,14 
+WD! 131 50 1000 cli 17 move Drake Burner 21,12>22,8 
+WD! 132 38 1000 cli 17 move Drake Fighter 39,2>34,3 
+WD! 133 40 1000 cli 17 move Saurian Skirmisher 24,11>27,13 
+WD! 134 15 1000 cli 17 end 
+turn=18 units=12:6 villages=13:3 gold=16 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 135 29 5000 cli 18 recruit Saurian Augur 2,23 
+WD! 136 90 1000 cli 18 attack Drake Burner 27,10>27,10 Wose@28,10 w2 hp=41/22
+WD! 137 78 1000 cli 18 attack Drake Burner 22,8>27,11 Wose@28,10 w2 hp=47/8
+WD! 138 71 1000 cli 18 move Drake Fighter 34,3>30,5 
+WD! 139 60 1000 cli 18 attack Saurian Skirmisher 27,14>29,11 Wose@28,10 w2 hp=30/4
+WD! 140 65 1000 cli 18 attack Drake Fighter 32,13>28,11 Wose@28,10 w1 hp=36/0
+WD! 141 43 1000 cli 18 move Saurian Skirmisher 27,13>26,19 
+WD! 142 46 1000 cli 18 move Saurian Augur 15,16>22,16 
+WD! 143 29 1000 cli 18 move Drake Fighter 10,21>17,19 
+WD! 144 31 1000 cli 18 move Drake Fighter 3,24>10,21 
+WD! 145 13 1000 cli 18 end 
+turn=19 units=13:5 villages=13:3 gold=15 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 146 28 5000 cli 19 recruit Saurian Skirmisher 3,24 
+WD! 147 82 1000 cli 19 attack Drake Burner 27,10>27,10 Elvish Fighter@26,10 w2 hp=39/16
+WD! 148 73 1000 cli 19 attack Saurian Augur 22,16>25,11 Elvish Fighter@26,10 w2 hp=15/0
+WD! 149 47 1000 cli 19 attack Saurian Skirmisher 29,11>29,11 Elvish Shaman@29,12 w1 hp=24/16
+WD! 150 59 1000 cli 19 attack Drake Fighter 30,5>30,11 Elvish Shaman@29,12 w1 hp=36/10
+WD! 151 48 1000 cli 19 attack Drake Burner 27,11>28,12 Elvish Shaman@29,12 w2 hp=26/4
+WD! 152 49 1000 cli 19 attack Drake Fighter 28,11>28,11 Elvish Shaman@29,12 w1 hp=29/1
+WD! 153 39 1000 cli 19 move Saurian Skirmisher 26,19>25,20 
+WD! 154 30 1000 cli 19 move Drake Fighter 10,21>17,18 
+WD! 155 32 1000 cli 19 move Saurian Augur 2,23>8,22 
+WD! 156 27 1000 cli 19 move Drake Fighter 17,19>23,15 
+WD! 157 21 1000 cli 19 move Drake Clasher 21,17>24,14 
+WD! 158 19 1000 cli 19 move Drake Fighter 23,7>27,11 
+WD! 159 7 1000 cli 19 end 
+turn=20 units=14:5 villages=12:4 gold=13 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 160 83 5000 cli 20 attack Saurian Augur 25,11>29,14 Elvish Fighter@29,13 w2 hp=15/11
+WD! 161 59 1000 cli 20 attack Drake Clasher 24,14>28,13 Elvish Fighter@29,13 w2 hp=44/0
+WD! 162 86 1000 cli 20 attack Saurian Skirmisher 29,11>29,13 Elvish Shaman@29,12 w1 hp=24/0
+WD! 163 42 1000 cli 20 move Drake Burner 28,12>32,13 
+WD! 164 56 1000 cli 20 move Drake Fighter 30,11>35,10 
+WD! 165 35 1000 cli 20 move Drake Fighter 23,15>30,14 
+WD! 166 58 1000 cli 20 move Drake Fighter 17,18>24,16 
+WD! 167 28 1000 cli 20 move Saurian Skirmisher 3,24>9,21 
+WD! 168 36 1000 cli 20 move Saurian Augur 8,22>13,19 
+WD! 169 29 1000 cli 20 move Drake Fighter 27,11>32,8 
+WD! 170 45 1000 cli 20 move Drake Fighter 28,11>33,10 
+WD! 171 36 1000 cli 20 move Saurian Skirmisher 25,20>32,18 
+WD! 172 9 1000 cli 20 end 
+turn=21 units=13:3 villages=13:3 gold=28 leader=Drake Flare:Elvish Marksman sides=2 fog=true
+WD! 173 39 5000 cli 21 recruit Drake Burner 3,24 
+WD! 174 85 1000 cli 21 attack Drake Fighter 30,14>35,10 Elvish Marksman@35,9 w1 hp=33/27
+WD! 175 73 1000 cli 21 attack Drake Fighter 33,10>36,8 Elvish Marksman@35,9 w1 hp=24/18
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 21
+WD! 176 91 1000 cli terminal
+RESULT win map=ruined seed=90538 side=1 faction=Drakes enemy=Rebels opponent=teacher turn=21 steps=176 first_ms=62 turn_ms=83 step_ms=192 over=0 fallback=0 wall_s=101.92 cli_cpu_ms=2078 cli_peak_mb=30.6 game_peak_mb=143.9 elapsed_ms=7144 teacher_actions=124 skipped=0

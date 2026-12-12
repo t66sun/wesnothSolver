@@ -1,0 +1,155 @@
+WesDuel statues seed=97241 side=2 Undead vs teacher/Loyalists
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:48:03 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-b74fe52d528a4979b1de7e354d3906c0
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-b74fe52d528a4979b1de7e354d3906c0
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-b74fe52d528a4979b1de7e354d3906c0\cache
+20261212 15:48:07 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:48:07 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:48:09 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261212 15:48:09 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+AI_IDENTIFIER 3: ai_default_rca
+TEAM 3: 3
+VERSION: 1.18.8
+turn=1 units=1:6 villages=1:0 gold=100 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 1 79 10000 cli 1 recruit Ghost 24,20 
+WD! 2 20 1000 cli 1 recruit Skeleton 24,19 
+WD! 3 22 1000 cli 1 recruit Skeleton Archer 20,20 
+WD! 4 19 1000 cli 1 recruit Skeleton 18,19 
+WD! 5 25 1000 cli 1 recruit Dark Adept 22,20 
+WD! 6 27 1000 cli 1 recruit Skeleton 19,20 
+WD! 7 18 1000 cli 1 move Deathblade 21,21>25,22 
+WD! 8 9 1000 cli 1 end 
+turn=2 units=7:6 villages=2:4 gold=6 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 9 28 5000 cli 2 move Deathblade 25,22>21,21 
+WD! 10 29 1000 cli 2 move Skeleton Archer 20,20>20,15 
+WD! 11 22 1000 cli 2 move Dark Adept 22,20>25,17 
+WD! 12 30 1000 cli 2 move Ghost 24,20>29,20 
+WD! 13 26 1000 cli 2 move Skeleton 18,19>17,15 
+WD! 14 26 1000 cli 2 move Skeleton 19,20>14,18 
+WD! 15 20 1000 cli 2 move Skeleton 24,19>29,17 
+WD! 16 19 1000 cli 2 end 
+turn=3 units=7:6 villages=6:7 gold=14 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 17 22 5000 cli 3 recruit Skeleton Archer 18,19 
+WD! 18 21 1000 cli 3 move Skeleton 14,18>10,17 
+WD! 19 29 1000 cli 3 move Skeleton 29,17>31,16 
+WD! 20 25 1000 cli 3 move Ghost 29,20>30,13 
+WD! 21 22 1000 cli 3 move Dark Adept 25,17>23,14 
+WD! 22 21 1000 cli 3 move Skeleton Archer 20,15>19,14 
+WD! 23 10 1000 cli 3 end 
+turn=4 units=8:7 villages=8:8 gold=10 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 24 48 5000 cli 4 attack Skeleton 17,15>17,15 Horseman@16,14 w1 hp=34/32
+WD! 25 43 1000 cli 4 move Ghost 30,13>32,7 
+WD! 26 29 1000 cli 4 attack Skeleton Archer 18,19>16,15 Horseman@16,14 w2 hp=31/18
+WD! 27 24 1000 cli 4 attack Skeleton Archer 19,14>18,13 Spearman@17,13 w2 hp=29/23
+WD! 28 33 1000 cli 4 attack Skeleton 31,16>30,12 Horseman@29,13 w1 hp=30/19
+WD! 29 20 1000 cli 4 move Dark Adept 23,14>23,13 
+WD! 30 13 1000 cli 4 end 
+turn=5 units=8:7 villages=8:8 gold=20 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 31 33 5000 cli 5 recruit Skeleton 20,20 
+WD! 32 33 1000 cli 5 attack Skeleton 30,12>30,8 Mage@30,7 w1 hp=25/19
+WD! 33 35 1000 cli 5 attack Skeleton 10,17>9,17 Horseman@9,16 w1 hp=31/0
+WD! 34 27 1000 cli 5 move Ghost 32,7>26,3 
+WD! 35 28 1000 cli 5 attack Skeleton Archer 18,13>18,13 Spearman@17,13 w2 hp=29/2
+WD! 36 19 1000 cli 5 move Skeleton Archer 16,15>19,14 
+WD! 37 18 1000 cli 5 move Dark Adept 23,13>23,11 
+WD! 38 10 1000 cli 5 end 
+turn=6 units=9:7 villages=7:9 gold=13 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 39 49 5000 cli 6 recruit Vampire Bat 22,20 
+WD! 40 37 1000 cli 6 attack Skeleton Archer 18,13>18,13 Spearman@17,13 w2 hp=29/0
+WD! 41 46 1000 cli 6 attack Skeleton 30,8>31,7 Mage@32,7 w1 hp=25/1
+WD! 42 36 1000 cli 6 attack Ghost 26,3>31,8 Mage@32,7 w1 hp=18/1
+WD! 43 36 1000 cli 6 move Dark Adept 23,11>22,9 
+WD! 44 27 1000 cli 6 attack Skeleton 9,17>9,17 Spearman@9,16 w1 hp=27/17
+WD! 45 21 1000 cli 6 move Skeleton 20,20>24,19 
+WD! 46 29 1000 cli 6 move Skeleton Archer 19,14>20,15 
+WD! 47 22 1000 cli 6 move Skeleton 17,15>13,12 
+WD! 48 9 1000 cli 6 end 
+turn=7 units=10:6 villages=5:11 gold=4 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 49 62 5000 cli 7 move Ghost 31,8>25,10 
+WD! 50 35 1000 cli 7 move Skeleton 13,12>11,9 
+WD! 51 37 1000 cli 7 move Vampire Bat 22,20>29,20 
+WD! 52 41 1000 cli 7 attack Skeleton Archer 18,13>20,9 Spearman@20,8 w2 hp=29/31
+WD! 53 32 1000 cli 7 attack Skeleton 24,19>24,17 Horseman@25,17 w1 hp=30/29
+WD! 54 39 1000 cli 7 attack Skeleton 9,17>9,17 Spearman@10,17 w1 hp=22/3
+WD! 55 26 1000 cli 7 move Skeleton Archer 20,15>24,18 
+WD! 56 16 1000 cli 7 end 
+turn=8 units=8:7 villages=8:8 gold=14 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 57 31 5000 cli 8 recruit Skeleton Archer 22,20 
+WD! 58 40 1000 cli 8 move Skeleton Archer 20,9>17,8 
+WD! 59 34 1000 cli 8 move Skeleton 24,17>25,17 
+WD! 60 43 1000 cli 8 move Skeleton 11,9>13,5 
+WD! 61 31 1000 cli 8 move Vampire Bat 29,20>31,16 
+WD! 62 29 1000 cli 8 move Ghost 25,10>32,12 
+WD! 63 33 1000 cli 8 attack Skeleton Archer 24,18>23,15 Horseman@23,14 w2 hp=31/22
+WD! 64 14 1000 cli 8 end 
+turn=9 units=9:7 villages=10:6 gold=12 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 65 75 5000 cli 9 move Vampire Bat 31,16>32,7 
+WD! 66 40 1000 cli 9 move Skeleton 13,5>17,3 
+WD! 67 56 1000 cli 9 move Skeleton Archer 23,15>20,15 
+WD! 68 29 1000 cli 9 attack Skeleton Archer 17,8>17,8 Spearman@18,7 w2 hp=31/30
+WD! 69 42 1000 cli 9 move Skeleton Archer 22,20>22,15 
+WD! 70 57 1000 cli 9 move Ghost 32,12>27,12 
+WD! 71 34 1000 cli 9 move Skeleton 25,17>23,16 
+WD! 72 28 1000 cli 9 end 
+turn=10 units=9:8 villages=11:5 gold=25 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 73 29 5000 cli 10 recruit Dark Adept 24,19 
+WD! 74 58 1000 cli 10 attack Skeleton Archer 22,15>24,12 Horseman@24,11 w2 hp=31/12
+WD! 75 56 1000 cli 10 attack Skeleton 23,16>23,12 Horseman@24,11 w1 hp=30/0
+WD! 76 35 1000 cli 10 move Vampire Bat 32,7>25,10 
+WD! 77 46 1000 cli 10 move Ghost 27,12>22,9 
+WD! 78 39 1000 cli 10 move Skeleton Archer 20,15>17,15 
+WD! 79 26 1000 cli 10 attack Skeleton Archer 17,8>17,8 Heavy Infantryman@18,7 w2 hp=31/26
+WD! 80 36 1000 cli 10 end 
+turn=11 units=10:7 villages=12:4 gold=23 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 81 19 5000 cli 11 recruit Skeleton 20,20 
+WD! 82 48 1000 cli 11 attack Ghost 22,9>22,9 Mage@22,8 w1 hp=18/13
+WD! 83 34 1000 cli 11 attack Skeleton Archer 17,8>21,8 Mage@22,8 w2 hp=13/6
+WD! 84 38 1000 cli 11 move Skeleton 9,17>10,17 
+WD! 85 27 1000 cli 11 attack Vampire Bat 25,10>23,9 Mage@22,8 w1 hp=15/0
+WD! 86 22 1000 cli 11 attack Skeleton 17,3>17,3 Spearman@18,2 w1 hp=34/16
+WD! 87 30 1000 cli 11 move Skeleton 23,12>25,10 
+WD! 88 19 1000 cli 11 move Dark Adept 24,19>19,20 
+WD! 89 19 1000 cli 11 move Skeleton Archer 24,12>25,12 
+WD! 90 9 1000 cli 11 end 
+turn=12 units=11:6 villages=11:5 gold=21 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 91 32 5000 cli 12 recruit Ghoul 18,19 
+WD! 92 41 1000 cli 12 attack Skeleton 17,3>17,3 Javelineer@17,4 w1 hp=32/30
+WD! 93 51 1000 cli 12 attack Ghost 22,9>17,5 Javelineer@17,4 w1 hp=14/26
+WD! 94 38 1000 cli 12 move Vampire Bat 23,9>26,3 
+WD! 95 38 1000 cli 12 attack Dark Adept 19,20>17,22 Spearman@16,21 w1 hp=28/35
+WD! 96 28 1000 cli 12 move Skeleton Archer 21,8>22,9 
+WD! 97 27 1000 cli 12 move Skeleton Archer 25,12>22,15 
+WD! 98 26 1000 cli 12 move Skeleton 20,20>18,22 
+WD! 99 21 1000 cli 12 move Skeleton 25,10>23,7 
+WD! 100 32 1000 cli 12 move Skeleton 10,17>14,20 
+WD! 101 10 1000 cli 12 end 
+turn=13 units=11:6 villages=12:4 gold=19 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 102 26 5000 cli 13 recruit Ghost 19,20 
+WD! 103 35 1000 cli 13 attack Skeleton 23,7>18,5 Javelineer@18,4 w1 hp=28/16
+WD! 104 33 1000 cli 13 attack Skeleton 17,3>18,3 Javelineer@18,4 w1 hp=28/9
+WD! 105 39 1000 cli 13 attack Skeleton Archer 17,15>17,15 Spearman@16,15 w2 hp=29/35
+WD! 106 27 1000 cli 13 move Skeleton 14,20>16,21 
+WD! 107 28 1000 cli 13 move Skeleton Archer 22,9>25,10 
+WD! 108 26 1000 cli 13 move Vampire Bat 26,3>20,6 
+WD! 109 33 1000 cli 13 move Skeleton Archer 22,15>20,15 
+WD! 110 18 1000 cli 13 move Skeleton 18,22>18,17 
+WD! 111 19 1000 cli 13 move Ghoul 18,19>17,16 
+WD! 112 16 1000 cli 13 move Dark Adept 17,22>17,18 
+WD! 113 10 1000 cli 13 end 
+turn=14 units=11:6 villages=12:4 gold=14 leader=Deathblade:Javelineer sides=3 fog=true
+WD! 114 21 5000 cli 14 recruit Skeleton Archer 18,19 
+winner: 
+2 (using default ai) 
+
+WINNER: 2
+GAME_END_TURN: 14
+WD! 115 64 1000 cli terminal
+RESULT win map=statues seed=97241 side=2 faction=Undead enemy=Loyalists opponent=teacher turn=14 steps=115 first_ms=79 turn_ms=75 step_ms=64 over=0 fallback=0 wall_s=85.32 cli_cpu_ms=1188 cli_peak_mb=31.8 game_peak_mb=155.6 elapsed_ms=3527 teacher_actions=120 skipped=0

@@ -1,0 +1,92 @@
+WesDuel basilisk seed=90536 side=1 Undead vs teacher/Drakes
+Battle for Wesnoth v1.18.8 x86_64
+Started on Sat Dec 12 15:41:56 2026
+Automatically found a possible data directory at: D:\SteamLibrary\steamapps\common\wesnoth
+Data directory:               D:\SteamLibrary\steamapps\common\wesnoth
+User configuration directory: C:\Users\USER\AppData\Local\Temp\WesDuel-8b86320896074c939d636d2b51a04614
+User data directory:          C:\Users\USER\AppData\Local\Temp\WesDuel-8b86320896074c939d636d2b51a04614
+Cache directory:              C:\Users\USER\AppData\Local\Temp\WesDuel-8b86320896074c939d636d2b51a04614\cache
+20261212 15:42:03 warning config: add-on 'WesDuel' has no _info.cfg; cannot read version info
+20261212 15:42:03 warning config: add-on 'selected_teacher' has no _info.cfg; cannot read version info
+Checking lua scripts... ok
+20261212 15:42:06 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261212 15:42:06 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1: 
+TEAM 1: 1
+AI_IDENTIFIER 2: 
+TEAM 2: 2
+VERSION: 1.18.8
+turn=1 units=1:1 villages=0:1 gold=100 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 1 112 10000 cli 1 recruit Ghost 18,4 
+WD! 2 26 1000 cli 1 recruit Dark Adept 24,4 
+WD! 3 22 1000 cli 1 recruit Skeleton Archer 18,5 
+WD! 4 21 1000 cli 1 recruit Dark Adept 22,4 
+WD! 5 18 1000 cli 1 recruit Dark Adept 24,5 
+WD! 6 18 1000 cli 1 recruit Skeleton Archer 20,4 
+WD! 7 19 1000 cli 1 move Bone Shooter 21,4>17,3 
+WD! 8 7 1000 cli 1 end 
+turn=2 units=7:6 villages=1:1 gold=3 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 9 56 5000 cli 2 move Bone Shooter 17,3>21,4 
+WD! 10 30 1000 cli 2 move Skeleton Archer 20,4>17,8 
+WD! 11 47 1000 cli 2 move Dark Adept 22,4>26,3 
+WD! 12 33 1000 cli 2 move Ghost 18,4>13,5 
+WD! 13 27 1000 cli 2 move Dark Adept 24,5>22,9 
+WD! 14 46 1000 cli 2 move Dark Adept 24,4>25,9 
+WD! 15 29 1000 cli 2 move Skeleton Archer 18,5>13,8 
+WD! 16 17 1000 cli 2 end 
+turn=3 units=7:6 villages=5:5 gold=9 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 17 37 5000 cli 3 move Skeleton Archer 13,8>11,9 
+WD! 18 38 1000 cli 3 move Dark Adept 25,9>25,10 
+WD! 19 31 1000 cli 3 move Ghost 13,5>12,11 
+WD! 20 31 1000 cli 3 move Dark Adept 22,9>28,6 
+WD! 21 18 1000 cli 3 move Dark Adept 26,3>26,9 
+WD! 22 18 1000 cli 3 move Skeleton Archer 17,8>17,12 
+WD! 23 10 1000 cli 3 end 
+turn=4 units=7:6 villages=7:7 gold=18 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 24 50 5000 cli 4 recruit Dark Adept 20,4 
+WD! 25 55 1000 cli 4 move Dark Adept 28,6>32,7 
+WD! 26 49 1000 cli 4 move Ghost 12,11>10,17 
+WD! 27 32 1000 cli 4 move Skeleton Archer 17,12>19,14 
+WD! 28 21 1000 cli 4 move Dark Adept 26,9>30,12 
+WD! 29 33 1000 cli 4 move Skeleton Archer 11,9>13,13 
+WD! 30 18 1000 cli 4 move Dark Adept 25,10>29,12 
+WD! 31 21 1000 cli 4 end 
+turn=5 units=8:7 villages=9:7 gold=13 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 32 36 5000 cli 5 recruit Vampire Bat 22,4 
+WD! 33 70 1000 cli 5 attack Dark Adept 29,12>28,13 Saurian Augur@27,14 w1 hp=27/0
+WD! 34 48 1000 cli 5 move Skeleton Archer 13,13>17,15 
+WD! 35 46 1000 cli 5 move Dark Adept 30,12>31,16 
+WD! 36 51 1000 cli 5 move Skeleton Archer 19,14>20,15 
+WD! 37 32 1000 cli 5 move Ghost 10,17>16,21 
+WD! 38 25 1000 cli 5 move Dark Adept 20,4>17,8 
+WD! 39 27 1000 cli 5 move Dark Adept 32,7>29,12 
+WD! 40 8 1000 cli 5 end 
+turn=6 units=9:6 villages=12:4 gold=14 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 41 39 5000 cli 6 recruit Skeleton Archer 20,4 
+WD! 42 46 1000 cli 6 attack Skeleton Archer 20,15>20,15 Drake Clasher@20,16 w2 hp=31/34
+WD! 43 49 1000 cli 6 move Dark Adept 31,16>29,20 
+WD! 44 39 1000 cli 6 attack Ghost 16,21>21,17 Drake Clasher@20,16 w2 hp=18/22
+WD! 45 26 1000 cli 6 attack Skeleton Archer 17,15>19,16 Drake Clasher@20,16 w2 hp=29/8
+WD! 46 40 1000 cli 6 move Vampire Bat 22,4>22,12 
+WD! 47 28 1000 cli 6 move Dark Adept 28,13>31,16 
+WD! 48 21 1000 cli 6 move Dark Adept 29,12>29,17 
+WD! 49 29 1000 cli 6 move Dark Adept 17,8>17,12 
+WD! 50 9 1000 cli 6 end 
+turn=7 units=10:5 villages=11:5 gold=13 leader=Bone Shooter:Drake Flare sides=2 fog=true
+WD! 51 31 5000 cli 7 recruit Vampire Bat 22,4 
+WD! 52 46 1000 cli 7 attack Skeleton Archer 19,16>20,20 Drake Flare@21,21 w2 hp=22/34
+WD! 53 41 1000 cli 7 attack Ghost 21,17>22,21 Drake Flare@21,21 w1 hp=14/22
+WD! 54 45 1000 cli 7 attack Vampire Bat 22,12>22,20 Drake Flare@21,21 w1 hp=20/18
+WD! 55 31 1000 cli 7 attack Skeleton Archer 20,15>21,20 Drake Flare@21,21 w2 hp=10/11
+WD! 56 31 1000 cli 7 move Dark Adept 29,17>25,17 
+WD! 57 42 1000 cli 7 move Dark Adept 29,20>25,22 
+WD! 58 26 1000 cli 7 move Dark Adept 31,16>26,18 
+WD! 59 20 1000 cli 7 move Dark Adept 17,12>19,14 
+WD! 60 24 1000 cli 7 move Skeleton Archer 20,4>23,8 
+WD! 61 9 1000 cli 7 end 
+winner: 
+1 (using default ai) 
+
+WINNER: 1
+GAME_END_TURN: 7
+RESULT win map=basilisk seed=90536 side=1 faction=Undead enemy=Drakes opponent=teacher turn=7 steps=61 first_ms=112 turn_ms=56 step_ms=70 over=0 fallback=0 wall_s=45.89 cli_cpu_ms=1125 cli_peak_mb=30.6 game_peak_mb=142.8 elapsed_ms=2005 teacher_actions=42 skipped=0
