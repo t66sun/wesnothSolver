@@ -13,14 +13,15 @@ internal sealed partial class Desktop : Form
     static extern bool SetProcessDPIAware();
 
     [STAThread]
-    static void Main()
+    static void Main(string[] args)
     {
         SetProcessDPIAware();
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         string settings=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "WesnothSolver","settings.txt");
-        Application.Run(new Desktop(settings));
+        if(args.Length==1 && args[0]=="--duel") Application.Run(new Desktop(settings));
+        else Application.Run(new LiveDesktop(settings));
     }
 
     readonly string settings;
