@@ -4,9 +4,45 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 [对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
 
-## 图形版
+## 接管已打开的本地对局
 
-双击 [WesnothSolver.exe](WesnothSolver.exe) 即可打开设置窗口。程序使用 WinForms 和 GDI+ 自绘，标题和正文分别使用 Segoe UI 和 Microsoft YaHei UI 无衬线字体。
+1. 自己打开《韦诺之战》1.18.8，进入本地对局。等到要交给 Solver 的人类方行动，关掉目标说明、聊天框等弹窗，停留在地图上。
+2. 双击 [WesnothSolver.exe](WesnothSolver.exe)。如果当前只有一个可见游戏窗口，3 秒倒计时后自动接管。可点击 **取消接管**。先开 Solver 也可以，进入对局后点击 **接管当前方**。
+3. 连接时请让游戏保持在前台几秒。Solver 会自动读取地图、当前席位、阵营、金币和单位，调用游戏原生招募、移动和攻击接口，结束本方回合。之后只在该席位行动时继续决策。热座模式下，另一方仍由原玩家操作。
+4. 点击 **停止接管** 或关闭 Solver。游戏保持运行，已经交给引擎的动作可能仍会完成。若要退出调试模式，在游戏里输入 `:nodebug` 并回车。
+
+| 简体中文 | English |
+| --- | --- |
+| ![接管当前方](docs/takeover-zh.png) | ![Playing a live turn](docs/takeover-en.png) |
+
+**English** — Start a local game in Wesnoth 1.18.8. On your human turn, dismiss any dialogs and open [WesnothSolver.exe](WesnothSolver.exe). With one game window visible, takeover starts after a three-second countdown. If you opened Solver first, choose **Take control**. The solver plays only the side active at attachment. **Release control** keeps the game open. Use `:nodebug` in Wesnoth to switch off debug mode.
+
+### 工作方式和限制
+
+- 支持允许调试命令的本地人类回合。适用于标准首领对战。未找到双方首领、游戏不允许调试命令、出现多个游戏窗口或缺少本场输出日志时，程序会提示并停止接管。普通联网对局不支持此模式。
+- 使用游戏默认的 [冒号命令栏](https://wiki.wesnoth.org/CommandMode) 开启调试模式并运行本地 Lua。窗口版需要默认快捷键和文件日志。如果未能打开命令栏，请先关闭游戏弹窗并检查快捷键。Solver 不会启动第二个游戏、替换任何一方的控制器、读取进程内存或修改游戏安装文件。
+- Solver 在当前用户数据目录的 `data/add-ons/WS…` 中临时放置脚本与数字应答文件，读取本次游戏 `logs/*.out.log` 中带有本次会话标识的消息。正常断开时清理会话文件。决策使用含雾区的完整棋盘。游戏原有日志中会保留动作数据。
+- 接管会使用调试命令，可能影响撤销和回放。读档、切换场景后需重新接管。标准分支升级默认选择游戏给出的第一项。部分剧情选项和必须由玩家确认的对话框仍需自行处理。
+- 计时从读盘开始，包含候选动作计算、EXE 选招和回传，在提交动作给引擎前结束。移动和战斗动画不计时。第 1 回合接管首步限 10 秒，此后每回合首步限 5 秒（包括中途接管的首步），其余每步限 1 秒。超时或没有收到匹配的应答就交还控制。Solver 不改动游戏的动画或加速设置。
+- 程序使用 WinForms 和 GDI+ 自绘，标题与正文使用无衬线字体。右上角可切换 **中文 / EN**。
+
+### 接管实测
+
+在 Steam 版 1.18.8 的「破败通路」上，先打开本地对局，再启动 Solver。第 1 方亡灵军团对第 2 方保王党人（原版 AI），游戏在第 27 回合判定我方获胜。[逐步记录](verification/live-takeover.csv) 包含 21 次招募、120 次移动、62 次攻击和 26 次结束回合。229 次决策都有对应的引擎执行记录，超时和跳过均为 0。本局仅验证接管流程，对参考 AI 的独立测试见[对局报告](verification/REPORT.md)。
+
+| 决策 | 次数 | 最长用时 | 限时 |
+| --- | ---: | ---: | ---: |
+| 开局首步 | 1 | 51 ms | 10,000 ms |
+| 后续回合首步 | 26 | 261 ms | 5,000 ms |
+| 普通步 | 202 | 45 ms | 1,000 ms |
+
+## 独立陪练模式
+
+只有显式指定 `--duel` 才会打开旧的陪练配置窗口。这个入口会在启动对局后另外打开无窗口的游戏进程。
+
+```powershell
+.\WesnothSolver.exe --duel
+```
 
 | 简体中文 | English |
 | --- | --- |
@@ -18,7 +54,7 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 - 点击 **开始对局** 后，蓝色代表我方，红色代表敌方，菱形标记首领。地图与部队、村庄、金币数据来自我方最近一次决策前的全图快照。敌方行动期间和终局可能仍显示上一个快照，胜负以引擎判定为准。[查看对局截图](docs/match-zh.jpg)
 - 点击 **停止对局** 或关闭窗口会终止本局启动的游戏进程并清理临时文件。结束后可以返回设置再开一局。
 
-**English** — Open [WesnothSolver.exe](WesnothSolver.exe) and choose **EN** in the title bar. Click the bottom-left status to locate `wesnoth.exe` if needed. Select a scenario, factions, opponent and turn order, then choose **Start match**. The map shows the full board before your solver’s latest decision. **Stop match** ends the local game.
+**English** — To run separate practice matches, start `WesnothSolver.exe --duel` and choose **EN** in the title bar. Click the bottom-left status to locate `wesnoth.exe` if needed. Select a scenario, factions, opponent and turn order, then choose **Start match**. The map shows the full board before your solver’s latest decision. **Stop match** ends the local game.
 
 ## 命令行版
 
@@ -62,7 +98,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 
 原版蛇怪洞穴有一个只放置石像的隐藏第 3 方。交付包按阵营数选择算法，原图会触发混战分支。`statues` 保留原图原场景。`basilisk` 使用原图的地形、昼夜和后手初始村庄，去掉石像及第 3 方，使参考 AI 进入 `duel` 分支。`ruined` 直接运行原版 Ruined Passage。
 
-## 运行方式与信息范围
+## 命令行和独立陪练模式的运行方式
 
 - EXE 通过 `--multiplayer` 和双方的 `--ai-config` 启动引擎。引擎中的 Lua 插件用标准输出发送候选动作，EXE 计算并返回带序号的动作编号。插件只读取本场临时目录里的数字响应。
 - 我方读取完整棋盘，包括雾区内的单位和村庄归属。参考 AI 按照它自己的可见性逻辑决策。这一信息优势影响胜率。程序没有改写金钱、生命值、战斗结果、敌方代码或胜负判定。
@@ -86,10 +122,16 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 
 ## 构建和验证
 
-图形版的构建与实机测试命令如下。测试需要安装游戏，默认用三回合的短局验证对战和清理流程，`-Full` 使用正常的 60 回合上限。测试会把窗口截图放进 `scratch/`，使用独立的临时偏好设置。
+构建图形版后，可在单独的测试对局中验证实际接管。测试会推进对局，需先进入本地人类对电脑的测试局并关闭目标提示。请使用测试专用的游戏窗口。此测试检查同一个游戏进程中的跨回合操作、切换语言和停止接管。
 
 ```powershell
 .\build.ps1 -Gui
+.\test-live.ps1 -GameId (Get-Process -Name wesnoth).Id
+```
+
+以下为独立陪练模式的实机测试。默认用三回合的短局验证对战和清理流程，`-Full` 使用正常的 60 回合上限。测试会把窗口截图放进 `scratch/`，使用独立的临时偏好设置。
+
+```powershell
 .\test-gui.ps1
 .\test-gui.ps1 -Full
 ```
