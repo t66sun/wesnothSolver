@@ -25,6 +25,7 @@ $rows=foreach ($case in $panel) {
         $k,$v=$pair.Split('=')
         $r[$k]=$v
     }
+    if ($case.policy -and $r.policy -ne $case.policy) {throw "Wrong policy $name"}
     if ($r.map -ne 'hamlets' -or $r.faction -ne $case.faction -or $r.enemy -ne $case.faction -or
         $r.seed -ne $case.seed -or $r.side -ne $case.side -or $r.opponent -ne $case.opponent -or
         $r.vision -ne $case.vision -or $log -notcontains "$flags shroud=false,false" -or
