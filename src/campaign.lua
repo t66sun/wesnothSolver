@@ -100,7 +100,7 @@ local function protect_keep(s)
     local distance,count=math.huge,0
     for _,e in ipairs(s.enemies) do
         local d=dist(s.home,e.h)
-        if d<=math.max(9,e.speed+2) then
+        if d<=math.max(16,e.speed*2+2) and (not e.leader or d<=8) then
             count=count+1
             if d<distance then s.intruder,distance=e,d end
         end
@@ -117,7 +117,9 @@ local function protect_keep(s)
         if a.cost==b.cost then return a.unit.h.k<b.unit.h.k end
         return a.cost<b.cost
     end)
-    for i=1,math.min(5,count+1,#candidates) do candidates[i].unit.guarding=true end
+    s.perimeter=math.max(3,math.min(6,distance-2))
+    local reserve=math.min(10,math.max(4,count+2),#candidates)
+    for i=1,reserve do candidates[i].unit.guarding=true end
 end
 
 -- A lone bat can reach a keep long before the rest of its army. In a safe
@@ -160,6 +162,28 @@ function C.classify(s)
     objectives(s,wins)
     protect_keep(s)
     s.enemyHome=s.king and s.king.h or s.objective or s.home
+end
+
+-- Before evacuating the keep, block open approaches with ordinary troops.
+-- Recompute enemy reach after every move, including changes to zones of control.
+function C.screen(s,expired)
+    if not s.intruder or not s.threats[s.home.k] then return end
+    local best
+    for _,a in ipairs(s.ready) do
+        if expired() then return best end
+        if not a.protected and a.moves>0 and a.hp>=a.max*.55 and dist(a.h,s.home)>1 then
+            for _,h in ipairs(a.reach) do
+                if dist(h,s.home)==1 then
+                    local risk=B.risk(s,a,h)
+                    local rating=a.hp-risk-3*dist(h,s.intruder.h)+B.defense(a,h)*.12
+                    if risk<a.hp and (not best or rating>best.rating) then
+                        best={kind='move',actor=a,to=h,goal=s.home,rating=rating,score=90}
+                    end
+                end
+            end
+        end
+    end
+    return best
 end
 
 local function nearby_keep(s,a)

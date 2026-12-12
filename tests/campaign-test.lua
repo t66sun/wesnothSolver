@@ -117,6 +117,21 @@ local function run()
         s=capture()
         check(s.occ[B.key(guard.x,guard.y)].guarding,'regulars defend a threatened keep')
         foe:to_map(10,12)
+        local helper=wesnoth.units.create{side=1,type='Spearman',id='Guard'}
+        local post
+        for _,h in pairs(s.board.hex) do
+            if not s.occ[h.k] and B.distance(h,keep)==2 and helper:movement_on(h.t)==1 then post=h; break end
+        end
+        helper:to_map(post.x,post.y)
+        helper.moves=helper.max_moves
+        s=capture()
+        local ally=s.occ[post.k]
+        check(ally.guarding,'intercept approaching enemies before the last turn of their advance')
+        s.threats[keep.k]={intruder}
+        s.ready={ally}
+        local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+        local block=C.screen and C.screen(s,expired)
+        check(block and block.actor==ally and B.distance(block.to,keep)==1,'cover the keep with an available defender before abandoning it')
     end
     team.objectives='<span foreground="#00ff00">Move any unit to the signpost</span>'
     wesnoth.wml_actions.item{x=1,y=1,image='scenery/signpost.png'}

@@ -140,10 +140,15 @@ return function(s,data,expired)
                             if claim then rating=rating+(s.owner[h.k]==0 and 22 or 30) end
                         end
                         if a.guarding then
-                            local d=dist(h,s.home)
-                            rating=rating+min(5,dist(a.h,s.home))*2-min(8,d)*2
-                            if d<=3 and dist(h,s.intruder.h)<dist(s.home,s.intruder.h) then rating=rating+8 end
-                            if d>4 and claim then rating=rating-32 end
+                            local d,from=dist(h,s.home),dist(a.h,s.home)
+                            local limit=s.perimeter
+                            rating=rating+4*(max(0,from-limit)-max(0,d-limit))
+                            if d<=limit and dist(h,s.intruder.h)<dist(s.home,s.intruder.h) then
+                                rating=rating+6+support(s,a,h)
+                            end
+                            if d>limit and d>=from then rating=-100 end
+                            if from==1 and d>1 and s.threats[s.home.k] then rating=-100 end
+                            if claim and d>limit then rating=rating-32 end
                         end
                         if s.objective and a.h==s.objective then rating=rating+40 end
                         if h.castle and dist(h,s.home)<=2 then rating=rating-2 end

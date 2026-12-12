@@ -10,6 +10,7 @@ return function(s,out,expired)
             local proxy
             for _,h in ipairs(a.reach) do
                 if h==a.h or (not a.protected and h~=s.objective and
+                    (not a.guarding or B.distance(h,s.home)<=s.perimeter+1) and
                     (not s.hold or B.distance(h,s.home)<=7) and (not a.leader or B.distance(h,s.home)<=2)) then
                     for _,n in ipairs(h.near) do
                         local e=s.occ[n.k]
