@@ -1,0 +1,345 @@
+Scenario,Session,Decision,Turn,Action,UnitType,Position,DecisionMs,LimitMs
+01_Invasion,1,1,1,recruit,Merman Fighter,21-10,54,10000
+01_Invasion,1,2,1,recruit,Merman Hunter,22-9,18,1000
+01_Invasion,1,3,1,recruit,Mermaid Initiate,19-10,25,1000
+01_Invasion,1,4,1,recruit,Merman Fighter,18-9,18,1000
+01_Invasion,1,5,1,recruit,Merman Hunter,19-9,19,1000
+01_Invasion,1,6,1,move,Merman Citizen,26-9>31-6,24,1000
+01_Invasion,1,7,1,move,Merman Citizen,19-6>17-2,17,1000
+01_Invasion,1,8,1,move,Mermaid Priestess,21-9>20-8,6,1000
+01_Invasion,1,9,1,recruit,Mermaid Initiate,21-9,15,1000
+01_Invasion,1,10,1,move,Merman Netcaster,20-10>19-6,7,1000
+01_Invasion,1,11,1,move,Merman Citizen,14-9>10-14,19,1000
+01_Invasion,1,12,1,move,Merman Citizen,19-13>24-17,16,1000
+01_Invasion,1,13,1,move,Merman Citizen,21-13>27-14,16,1000
+01_Invasion,1,14,1,move,Merman Citizen,21-6>26-3,30,1000
+01_Invasion,1,15,1,end,,,18,1000
+01_Invasion,1,16,2,move,Merman Citizen,10-14>9-16,42,5000
+01_Invasion,1,17,2,move,Merman Citizen,27-14>32-13,33,1000
+01_Invasion,1,18,2,move,Merman Citizen,31-6>29-2,26,1000
+01_Invasion,1,19,2,move,Merman Citizen,24-17>27-22,30,1000
+01_Invasion,1,20,2,move,Merman Fighter,21-10>26-12,24,1000
+01_Invasion,1,21,2,recruit,Merman Fighter,21-10,21,1000
+01_Invasion,1,22,2,move,Merman Hunter,22-9>26-11,27,1000
+01_Invasion,1,23,2,recruit,Merman Hunter,22-9,8,1000
+01_Invasion,1,24,2,move,Mermaid Initiate,21-9>25-12,32,1000
+01_Invasion,1,25,2,recruit,Mermaid Initiate,21-9,6,1000
+01_Invasion,1,26,2,move,Merman Hunter,19-9>13-12,29,1000
+01_Invasion,1,27,2,move,Mermaid Priestess,20-8>19-9,35,1000
+01_Invasion,1,28,2,move,Merman Citizen,26-3>32-4,24,1000
+01_Invasion,1,29,2,move,Mermaid Initiate,19-10>14-9,19,1000
+01_Invasion,1,30,2,move,Merman Fighter,18-9>13-11,32,1000
+01_Invasion,1,31,2,move,Merman Citizen,17-2>14-5,35,1000
+01_Invasion,1,32,2,end,,,21,1000
+01_Invasion,1,33,3,recruit,Merman Citizen,19-10,66,5000
+01_Invasion,1,34,3,recruit,Merman Citizen,18-9,30,1000
+01_Invasion,1,35,3,move,Merman Citizen,9-16>3-15,33,1000
+01_Invasion,1,36,3,move,Merman Citizen,32-4>36-4,29,1000
+01_Invasion,1,37,3,move,Merman Hunter,13-12>6-11,31,1000
+01_Invasion,1,38,3,move,Merman Fighter,21-10>25-13,36,1000
+01_Invasion,1,39,3,move,Mermaid Initiate,21-9>25-11,28,1000
+01_Invasion,1,40,3,move,Merman Hunter,22-9>26-10,27,1000
+01_Invasion,1,41,3,move,Merman Citizen,14-5>8-4,38,1000
+01_Invasion,1,42,3,move,Merman Fighter,13-11>11-6,14,1000
+01_Invasion,1,43,3,move,Mermaid Initiate,14-9>10-5,33,1000
+01_Invasion,1,44,3,move,Mermaid Initiate,25-12>26-9,24,1000
+01_Invasion,1,45,3,move,Merman Hunter,26-11>25-12,23,1000
+01_Invasion,1,46,3,move,Merman Citizen,32-13>26-11,24,1000
+01_Invasion,1,47,3,move,Merman Citizen,29-2>32-2,39,1000
+01_Invasion,1,48,3,move,Merman Fighter,26-12>25-10,25,1000
+01_Invasion,1,49,3,end,,,32,1000
+01_Invasion,1,50,4,recruit,Merman Citizen,21-10,42,5000
+01_Invasion,1,51,4,move,Merman Citizen,8-4>3-4,47,1000
+01_Invasion,1,52,4,move,Merman Citizen,3-15>3-11,35,1000
+01_Invasion,1,53,4,move,Merman Netcaster,19-6>20-10,43,1000
+01_Invasion,1,54,4,move,Merman Fighter,25-10>26-12,33,1000
+01_Invasion,1,55,4,move,Merman Citizen,19-10>24-12,30,1000
+01_Invasion,1,56,4,move,Mermaid Priestess,19-9>19-10,29,1000
+01_Invasion,1,57,4,move,Merman Citizen,18-9>23-13,32,1000
+01_Invasion,1,58,4,move,Merman Hunter,26-10>24-13,30,1000
+01_Invasion,1,59,4,move,Merman Hunter,6-11>3-16,32,1000
+01_Invasion,1,60,4,move,Mermaid Initiate,25-11>23-14,35,1000
+01_Invasion,1,61,4,move,Merman Fighter,11-6>5-3,29,1000
+01_Invasion,1,62,4,move,Mermaid Initiate,10-5>14-9,28,1000
+01_Invasion,1,63,4,move,Merman Citizen,26-11>22-13,29,1000
+01_Invasion,1,64,4,move,Merman Hunter,25-12>22-14,30,1000
+01_Invasion,1,65,4,move,Merman Fighter,25-13>21-15,28,1000
+01_Invasion,1,66,4,move,Merman Citizen,32-2>36-1,27,1000
+01_Invasion,1,67,4,move,Merman Citizen,36-4>38-7,26,1000
+01_Invasion,1,68,4,move,Mermaid Initiate,26-9>25-13,25,1000
+01_Invasion,1,69,4,end,,,39,1000
+01_Invasion,1,70,5,recruit,Merman Citizen,22-9,60,5000
+01_Invasion,1,71,5,recruit,Merman Citizen,21-9,46,1000
+01_Invasion,1,72,5,attack,Mermaid Initiate,23-14>23-14,21,1000
+01_Invasion,1,73,5,attack,Merman Hunter,22-14>22-14,43,1000
+01_Invasion,1,74,5,move,Merman Hunter,3-16>2-19,43,1000
+01_Invasion,1,75,5,move,Merman Citizen,3-4>7-1,39,1000
+01_Invasion,1,76,5,move,Merman Citizen,36-1>37-1,38,1000
+01_Invasion,1,77,5,move,Merman Citizen,38-7>38-8,41,1000
+01_Invasion,1,78,5,move,Merman Fighter,21-15>22-12,34,1000
+01_Invasion,1,79,5,attack,Merman Hunter,24-13>24-13,45,1000
+01_Invasion,1,80,5,move,Mermaid Initiate,25-13>23-12,36,1000
+01_Invasion,1,81,5,move,Merman Citizen,21-10>21-13,30,1000
+01_Invasion,1,82,5,move,Mermaid Priestess,19-10>21-10,33,1000
+01_Invasion,1,83,5,move,Merman Fighter,5-3>11-6,29,1000
+01_Invasion,1,84,5,move,Mermaid Initiate,14-9>19-13,33,1000
+01_Invasion,1,85,5,move,Merman Citizen,3-11>3-16,31,1000
+01_Invasion,1,86,5,move,Merman Citizen,22-13>21-12,34,1000
+01_Invasion,1,87,5,move,Merman Citizen,23-13>22-13,40,1000
+01_Invasion,1,88,5,move,Merman Fighter,26-12>28-13,31,1000
+01_Invasion,1,89,5,move,Merman Citizen,24-12>23-13,30,1000
+01_Invasion,1,90,5,end,,,30,1000
+01_Invasion,1,91,6,recruit,Merman Citizen,19-10,49,5000
+01_Invasion,1,92,6,recruit,Merman Citizen,18-9,36,1000
+01_Invasion,1,93,6,move,Mermaid Priestess,21-10>19-9,15,1000
+01_Invasion,1,94,6,move,Merman Hunter,24-13>21-10,30,1000
+01_Invasion,1,95,6,move,Merman Netcaster,20-10>19-8,27,1000
+01_Invasion,1,96,6,move,Merman Fighter,22-12>20-10,31,1000
+01_Invasion,1,97,6,attack,Mermaid Initiate,23-12>20-13,43,1000
+01_Invasion,1,98,6,move,Mermaid Initiate,19-13>20-8,33,1000
+01_Invasion,1,99,6,move,Merman Citizen,38-8>38-6,36,1000
+01_Invasion,1,100,6,move,Merman Hunter,22-14>23-14,35,1000
+01_Invasion,1,101,6,move,Merman Citizen,23-13>20-12,32,1000
+01_Invasion,1,102,6,move,Merman Citizen,22-13>21-11,33,1000
+01_Invasion,1,103,6,move,Merman Fighter,11-6>14-9,32,1000
+01_Invasion,1,104,6,move,Merman Citizen,21-9>22-10,36,1000
+01_Invasion,1,105,6,move,Merman Citizen,21-12>21-9,33,1000
+01_Invasion,1,106,6,move,Merman Citizen,21-13>21-12,33,1000
+01_Invasion,1,107,6,move,Merman Citizen,22-9>21-13,33,1000
+01_Invasion,1,108,6,attack,Merman Hunter,2-19>4-25,31,1000
+01_Invasion,1,109,6,move,Merman Citizen,7-1>6-4,35,1000
+01_Invasion,1,110,6,move,Merman Citizen,3-16>3-21,31,1000
+01_Invasion,1,111,6,move,Merman Citizen,37-1>38-1,27,1000
+01_Invasion,1,112,6,end,,,38,1000
+01_Invasion,1,113,7,recruit,Merman Citizen,22-9,236,5000
+01_Invasion,1,114,7,move,Merman Netcaster,19-8>20-4,50,1000
+01_Invasion,1,115,7,attack,Mermaid Initiate,20-8>19-12,64,1000
+01_Invasion,1,116,7,move,Merman Citizen,20-12>20-8,32,1000
+01_Invasion,1,117,7,move,Mermaid Priestess,19-9>20-11,41,1000
+01_Invasion,1,118,7,recruit,Merman Citizen,19-9,31,1000
+01_Invasion,1,119,7,attack,Merman Hunter,21-10>19-13,62,1000
+01_Invasion,1,120,7,attack,Merman Fighter,14-9>17-12,39,1000
+01_Invasion,1,121,7,attack,Mermaid Initiate,20-13>22-12,53,1000
+01_Invasion,1,122,7,attack,Merman Fighter,20-10>18-11,54,1000
+01_Invasion,1,123,7,attack,Merman Citizen,19-10>18-12,54,1000
+01_Invasion,1,124,7,attack,Merman Hunter,4-25>4-25,50,1000
+01_Invasion,1,125,7,attack,Merman Citizen,18-9>22-13,38,1000
+01_Invasion,1,126,7,attack,Merman Citizen,21-9>23-12,36,1000
+01_Invasion,1,127,7,move,Merman Citizen,22-10>19-10,31,1000
+01_Invasion,1,128,7,move,Merman Citizen,21-13>21-9,33,1000
+01_Invasion,1,129,7,move,Merman Citizen,21-12>21-10,30,1000
+01_Invasion,1,130,7,attack,Merman Citizen,3-21>5-25,33,1000
+01_Invasion,1,131,7,move,Merman Citizen,6-4>6-10,25,1000
+01_Invasion,1,132,7,move,Merman Citizen,21-11>22-10,29,1000
+01_Invasion,1,133,7,move,Merman Citizen,38-1>41-3,35,1000
+01_Invasion,1,134,7,end,,,31,1000
+01_Invasion,1,135,8,recruit,Merman Citizen,18-9,74,5000
+01_Invasion,1,136,8,move,Merman Fighter,17-12>20-10,37,1000
+01_Invasion,1,137,8,move,Mermaid Priestess,20-11>19-11,41,1000
+01_Invasion,1,138,8,move,Merman Netcaster,20-4>15-7,34,1000
+01_Invasion,1,139,8,attack,Mermaid Initiate,19-12>20-11,45,1000
+01_Invasion,1,140,8,attack,Merman Fighter,20-10>20-10,41,1000
+01_Invasion,1,141,8,attack,Merman Hunter,19-13>19-13,41,1000
+01_Invasion,1,142,8,attack,Merman Citizen,21-10>21-10,40,1000
+01_Invasion,1,143,8,attack,Merman Citizen,21-9>21-9,37,1000
+01_Invasion,1,144,8,attack,Merman Citizen,20-8>17-12,39,1000
+01_Invasion,1,145,8,move,Merman Fighter,18-11>20-8,30,1000
+01_Invasion,1,146,8,attack,Merman Citizen,18-12>19-12,34,1000
+01_Invasion,1,147,8,attack,Merman Citizen,19-10>20-12,39,1000
+01_Invasion,1,148,8,recruit,Merman Citizen,19-10,33,1000
+01_Invasion,1,149,8,attack,Merman Citizen,5-25>3-26,38,1000
+01_Invasion,1,150,8,move,Merman Citizen,41-3>37-1,28,1000
+01_Invasion,1,151,8,attack,Merman Citizen,22-10>22-10,30,1000
+01_Invasion,1,152,8,attack,Merman Citizen,19-9>22-9,33,1000
+01_Invasion,1,153,8,move,Merman Citizen,6-10>11-13,31,1000
+01_Invasion,1,154,8,end,,,23,1000
+01_Invasion,1,155,9,recruit,Merman Citizen,19-9,39,5000
+01_Invasion,1,156,9,move,Mermaid Priestess,19-11>14-9,31,1000
+01_Invasion,1,157,9,move,Merman Netcaster,15-7>11-12,33,1000
+01_Invasion,1,158,9,attack,Merman Citizen,20-12>20-12,43,1000
+01_Invasion,1,159,9,attack,Merman Fighter,20-10>20-7,43,1000
+01_Invasion,1,160,9,move,Merman Hunter,19-13>20-10,29,1000
+01_Invasion,1,161,9,attack,Mermaid Initiate,20-11>20-11,45,1000
+01_Invasion,1,162,9,attack,Merman Citizen,18-9>21-8,44,1000
+01_Invasion,1,163,9,attack,Merman Citizen,21-10>21-10,38,1000
+01_Invasion,1,164,9,attack,Merman Fighter,20-8>22-8,38,1000
+01_Invasion,1,165,9,attack,Merman Citizen,19-12>22-9,36,1000
+01_Invasion,1,166,9,attack,Merman Citizen,22-10>19-7,38,1000
+01_Invasion,1,167,9,attack,Merman Citizen,19-10>19-6,38,1000
+01_Invasion,1,168,9,attack,Merman Citizen,17-12>21-11,29,1000
+01_Invasion,1,169,9,attack,Merman Citizen,21-9>17-6,34,1000
+01_Invasion,1,170,9,move,Merman Citizen,11-13>13-15,33,1000
+01_Invasion,1,171,9,end,,,23,1000
+01_Invasion,1,172,10,recruit,Merman Citizen,21-9,42,5000
+01_Invasion,1,173,10,recruit,Merman Citizen,19-10,36,1000
+01_Invasion,1,174,10,move,Merman Netcaster,11-12>17-8,32,1000
+01_Invasion,1,175,10,attack,Merman Citizen,22-9>22-9,38,1000
+01_Invasion,1,176,10,attack,Merman Citizen,21-10>21-10,22,1000
+01_Invasion,1,177,10,attack,Merman Hunter,20-10>20-10,44,1000
+01_Invasion,1,178,10,attack,Merman Brawler,20-12>20-12,41,1000
+01_Invasion,1,179,10,attack,Merman Fighter,20-7>22-7,44,1000
+01_Invasion,1,180,10,attack,Merman Fighter,22-8>22-8,37,1000
+01_Invasion,1,181,10,attack,Merman Citizen,19-9>18-12,35,1000
+01_Invasion,1,182,10,attack,Merman Citizen,21-8>19-12,34,1000
+01_Invasion,1,183,10,move,Merman Citizen,19-6>17-2,33,1000
+01_Invasion,1,184,10,move,Merman Citizen,17-6>19-6,32,1000
+01_Invasion,1,185,10,move,Mermaid Priestess,14-9>19-9,33,1000
+01_Invasion,1,186,10,move,Merman Citizen,19-7>22-10,27,1000
+01_Invasion,1,187,10,move,Merman Citizen,13-15>16-12,29,1000
+01_Invasion,1,188,10,end,,,23,1000
+01_Invasion,1,189,11,move,Merman Brawler,20-12>20-8,48,5000
+01_Invasion,1,190,11,move,Merman Netcaster,17-8>11-11,27,1000
+01_Invasion,1,191,11,attack,Merman Citizen,22-9>22-9,66,1000
+01_Invasion,1,192,11,attack,Merman Hunter,20-10>20-10,41,1000
+01_Invasion,1,193,11,move,Merman Citizen,22-10>21-6,39,1000
+01_Invasion,1,194,11,attack,Merman Citizen,21-10>21-10,36,1000
+01_Invasion,1,195,11,attack,Merman Fighter,22-7>22-10,40,1000
+01_Invasion,1,196,11,attack,Merman Citizen,19-10>21-12,35,1000
+01_Invasion,1,197,11,move,Merman Citizen,16-12>19-10,32,1000
+01_Invasion,1,198,11,move,Merman Citizen,18-12>21-11,36,1000
+01_Invasion,1,199,11,attack,Merman Citizen,21-9>21-9,29,1000
+01_Invasion,1,200,11,move,Merman Citizen,17-2>18-7,34,1000
+01_Invasion,1,201,11,end,,,30,1000
+01_Invasion,1,202,12,recruit,Merman Citizen,18-9,36,5000
+01_Invasion,1,203,12,move,Merman Netcaster,11-11>11-10,17,1000
+01_Invasion,1,204,12,attack,Merman Hunter,20-10>20-10,39,1000
+01_Invasion,1,205,12,attack,Merman Citizen,22-9>22-9,42,1000
+01_Invasion,1,206,12,attack,Merman Brawler,20-8>21-6,37,1000
+01_Invasion,1,207,12,move,Merman Citizen,19-6>20-8,38,1000
+01_Invasion,1,208,12,move,Merman Citizen,21-9>19-6,36,1000
+01_Invasion,1,209,12,move,Merman Citizen,18-7>21-9,31,1000
+01_Invasion,1,210,12,attack,Merman Citizen,19-10>19-10,26,1000
+01_Invasion,1,211,12,move,Merman Citizen,21-11>19-7,38,1000
+01_Invasion,1,212,12,move,Merman Citizen,21-10>17-8,31,1000
+01_Invasion,1,213,12,move,Merman Child King,20-9>16-7,24,1000
+01_Invasion,1,214,12,move,Mermaid Priestess,19-9>17-7,32,1000
+01_Invasion,1,215,12,end,,,34,1000
+01_Invasion,1,216,13,move,Merman Child King,16-7>16-6,47,5000
+01_Invasion,1,217,13,move,Mermaid Priestess,17-7>18-6,42,1000
+01_Invasion,1,218,13,move,Merman Netcaster,11-10>15-7,26,1000
+01_Invasion,1,219,13,attack,Merman Brawler,21-6>21-6,51,1000
+01_Invasion,1,220,13,attack,Merman Brawler,22-9>22-9,47,1000
+01_Invasion,1,221,13,move,Merman Citizen,18-9>19-13,45,1000
+01_Invasion,1,222,13,move,Merman Citizen,19-7>17-2,34,1000
+01_Invasion,1,223,13,move,Merman Hunter,20-10>20-9,36,1000
+01_Invasion,1,224,13,move,Merman Citizen,19-10>19-5,34,1000
+01_Invasion,1,225,13,attack,Merman Citizen,21-9>21-9,36,1000
+01_Invasion,1,226,13,move,Merman Citizen,20-8>20-4,37,1000
+01_Invasion,1,227,13,end,,,42,1000
+01_Invasion,1,228,14,move,Merman Child King,16-6>16-5,58,5000
+01_Invasion,1,229,14,move,Mermaid Priestess,18-6>18-5,33,1000
+01_Invasion,1,230,14,move,Merman Netcaster,15-7>15-4,27,1000
+01_Invasion,1,231,14,attack,Merman Brawler,22-9>21-9,43,1000
+01_Invasion,1,232,14,attack,Merman Brawler,21-6>21-6,41,1000
+01_Invasion,1,233,14,attack,Merman Citizen,20-4>18-6,40,1000
+01_Invasion,1,234,14,attack,Merman Citizen,19-5>19-7,36,1000
+01_Invasion,1,235,14,attack,Merman Citizen,19-13>19-12,39,1000
+01_Invasion,1,236,14,end,,,29,1000
+01_Invasion,1,237,15,move,Merman Child King,16-5>16-4,54,5000
+01_Invasion,1,238,15,move,Mermaid Priestess,18-5>19-5,26,1000
+01_Invasion,1,239,15,move,Merman Netcaster,15-4>14-1,35,1000
+01_Invasion,1,240,15,attack,Merman Citizen,19-12>19-14,35,1000
+01_Invasion,1,241,15,attack,Merman Brawler,21-6>21-6,35,1000
+01_Invasion,1,242,15,attack,Merman Citizen,19-6>20-7,34,1000
+01_Invasion,1,243,15,move,Merman Brawler,21-9>19-6,34,1000
+01_Invasion,1,244,15,move,Merman Citizen,18-6>20-6,43,1000
+01_Invasion,1,245,15,end,,,30,1000
+01_The_Elves_Besieged,1,1,1,recruit,Elvish Fighter,18-22,188,10000
+01_The_Elves_Besieged,1,2,1,recruit,Elvish Fighter,19-22,76,1000
+01_The_Elves_Besieged,1,3,1,recruit,Elvish Archer,18-23,61,1000
+01_The_Elves_Besieged,1,4,1,recruit,Elvish Shaman,20-22,46,1000
+01_The_Elves_Besieged,1,5,1,recruit,Elvish Fighter,21-22,45,1000
+01_The_Elves_Besieged,1,6,1,recruit,Elvish Fighter,21-23,46,1000
+01_The_Elves_Besieged,1,7,1,recruit,Elvish Archer,20-24,61,1000
+01_The_Elves_Besieged,1,8,1,recruit,Elvish Fighter,21-24,56,1000
+01_The_Elves_Besieged,1,9,1,move,Fighter,20-23>22-18,64,1000
+01_The_Elves_Besieged,1,10,1,move,Elder Mage,19-23>22-19,29,1000
+01_The_Elves_Besieged,1,11,1,end,,,31,1000
+01_The_Elves_Besieged,1,12,2,move,Fighter,22-18>21-13,452,5000
+01_The_Elves_Besieged,1,13,2,move,Elder Mage,22-19>21-14,74,1000
+01_The_Elves_Besieged,1,14,2,move,Elvish Fighter,21-23>20-19,47,1000
+01_The_Elves_Besieged,1,15,2,move,Elvish Fighter,21-22>18-18,77,1000
+01_The_Elves_Besieged,1,16,2,move,Elvish Archer,20-24>17-21,45,1000
+01_The_Elves_Besieged,1,17,2,move,Elvish Archer,18-23>18-19,76,1000
+01_The_Elves_Besieged,1,18,2,move,Elvish Fighter,21-24>21-20,60,1000
+01_The_Elves_Besieged,1,19,2,move,Elvish Shaman,20-22>18-21,76,1000
+01_The_Elves_Besieged,1,20,2,move,Elvish Fighter,18-22>15-20,32,1000
+01_The_Elves_Besieged,1,21,2,move,Elvish Fighter,19-22>15-21,47,1000
+01_The_Elves_Besieged,1,22,2,end,,,46,1000
+01_The_Elves_Besieged,1,23,3,move,Fighter,21-13>18-12,122,5000
+01_The_Elves_Besieged,1,24,3,move,Elder Mage,21-14>18-13,77,1000
+01_The_Elves_Besieged,1,25,3,move,Elvish Archer,18-19>14-15,92,1000
+01_The_Elves_Besieged,1,26,3,move,Elvish Fighter,18-18>13-15,46,1000
+01_The_Elves_Besieged,1,27,3,move,Elvish Archer,17-21>15-17,107,1000
+01_The_Elves_Besieged,1,28,3,move,Elvish Fighter,21-20>16-17,62,1000
+01_The_Elves_Besieged,1,29,3,move,Elvish Fighter,20-19>16-16,77,1000
+01_The_Elves_Besieged,1,30,3,move,Elvish Fighter,15-20>13-18,62,1000
+01_The_Elves_Besieged,1,31,3,move,Elvish Fighter,15-21>15-18,48,1000
+01_The_Elves_Besieged,1,32,3,move,Elvish Shaman,18-21>17-19,47,1000
+01_The_Elves_Besieged,1,33,3,end,,,62,1000
+01_The_Elves_Besieged,1,34,4,move,Fighter,18-12>15-12,396,5000
+01_The_Elves_Besieged,1,35,4,move,Elder Mage,18-13>15-13,48,1000
+01_The_Elves_Besieged,1,36,4,move,Elvish Archer,15-17>10-12,33,1000
+01_The_Elves_Besieged,1,37,4,move,Elvish Archer,14-15>8-12,61,1000
+01_The_Elves_Besieged,1,38,4,move,Elvish Fighter,13-15>8-11,62,1000
+01_The_Elves_Besieged,1,39,4,move,Elvish Fighter,16-16>11-14,62,1000
+01_The_Elves_Besieged,1,40,4,move,Elvish Fighter,15-18>13-14,77,1000
+01_The_Elves_Besieged,1,41,4,move,Elvish Shaman,17-19>14-15,62,1000
+01_The_Elves_Besieged,1,42,4,move,Elvish Fighter,13-18>12-13,64,1000
+01_The_Elves_Besieged,1,43,4,move,Elvish Fighter,16-17>12-14,46,1000
+01_The_Elves_Besieged,1,44,4,end,,,61,1000
+01_The_Elves_Besieged,1,45,5,move,Fighter,15-12>14-13,398,5000
+01_The_Elves_Besieged,1,46,5,attack,Elvish Archer,8-12>2-12,106,1000
+01_The_Elves_Besieged,1,47,5,attack,Elvish Fighter,8-11>2-10,93,1000
+01_The_Elves_Besieged,1,48,5,move,Elvish Archer,10-12>7-7,93,1000
+01_The_Elves_Besieged,1,49,5,move,Elder Mage,15-13>14-14,49,1000
+01_The_Elves_Besieged,1,50,5,move,Elvish Fighter,12-13>8-12,91,1000
+01_The_Elves_Besieged,1,51,5,move,Elvish Shaman,14-15>9-14,61,1000
+01_The_Elves_Besieged,1,52,5,move,Elvish Fighter,12-14>7-13,63,1000
+01_The_Elves_Besieged,1,53,5,move,Elvish Fighter,13-14>8-13,46,1000
+01_The_Elves_Besieged,1,54,5,end,,,62,1000
+01_The_Elves_Besieged,1,55,6,move,Fighter,14-13>12-13,157,5000
+01_The_Elves_Besieged,1,56,6,attack,Elvish Fighter,7-13>8-12,77,1000
+01_The_Elves_Besieged,1,57,6,move,Elvish Archer,2-12>2-6,77,1000
+01_The_Elves_Besieged,1,58,6,move,Elvish Archer,7-7>5-8,45,1000
+01_The_Elves_Besieged,1,59,6,move,Elder Mage,14-14>12-14,61,1000
+01_The_Elves_Besieged,1,60,6,attack,Elvish Fighter,8-13>7-11,46,1000
+01_The_Elves_Besieged,1,61,6,attack,Elvish Shaman,9-14>7-12,60,1000
+01_The_Elves_Besieged,1,62,6,move,Elvish Fighter,11-14>6-12,63,1000
+01_The_Elves_Besieged,1,63,6,end,,,47,1000
+01_The_Elves_Besieged,1,64,7,move,Fighter,12-13>9-14,121,5000
+01_The_Elves_Besieged,1,65,7,move,Elvish Archer,5-8>7-5,76,1000
+01_The_Elves_Besieged,1,66,7,move,Elvish Fighter,7-11>5-8,61,1000
+01_The_Elves_Besieged,1,67,7,attack,Elvish Shaman,7-12>7-11,77,1000
+01_The_Elves_Besieged,1,68,7,move,Elder Mage,12-14>9-15,60,1000
+01_The_Elves_Besieged,1,69,7,move,Elvish Fighter,6-12>6-8,61,1000
+01_The_Elves_Besieged,1,70,7,move,Elvish Archer,2-6>1-2,46,1000
+01_The_Elves_Besieged,1,71,7,move,Elvish Fighter,8-12>7-9,47,1000
+01_The_Elves_Besieged,1,72,7,end,,,32,1000
+01_The_Elves_Besieged,1,73,8,attack,Elvish Archer,7-5>7-5,61,5000
+01_The_Elves_Besieged,1,74,8,attack,Elvish Shaman,7-11>7-11,31,1000
+01_The_Elves_Besieged,1,75,8,move,Fighter,9-14>9-12,16,1000
+01_The_Elves_Besieged,1,76,8,attack,Elvish Archer,1-2>7-4,31,1000
+01_The_Elves_Besieged,1,77,8,attack,Elvish Fighter,7-9>8-5,48,1000
+01_The_Elves_Besieged,1,78,8,move,Elvish Fighter,5-8>2-6,33,1000
+01_The_Elves_Besieged,1,79,8,move,Elder Mage,9-15>8-12,30,1000
+01_The_Elves_Besieged,1,80,8,attack,Elvish Fighter,6-8>9-5,46,1000
+01_The_Elves_Besieged,1,81,8,end,,,30,1000
+01_The_Elves_Besieged,1,82,9,attack,Elvish Archer,7-4>9-3,47,5000
+01_The_Elves_Besieged,1,83,9,attack,Elvish Archer,7-5>10-3,48,1000
+01_The_Elves_Besieged,1,84,9,attack,Elvish Fighter,9-5>9-5,31,1000
+01_The_Elves_Besieged,1,85,9,attack,Elvish Fighter,8-5>8-3,32,1000
+01_The_Elves_Besieged,1,86,9,move,Fighter,9-12>7-9,46,1000
+01_The_Elves_Besieged,1,87,9,move,Elder Mage,8-12>7-10,29,1000
+01_The_Elves_Besieged,1,88,9,move,Elvish Shaman,7-11>6-6,31,1000
+01_The_Elves_Besieged,1,89,9,move,Elvish Fighter,2-6>2-1,15,1000
+01_The_Elves_Besieged,1,90,9,end,,,31,1000
+01_The_Elves_Besieged,1,91,10,move,Fighter,7-9>2-6,141,5000
+01_The_Elves_Besieged,1,92,10,move,Elvish Fighter,9-5>7-5,16,1000
+01_The_Elves_Besieged,1,93,10,move,Elder Mage,7-10>4-7,31,1000
+01_The_Elves_Besieged,1,94,10,move,Elvish Archer,10-3>3-2,32,1000
+01_The_Elves_Besieged,1,95,10,move,Elvish Fighter,8-3>6-7,46,1000
+01_The_Elves_Besieged,1,96,10,move,Elvish Archer,9-3>3-1,31,1000
+01_The_Elves_Besieged,1,97,10,move,Elvish Shaman,6-6>4-2,30,1000
+01_The_Elves_Besieged,1,98,10,end,,,31,1000
+01_The_Elves_Besieged,1,99,11,move,Fighter,2-6>1-1,46,5000

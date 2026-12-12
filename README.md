@@ -17,14 +17,37 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 **English** — Start a local game in Wesnoth 1.18.8. On your human turn, dismiss any dialogs and open [WesnothSolver.exe](WesnothSolver.exe). With one game window visible, takeover starts after a three-second countdown. If you opened Solver first, choose **Take control**. The solver plays only the side active at attachment. **Release control** keeps the game open. Use `:nodebug` in Wesnoth to switch off debug mode.
 
+### 原版单人战役
+
+按上面的方式进入战役关卡并启动 Solver。它会自动启用战役策略，无需选择战役或阵营。游戏中的剧情对话、奖励和分支仍由你确认。进入下一关或重新读档后，请点 **接管当前方**。
+
+- **征兵和召回**　每一步读取当前阵营和首领能招募的兵种，比较费用、现有部队数量及老兵等级与经验。游戏引擎会核验每次招募或召回。首选兵种受限时尝试其他选择，离开主堡后会寻找附近可用的安全主堡。
+- **关键角色**　保护首领、英雄标记单位、匹配失败条件的角色，以及部分不可改名的剧情单位。这些单位会避免单独占村或追击，只有在原地且风险较低时才会主动攻击。敌人靠近主堡时会安排普通部队回防。
+- **遇险交还**　结束回合前再次评估敌方下一轮的攻击范围。如果仍有关键角色面临估计致命的威胁，Solver 会显示该角色的坐标并交还控制，不自动结束本回合。已经执行的行动不会撤销。
+- **关卡目标**　除常规对战外，支持无首领队伍、部分坚守任务和前往路标的任务。内置 8 个固定出口规则，另用中英文目标文字识别部分单一路标和生存目标。没有可识别的敌人或目标且无法继续征兵时，Solver 会提示手动推进。
+- **限制**　脚本可能在行动过程中改变地形、敌军或胜负条件。复杂护送、隐蔽目标、物品解谜和多阶段事件仍可能需要你接手。风险估计不能保证角色存活。接管前建议先存档。
+
+**English** — Open a local campaign on your turn and use the same **Take control** button. Solver recruits and recalls available units, protects identified story characters, and handles some escape and survival objectives. Confirm story prompts yourself. Reconnect after loading or changing scenarios. Save before takeover, especially for scripted missions.
+
 ### 工作方式和限制
 
-- 支持允许调试命令的本地人类回合。适用于标准首领对战。未找到双方首领、游戏不允许调试命令、出现多个游戏窗口或缺少本场输出日志时，程序会提示并停止接管。普通联网对局不支持此模式。
+- 支持允许调试命令的本地人类回合。标准对战需要双方首领，单人战役可识别无首领队伍。游戏不允许调试命令、出现多个游戏窗口或缺少本场输出日志时，程序会提示并停止接管。普通联网对局不支持此模式。
 - 使用游戏默认的 [冒号命令栏](https://wiki.wesnoth.org/CommandMode) 开启调试模式并运行本地 Lua。窗口版需要默认快捷键和文件日志。如果未能打开命令栏，请先关闭游戏弹窗并检查快捷键。Solver 不会启动第二个游戏、替换任何一方的控制器、读取进程内存或修改游戏安装文件。
 - Solver 在当前用户数据目录的 `data/add-ons/WS…` 中临时放置脚本与数字应答文件，读取本次游戏 `logs/*.out.log` 中带有本次会话标识的消息。正常断开时清理会话文件。决策使用含雾区的完整棋盘。游戏原有日志中会保留动作数据。
 - 接管会使用调试命令，可能影响撤销和回放。读档、切换场景后需重新接管。标准分支升级默认选择游戏给出的第一项。部分剧情选项和必须由玩家确认的对话框仍需自行处理。
 - 计时从读盘开始，包含候选动作计算、EXE 选招和回传，在提交动作给引擎前结束。移动和战斗动画不计时。第 1 回合接管首步限 10 秒，此后每回合首步限 5 秒（包括中途接管的首步），其余每步限 1 秒。超时或没有收到匹配的应答就交还控制。Solver 不改动游戏的动画或加速设置。
 - 程序使用 WinForms 和 GDI+ 自绘，标题与正文使用无衬线字体。右上角可切换 **中文 / EN**。
+
+### 战役实测
+
+[战役逐步记录](verification/campaign-actions.csv) 来自开发期间两次原版游戏测试。表中的位置用 `x-y` 表示，计时结束于提交动作之前。对话由测试者推进，等待对话和播放动画均不计时。
+
+| 原版关卡 | 测试范围和结果 |
+| --- | --- |
+| 《死水》第一关「入侵！」 | 在 NIGHTMARE 存档副本中，旧版前四回合招募 0 个单位。改进后首回合招募 6 个、前四回合共 12 个。首领第 12 回合撤离主堡，累计招募 24 个。该次测试在第 15 回合战败。 |
+| 《王位继承人》第一关「受困的精灵」 | 首回合招募 8 个单位，第 11 回合科纳德到达 (1,1)，德法多存活，游戏判定胜利。 |
+
+上述记录采集后新增了遇险交还功能。用同一份第 15 回合危局存档复测，程序在 (16,4) 标出风险并停止，没有提交结束回合。此项验证仅说明能在该局交还控制，未验证能从该局翻盘。
 
 ### 接管实测
 
@@ -127,6 +150,12 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 ```powershell
 .\build.ps1 -Gui
 .\test-live.ps1 -GameId (Get-Process -Name wesnoth).Id
+```
+
+战役回归测试在独立的引擎进程中运行，覆盖 11 部战役的代表性兵种组合、召回、角色保护、主堡防守、路标和坚守目标。测试使用同一张地图逐项验证，不代表完整通关。游戏路径也可通过 `WESNOTH_EXE` 指定。
+
+```powershell
+.\test-campaign.ps1 -Game 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 ```
 
 以下为独立陪练模式的实机测试。默认用三回合的短局验证对战和清理流程，`-Full` 使用正常的 60 回合上限。测试会把窗口截图放进 `scratch/`，使用独立的临时偏好设置。
