@@ -2,7 +2,7 @@
 
 Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
-[对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
+[三组对照](verification/ROLLOUT.md) · [历史对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
 
 ## 接管已打开的本地对局
 
@@ -50,7 +50,31 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 上述记录采集后新增了遇险交还功能。用同一份第 15 回合危局存档复测，程序在 (16,4) 标出风险并停止，没有提交结束回合。此项验证仅说明能在该局交还控制，未验证能从该局翻盘。
 
-### 战役束搜索实测
+### 通用局面评分与蒙特卡洛搜索
+
+新版图形接管和 CLI 都默认启用 `rollout`。战役仍用束搜索规划集火，普通对战仍按六边格和攻击者分配后续伤害。在此基础上，程序会比较多个单位的行动。评分和抽样不依赖地图名、固定坐标或指定兵种。
+
+- 局面评分结合单位价值、剩余生命、村庄归属、我方金币和剩余回合。在有路标任务时，评分还会考虑护送进度。护送路径使用地形代价、敌方可达范围及敌方驻守主堡的位置。护卫的集结点随角色前进。
+- 每次从原策略中取最多 12 个高分候选。先为每个候选抽样 16 次，再用 UCB1 把余下的模拟次数分给有潜力或尚未充分探索的选项，每步总计最多 768 次。程序只执行第一步，行动结束后重读棋盘。
+- 每次模拟包含本次行动、至多一次可行的友军补击，以及根据威胁图估算的敌方下一轮反扑。抽样使用单独的伪随机数流，不消耗游戏的随机数。双方的单次战斗结果分别抽样，未建模全部相关性。敌军反扑没有逐个枚举真实走法。
+- 只有一个候选、强制招募或救援时直接沿用原有选择。缺失关键概率或消息过长时回到原评分。日志中的 `rollout_inputs` 统计带有模拟数据的决策请求，不能用它推算改变了多少次选招。
+
+[本轮无界面对照](verification/ROLLOUT.md) · [逐局数据](verification/rollout.csv)
+
+以下为复测示例。请先构建两个 EXE，或使用本分支中的版本。战役脚本需要本地原版游戏数据。设置 `WESNOTH_EXE` 可以指定安装路径。
+
+```powershell
+.\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label old -Baseline
+.\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label new -Trace
+.\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label old -Baseline
+.\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label new
+.\bench.ps1 -Maps hamlets -Seed 18713 -Policy baseline -Output verification/run-hamlets-base
+.\bench.ps1 -Maps hamlets -Seed 18713 -Policy rollout -Output verification/run-hamlets-new
+```
+
+战役脚本的 `-Baseline` 保留上一版的束搜索，同时关闭蒙特卡洛评分和护送改进。`-ExpectedDamageOnly` 还会关闭概率束搜索。小村 1v1 的 `-Policy baseline` 使用对战原评分。批测请为每轮选择新输出目录。
+
+### 历史战役束搜索实测
 
 在 Wesnoth 1.18.8 的《死水》第一关「入侵！」中，分别测试每档难度的 6 个种子。对手是这关的亡灵阵营，由原版 AI 控制。测试在独立的本地无界面进程中进行，沿用已安装的地图、剧情事件、征兵上限和难度配置。为使用引擎的无界面入口，脚本在临时目录把这关转换为双 AI 场景。电脑控制、升级选择和随机过程可能与游戏窗口中的人类回合有差异。
 
@@ -73,7 +97,7 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 ### 接管实测
 
-在 Steam 版 1.18.8 的「破败通路」上，先打开本地对局，再启动 Solver。第 1 方亡灵军团对第 2 方保王党人（原版 AI），游戏在第 27 回合判定我方获胜。[逐步记录](verification/live-takeover.csv) 包含 21 次招募、120 次移动、62 次攻击和 26 次结束回合。229 次决策都有对应的引擎执行记录，超时和跳过均为 0。本局仅验证接管流程，对参考 AI 的独立测试见[对局报告](verification/REPORT.md)。
+在 Steam 版 1.18.8 的「破败通路」上，先打开本地对局，再启动 Solver。第 1 方亡灵军团对第 2 方保王党人（原版 AI），游戏在第 27 回合判定我方获胜。[逐步记录](verification/live-takeover.csv) 包含 21 次招募、120 次移动、62 次攻击和 26 次结束回合。229 次决策都有对应的引擎执行记录，超时和跳过均为 0。本局仅验证接管流程，对参考 AI 的独立测试见[三组对照](verification/ROLLOUT.md) · [历史对局报告](verification/REPORT.md)。
 
 | 决策 | 次数 | 最长用时 | 限时 |
 | --- | ---: | ---: | ---: |
@@ -133,6 +157,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 | `--enemy` | 对手阵营，默认 `Loyalists` |
 | `--faction` | 我方阵营，默认 `auto`。对 `Rebels` 选 `Drakes`，其余选 `Undead` |
 | `--opponent` | `teacher` 对交付包中的 AI，`default` 对游戏自带 RCA |
+| `--policy` | `rollout` 启用默认局面评分与抽样，`baseline` 使用上一版对战算法 |
 | `--turns` | 回合上限，默认 60。到上限时按引擎判定和棋 |
 | `--seed` | 传给引擎的随机种子，默认 1。同一种子仍可能得到不同的首领、战斗结果和行动序列 |
 | `--trace` | 输出加载记录、每步用时、坐标和攻击结果 |
@@ -195,7 +220,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 .\verify.ps1
 ```
 
-`verify.ps1` 对照二进制哈希、原始日志和汇总表检查每局及每步。先核验随附版本，再按需重编译。重新生成的二进制可能有不同的哈希。
+`verify.ps1` 对照二进制哈希、原始日志和汇总表检查每局及每步。默认面板使用 `verification/final/` 内封存的原 CLI。指定新面板目录时校验工作区当前的 `WesDuel.exe`。重新生成的二进制可能有不同的哈希。
 
 ```powershell
 .\build.ps1
