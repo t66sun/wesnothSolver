@@ -35,6 +35,21 @@ static class HorizonTests
         map.Move(b,2,5002);
         map.Move(b,1,6002);
         Check(b.Owner[1]==1 && root.Owner[1]==-1,"capture affects only this branch");
+        var poisoned=root.Copy();
+        poisoned.Units[1].Flags|=Battlefield.Poison;
+        poisoned.Units[0].Flags|=Battlefield.Poison;
+        poisoned.Units[0].Hp=6;
+        map.Begin(poisoned,1);
+        Check(poisoned.Units[1].Hp==8 && (poisoned.Units[1].Flags&Battlefield.Poison)==0,
+            "village cures poison before granting healing");
+        Check(poisoned.Units[0].Hp==1,"poison cannot kill a wounded unit");
+        var second=new Battlefield(Fixture().Replace("7,4,1,12","7,4,-1,12"));
+        var night=second.Start.Copy();
+        second.Begin(night,-1);
+        Check(night.Phase==1 && second.Bonus(night,night.Units[2])==-25,
+            "when playing second the enemy reply already uses the next time of day");
+        var blocked=new Battlefield(Fixture().Replace("2,2002,2,0","2,7004,2,0"));
+        Check(blocked.Recruit(blocked.Start.Copy(),1)==0,"a detached castle is unavailable for recruiting");
         var fight=map.Start.Copy();
         var wing=fight.Units[2]; wing.At=7004;
         fight.Units[fight.Count++]=wing;
@@ -58,6 +73,10 @@ static class HorizonTests
         edge.Units[2].Hp=0;
         Check(!map.Unstable(edge,-1),"peaceful leaf terminates immediately");
         var belief=new Battlefield(Fixture()+"4,0,-1,9,28,14,1,3,-1,0,0,6,2,0,0,0,0,0,1,40,1,6002064|7004064;");
+        var scout=message+"4,0,-1,9,28,14,1,3,-1,0,0,6,2,0,0,0,0,0,1,40,1,6002064|7004064;";
+        int observed=Planner.Choose(scout);
+        Check((observed==1 || observed==2) && Planner.LastSearch.Contains("ismcts=") &&
+            !Planner.LastSearch.Contains("ismcts=0 "),"fog sampling can only return a supplied legal order");
         var example=belief.Draw(89);
         Check(example.Count==4 && example.Units[3].At==7004 && belief.Start.Count==3,
             "determinization respects occupied cells and leaves the public board unchanged");
@@ -76,6 +95,12 @@ static class HorizonTests
         same=map.Start.Copy(); same.Phase++;
         Check(map.Hash(same)!=map.Hash(map.Start),"day/night and time horizon affect cache keys");
         Check(message.Contains("~") && Planner.LastSearch.Contains("hits="),"turn search reports transposition statistics");
+        var terminal=root.Copy();
+        terminal.Units[0].Hp=0;
+        terminal.Units[2].Flags|=Battlefield.Leader;
+        terminal.Units[2].Hp=0;
+        double verdict;
+        Check(map.Terminal(terminal,out verdict) && verdict<0,"losing a protected character overrides a simultaneous kill");
         return 0;
     }
 }
