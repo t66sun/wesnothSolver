@@ -74,6 +74,7 @@ static partial class Planner
     sealed partial class Turn
     {
         readonly Stopwatch clock;
+        readonly Battlefield map;
         readonly int limit,turn,left,missing;
         readonly double balance,tempo,income;
         readonly double[] weights;
@@ -89,11 +90,13 @@ static partial class Planner
         public Turn(string text,string context,string raw,Stopwatch watch,double[] parameters)
         {
             clock=watch;
-            var rows=text.Split(';');
+            int divider=text.IndexOf('~');
+            var rows=(divider<0 ? text : text.Substring(0,divider)).Split(';');
             var head=rows[0].Split(',');
             weights=parameters ?? (head.Length>5 && head[5]=="0" ? DuelWeights : CampaignWeights);
             limit=Math.Min(7500,Num(head,0));
             if(Expired()) return;
+            if(divider>=0) map=new Battlefield(text.Substring(divider+1));
             var state=context.Split(';');
             var global=state[0].Split(',');
             balance=Math.Max(-1,Math.Min(1,Num(global,0)*.01));
@@ -293,7 +296,7 @@ static partial class Planner
             Plan best=Refine(plans);
             if(previous==0 && best.Score<=0) return 0;
             SearchReport="budget="+limit+" depth="+depth+" expanded="+expansions+" focus="+focusCount+
-                " simulations="+samples+" elapsed="+clock.ElapsedMilliseconds+" prior="+previous+" pick="+best.Board.First.Id;
+                " simulations="+samples+" elapsed="+clock.ElapsedMilliseconds+" prior="+previous+" pick="+best.Board.First.Id+(map==null ? "" : " units="+map.Start.Count);
             return best.Board.First.Id;
         }
     }

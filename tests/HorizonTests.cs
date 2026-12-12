@@ -1,0 +1,38 @@
+using System;
+
+static class HorizonTests
+{
+    static void Check(bool ok,string label) {
+        if(!ok) { Console.Error.WriteLine("FAIL "+label); Environment.Exit(1); }
+        Console.WriteLine("PASS "+label);
+    }
+
+    // Known one-terrain 7 by 4 map. A keep, a free castle and two villages.
+    static string Fixture() {
+        return "7,4,1,12,0,2,2,6,0|25|0|-25|0|-25;"+
+            "1,1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1|1;"+
+            "2,1002,3,0;2,2002,2,0;2,3002,1,1;2,6002,1,-1;"+
+            "3,1002,1,30,36,20,2,4,1,3,0,6,3,0,0,0,0,0,1,40;"+
+            "3,3002,1,8,26,12,1,4,0,0,0,6,2,0,0,0,0,0,1,40;"+
+            "3,6002,-1,9,28,14,1,3,-1,0,0,6,2,0,0,0,0,0,1,40;";
+    }
+
+    public static int Main() {
+        var map=new Battlefield(Fixture());
+        var root=map.Start;
+        var b=root.Copy();
+        map.Begin(b,-1);
+        Check(b.Units[2].Hp==17 && b.Units[1].Hp==8,"enemy turn heals only its own village occupant");
+        Check(b.Gold[1]==4 && b.Phase==0,"income and side order before the round flips");
+        map.Begin(b,1);
+        Check(b.Phase==1 && map.Bonus(b,b.Units[0])==25 && map.Bonus(b,b.Units[2])==-25,"advance day/night once per round");
+        Check(b.Gold[0]==16 && b.Units[1].Hp==16,"village support and upkeep");
+        Check(map.Recruit(b,1)==1 && b.Count==4 && b.Gold[0]==4 && b.Units[3].At==2002,"recruit on connected castle and pay once");
+        Check(root.Count==3 && root.Units[1].Hp==8 && root.Gold[0]==12,"branches leave their parent unchanged");
+        map.Move(b,1,6001);
+        map.Move(b,2,5002);
+        map.Move(b,1,6002);
+        Check(b.Owner[1]==1 && root.Owner[1]==-1,"capture affects only this branch");
+        return 0;
+    }
+}

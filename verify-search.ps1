@@ -17,7 +17,7 @@ $summary=foreach($match in (Import-Csv "$Directory/results.csv")) {
     }
     $depth=0; $positions=0; $replies=0; $samples=0; $changes=0; $count=0; $pending=$null
     foreach($line in $log) {
-        if($line -match '^SEARCH budget=(\d+) depth=(\d+) expanded=(\d+) focus=(\d+) simulations=(\d+) elapsed=(\d+) prior=(\d+) pick=(\d+)$') {
+        if($line -match '^SEARCH budget=(\d+) depth=(\d+) expanded=(\d+) focus=(\d+) simulations=(\d+) elapsed=(\d+) prior=(\d+) pick=(\d+)(?: .*)?$') {
             if($pending -or [int]$Matches[2] -lt 1 -or [int]$Matches[8] -lt 1) {throw "Unexpected search trace in $file"}
             $pending=[int]$Matches[1]
             $depth=[Math]::Max($depth,[int]$Matches[2])

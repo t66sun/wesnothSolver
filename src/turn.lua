@@ -1,6 +1,7 @@
 -- Send only engine-legal orders and reply geometry from the acting side.
 -- A hypothetical position never replaces the native board.
 local B=wesnoth.require '~add-ons/WesDuel/board.lua'
+local forecast=wesnoth.require '~add-ons/WesDuel/forecast.lua'
 local now=wesnoth.ms_since_init
 local function tenths(x) return math.floor(x*10+.5) end
 local function fog(s,h) return tenths(s.haze and s.haze[h.k] or 0) end
@@ -61,6 +62,7 @@ return function(data,s,orders,prior)
     end
     if length>122880 then return prior end
     -- Reserve time for the file round trip, engine execution and scheduler.
+    local wire=forecast(data,s,122800-length)
     local available=data.limit-(now()-data.began)-290
     local budget=attacks==0 and 45 or math.min(460,90+attacks*6+#orders*2)
     if dangerous then budget=680 end
@@ -70,5 +72,5 @@ return function(data,s,orders,prior)
     budget=math.min(available,budget)
     if budget<12 then return prior end
     data.searchMs=budget
-    return prior..'@'..table.concat({budget,s.count-s.theirs,s.nextTod,s.turn,s.unseen or 0,s.campaign and 1 or 0},',')..';'..table.concat(rows)
+    return prior..'@'..table.concat({budget,s.count-s.theirs,s.nextTod,s.turn,s.unseen or 0,s.campaign and 1 or 0},',')..';'..table.concat(rows)..(wire and '~'..wire or '')
 end
