@@ -138,6 +138,19 @@ internal sealed class LiveSession
 
     internal void Run()
     {
+        // The lock is owned and released on the same worker thread. A second
+        // launch during a hotseat handoff must not claim the other side.
+        using(var owner=new Mutex(false,@"Local\WesnothSolver-Game-"+target.Id)) {
+            try {
+                if(!owner.WaitOne(0)) { Set("busy"); return; }
+            } catch(AbandonedMutexException) { /* previous controller exited */ }
+            try { RunExclusive(); }
+            finally { owner.ReleaseMutex(); }
+        }
+    }
+
+    void RunExclusive()
+    {
         try {
             if(!target.LocateLog()) { Set("log"); return; }
             if(stopping) return;

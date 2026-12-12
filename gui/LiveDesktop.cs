@@ -151,6 +151,7 @@ internal sealed class LiveDesktop : Form
             case "finished": return T("对局结束","Match finished");
             case "closed": return T("游戏窗口已关闭","Game closed");
             case "late": return T("决策超时，已停止","Decision timed out");
+            case "busy": return T("本局已接管","Already connected");
             default: return T("未能接管","Unable to take control");
         }
     }
@@ -161,6 +162,7 @@ internal sealed class LiveDesktop : Form
         if(game.Problem=="multiple") return T("请只保留要接管的游戏窗口。","Leave only the target Wesnoth window open.");
         switch(info.Phase) {
             case "connecting": return T("连接时请让游戏保持在前台。","Keep the game in front while connecting.");
+            case "busy": return T("另一个 Solver 已接管本局，请在原窗口操作。","This match is already controlled by another Solver.");
             case "focus": return T("请显示游戏窗口，点击接管后不要切换窗口。","Show the game and keep it focused during setup.");
             case "prompt": return T("请关闭弹窗和输入框，确认冒号能打开命令栏。","Close dialogs and ensure the colon key opens commands.");
             case "log": return T("找不到本局日志，请使用启用日志的 1.18 版。","Wesnoth 1.18 file logging is required.");
