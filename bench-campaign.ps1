@@ -2,7 +2,7 @@
 param([string]$Game=$env:WESNOTH_EXE, [ValidateRange(1,2147483647)][int]$Seed=41,
       [ValidateRange(1,32)][int]$Turns, [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Label='run',
       [ValidateSet('EASY','NORMAL','HARD','NIGHTMARE')][string]$Difficulty='NIGHTMARE',
-      [string]$Source=(Join-Path $PSScriptRoot 'src'), [switch]$Trace)
+      [string]$Source=(Join-Path $PSScriptRoot 'src'), [switch]$ExpectedDamageOnly, [switch]$Trace)
 $ErrorActionPreference='Stop'
 if (!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
 $Difficulty=$Difficulty.ToUpperInvariant()
@@ -91,17 +91,33 @@ $opt=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--ex
     '--rng-seed',$Seed,'--ai-config','1:~add-ons/WesDuel/ai.cfg')
 $asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Join-Path $PSScriptRoot 'WesnothSolver.exe')))
 $choose=$asm.GetType('Planner').GetMethod('Choose')
+# Strip only the optional probability column to replay the original planner
+# with the exact same candidate generator. Compare up to 128 decisions
+# after the game so the second search cannot consume the live time budget.
+$distribution=',\d+:\d+(?:\|\d+:\d+)*(?=;)'
+$probes=[Collections.Generic.List[string]]::new()
 $log=& $Game @opt 2>&1 | ForEach-Object {
     $line="$_"
     if($line -match '^WD\? (\d+) (.*)$'){
         $step=$matches[1]
-        $pick=$choose.Invoke($null,@($matches[2]))
+        $message=$matches[2]
+        if ($Trace -and $probes.Count -lt 128 -and $message.Contains(':')) { $probes.Add($message) }
+        if ($ExpectedDamageOnly) { $message=$message -replace $distribution,'' }
+        $pick=$choose.Invoke($null,@($message))
         [IO.File]::WriteAllText("$addon/answer.txt","$step $pick`n")
     } else { $line }
 }
 $exitCode=$LASTEXITCODE
 $log | Set-Content "$root/game.log"
-if($Trace){$log | Where-Object {$_ -match '^(DW |WD!)|error |WINNER|GAME_END'} | Select-Object -First 40}
+if ($Trace) {
+    $changed=0
+    foreach ($message in $probes) {
+        $plain=$message -replace $distribution,''
+        if ($choose.Invoke($null,@($plain)) -ne $choose.Invoke($null,@($message))) { $changed++ }
+    }
+    Write-Host "Different choices on identical candidate lists: $changed of $($probes.Count)"
+    $log | Where-Object {$_ -match '^(DW |WD!)|error |WINNER|GAME_END'} | Select-Object -First 40 | Out-Host
+}
 $opening="DW 1 $gold 9 2 6 Merman Child King Dark Sorcerer $enemyGold Kai Krellis"
 if ($exitCode -ne 0 -or $log -notcontains $opening -or ($log -match ' error (scripting|engine|config|ai):')) {
     throw "Unexpected scenario, engine error or failed launch. See $root/game.log"
@@ -109,6 +125,8 @@ if ($exitCode -ne 0 -or $log -notcontains $opening -or ($log -match ' error (scr
 $turn=0
 $steps=0
 $maxMs=0
+$maxOpening=0
+$maxTurn=0
 $timeouts=0
 $skipped=0
 $recruits=0
@@ -123,6 +141,8 @@ foreach ($line in $log) {
     if ($line -match '^PICK \d+ (\d+) (\d+) ') {
         $steps++
         if ([int]$Matches[1] -gt [int]$Matches[2]) { $timeouts++ }
+        if ($Matches[2] -eq '10000') { $maxOpening=[Math]::Max($maxOpening,[int]$Matches[1]) }
+        if ($Matches[2] -eq '5000') { $maxTurn=[Math]::Max($maxTurn,[int]$Matches[1]) }
         if ($Matches[2] -eq '1000') { $maxMs=[Math]::Max($maxMs,[int]$Matches[1]) }
     }
     if ($line -match '^WD! .* skipped') { $skipped++ }
@@ -141,6 +161,6 @@ $result=if ($stop -like 'peril *') { 'handoff' }
                 ($turn -eq $limit -and $log -contains 'DW DEFEAT')) { 'defeat' }
         else { 'unresolved' }
 [pscustomobject]@{
-    Label=$Label; Difficulty=$Difficulty; Seed=$Seed; Result=$result; Turn=$turn; Recruits=$recruits
-    Steps=$steps; MaxRegularMs=$maxMs; Timeouts=$timeouts; Skipped=$skipped
+    Label=$Label; ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent; Difficulty=$Difficulty; Seed=$Seed; Result=$result; Turn=$turn; Recruits=$recruits
+    Steps=$steps; MaxOpeningMs=$maxOpening; MaxTurnMs=$maxTurn; MaxRegularMs=$maxMs; Timeouts=$timeouts; Skipped=$skipped
 }
