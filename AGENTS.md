@@ -6,6 +6,10 @@
 - Make a separate Git commit for each small change that affects functionality.
 - At the end of every work session, push all commits from that session to the appropriate branch on `origin` and verify that the local and remote commit IDs match. For an open pull request, push updates to its source branch.
 
+## Strategy testing
+
+- Prefer headless Wesnoth runs with `--nogui --nodelay` when tuning strategy. Use a visible game to verify desktop takeover, dialogs, or other behavior that depends on the UI.
+
 <!-- CODEGRAPH_START -->
 ## CodeGraph
 
