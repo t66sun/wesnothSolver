@@ -96,6 +96,13 @@ function M:evaluation(cfg,data)
     data.action=decide(data,list)
     if data.mode=='offline' then return 0 end
     data.desc=label(data.action)
+    -- An interactive engine can spend seconds playing a move or attack animation.
+    -- Check the full decision time before handing the action to the engine.
+    if data.live then
+        local ms=now()-data.began
+        if ms>data.limit then data.mode='late'; data.action=nil; return 0 end
+        data.live.send(table.concat({'PICK',data.seq,ms,data.limit,data.action and data.action.kind or 'end'},' '))
+    end
     if not data.action then finish(data); return 0 end
     return 100000
 end
@@ -106,7 +113,10 @@ function M:execution(cfg,data)
     local h=a.to
     local changed=false
     local note=''
-    local function within() return now()-data.began<data.limit-100 end
+    local function within()
+        if data.live then return data.live.allowed() end
+        return now()-data.began<data.limit-100
+    end
     if a.kind=='recruit' then
         if within() and ai.check_recruit(a.type,h).ok then changed=ai.recruit(a.type,h).ok end
     else
