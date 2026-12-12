@@ -75,8 +75,9 @@ function M:evaluation(cfg,data)
     emit(data,'WD> '..data.limit)
     data.seq=(data.seq or 0)+1
     data.board=data.board or B.init()
-    local function expired() return now()-data.began>=math.min(630,data.limit-370) end
     local s=B.capture(data)
+    local cutoff=s.campaign and data.limit-370 or math.min(630,data.limit-370)
+    local function expired() return now()-data.began>=cutoff end
     if not data.live and data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
     if data.live then
         data.live.status(s)
@@ -110,6 +111,11 @@ function M:evaluation(cfg,data)
             if not expired() then tactics(s,list,expired) end
             if not expired() then list[#list+1]=movement(s,data,expired) end
         end
+    end
+    -- Large story maps can exhaust the scan budget before a single
+    -- candidate is ready. Do not interpret that as a deliberate end turn.
+    if s.campaign and expired() and not list[1] then
+        data.mode='late'; data.action=nil; return 0
     end
     data.action=decide(data,list)
     if data.mode=='offline' then return 0 end

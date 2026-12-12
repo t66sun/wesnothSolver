@@ -115,6 +115,12 @@ local function run()
     team.objectives='<span foreground="#00ff00">Survive until turns run out</span>'
     s=capture()
     check(s.hold and not s.objective,'hold position for survival missions')
+    local bot=wesnoth.require '~add-ons/WesDuel/bot.lua'
+    local slow={board=data.board,live={campaign=true,ai=ai,allowed=function()return false end,send=function()end},
+        turn=wesnoth.current.turn,seq=4,calls=4,failures=0,reserved={}}
+    slow.live.status=function() slow.began=wesnoth.ms_since_init()-850 end
+    bot:evaluation({},slow)
+    check(slow.mode=='late' and not slow.action,'incomplete planning releases control instead of submitting an empty turn')
     std_print('CAMPAIGN DONE')
 end
 local done=false
