@@ -168,7 +168,7 @@ static partial class Planner
                 double kill=p.Wounds[m.TargetHp]-old[m.TargetHp];
                 gain=weights[0]*(Cost(p.Wounds,m.TargetHp,m.TargetMax,m.TargetCost)-Cost(old,m.TargetHp,m.TargetMax,m.TargetCost));
                 gain-=weights[2]*(1+.18*balance)*Cost(p.Loss,a.Hp,a.Max,a.Cost);
-                if(a.Critical) gain-=550*p.Loss[a.Hp];
+                if(a.Critical) gain-=550*p.Loss[a.Hp]+32*TailPremium(p.Loss);
                 if(m.Leader) {
                     gain+=215*kill;
                     p.Victory+=kill;
@@ -226,7 +226,8 @@ static partial class Planner
                 if(Expired()) return null;
                 if(line.Weapon==null) continue;
                 double loss=weights[2]*(Cost(line.Damage,a.Hp,a.Max,a.Cost)-Cost(initial,a.Hp,a.Max,a.Cost));
-                if(a.Critical) loss+=500*(line.Damage[a.Hp]-initial[a.Hp]);
+                if(a.Critical) loss+=500*(line.Damage[a.Hp]-initial[a.Hp])+
+                    32*(TailPremium(line.Damage)-TailPremium(initial));
                 plan.Replies.Add(new Answer{Target=a,Attack=line,Expected=loss});
                 worst=Math.Max(worst,loss);
             }

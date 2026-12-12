@@ -49,7 +49,8 @@ static partial class Planner
             horizonNodes++;
             double terminal;
             if(map.Terminal(parent,out terminal)) return terminal;
-            if(remaining==0 || (side==map.First && parent.Phase+1>=map.Remaining))
+            if(remaining==0) return Stabilize(parent,side,limit>=900?2:1);
+            if(side==map.First && parent.Phase+1>=map.Remaining)
                 return map.Evaluate(parent,weights);
             var ready=parent.Copy();
             map.Begin(ready,side);
@@ -124,7 +125,7 @@ static partial class Planner
         }
         string HorizonReport() {
             return map==null ? "" : " units="+map.Start.Count+" zones="+map.ZoneCount+
-                " plies="+plies+" turns="+map.Plays+" nodes="+horizonNodes+" cuts="+starCuts;
+                " plies="+plies+" turns="+map.Plays+" nodes="+horizonNodes+" cuts="+starCuts+" extensions="+extensions;
         }
     }
 }

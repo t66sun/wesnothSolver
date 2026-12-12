@@ -49,6 +49,12 @@ static class HorizonTests
         Check((pick==1 || pick==2) && Planner.LastSearch.Contains("plies=") && !Planner.LastSearch.Contains("plies=1 "),
             "planner evaluates a complete opponent turn");
         Console.WriteLine(Planner.LastSearch);
+        Check(Math.Abs(Planner.CriticalTail(new double[]{.94,.04,.02},.05)-.55)<1e-8,
+            "worst five percent includes only the required fraction of the cutoff bin");
+        var edge=map.Start.Copy();
+        Check(map.Unstable(edge,-1),"nearby wounded target extends a volatile leaf");
+        edge.Units[2].Hp=0;
+        Check(!map.Unstable(edge,-1),"peaceful leaf terminates immediately");
         return 0;
     }
 }

@@ -129,7 +129,8 @@ internal sealed partial class Battlefield
                     int j=occupants[Cell(n)]-1;
                     if(j<0 || b.Units[j].Side!=-a.Side) continue;
                     var defender=b.Units[j];
-                    if(noisy && !defender.Important && !a.Important && defender.Hp*2>defender.Stats.Hp) continue;
+                    if(noisy && !defender.Important && !a.Important && defender.Hp*2>defender.Stats.Hp &&
+                       !(a.Need>0 && a.Need<=8*defender.Stats.Level)) continue;
                     Rate(b,a,k,j,a.Stats.Melee,defender.Stats.Melee,style,pos,ref best);
                     Rate(b,a,k,j,a.Stats.Ranged,defender.Stats.Ranged,style,pos,ref best);
                 }
