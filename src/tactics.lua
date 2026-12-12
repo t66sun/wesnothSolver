@@ -48,6 +48,7 @@ return function(s,out,expired)
                                 elseif B.distance(e.h,s.leader.h)<=2 then
                                     score=score+kill*8+deal*.18
                                 end
+                                if a.guarding and e==s.intruder then score=score+10 end
                                 if a.hp<.48*a.max and not h.village then score=score-5 end
                                 if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk)) then
                                     out[#out+1]={kind='attack',actor=a,to=h,target=e,weapon=i,damage=math.max(0,deal),

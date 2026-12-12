@@ -102,6 +102,22 @@ local function run()
     local back=move(s,data,expired)
     check(back and back.to==keep,'return to an unoccupied keep for reinforcements')
     leader:to_map(keep.x,keep.y)
+    s=capture()
+    local intruder={h=gap,power={{kind='blade',d=6}}}
+    s.threats[keep.k]={intruder}
+    s.ready={s.leader}
+    local commander=s.leader
+    commander.hp,commander.max=22,22
+    check(not move(s,data,expired),'a minor raid cannot drive a healthy recruiter off a keep')
+    intruder.power[1].d=120
+    check(move(s,data,expired),'the recruiter retreats from a lethal raid')
+    local guard=wesnoth.units.get('Veteran')
+    if guard then
+        foe:to_map(gap.x,gap.y)
+        s=capture()
+        check(s.occ[B.key(guard.x,guard.y)].guarding,'regulars defend a threatened keep')
+        foe:to_map(10,12)
+    end
     team.objectives='<span foreground="#00ff00">Move any unit to the signpost</span>'
     wesnoth.wml_actions.item{x=1,y=1,image='scenery/signpost.png'}
     s=capture()

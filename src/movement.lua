@@ -16,6 +16,7 @@ local function route(s,a,reserved,expired)
         return
     end
     if s.objective and not damaged then offer(s.objective,65+dist(a.h,s.objective)*1.45) end
+    if a.guarding then offer(s.intruder.h,85+1.45*dist(a.h,s.intruder.h)) end
     if s.hold and not damaged then offer(s.home,24) end
     local scout=a.speed>=7 or a.level==0
     local behind=dist(a.h,s.home)<dist(a.h,s.enemyHome)
@@ -137,6 +138,12 @@ return function(s,data,expired)
                         if h.village then
                             rating=rating+healing*1.6+4
                             if claim then rating=rating+(s.owner[h.k]==0 and 22 or 30) end
+                        end
+                        if a.guarding then
+                            local d=dist(h,s.home)
+                            rating=rating+min(5,dist(a.h,s.home))*2-min(8,d)*2
+                            if d<=3 and dist(h,s.intruder.h)<dist(s.home,s.intruder.h) then rating=rating+8 end
+                            if d>4 and claim then rating=rating-32 end
                         end
                         if s.objective and a.h==s.objective then rating=rating+40 end
                         if h.castle and dist(h,s.home)<=2 then rating=rating-2 end

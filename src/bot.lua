@@ -97,7 +97,9 @@ function M:evaluation(cfg,data)
     if s.leader and (s.king or s.campaign) and data.calls<=150 and data.failures<2 then
         B.prepare(s,expired)
         if not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
-        if s.campaign and not expired() then
+        -- A recruit immediately covers an approach without spending the
+        -- leader's movement. Re-evaluate the threat after each placement.
+        if s.campaign and not list[1] and not expired() then
             local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
             for _,a in ipairs(s.ready) do
                 if a.protected and a.moves>0 and s.threats[a.h.k] then

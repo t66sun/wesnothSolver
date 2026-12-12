@@ -93,6 +93,45 @@ local function next_step(s,a,goal)
     return via
 end
 
+-- Reserve a small screen on the approach to the keep when enemies close in.
+-- Include spent units so a fresh set of defenders is not assigned after each move.
+local function protect_keep(s)
+    if s.objective or not s.leader.leader or not s.home.keep then return end
+    local distance,count=math.huge,0
+    for _,e in ipairs(s.enemies) do
+        local d=dist(s.home,e.h)
+        if d<=math.max(9,e.speed+2) then
+            count=count+1
+            if d<distance then s.intruder,distance=e,d end
+        end
+    end
+    if not s.intruder then return end
+    local candidates={}
+    for _,a in ipairs(s.ours) do
+        if not a.protected and a.hp>=a.max*.52 and not a.poisoned then
+            local cost=dist(a.h,s.home)+dist(a.h,s.intruder.h)-a.level*2
+            candidates[#candidates+1]={unit=a,cost=cost}
+        end
+    end
+    table.sort(candidates,function(a,b)
+        if a.cost==b.cost then return a.unit.h.k<b.unit.h.k end
+        return a.cost<b.cost
+    end)
+    for i=1,math.min(5,count+1,#candidates) do candidates[i].unit.guarding=true end
+end
+
+-- A lone bat can reach a keep long before the rest of its army. In a safe
+-- position, compare a whole volley with remaining HP before abandoning it.
+local function can_hold(s,a)
+    local attackers=s.threats[a.h.k]
+    if not attackers or #attackers~=1 or a.poisoned or a.hp<a.max*.7 then return false end
+    local worst=0
+    for _,w in ipairs(attackers[1].power) do
+        worst=math.max(worst,w.d*(a.res[w.kind] or 1))
+    end
+    return worst*1.35+4<a.hp
+end
+
 function C.classify(s)
     local losses,wins={},{}
     for line in tostring(s.team.objectives or ''):gmatch('[^\r\n]+') do
@@ -119,6 +158,7 @@ function C.classify(s)
             (e.leader==s.king.leader and dist(s.home,e.h)<dist(s.home,s.king.h)) then s.king=e end
     end
     objectives(s,wins)
+    protect_keep(s)
     s.enemyHome=s.king and s.king.h or s.objective or s.home
 end
 
@@ -168,6 +208,9 @@ function C.guard(s,a,expired)
     local anchor=destination or keep or s.leader.h
     local via=(destination or keep) and next_step(s,a,anchor)
     local current=B.risk(s,a,a.h)
+    if not destination and current>0 and (a.h.keep or dist(a.h,s.home)<=2) and can_hold(s,a) then
+        return
+    end
     local hurt=a.poisoned or a.hp<a.max*.68
     local function value(h,risk)
         local cover,wounded=guards(s,a,h)
