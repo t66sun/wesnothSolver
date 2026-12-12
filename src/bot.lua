@@ -70,7 +70,8 @@ end
 function M:evaluation(cfg,data)
     data.began=now()
     local turn=wesnoth.current.turn
-    data.limit=not data.seq and 10000 or data.turn~=turn and 5000 or 1000
+    local opening=not data.seq and (not data.live or turn==1)
+    data.limit=opening and 10000 or data.turn~=turn and 5000 or 1000
     emit(data,'WD> '..data.limit)
     data.seq=(data.seq or 0)+1
     data.board=data.board or B.init()
