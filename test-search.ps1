@@ -16,3 +16,21 @@ Assert-Search ((Get-FocusChance '1,11,5,1,100;2,11,5,1,100') -eq 0) 'one entry h
 Assert-Search ((Get-FocusChance '1,11|12,5,1,100;1,12,5,1,100') -eq 0) 'one enemy gets one attack'
 Assert-Search ((Get-FocusChance '1,11|12,5,1,50;2,11,5,1,50') -eq .25) 'two independent hits convolve to 25 percent lethal'
 Assert-Search ((Get-FocusChance '1,11,5,3,50') -eq .5) 'three strikes need two hits'
+$choose=$type.GetMethod('Choose')
+function Test-Plan([string]$InputLine,[int]$Expected,[string]$Title) {
+    $picked=$choose.Invoke($null,@($InputLine))
+    Assert-Search ($picked -eq $Expected) "$Title (picked $picked)"
+}
+$move='1,20,20,20,0,0,0,0,0,0,0,1,,;'
+$other=$move.Replace('1,20,','2,20,')
+$prefix='2300;1000;#0,10;'+$move+$other
+$header='@160,0,0,8,0;'
+$choices='1,1,5005,6005,0,0,0;1,2,5005,4005,0,0,0;'
+$threats='2,5005,6005,7004,7005,10,1,100;2,5005,6005,7006,6006,10,1,100;'
+Test-Plan ($prefix+$header+$choices+$threats) 2 'abandon an exposed leader move after a lethal two-unit reply'
+Test-Plan ($prefix+$header+$choices+$threats.Replace('6006','7005')) 1 'a blocked second attacker cannot kill'
+Test-Plan ($prefix+'@0,0,0,8,0;'+$choices+$threats) 1 'exhausted time keeps the previous complete choice'
+$third=$move.Replace('1,20,','3,20,')
+$split='2000;1200;1700;#0,10;'+$move+$other+$third+$header+
+    '1,1,5005,6005,0,0,0;1,2,5005,4005,0,0,0;1,3,6004,6005,0,0,0;'
+Test-Plan $split 3 'reserve the shared hex for the ally with no alternative'

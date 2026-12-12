@@ -4,7 +4,7 @@ param(
     [ValidateRange(1,6)] [int] $Jobs = 1,
     [ValidateRange(1,2147483000)] [int] $Seed = 90531,
     [string[]] $Maps = @('basilisk','ruined'),
-    [ValidateSet('baseline','rollout')] [string] $Policy = 'rollout',
+    [ValidateSet('baseline','rollout','search')] [string] $Policy = 'search',
     [ValidateSet('Loyalists','Rebels','Northerners','Undead','Knalgan','Drakes')]
     [string[]] $Enemies = @('Loyalists','Rebels','Northerners','Undead','Knalgan','Drakes'),
     [ValidateRange(1,500)] [int] $Turns = 60,

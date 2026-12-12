@@ -108,7 +108,7 @@ return function(s,data,expired,moves)
             local anchored=a.h.village and 1+healing or 0
             if (a.h.village and s.threats[a.h.k]) then anchored=anchored+12 end
             local baseline=B.defense(a,a.h)
-            local best
+            local best,runner
             for _,h in ipairs(a.reach) do
                 if h~=a.h and h~=s.objective and (not s.hold or dist(h,s.home)<=7 or dist(h,s.home)<dist(a.h,s.home)) then
                     local claim=h.village and s.owner[h.k]~=s.side and
@@ -163,12 +163,18 @@ return function(s,data,expired,moves)
                         elseif h.village and healing>=7 then priority=8+min(7,exposed*.4)
                         elseif exposed>10 then priority=6+min(6,exposed*.1) end
                     end
-                    if rating and rating>.05 and (not best or rating>best.rating) then
-                        best={kind='move',actor=a,to=h,score=priority,rating=rating,goal=goal}
+                    if rating and rating>.05 and (not runner or rating>runner.rating) then
+                        local step={kind='move',actor=a,to=h,score=priority,rating=rating,goal=goal}
+                        if not best or rating>best.rating then runner=best; best=step else runner=step end
                     end
                 end
             end
-            if best and moves then moves[#moves+1]=best end
+            if best and moves then
+                moves[#moves+1]=best
+                if s.search and runner and (a.leader or runner.rating>=best.rating-4) then
+                    moves[#moves+1]=runner
+                end
+            end
             if best and (not top or best.score>top.score) then top=best end
         end
     end

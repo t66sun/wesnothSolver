@@ -40,6 +40,21 @@ static partial class Planner
 
     public static int Choose(string message)
     {
+        SearchReport=null;
+        int end=message.IndexOf('@');
+        if(end<0) return Prior(message);
+        var watch=System.Diagnostics.Stopwatch.StartNew();
+        string original=message.Substring(0,end);
+        int choice=Prior(original);
+        int split=original.IndexOf('#');
+        if(split<0) return choice;
+        var turn=new Turn(message.Substring(end+1),original.Substring(split+1),
+                          original.Substring(0,split),watch,Tuning);
+        return turn.Pick(choice);
+    }
+
+    static int Prior(string message)
+    {
         int split=message.IndexOf('#');
         string context=split<0 ? null : message.Substring(split+1);
         if(split>=0) message=message.Substring(0,split);

@@ -237,8 +237,10 @@ function B.prepare(s,expired)
         local copy=e.raw:clone()
         copy.moves=e.speed
         local seen={}
+        e.entries={[e.h.k]=true}
         for _,p in ipairs(wesnoth.paths.find_reach(copy,{viewing_side=s.side})) do
             local h=s.board.hex[key(p[1],p[2])]
+            if h then e.entries[h.k]=true end
             if h and (not s.occ[h.k] or not s.occ[h.k].own) then
                 for _,n in ipairs(h.near) do
                     if not seen[n.k] then
@@ -254,7 +256,7 @@ function B.prepare(s,expired)
             local mult=1+bonus(e.raw,s.nextTod)/100
             if e.slow then mult=mult*.5 end
             local magical=w.range=='ranged' and (e.type:find('Mage') or e.type=='Dark Adept' or e.type=='Saurian Augur')
-            e.power[#e.power+1]={d=w.damage*w.number*mult*(e.type=='Horseman' and 1.65 or 1),kind=w.type,magical=magical}
+            e.power[#e.power+1]={d=w.damage*w.number*mult*(e.type=='Horseman' and 1.65 or 1),kind=w.type,magical=magical,blows=w.number}
         end
     end
 end

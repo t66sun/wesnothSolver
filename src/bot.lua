@@ -2,6 +2,7 @@ local B=wesnoth.require '~add-ons/WesDuel/board.lua'
 local recruit=wesnoth.require '~add-ons/WesDuel/recruit.lua'
 local tactics=wesnoth.require '~add-ons/WesDuel/tactics.lua'
 local movement=wesnoth.require '~add-ons/WesDuel/movement.lua'
+local describe=wesnoth.require '~add-ons/WesDuel/turn.lua'
 local now=wesnoth.ms_since_init
 local M={}
 local function emit(data,line)
@@ -81,15 +82,17 @@ local function decide(data,list,s)
                 (a.odds and ','..a.odds or '')..';'
         else msg[#msg+1]=value..';' end
     end
+    data.searchMs=0
     local payload=table.concat(msg)
     if #list>1 and not data.baseline and now()-data.began<data.limit-280 then
         payload=rollout(s,list,payload)
+        if data.search then payload=describe(data,s,list,payload) end
     end
     emit(data,payload)
     -- A visible game may render a whole frame (or scroll to the leader)
     -- during interface.delay. Use the remaining live budget, not the short
     -- fallback window reserved for unattended command-line matches.
-    local untilTime=data.live and data.began+data.limit-25 or math.min(now()+180,data.began+data.limit-180)
+    local untilTime=data.live and data.began+data.limit-25 or math.min(now()+data.searchMs+180,data.began+data.limit-135)
     local pattern='^'..data.seq..' (%d+)\n$'
     local tries=0
     while now()<untilTime do
@@ -133,7 +136,7 @@ function M:evaluation(cfg,data)
     if wesnoth.sides[wesnoth.current.side].shroud then data.board=nil end
     data.board=data.board or B.init()
     local s=B.capture(data)
-    local cutoff=s.campaign and data.limit-370 or math.min(630,data.limit-370)
+    local cutoff=math.min(data.limit-370,s.campaign and 3100 or 1150)
     local function expired() return now()-data.began>=cutoff end
     if s.team.fog or s.team.shroud then
         data.tracks=data.tracks or {}
@@ -147,6 +150,8 @@ function M:evaluation(cfg,data)
         data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt')
         data.baseline=filesystem.have_file('~add-ons/WesDuel/baseline.txt')
     end
+    data.search=not data.baseline and (data.live or not filesystem.have_file('~add-ons/WesDuel/rollout.txt'))
+    s.search=data.search
     if data.live then
         data.live.status(s)
         if not s.leader then
@@ -191,7 +196,7 @@ function M:evaluation(cfg,data)
                     -- rescues or flooding the transport with quiet moves.
                     if not data.baseline and top.score<70 then
                         for _,m in ipairs(moves) do
-                            if m~=top and m.score>=top.score-4 then list[#list+1]=m end
+                            if m~=top and (data.search or m.score>=top.score-4) then list[#list+1]=m end
                         end
                     end
                 end
