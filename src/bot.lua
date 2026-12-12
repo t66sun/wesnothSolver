@@ -123,6 +123,11 @@ function M:evaluation(cfg,data)
     end
     data.action=decide(data,list)
     if data.mode=='offline' then return 0 end
+    if s.campaign and not data.action then
+        local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+        local endangered=C.danger(s)
+        if endangered then data.mode='peril '..pos(endangered.h); return 0 end
+    end
     data.desc=label(data.action)
     -- An interactive engine can spend seconds playing a move or attack animation.
     -- Check the full decision time before handing the action to the engine.

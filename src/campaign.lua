@@ -212,6 +212,18 @@ local function guards(s,a,h)
     return cover,healing
 end
 
+-- Final safety check after recruits, rescues and combat have had a chance
+-- to remove threats. Include characters with no movement remaining.
+local function lethal(s,a,h)
+    local risk=B.risk(s,a,h)
+    return risk>0 and risk*1.65+4>=a.hp
+end
+function C.danger(s)
+    for _,a in ipairs(s.ours) do
+        if a.protected and lethal(s,a,a.h) then return a end
+    end
+end
+
 function C.attack(s,a,h,atk)
     if h~=a.h or a.poisoned or a.hp<a.max*.65 or atk.hp_chance[0]>0 then return false end
     local dangers=s.threats[h.k]
@@ -251,7 +263,7 @@ function C.guard(s,a,expired)
         if expired() then break end
         if h~=a.h then
             local risk=B.risk(s,a,h)
-            if (risk==0 or risk<current) and (not a.leader or current>0 or keep or destination) then
+            if (risk==0 or (risk<current and not lethal(s,a,h))) and (not a.leader or current>0 or keep or destination) then
                 local gain=value(h,risk)-baseline
                 if current>0 and risk==0 then gain=gain+100 end
                 if gain>.8 and (not best or gain>best.rating) then

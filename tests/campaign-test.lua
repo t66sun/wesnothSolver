@@ -76,8 +76,12 @@ local function run()
     local out={}
     tactics(s,out,expired)
     check(#out==0,'wounded hero refuses attacks even when the planner could award a kill bonus')
+    -- Give the injured hero a genuinely safe escape. A lower but still
+    -- lethal estimate is not a valid destination for automatic movement.
+    local refuge=a.reach[2]
+    s.threats[refuge.k]=nil
     local escape=move(s,data,expired)
-    check(escape and B.risk(s,a,escape.to)<B.risk(s,a,a.h),'retreat from reachable enemies')
+    check(escape and B.risk(s,a,escape.to)==0 and B.risk(s,a,a.h)>0,'retreat from reachable enemies')
     hero.ellipse=''
     hero.name='Cylanna'
     check(not capture().occ[a.h.k].protected,'an ordinary soldier is free to advance')
@@ -104,13 +108,20 @@ local function run()
     leader:to_map(keep.x,keep.y)
     s=capture()
     local intruder={h=gap,power={{kind='blade',d=6}}}
-    s.threats[keep.k]={intruder}
+    s.threats={[keep.k]={intruder}}
     s.ready={s.leader}
     local commander=s.leader
     commander.hp,commander.max=22,22
     check(not move(s,data,expired),'a minor raid cannot drive a healthy recruiter off a keep')
+    local crisis=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+    check(crisis.danger and not crisis.danger(s),'a weak threat alone permits ending the turn')
     intruder.power[1].d=120
+    check(crisis.danger and crisis.danger(s)==commander,'flag a lethal threat before ending the turn')
     check(move(s,data,expired),'the recruiter retreats from a lethal raid')
+    local routes=commander.reach
+    commander.reach={keep}
+    check(not move(s,data,expired) and crisis.danger and crisis.danger(s)==commander,'trapped leader requires handoff')
+    commander.reach=routes
     local guard=wesnoth.units.get('Veteran')
     if guard then
         foe:to_map(gap.x,gap.y)

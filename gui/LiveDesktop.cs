@@ -147,6 +147,7 @@ internal sealed class LiveDesktop : Form
             case "connecting": return T("正在读取当前对局…","Reading the board…");
             case "playing": return T("我方行动中","Playing your turn");
             case "waiting": return T("等待我方回合","Waiting for your turn");
+            case "peril": return T("关键角色遇险，已交还控制","Hero at risk, control released");
             case "objective": return T("请手动推进战役目标","Continue the objective manually");
             case "released": return T("已交还控制","Control released");
             case "finished": return T("对局结束","Match finished");
@@ -174,6 +175,10 @@ internal sealed class LiveDesktop : Form
             case "blocked": case "unsupported": return T("没有可执行的方案，请手动继续本回合。","No supported plan. Continue this turn manually.");
             case "lua": case "failure": return T("请检查游戏版本及用户数据目录的写入权限。","Check the game version and user data folder permissions.");
             case "offline": return T("游戏没有及时收到决策，已停止操作。","The game missed a reply. Control has been released.");
+            case "peril":
+                string hex=info.Details.Substring("STOP peril ".Length);
+                return T("请查看 ("+hex+") 附近的敌军。本回合尚未结束。",
+                    "Check the threat at ("+hex+"). Your turn is still open.");
             case "objective": return T("请推进剧情或移动到目标处，再重新接管。","Advance the story or reach the objective, then reconnect.");
             case "released": return T("游戏保持打开，可继续手动操作。","Your game is still open. Continue playing manually.");
             case "late": return T("超时的动作未执行。","The late decision was discarded.");
