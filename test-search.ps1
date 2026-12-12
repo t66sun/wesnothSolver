@@ -37,3 +37,12 @@ Test-Plan $split 3 'reserve the shared hex for the ally with no alternative'
 Test-Plan ($prefix+$header+$choices+$threats) 2 'a safe plan survives adversarial sampling'
 $report=$type.GetProperty('LastSearch').GetValue($null)
 Assert-Search ($report -match 'simulations=[1-9]' -and $report -match 'focus=[1-9]') 'the tree explores and backs up opponent replies'
+# With 10 turns remaining, a 10-point lead in native score is worth
+# 5.3 units at neutral weights. The duel profile favors a village worth
+# 5.39 over that same lead. With only one turn left, it favors the lead.
+$regular='1,20,20,20,0,0,0,0,0,0,0,0,,;'
+$claim='2,20,20,20,0,0,0,0,0,1,0,0,,;'
+$economy='1100;100;#0,10;'+$regular+$claim+'@160,0,0,8,0,'
+Test-Plan ($economy+'1;'+$choices) 1 'campaign weights retain the original valuation'
+Test-Plan ($economy+'0;'+$choices) 2 'the calibrated duel policy values income'
+Test-Plan ($economy.Replace('#0,10;','#0,1;')+'0;'+$choices) 1 'late income falls with the remaining horizon'
