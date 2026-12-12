@@ -152,7 +152,7 @@ internal sealed class LiveDesktop : Form
             case "closed": return T("游戏窗口已关闭","Game closed");
             case "late": return T("决策超时，已停止","Decision timed out");
             case "busy": return T("本局已接管","Already connected");
-            default: return T("未能接管","Unable to take control");
+            default: return info.Side>0?T("接管已停止","Control stopped"):T("未能接管","Unable to take control");
         }
     }
 

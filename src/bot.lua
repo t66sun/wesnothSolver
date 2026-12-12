@@ -36,7 +36,10 @@ local function decide(data,list)
         else msg[#msg+1]=value..';' end
     end
     emit(data,table.concat(msg))
-    local untilTime=math.min(now()+180,data.began+data.limit-180)
+    -- A visible game may render a whole frame (or scroll to the leader)
+    -- during interface.delay. Use the remaining live budget, not the short
+    -- fallback window reserved for unattended command-line matches.
+    local untilTime=data.live and data.began+data.limit-25 or math.min(now()+180,data.began+data.limit-180)
     local pattern='^'..data.seq..' (%d+)\n$'
     local tries=0
     while now()<untilTime do
@@ -44,6 +47,7 @@ local function decide(data,list)
         local n=ok and tonumber(str:match(pattern))
         if n and (n==0 or list[n]) then data.mode='cli'; return list[n] end
         tries=tries+1
+        if data.live and not data.live.allowed() then data.mode='offline'; return nil end
         if tries>2 then wesnoth.interface.delay(1) end
     end
     if data.live then data.mode='offline'; return nil end
