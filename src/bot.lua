@@ -4,6 +4,9 @@ local tactics=wesnoth.require '~add-ons/WesDuel/tactics.lua'
 local movement=wesnoth.require '~add-ons/WesDuel/movement.lua'
 local now=wesnoth.ms_since_init
 local M={}
+local function emit(data,line)
+    if data.live then data.live.send(line) else std_print(line) end
+end
 local function pos(h) return h.x..','..h.y end
 local function label(a)
     if not a then return 'end' end
@@ -14,7 +17,7 @@ local function label(a)
 end
 local function finish(data,detail)
     local ms=now()-data.began
-    std_print(table.concat({'WD!',data.seq,ms,data.limit,data.mode,data.turn,data.desc,detail or ''},' '))
+    emit(data,table.concat({'WD!',data.seq,ms,data.limit,data.mode,data.turn,data.desc,detail or ''},' '))
     data.action=nil
 end
 
@@ -32,7 +35,7 @@ local function decide(data,list)
                 math.floor(a.damage*100),math.floor(a.kill*1000),math.floor(a.isolated*100)},',')..';'
         else msg[#msg+1]=value..';' end
     end
-    std_print(table.concat(msg))
+    emit(data,table.concat(msg))
     local untilTime=math.min(now()+180,data.began+data.limit-180)
     local pattern='^'..data.seq..' (%d+)\n$'
     local tries=0
@@ -43,6 +46,7 @@ local function decide(data,list)
         tries=tries+1
         if tries>2 then wesnoth.interface.delay(1) end
     end
+    if data.live then data.mode='offline'; return nil end
     data.mode='local'
     return list[chosen]
 end
@@ -63,36 +67,41 @@ function M:evaluation(cfg,data)
     data.began=now()
     local turn=wesnoth.current.turn
     data.limit=not data.seq and 10000 or data.turn~=turn and 5000 or 1000
-    std_print('WD> '..data.limit)
+    emit(data,'WD> '..data.limit)
     data.seq=(data.seq or 0)+1
     data.board=data.board or B.init()
     local function expired() return now()-data.began>=math.min(630,data.limit-370) end
     local s=B.capture(data)
-    if data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
-    if data.stream then snapshot(s) end
+    if not data.live and data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
+    if data.live then
+        data.live.status(s)
+        if not s.leader or not s.king then data.mode='unsupported'; return 0 end
+    elseif data.stream then snapshot(s) end
     if data.turn~=turn then
         data.turn=turn; data.reserved={}; data.calls=0; data.failures=0
-        std_print(string.format('WD# turn=%d units=%d:%d villages=%d:%d gold=%d leader=%s:%s sides=%d fog=%s',
+        if not data.live then std_print(string.format('WD# turn=%d units=%d:%d villages=%d:%d gold=%d leader=%s:%s sides=%d fog=%s',
             turn,#s.ours,#s.enemies,s.count,s.theirs,s.bank,s.leader and s.leader.type or '-',
-            s.king and s.king.type or '-',#wesnoth.sides,tostring(s.team.fog)))
+            s.king and s.king.type or '-',#wesnoth.sides,tostring(s.team.fog))) end
     end
     data.calls=data.calls+1
     local list={}
     if s.leader and s.king and data.calls<=150 and data.failures<2 then
         B.prepare(s,expired)
-        if not expired() then list[1]=recruit(s,expired) end
+        if not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
         if not list[1] or s.threats[s.leader.h.k] then
             if not expired() then tactics(s,list,expired) end
             if not expired() then list[#list+1]=movement(s,data,expired) end
         end
     end
     data.action=decide(data,list)
+    if data.mode=='offline' then return 0 end
     data.desc=label(data.action)
     if not data.action then finish(data); return 0 end
     return 100000
 end
 
 function M:execution(cfg,data)
+    local ai=data.live and data.live.ai or ai
     local a=data.action
     local h=a.to
     local changed=false

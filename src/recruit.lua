@@ -44,7 +44,7 @@ local function connected(s)
     end
     return cells
 end
-return function(s,expired)
+return function(s,expired,ai)
     if not s.leader.h.keep or s.bank<8 then return end
     if s.siege and #s.ours>=17 and not s.threats[s.leader.h.k] then return end
     local ratios={}
