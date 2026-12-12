@@ -54,13 +54,17 @@ try {
     }
 } finally { $teacher.Dispose() }
 Write-Output 'PASS frozen teacher'
-foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opponent invalid','--policy invalid','--vision invalid') {
+foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opponent invalid','--policy invalid','--vision invalid','--vision full --opponent default --turns 1') {
     $params=$bad.Split(' ')
     $null=& $exe play @params 2>&1
     if ($LASTEXITCODE -ne 2) {throw "Expected failure for $bad"}
 }
-Write-Output 'PASS seven invalid command lines'
+Write-Output 'PASS eight invalid command lines'
 if ($WithGame) {
+    $trace=& $exe play --map hamlets --turns 1 --opponent default --trace
+    if ($LASTEXITCODE -or $trace -notcontains 'vision=fog fog=true,true shroud=false,false' -or
+        !($trace -match '^turn=1 units=1:0 ')) {throw 'Default play must hide the distant enemy'}
+    Write-Output 'PASS default fog'
     $names='freelands','statues','weldyn','hamlets','sullas','den','basilisk','ruined'
     $factions='Undead','Loyalists','Rebels','Northerners','Drakes','Knalgan'
     for ($i=0;$i -lt $names.Count;$i++) {

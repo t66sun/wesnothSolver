@@ -43,8 +43,6 @@ local function play()
     if not enabled() then return end
     if not local_human() then stop('human'); return end
     data.board=nil
-    data.home=nil
-    data.enemyHome=nil
     while enabled() and local_human() do
         local score=bot:evaluation({},data)
         if data.mode~='cli' then stop(data.mode or 'offline'); return end
@@ -70,7 +68,7 @@ end
 local function advance()
     local ev=wesnoth.current.event_context
     if not ev.x1 or not ev.y1 then return end
-    local unit=wesnoth.units.get(ev.x1,ev.y1)
+    local unit=wesnoth.units.find_on_map{side=side,x=ev.x1,y=ev.y1}[1]
     if not unit or unit.side~=side or not enabled() then return end
     local choices=unit.advances_to
     if choices and #choices>1 then

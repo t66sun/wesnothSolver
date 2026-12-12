@@ -30,7 +30,7 @@ internal sealed class Program
 
     internal Program(Action<string> observer = null) { this.observer=observer; }
     string faction = "auto", enemy = "Loyalists", map = "freelands", opponent = "teacher";
-    string vision="full";
+    string vision="fog";
     bool trace, quiet, baseline, visionChecked;
     int side = 1, turns = 60, seed = 1;
     string root, reply;
@@ -62,12 +62,12 @@ WesDuel.exe play [options]
   --seed N           engine seed, default 1
   --turns N          turn cap, default 60
   --policy NAME      rollout (default) or baseline
-  --vision MODE      full (original), fog (both sides), open (no fog)
+  --vision MODE      fog (default, both sides), open (both without fog)
                      fog and open filter units using our side's visibility
   --trace            print individual decisions
   --quiet            print the RESULT line only
 Factions: Undead, Loyalists, Rebels, Northerners, Drakes, Knalgan
-Full board by default. Engine-checked actions only. No online play.");
+Only side-visible units. Engine-checked actions only. No online play.");
     }
     static string Faction(string value)
     {
@@ -100,7 +100,7 @@ Full board by default. Engine-checked actions only. No online play.");
                 case "--enemy": enemy=Faction(value); break;
                 case "--map": if(!Maps.ContainsKey(value)) throw new ArgumentException("Unknown map: "+value); map=value; break;
                 case "--vision":
-                    if(value!="fog" && value!="open" && value!="full") throw new ArgumentException("Unknown vision mode");
+                    if(value!="fog" && value!="open") throw new ArgumentException("Unknown vision mode");
                     vision=value;
                     break;
                 case "--policy":
@@ -151,7 +151,7 @@ Full board by default. Engine-checked actions only. No online play.");
                 }
             }
         }
-        if(vision!="full") File.WriteAllText(Path.Combine(ai,"vision.txt"),vision);
+        File.WriteAllText(Path.Combine(ai,"vision.txt"),vision);
         if(baseline) File.WriteAllText(Path.Combine(ai,"baseline.txt"),"1");
         if(observer!=null) File.WriteAllText(Path.Combine(ai,"stream.txt"),"1");
         reply=Path.Combine(ai,"answer.txt");
@@ -165,7 +165,7 @@ Full board by default. Engine-checked actions only. No online play.");
             +" --log-info=ai/testing,ai/config --userdata-dir \""+root+"\" --userconfig-dir \""+root+"\" --usercache-dir \""+root+"\\cache\""
             +" --scenario "+Maps[map]+" --rng-seed "+seed+" --turns "+turns
             +" --controller 1:ai --controller 2:ai --side \""+side+":"+faction+"\" --side \""+other+":"+enemy+"\""
-            +(vision=="full" ? "" : " --parm 1:fog:"+fog+" --parm 2:fog:"+fog)
+            +" --parm 1:fog:"+fog+" --parm 2:fog:"+fog
             +" --ai-config "+side+":~add-ons/WesDuel/ai.cfg"
             +(opponent=="teacher"?" --log-debug=ai/stage/rca --ai-config "+other+":~add-ons/selected_teacher/ai.cfg":"");
         var info=new ProcessStartInfo(exe,args) {
@@ -303,7 +303,7 @@ Full board by default. Engine-checked actions only. No online play.");
             }
             if(watchdogFired) { overruns++; error=true; }
             if(steps!=requests || pending!=0 || overruns>0) error=true;
-            if(vision!="full" && !visionChecked) {
+            if(!visionChecked) {
                 Console.Error.WriteLine("Unconfirmed side visibility. Ignoring game result.");
                 error=true;
             }

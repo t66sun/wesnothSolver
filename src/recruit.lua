@@ -121,15 +121,8 @@ return function(s,expired,ai)
     if not s.leader.h.keep or s.bank<8 then return end
     if s.siege and #s.ours>=17 and not s.threats[s.leader.h.k] then return end
     local ratios={}
-    if s.limited then
-        -- Infer counters from observed units without querying the other roster.
-        for _,e in ipairs(s.enemies) do
-            if vs[e.type] then ratios=vs[e.type]; break end
-        end
-    else
-        for _,t in ipairs(wesnoth.sides[s.king.raw.side].recruit) do
-            if vs[t] then ratios=vs[t]; break end
-        end
+    for _,e in ipairs(s.enemies) do
+        if vs[e.type] then ratios=vs[e.type]; break end
     end
     local best,priority
     local types={}

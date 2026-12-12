@@ -129,9 +129,8 @@ function M:evaluation(cfg,data)
         local one,two=wesnoth.sides[1],wesnoth.sides[2]
         std_print(string.format('WD# vision=%s fog=%s,%s shroud=%s,%s',vision,
             tostring(one.fog),tostring(two.fog),tostring(one.shroud),tostring(two.shroud)))
-        data.limited=true
-        data.owners={}
     end
+    if wesnoth.sides[wesnoth.current.side].shroud then data.board=nil end
     data.board=data.board or B.init()
     local s=B.capture(data)
     local cutoff=s.campaign and data.limit-370 or math.min(630,data.limit-370)
@@ -142,8 +141,8 @@ function M:evaluation(cfg,data)
     end
     if data.live then
         data.live.status(s)
-        if not s.leader or (not s.king and not s.campaign) then
-            data.mode=data.seq==1 and 'unsupported' or (s.leader and 'enemy_gone' or 'leader_gone')
+        if not s.leader then
+            data.mode=data.seq==1 and 'unsupported' or 'leader_gone'
             return 0
         end
     elseif data.stream then snapshot(s) end
@@ -155,7 +154,7 @@ function M:evaluation(cfg,data)
     end
     data.calls=data.calls+1
     local list={}
-    if s.leader and (s.king or s.campaign or s.limited) and data.calls<=150 and data.failures<2 then
+    if s.leader and data.calls<=150 and data.failures<2 then
         B.prepare(s,expired)
         if not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
         -- A recruit immediately covers an approach without spending the
@@ -172,7 +171,7 @@ function M:evaluation(cfg,data)
                 end
             end
         end
-        if s.campaign and not s.king and not s.objective and not s.hold and not list[1] then data.mode='objective'; return 0 end
+        if s.campaign and not s.king and not s.team.fog and not s.team.shroud and not s.objective and not s.hold and not list[1] then data.mode='objective'; return 0 end
         if not list[1] or (not s.campaign and s.threats[s.leader.h.k]) then
             if not expired() then tactics(s,list,expired) end
             if not expired() then

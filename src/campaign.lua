@@ -80,7 +80,7 @@ end
 
 -- Follow a terrain-aware route even when the next bend increases direct distance.
 local function next_step(s,a,goal)
-    local path,cost=wesnoth.paths.find_path(a.raw,goal.x,goal.y,{ignore_units=true})
+    local path,cost=wesnoth.paths.find_path(a.raw,goal.x,goal.y,{ignore_units=true,viewing_side=s.side})
     if not path or not path[2] or cost>=10000 then return end
     local left,via=a.moves,a.h
     for i=2,#path do
@@ -116,7 +116,7 @@ function C.route(s,expired)
         end
         return step
     end
-    local path,total=wesnoth.paths.find_path(a.raw,goal.x,goal.y,{calculate=cost})
+    local path,total=wesnoth.paths.find_path(a.raw,goal.x,goal.y,{calculate=cost,viewing_side=s.side})
     if expired() or not path or not path[2] or total>=10000 then return end
     local left=a.moves
     for i=2,#path do
@@ -197,7 +197,7 @@ function C.classify(s)
     end
     objectives(s,wins)
     protect_keep(s)
-    s.enemyHome=s.king and s.king.h or s.objective or s.home
+    s.enemyHome=s.king and s.king.h or s.objective or s.enemyHome or s.home
 end
 
 -- Before evacuating the keep, block open approaches with ordinary troops.

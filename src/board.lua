@@ -15,7 +15,16 @@ function B.init()
     local hex=board.hex
     for x=1,map.width do for y=1,map.height do
         local k=key(x,y)
-        hex[k]={x,y,k=k,x=x,y=y,r=y-(x-1)//2,t=map[{x,y}],near={}}
+        if not wesnoth.sides.is_shrouded(wesnoth.current.side,x,y) then
+            local terrain=map[{x,y}]
+            local h={x,y,k=k,x=x,y=y,r=y-(x-1)//2,t=terrain,near={}}
+            hex[k]=h
+            if wesnoth.map.matches(x,y,{gives_income=true}) then
+                h.village=true; board.villages[#board.villages+1]=h
+            end
+            if terrain:match('^[KC]') then h.castle=true end
+            if terrain:match('^K') then h.keep=true; board.keeps[#board.keeps+1]=h end
+        end
     end end
     for k,h in pairs(hex) do
         local d=h.x%2==1 and -1 or 1
@@ -23,18 +32,6 @@ function B.init()
             local n=hex[k+v]
             if n then h.near[#h.near+1]=n end
         end
-    end
-    for _,v in ipairs(wesnoth.map.find{gives_income=true}) do
-        local h=hex[key(v[1],v[2])]
-        if h then h.village=true; board.villages[#board.villages+1]=h end
-    end
-    for _,v in ipairs(wesnoth.map.find{terrain='K*,C*'}) do
-        local h=hex[key(v[1],v[2])]
-        if h then h.castle=true end
-    end
-    for _,v in ipairs(wesnoth.map.find{terrain='K*'}) do
-        local h=hex[key(v[1],v[2])]
-        if h then h.keep=true; board.keeps[#board.keeps+1]=h end
     end
     return board
 end
@@ -55,25 +52,26 @@ function B.capture(data)
     local board=data.board
     local side=wesnoth.current.side
     local turn=wesnoth.current.turn
-    local s={board=board,limited=data.limited,campaign=data.live and data.live.campaign,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},threats={},
+    data.owners=data.owners or {}
+    local s={board=board,campaign=data.live and data.live.campaign,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},threats={},
         army={},foes={},owner={},count=0,theirs=0,ready={},bank=wesnoth.sides[side].gold}
     s.tod=wesnoth.schedule.get_time_of_day(nil).lawful_bonus
     local nextTurn=turn+(side==2 and 1 or 0)
     s.nextTod=nextTurn<=wesnoth.scenario.turns and wesnoth.schedule.get_time_of_day(nil,nextTurn).lawful_bonus or s.tod
     for _,h in ipairs(board.villages) do
         local owner
-        if data.limited and wesnoth.sides.is_fogged(side,h.x,h.y) then
+        if wesnoth.sides.is_fogged(side,h.x,h.y) then
             owner=data.owners[h.k] or 0
         else
             owner=wesnoth.map.get_owner(h) or 0
-            if data.limited then data.owners[h.k]=owner end
+            data.owners[h.k]=owner
         end
         s.owner[h.k]=owner
         if owner==side then s.count=s.count+1 elseif owner>0 then s.theirs=s.theirs+1 end
     end
     -- Restrict reads before building occupancy, targets and threat maps.
     -- With no fog the vision filter still respects hiding abilities.
-    local filter=data.limited and {{'filter_vision',{side=side,visible='yes'}}} or {}
+    local filter={side=side,{'or',{{'filter_vision',{side=side,visible='yes'}}}}}
     for _,u in ipairs(wesnoth.units.find_on_map(filter)) do
         local h=board.hex[key(u.x,u.y)]
         if h then
@@ -94,8 +92,8 @@ function B.capture(data)
             end
         end
     end
-    s.home,s.enemyHome=data.home,data.enemyHome
-    if data.limited and s.home and not s.enemyHome then
+    s.home,s.enemyHome=data.home and board.hex[data.home.k],data.enemyHome and board.hex[data.enemyHome.k]
+    if s.home and not s.enemyHome then
         -- Starting keeps are public on an unshrouded map. A waypoint is
         -- not evidence that a unit or leader actually occupies the hex.
         s.enemyHome=s.home
@@ -107,7 +105,7 @@ function B.capture(data)
         local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
         C.classify(s)
     end
-    s.siege=(not s.limited or s.king~=nil) and #s.ours>=2*#s.enemies+2 and s.count>=s.theirs+3
+    s.siege=s.king~=nil and #s.ours>=2*#s.enemies+2 and s.count>=s.theirs+3
     return s
 end
 function B.defense(a,h)
@@ -134,7 +132,7 @@ function B.prepare(s,expired)
         local copy=e.raw:clone()
         copy.moves=e.speed
         local seen={}
-        for _,p in ipairs(wesnoth.paths.find_reach(copy,{viewing_side=s.limited and s.side or e.raw.side})) do
+        for _,p in ipairs(wesnoth.paths.find_reach(copy,{viewing_side=s.side})) do
             local h=s.board.hex[key(p[1],p[2])]
             if h and (not s.occ[h.k] or not s.occ[h.k].own) then
                 for _,n in ipairs(h.near) do

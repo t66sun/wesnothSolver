@@ -54,7 +54,7 @@ local function route(s,a,reserved,expired)
     for i,g in ipairs(goals) do
         if i>6 or expired() or (bestScore and g.estimate<bestScore-3) then break end
         if g.h==a.h then return a.h,a.h end
-        local path,cost=wesnoth.paths.find_path(a.raw,g.h.x,g.h.y,{ignore_units=true})
+        local path,cost=wesnoth.paths.find_path(a.raw,g.h.x,g.h.y,{ignore_units=true,viewing_side=s.side})
         if path and path[2] and cost<10000 then
             local val=g.v-1.45*cost
             if not best or val>bestScore then
