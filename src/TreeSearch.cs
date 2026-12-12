@@ -125,14 +125,15 @@ static partial class Planner
                     if(leaf.Children.Count>=4) break;
                 }
                 if(leaf.Children.Count==0) leaf.Children.Add(new Branch());
+                Warm(leaf);
                 goals[goal].Children.Add(leaf);
                 branches.Add(leaf);
-                if(branches.Count>=36) break;
+                if(branches.Count>=(limit>900?72:44)) break;
             }
             var sim=new Simulation(0x913bb71du^(uint)turn);
-            int runs=Math.Min(limit>900 ? 24000 : 9000,512+branches.Count*(160+Math.Min(5,missing)*30));
+            int runs=Math.Min(limit>900 ? 54000 : 16000,768+branches.Count*((limit>900?670:225)+Math.Min(5,missing)*30));
             for(int i=0;i<runs;i++) {
-                if((i&15)==0 && Expired()) break;
+                if((i&15)==0 && (Expired() || clock.ElapsedMilliseconds>=limit*.56)) break;
                 var goal=tree.Select(false);
                 var plan=goal.Select(false);
                 var counter=plan.Select(true);
@@ -148,6 +149,7 @@ static partial class Planner
             }
             double high=double.NegativeInfinity;
             foreach(var b in branches) {
+                b.Plan.Visits=b.Visits;
                 double score=(b.Total+32*b.Plan.Score)/(b.Visits+32);
                 if(score>high) { high=score; best=b.Plan; }
             }

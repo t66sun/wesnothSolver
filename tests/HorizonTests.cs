@@ -65,6 +65,15 @@ static class HorizonTests
             "opponent knows its own troops");
         example.Units[1].At=6004;
         Check(belief.Reveal(example)>0 && belief.Reveal(example)==0,"a scout earns information once");
+        var same=map.Start.Copy();
+        Check(map.Hash(same)==map.Hash(map.Start),"equivalent states share one transposition key");
+        same.Units[1].Hp--;
+        Check(map.Hash(same)!=map.Hash(map.Start),"a changed health total invalidates a cached evaluation");
+        same=map.Start.Copy(); same.Gold[1]++;
+        Check(map.Hash(same)!=map.Hash(map.Start),"treasury differences cannot reuse a score");
+        same=map.Start.Copy(); same.Phase++;
+        Check(map.Hash(same)!=map.Hash(map.Start),"day/night and time horizon affect cache keys");
+        Check(message.Contains("~") && Planner.LastSearch.Contains("hits="),"turn search reports transposition statistics");
         return 0;
     }
 }

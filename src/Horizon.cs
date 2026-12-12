@@ -44,7 +44,7 @@ static partial class Planner
             return b;
         }
 
-        double Expect(Battlefield.State parent,int side,int remaining) {
+        double Expand(Battlefield.State parent,int side,int remaining) {
             CheckTime();
             horizonNodes++;
             double terminal;
@@ -96,8 +96,8 @@ static partial class Planner
             var selected=Alternatives(plans,best,limit>900?9:6);
             if(selected.Count<2) return best;
             var paths=selected.ConvertAll(p=>Sequence(p));
-            int maxDepth=battle ? (limit>900?5:4) : 3;
-            stop=Math.Min(limit,clock.ElapsedMilliseconds+(battle ? (limit>=900?540:116) : 18));
+            int maxDepth=battle ? (limit>900?6:5) : 3;
+            stop=Math.Min(limit,clock.ElapsedMilliseconds+(battle ? (limit>=900?760:164) : 18));
             var complete=selected.ConvertAll(p=>p.Score).ToArray();
             double initial=map.Evaluate(map.Start,weights);
             if(map.Contacts>0) stop=Math.Min(stop,limit*3/4);
@@ -130,7 +130,8 @@ static partial class Planner
         string HorizonReport() {
             return map==null ? "" : " units="+map.Start.Count+" zones="+map.ZoneCount+
                 " plies="+plies+" turns="+map.Plays+" nodes="+horizonNodes+" cuts="+starCuts+" extensions="+extensions+
-                " contacts="+map.Contacts+" ismcts="+infoRuns+" info_nodes="+infoNodes+" reveals="+reveals;
+                " contacts="+map.Contacts+" ismcts="+infoRuns+" info_nodes="+infoNodes+" reveals="+reveals+
+                " hits="+hits+" reused="+reused;
         }
     }
 }

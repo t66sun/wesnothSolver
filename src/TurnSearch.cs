@@ -82,7 +82,7 @@ static partial class Planner
         readonly Dictionary<int,UnitState> allies=new Dictionary<int,UnitState>();
         readonly Dictionary<long,List<Threat>> threats=new Dictionary<long,List<Threat>>();
         int expansions,depth,samples,focusCount;
-        const int WidthLimit=48;
+        const int WidthLimit=160;
 
         static long Pair(int origin,int cell) { return ((long)origin<<32)+(uint)cell; }
         bool Expired() { return clock.ElapsedMilliseconds>=limit; }
@@ -203,6 +203,7 @@ static partial class Planner
         sealed class Plan
         {
             public Position Board;
+            public int Visits;
             public double Score;
             public readonly List<Answer> Replies=new List<Answer>();
         }
@@ -253,7 +254,7 @@ static partial class Planner
             var plans=new List<Plan>();
             var actors=new HashSet<int>();
             foreach(var m in moves) actors.Add(m.From);
-            int width=Math.Min(WidthLimit,12+actors.Count*2+(limit>900?12:0));
+            int width=Math.Min(WidthLimit,14+actors.Count*(threats.Count==0?2:4)+(limit>900?52:0));
             moves.Sort((a,b)=>a.Prior==b.Prior ? a.Id.CompareTo(b.Id) : b.Prior.CompareTo(a.Prior));
             var seen=new HashSet<ulong>();
             for(int d=1;d<=actors.Count;d++) {
@@ -262,11 +263,15 @@ static partial class Planner
                 foreach(var board in front) {
                     if(board.Victory>=.995) continue;
                     foreach(var m in moves) {
-                        if(Expired() || expansions>=24000) return plans;
+                        if(clock.ElapsedMilliseconds>=Math.Max(12,limit*.39) || Expired() || expansions>=(limit>900?90000:42000)) return plans;
                         if(!board.Allows(m) || !seen.Add(board.Hash ^ HashOrder(m.Id))) continue;
                         expansions++;
                         var p=Apply(board,m);
                         if(d==1 && m.Id==previous) p.Rank+=.35;
+                        int warm;
+                        if(d==1 && reuse!=null && reuse.Visits.TryGetValue(OrderKey(m),out warm)) {
+                            p.Rank+=Math.Min(2,.14*warm); reused++;
+                        }
                         Keep(next,p,width);
                     }
                 }
@@ -291,11 +296,13 @@ static partial class Planner
         public int Pick(int previous)
         {
             if(Expired() || moves.Count<2 || (previous!=0 && !moves.Exists(m=>m.Id==previous))) return previous;
+            Resume();
             var plans=BeamTurn(previous);
             if(plans.Count==0) return previous;
             plans.Sort((a,b)=>b.Score.CompareTo(a.Score));
             Plan best=LookAhead(plans,Refine(plans));
             if(previous==0 && best.Score<=0) return 0;
+            Remember(best,plans);
             SearchReport="budget="+limit+" depth="+depth+" expanded="+expansions+" focus="+focusCount+
                 " simulations="+samples+" elapsed="+clock.ElapsedMilliseconds+" prior="+previous+" pick="+best.Board.First.Id+HorizonReport();
             return best.Board.First.Id;
