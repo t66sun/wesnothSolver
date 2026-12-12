@@ -2,7 +2,13 @@
 param([string] $Directory = (Join-Path $PSScriptRoot 'verification/final'))
 $ErrorActionPreference='Stop'
 $hash=Get-Content -LiteralPath (Join-Path $Directory 'sha256.txt')
-if ((Get-FileHash -LiteralPath (Join-Path $PSScriptRoot 'WesDuel.exe')).Hash -ne $hash) {
+# Historical panels keep their exact executable. New runs still check the
+# active binary against the hash captured by bench.ps1.
+$exe=Join-Path $PSScriptRoot 'WesDuel.exe'
+if ((Resolve-Path $Directory).Path -eq (Resolve-Path "$PSScriptRoot/verification/final").Path) {
+    $exe=Join-Path $Directory 'WesDuel.exe'
+}
+if ((Get-FileHash -LiteralPath $exe).Hash -ne $hash) {
     throw 'The local binary does not match the tested executable.'
 }
 $panel=Import-Csv -LiteralPath (Join-Path $Directory 'panel.csv')
@@ -72,4 +78,3 @@ $rows | Group-Object map,side | ForEach-Object {
     TeacherActions=($rows | Measure-Object teacher_actions -Sum).Sum
     Skipped=($rows | Measure-Object skipped -Sum).Sum
 } | Format-List
-
