@@ -18,6 +18,8 @@ static class HorizonTests
     }
 
     public static int Main() {
+        var shortlist=Planner.Finalists(new double[]{3,12,2,12,17},3);
+        Check(string.Join(",",shortlist)=="4,1,3","deepening keeps the best completed lines with stable ties");
         var map=new Battlefield(Fixture());
         var root=map.Start;
         var b=root.Copy();

@@ -3,6 +3,16 @@ using System.Collections.Generic;
 
 static partial class Planner
 {
+    // Rank only after an entire iteration. Never promote a line from an
+    // interrupted layer, even if it appeared to win the game outright.
+    internal static int[] Finalists(double[] values,int count) {
+        int[] ranks=new int[values.Length];
+        for(int i=0;i<ranks.Length;i++) ranks[i]=i;
+        Array.Sort(ranks,(a,b)=>values[a]==values[b]?a.CompareTo(b):values[b].CompareTo(values[a]));
+        Array.Resize(ref ranks,Math.Min(count,ranks.Length));
+        return ranks;
+    }
+
     sealed partial class Turn
     {
         // MAX and MIN choose a whole-turn policy. Each edge is a stratified
@@ -97,7 +107,7 @@ static partial class Planner
             if(selected.Count<2) return best;
             var paths=selected.ConvertAll(p=>Sequence(p));
             int maxDepth=battle ? (limit>900?6:5) : 3;
-            stop=Math.Min(limit,clock.ElapsedMilliseconds+(battle ? (limit>=900?760:164) : 18));
+            stop=Math.Min(limit,clock.ElapsedMilliseconds+(battle ? (limit>=900?1350:260) : 18));
             var complete=selected.ConvertAll(p=>p.Score).ToArray();
             double initial=map.Evaluate(map.Start,weights);
             if(map.Contacts>0) stop=Math.Min(stop,limit*3/4);
@@ -123,6 +133,18 @@ static partial class Planner
                         if(score>high) { high=score; winner=plan; }
                     }
                     complete=iteration; best=winner; plies=depth;
+                    // Require a reply and a counter-reply for every candidate
+                    // before narrowing. Hidden contacts may reverse rankings:
+                    // retain the full set until ISMCTS samples those worlds.
+                    if(depth>=3 && depth<maxDepth && map.Contacts==0) {
+                        int width=depth==3 ? 3 : 2;
+                        if(selected.Count>width) {
+                            var keep=Finalists(complete,width);
+                            selected=new List<Plan>(Array.ConvertAll(keep,i=>selected[i]));
+                            paths=new List<Order[]>(Array.ConvertAll(keep,i=>paths[i]));
+                            complete=Array.ConvertAll(keep,i=>iteration[i]);
+                        }
+                    }
                 }
             } catch(OutOfTime) { }
             return ExploreFog(selected,paths,best,complete);
