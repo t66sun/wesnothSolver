@@ -80,7 +80,10 @@ function M:evaluation(cfg,data)
     if not data.live and data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
     if data.live then
         data.live.status(s)
-        if not s.leader or not s.king then data.mode='unsupported'; return 0 end
+        if not s.leader or not s.king then
+            data.mode=data.seq==1 and 'unsupported' or (s.leader and 'enemy_gone' or 'leader_gone')
+            return 0
+        end
     elseif data.stream then snapshot(s) end
     if data.turn~=turn then
         data.turn=turn; data.reserved={}; data.calls=0; data.failures=0

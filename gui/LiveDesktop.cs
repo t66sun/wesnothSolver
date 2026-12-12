@@ -149,6 +149,8 @@ internal sealed class LiveDesktop : Form
             case "waiting": return T("等待我方回合","Waiting for your turn");
             case "released": return T("已交还控制","Control released");
             case "finished": return T("对局结束","Match finished");
+            case "enemy_gone": return T("敌方首领已阵亡","Enemy leader defeated");
+            case "leader_gone": return T("我方首领已阵亡","Your leader fell");
             case "closed": return T("游戏窗口已关闭","Game closed");
             case "late": return T("决策超时，已停止","Decision timed out");
             case "busy": return T("本局已接管","Already connected");
@@ -217,7 +219,8 @@ internal sealed class LiveDesktop : Form
         }
         using(var p=new Pen(Theme.Border)) g.DrawLine(p,D(457),D(18),D(457),D(38));
         Theme.Label(g,Phase(),heading,Theme.Text,Box(26,80,520,43));
-        bool live=info.Side!=0 && (info.Phase=="playing" || info.Phase=="waiting" || info.Phase=="finished");
+        bool live=info.Side!=0 && (info.Phase=="playing" || info.Phase=="waiting" || info.Phase=="finished" ||
+                info.Phase=="enemy_gone" || info.Phase=="leader_gone");
         if(live) {
             Theme.Label(g,Map()+"   ·   "+T("第 "+info.Side+" 方","Side "+info.Side)+"   ·   "+Faction(),
                 body,Theme.Gold,Box(26,129,524,34));
