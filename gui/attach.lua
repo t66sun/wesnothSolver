@@ -1,0 +1,87 @@
+-- This file runs once in the current game kernel. Each session uses its own
+-- module names, reply file and log prefix. The human controller stays human.
+local session='__SESSION__'
+local folder='~add-ons/WesDuel/'
+local side=wesnoth.current.side
+local team=wesnoth.sides[side]
+local events=wesnoth.game_events
+local function send(line) std_print(session..' '..line) end
+local function local_human()
+    return wesnoth.current.side==side and team and team.is_local and team.controller=='human'
+        and not wesnoth.current.user_is_replaying
+end
+if not local_human() then send('STOP human'); return end
+for _,other in ipairs(wesnoth.sides) do
+    if not other.is_local then send('STOP network'); return end
+end
+
+local function text(v) return (tostring(v or ''):gsub('[%c]',' '):sub(1,160)) end
+local previous=events.on_event
+local handler
+local active=true
+local busy=false
+local function stop(reason)
+    if not active then return end
+    active=false
+    if events.on_event==handler then events.on_event=previous end
+    send('STOP '..reason)
+end
+local function enabled()
+    if not active then return false end
+    if not filesystem.have_file(folder..'active.txt') then stop('released'); return false end
+    local ok,flag=pcall(filesystem.read_file,folder..'active.txt')
+    if not ok or flag~=session then stop('released'); return false end
+    return true
+end
+local function status(s)
+    send(table.concat({'STATE',s.turn,s.bank,s.count,#s.ours,#s.enemies},' '))
+end
+local data,bot
+local function play()
+    if not enabled() then return end
+    if not local_human() then stop('human'); return end
+    data.board=nil
+    data.home=nil
+    data.enemyHome=nil
+    while enabled() and local_human() do
+        local score=bot:evaluation({},data)
+        if data.mode~='cli' then stop(data.mode or 'offline'); return end
+        if not enabled() or not local_human() then return end
+        if score==0 then
+            if data.failures>=2 or data.calls>150 then stop('blocked'); return end
+            send('WAIT '..wesnoth.current.turn)
+            wesnoth.wml_actions.end_turn{}
+            return
+        end
+        bot:execution({},data)
+    end
+end
+local function run()
+    if busy or not active then return end
+    busy=true
+    local ok,err=pcall(play)
+    busy=false
+    if not ok then stop('lua '..text(err)) end
+end
+local function attach()
+    if not enabled() then return end
+    bot=wesnoth.require(folder..'bot.lua')
+    data={live={ai=wesnoth.sides.debug_ai(side).ai,send=send,status=status,allowed=function() return enabled() and local_human() end}}
+    local map=wesnoth.current.map
+    send(table.concat({'HELLO',side,wesnoth.current.turn,map.width,map.height,
+        text(team.faction),text(team.faction_name),text(wesnoth.scenario.id),text(wesnoth.scenario.name)},'\t'))
+    -- A runtime callback belongs to this game kernel only. Save files do not
+    -- carry a controller change or a Lua event that cannot be serialized.
+    local refresh='side '..side..' turn refresh'
+    handler=function(event)
+        if previous then previous(event) end
+        if not active then return end
+        local name=event:gsub('_',' ')
+        if name==refresh then run()
+        elseif name=='victory' or name=='defeat' or name=='time over' then stop('finished') end
+    end
+    events.on_event=handler
+    run()
+end
+local ok,err=pcall(attach)
+if not ok then stop('lua '..text(err)) end

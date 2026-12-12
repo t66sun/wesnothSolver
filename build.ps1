@@ -13,7 +13,8 @@ try {
     if ($Gui) {
         $output = 'WesnothSolver.exe'
         $options = '/target:winexe','/main:Desktop','/codepage:65001','/win32icon:gui\solver.ico',
-            '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','gui\*.cs'
+            '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Management.dll',
+            '/resource:gui\attach.lua,attach.lua','gui\*.cs'
     }
     & $compiler /nologo /optimize+ /platform:x64 "/out:$output" /r:System.IO.Compression.dll "/resource:$teacher,teacher.zip" @resources @options src\*.cs
     if ($LASTEXITCODE) { throw "Build failed" }
