@@ -30,8 +30,8 @@ local vs={
     ['Dwarvish Fighter']={Mage=4,['Drake Burner']=6,['Orcish Assassin']=4,Ghost=9,
         ['Dark Adept']=8,['Elvish Archer']=4,['Elvish Shaman']=3}
 }
-local function connected(s)
-    local cells={s.leader.h}
+local function connected(leader)
+    local cells={leader.h}
     local seen={[cells[1].k]=true}
     local i=1
     while i<=#cells do
@@ -44,7 +44,63 @@ local function connected(s)
     end
     return cells
 end
+-- Campaigns define their own rosters, leader-specific recruits and recruitment
+-- limits. Rank only available types and let the engine validate each placement.
+local function reinforce(s,expired,ai)
+    local leaders,cells,seen={},{},{}
+    local function collect(list)
+        for _,id in ipairs(list) do seen[id]=true end
+    end
+    collect(s.team.recruit)
+    for _,a in ipairs(s.ours) do
+        if a.leader and a.h.keep then
+            leaders[#leaders+1]=a
+            collect(a.raw.extra_recruit or {})
+            for _,h in ipairs(connected(a)) do
+                if not s.occ[h.k] then cells[h.k]=h end
+            end
+        end
+    end
+    if not next(cells) then return end
+
+    local choices,spots={},{}
+    for id in pairs(seen) do
+        local u=wesnoth.unit_types[id]
+        if u and u.cost<=s.bank then
+            local weight=weights[id] or math.max(1.2,math.min(5,u.max_hitpoints/10))
+            if u.level==0 then weight=weight*.65 end
+            local value=weight/(1+.8*(s.army[id] or 0))
+            choices[#choices+1]={type=id,value=value}
+        end
+    end
+    for _,h in pairs(cells) do
+        local value=-dist(h,s.enemyHome)
+        for _,a in ipairs(leaders) do
+            if s.threats[a.h.k] and dist(h,a.h)==1 then value=value+15 end
+        end
+        if s.threats[h.k] then value=value-4 end
+        spots[#spots+1]={h=h,value=value}
+    end
+    table.sort(choices,function(a,b)
+        if a.value==b.value then return a.type<b.type end
+        return a.value>b.value
+    end)
+    table.sort(spots,function(a,b)
+        if a.value==b.value then return a.h.k<b.h.k end
+        return a.value>b.value
+    end)
+    for _,choice in ipairs(choices) do
+        for _,spot in ipairs(spots) do
+            if expired() then return end
+            if ai.check_recruit(choice.type,spot.h).ok then
+                return {kind='recruit',type=choice.type,to=spot.h,score=26}
+            end
+        end
+    end
+end
+
 return function(s,expired,ai)
+    if s.campaign then return reinforce(s,expired,ai) end
     if not s.leader.h.keep or s.bank<8 then return end
     if s.siege and #s.ours>=17 and not s.threats[s.leader.h.k] then return end
     local ratios={}
@@ -68,7 +124,7 @@ return function(s,expired,ai)
     table.sort(types,function(a,b) return a.w>b.w end)
     if not types[1] or types[1].w<.24 then return end
     local t=types[1].type
-    local cells=connected(s)
+    local cells=connected(s.leader)
     for _,h in ipairs(cells) do
         if not s.occ[h.k] and ai.check_recruit(t,h).ok then
             local v=-dist(h,s.king.h)*.84

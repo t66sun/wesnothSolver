@@ -55,7 +55,7 @@ function B.capture(data)
     local board=data.board
     local side=wesnoth.current.side
     local turn=wesnoth.current.turn
-    local s={board=board,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},threats={},
+    local s={board=board,campaign=data.live and data.live.campaign,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},threats={},
         army={},foes={},owner={},count=0,theirs=0,ready={},bank=wesnoth.sides[side].gold}
     s.tod=wesnoth.schedule.get_time_of_day(nil).lawful_bonus
     local nextTurn=turn+(side==2 and 1 or 0)

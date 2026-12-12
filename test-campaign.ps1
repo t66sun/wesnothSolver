@@ -1,0 +1,22 @@
+#Requires -Version 7.0
+param([string]$Game=$env:WESNOTH_EXE)
+$ErrorActionPreference='Stop'
+if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
+if(!(Test-Path -LiteralPath $Game)) {throw 'Specify the path to wesnoth.exe with -Game'}
+$room=Join-Path $PSScriptRoot ('scratch/campaign-tests/'+[guid]::NewGuid().ToString('N'))
+$addon=Join-Path $room 'data/add-ons/WesDuel'
+$null=New-Item -Path $addon -ItemType Directory -Force
+Copy-Item "$PSScriptRoot/src/*.lua","$PSScriptRoot/tests/campaign-test.lua" -Destination $addon
+(Get-Content "$PSScriptRoot/src/ai.cfg" -Raw).Replace('bot.lua','campaign-test.lua') | Set-Content "$addon/ai.cfg"
+$opts=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--exit-at-end',
+    '--multiplayer','--era','era_default','--scenario','multiplayer_Ruined_Passage',
+    '--userdata-dir',$room,'--userconfig-dir',$room,'--usercache-dir',"$PSScriptRoot/scratch/campaign-tests/cache",
+    '--turns','1','--controller','1:ai','--controller','2:ai','--side','1:Loyalists','--side','2:Undead',
+    '--rng-seed','17','--ai-config','1:~add-ons/WesDuel/ai.cfg')
+$log=@(& $Game @opts 2>&1 | ForEach-Object { "$_" })
+$code=$LASTEXITCODE
+$log | Set-Content "$room/test.log"
+$log | Where-Object {$_ -match '^CAMPAIGN |error (scripting|lua)'}
+if ($code -ne 0 -or $log -notcontains 'CAMPAIGN DONE' -or ($log -match 'CAMPAIGN FAIL|error (scripting|lua)')) {
+    throw "Campaign checks failed. See $room/test.log"
+}
