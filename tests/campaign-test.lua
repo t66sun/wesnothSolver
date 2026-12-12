@@ -124,6 +124,12 @@ local function run()
     s.ready={s.leader}
     local back=move(s,data,expired)
     check(back and back.to==keep,'return to an unoccupied keep for reinforcements')
+    s.threats[keep.k]={{h=gap,power={{kind='blade',d=3,blows=1}}}}
+    local guardedReturn=move(s,data,expired)
+    check(guardedReturn and guardedReturn.to==keep,'return to recruit through a harmless raid')
+    s.threats[keep.k][1].power[1].d=180
+    local unsafeReturn=move(s,data,expired)
+    check(not unsafeReturn or unsafeReturn.to~=keep,'never return to a keep under lethal fire')
     leader:to_map(keep.x,keep.y)
     s=capture()
     local intruder={h=gap,power={{kind='blade',d=6}}}
@@ -132,6 +138,9 @@ local function run()
     local commander=s.leader
     commander.hp,commander.max=22,22
     check(not move(s,data,expired),'a minor raid cannot drive a healthy recruiter off a keep')
+    s.threats[keep.k][2]={h=gap,power={{kind='blade',d=4}}}
+    check(not move(s,data,expired),'two harmless attackers cannot dislodge a healthy recruiter')
+    s.threats[keep.k][2]=nil
     local crisis=wesnoth.require '~add-ons/WesDuel/campaign.lua'
     check(crisis.danger and not crisis.danger(s),'a weak threat alone permits ending the turn')
     local olddef=commander.def[keep.t]

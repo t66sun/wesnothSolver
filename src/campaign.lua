@@ -158,16 +158,23 @@ local function protect_keep(s)
     for i=1,reserve do candidates[i].unit.guarding=true end
 end
 
--- A lone bat can reach a keep long before the rest of its army. In a safe
--- position, compare a whole volley with remaining HP before abandoning it.
-local function can_hold(s,a)
-    local attackers=s.threats[a.h.k]
-    if not attackers or #attackers~=1 or a.poisoned or a.hp<a.max*.7 then return false end
-    local worst=0
-    for _,w in ipairs(attackers[1].power) do
-        worst=math.max(worst,w.d*(a.res[w.kind] or 1))
+-- Avoid losing access to recruiting because of a weak raid. Require room
+-- for all visible attackers to land every blow, plus a safety margin.
+local function can_hold(s,a,h)
+    local attackers=s.threats[h.k]
+    if not attackers or a.poisoned or a.hp<a.max*.7 or (s.haze and s.haze[h.k]) then return false end
+    local total=0
+    for _,enemy in ipairs(attackers) do
+        local worst=0
+        for _,w in ipairs(enemy.power) do
+            local resistance=a.res[w.kind] or (1-a.raw:resistance_against(w.kind)/100)
+            local n=math.max(1,w.blows or 1)
+            worst=math.max(worst,n*math.max(1,math.ceil(w.d*resistance/n)))
+        end
+        total=total+worst
+        if total*1.35+4>=a.hp then return false end
     end
-    return worst*1.35+4<a.hp
+    return true
 end
 
 function C.classify(s)
@@ -235,7 +242,8 @@ local function nearby_keep(s,a)
     local best,distance
     for _,h in ipairs(s.board.keeps) do
         local d=dist(a.h,h)
-        if not s.occ[h.k] and not s.threats[h.k] and d<=a.speed*2 and (not best or d<distance) then
+        if not s.occ[h.k] and d<=a.speed*2 and (not best or d<distance) and
+            (not s.threats[h.k] or can_hold(s,a,h)) then
             best,distance=h,d
         end
     end
@@ -323,7 +331,7 @@ function C.guard(s,a,expired)
     local anchor=destination or keep or s.leader.h
     local via=(destination and s.via) or ((destination or keep) and next_step(s,a,anchor))
     local current=B.risk(s,a,a.h)
-    if not destination and current>0 and (a.h.keep or dist(a.h,s.home)<=2) and can_hold(s,a) then
+    if not destination and current>0 and (a.h.keep or dist(a.h,s.home)<=2) and can_hold(s,a,a.h) then
         return
     end
     local hurt=a.poisoned or a.hp<a.max*.68
@@ -342,7 +350,9 @@ function C.guard(s,a,expired)
         if expired() then break end
         if h~=a.h then
             local risk=B.risk(s,a,h)
-            if (risk==0 or (risk<current and not lethal(s,a,h))) and (not a.leader or current>0 or keep or destination) then
+            local returnSafe=h==keep and can_hold(s,a,h) and not lethal(s,a,h)
+            if (risk==0 or returnSafe or (risk<current and not lethal(s,a,h))) and
+                (not a.leader or current>0 or keep or destination) then
                 local gain=value(h,risk)-baseline
                 if current>0 and risk==0 then gain=gain+100 end
                 if gain>.8 and (not best or gain>best.rating) then
