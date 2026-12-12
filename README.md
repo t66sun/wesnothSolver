@@ -1,10 +1,26 @@
-# WesDuel
+# Wesnoth Solver
 
-Windows x64 本地对战程序。已用 Steam 版《韦诺之战》1.18.8 测试。单个 `WesDuel.exe` 包含决策程序、Lua 插件和原封打包的参考 AI。运行需要本机已有游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
+Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
-[对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [交付程序](WesDuel.exe)
+[对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
 
-## 快速开始
+## 图形版
+
+双击 [WesnothSolver.exe](WesnothSolver.exe) 即可打开设置窗口。程序使用 WinForms 和 GDI+ 自绘，标题和正文分别使用 Segoe UI 和 Microsoft YaHei UI 无衬线字体。
+
+| 简体中文 | English |
+| --- | --- |
+| ![中文设置](docs/gui-zh.jpg) | ![English setup](docs/gui-en.jpg) |
+
+- 右上角的 **中文 / EN** 随时切换语言，保留本局的配置和进度。首次启动默认中文。语言和游戏路径保存在 `%LOCALAPPDATA%\WesnothSolver\settings.txt`。
+- 点击左下角的状态文字可选择游戏安装目录里的 `wesnoth.exe`。地图来自本机游戏数据，八个场景选项中，蛇怪之穴的两个版本使用同一张地形图。
+- 通过地图下方的左右箭头切换场景，选择双方阵营、参考 AI 或原版 AI、先后手。默认设置与 CLI 一致，种子为 1，回合上限为 60。可用 Tab 移动焦点，上下键切换选项，F4 展开菜单。
+- 点击 **开始对局** 后，蓝色代表我方，红色代表敌方，菱形标记首领。地图与部队、村庄、金币数据来自我方最近一次决策前的全图快照。敌方行动期间和终局可能仍显示上一个快照，胜负以引擎判定为准。[查看对局截图](docs/match-zh.jpg)
+- 点击 **停止对局** 或关闭窗口会终止本局启动的游戏进程并清理临时文件。结束后可以返回设置再开一局。
+
+**English** — Open [WesnothSolver.exe](WesnothSolver.exe) and choose **EN** in the title bar. Click the bottom-left status to locate `wesnoth.exe` if needed. Select a scenario, factions, opponent and turn order, then choose **Start match**. The map shows the full board before your solver’s latest decision. **Stop match** ends the local game.
+
+## 命令行版
 
 在本目录打开 PowerShell，运行一场 1 对 1 对局。
 
@@ -12,7 +28,7 @@ Windows x64 本地对战程序。已用 Steam 版《韦诺之战》1.18.8 测试
 .\WesDuel.exe play
 ```
 
-默认在自由之地先手对战参考 AI，敌方为忠诚派。下例将我方放在第 2 席，显示每一步。
+默认在自由之地先手对战参考 AI，敌方为保王党人（Loyalists）。下例将我方放在第 2 席，显示每一步。
 
 ```powershell
 .\WesDuel.exe play --map ruined --side 2 --enemy Rebels --seed 42 --trace
@@ -70,7 +86,15 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 
 ## 构建和验证
 
-构建使用 Windows 自带的 .NET Framework x64 C# 编译器，测试脚本使用 PowerShell 7。构建时对照原交付说明校验 `delivery/search_teacher_20261107/selected_teacher.zip` 的 SHA-256。
+图形版的构建与实机测试命令如下。测试需要安装游戏，默认用三回合的短局验证对战和清理流程，`-Full` 使用正常的 60 回合上限。测试会把窗口截图放进 `scratch/`，使用独立的临时偏好设置。
+
+```powershell
+.\build.ps1 -Gui
+.\test-gui.ps1
+.\test-gui.ps1 -Full
+```
+
+以下为 CLI 构建和历史对局验证。构建使用 Windows 自带的 .NET Framework x64 C# 编译器，测试脚本使用 PowerShell 7。构建时对照原交付说明校验 `delivery/search_teacher_20261107/selected_teacher.zip` 的 SHA-256。
 
 ```powershell
 .\test.ps1
