@@ -30,7 +30,7 @@ local function rollout(s,list,payload)
         return value
     end
     local own=material(s.ours)+s.bank+4*s.count
-    local enemy=material(s.enemies)
+    local enemy=material(s.enemies)+(s.reserve or 0)
     for _,h in ipairs(s.board.villages) do
         local side=s.owner[h.k]
         if side>0 and wesnoth.sides.is_enemy(s.side,side) then enemy=enemy+4 end
@@ -135,6 +135,14 @@ function M:evaluation(cfg,data)
     local s=B.capture(data)
     local cutoff=s.campaign and data.limit-370 or math.min(630,data.limit-370)
     local function expired() return now()-data.began>=cutoff end
+    if s.team.fog or s.team.shroud then
+        data.tracks=data.tracks or {}
+        local function hidden(h)
+            return h and (wesnoth.sides.is_fogged(s.side,h.x,h.y) or wesnoth.sides.is_shrouded(s.side,h.x,h.y))
+        end
+        B.remember(data.tracks,s,hidden,expired)
+        if s.unseen>0 then s.siege=false end
+    end
     if not data.live and data.seq==1 then
         data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt')
         data.baseline=filesystem.have_file('~add-ons/WesDuel/baseline.txt')
@@ -148,9 +156,9 @@ function M:evaluation(cfg,data)
     elseif data.stream then snapshot(s) end
     if data.turn~=turn then
         data.turn=turn; data.reserved={}; data.calls=0; data.failures=0
-        if not data.live then std_print(string.format('WD# turn=%d units=%d:%d villages=%d:%d gold=%d leader=%s:%s sides=%d fog=%s',
+        if not data.live then std_print(string.format('WD# turn=%d units=%d:%d villages=%d:%d gold=%d leader=%s:%s sides=%d fog=%s unseen=%d',
             turn,#s.ours,#s.enemies,s.count,s.theirs,s.bank,s.leader and s.leader.type or '-',
-            s.king and s.king.type or '-',#wesnoth.sides,tostring(s.team.fog))) end
+            s.king and s.king.type or '-',#wesnoth.sides,tostring(s.team.fog),s.unseen or 0)) end
     end
     data.calls=data.calls+1
     local list={}

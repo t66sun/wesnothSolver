@@ -96,6 +96,16 @@ local function run()
     check(math.abs(mass-10000)<=12,'native attack simulation supplies a full probability distribution')
     team.objectives='<span foreground="#ff0000">Death of Cylanna</span>'
     check(capture().occ[a.h.k].protected,'protect characters named in defeat conditions without an ellipse')
+    local track={}
+    local observed={board=s.board,enemies={s.king},turn=3,home=s.home,occ={}}
+    B.remember(track,observed,function() return false end,expired)
+    local old=s.king.h
+    observed.turn=4; observed.enemies={}
+    B.remember(track,observed,function(h) return h~=old end,expired)
+    check(observed.unseen==1 and observed.haze[old.k] and observed.haze[old.k]>0 and not observed.occ[old.k],
+        'lost contact creates nearby risk without an attackable unit')
+    B.remember(track,observed,function() return false end,expired)
+    check(observed.unseen==0 and not next(observed.haze),'clear sightings disprove hidden positions')
     local leader,enemy=s.leader.raw,s.king.raw
     enemy.canrecruit=false
     s=capture()

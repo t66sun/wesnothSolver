@@ -48,6 +48,111 @@ local function profile(u,h)
         poisoned=u.status.poisoned,slow=u.status.slowed,xp=u.experience,need=u.max_experience-u.experience,
         def={},res={},range={},power={},attacks=u.attacks_left}
 end
+-- Propagate a bounded set of last-seen locations, never a live enemy proxy.
+-- Bucketed movement cost keeps mountains and water different for each type.
+local function spread(s,track,origin,weight,output)
+    local start=s.board.hex[origin]
+    if not start then return end
+    local buckets={[0]={start}}
+    local cost={[origin]=0}
+    local speed=track.speed
+    for i=0,speed do
+        for _,h in ipairs(buckets[i] or {}) do
+            if cost[h.k]==i then
+                for _,n in ipairs(h.near) do
+                    local step=track.cost[n.t]
+                    if not step then
+                        step=math.max(1,track.copy:movement_on(n.t))
+                        track.cost[n.t]=step
+                    end
+                    local j=i+step
+                    if j<=speed and (not cost[n.k] or j<cost[n.k]) then
+                        buckets[j]=buckets[j] or {}
+                        table.insert(buckets[j],n)
+                        cost[n.k]=j
+                    end
+                end
+            end
+        end
+    end
+    local total=0
+    for k in pairs(cost) do
+        local h=s.board.hex[k]
+        local w=1+(h.village and 1 or 0)+(s.home and distance(h,s.home)<distance(start,s.home) and .6 or 0)
+        cost[k]=w; total=total+w
+    end
+    for k,w in pairs(cost) do output[k]=(output[k] or 0)+weight*w/total end
+end
+
+-- Deterministic systematic resampling. An empty visible hex rules out a
+-- hypothesis immediately, including after a scout moves mid-turn.
+function B.remember(tracks,s,hidden,expired)
+    s.haze={}; s.unseen=0; s.reserve=0
+    local visible={}
+    for _,e in ipairs(s.enemies) do
+        local id=e.raw.id
+        visible[id]=true
+        local old=tracks[id]
+        if not old or old.last~=s.turn or old.origin~=e.h.k or old.hp~=e.hp then
+            tracks[id]={origin=e.h.k,last=s.turn,at=s.turn,points={[e.h.k]=1},hp=e.hp,
+                speed=math.min(14,e.speed),copy=e.raw:clone(),cost={},worth=e.cost*(.42+.58*e.hp/e.max)}
+        end
+    end
+    local count=0
+    for id,t in pairs(tracks) do
+        local age=s.turn-t.last
+        if age>3 or age<0 then tracks[id]=nil
+        elseif not visible[id] and not expired() then
+            if age==0 then
+                -- An enemy removed on our own turn is not a new contact.
+                if not hidden(s.board.hex[t.origin]) then tracks[id]=nil end
+            else
+                if s.turn>t.at then
+                    local out={}
+                    for k,w in pairs(t.points) do spread(s,t,k,w,out) end
+                    t.points=out; t.at=s.turn
+                end
+                local keys,total={},0
+                for k,w in pairs(t.points) do
+                    local h=s.board.hex[k]
+                    if h and not s.occ[k] and hidden(h) then
+                        keys[#keys+1]=k; total=total+w
+                    end
+                end
+                if total==0 then tracks[id]=nil
+                else
+                    table.sort(keys)
+                    local points,acc,index={},0,0
+                    for _,k in ipairs(keys) do
+                        acc=acc+t.points[k]/total
+                        while index<12 and (index+.5)/12<=acc do
+                            points[k]=(points[k] or 0)+1/12; index=index+1
+                        end
+                    end
+                    t.points=points
+                    s.unseen=s.unseen+1
+                    local confidence=.76^age
+                    s.reserve=s.reserve+confidence*t.worth
+                    -- Only project a reply from the surviving hypotheses.
+                    if count<24 then
+                        for k,w in pairs(points) do
+                            local h=s.board.hex[k]
+                            local r=t.speed+1
+                            for x=h.x-r,h.x+r do for y=h.y-r,h.y+r do
+                                local n=s.board.hex[key(x,y)]
+                                if n and distance(h,n)<=r then
+                                    s.haze[n.k]=(s.haze[n.k] or 0)+w*confidence*math.min(12,t.worth*.55)
+                                end
+                            end end
+                        end
+                    end
+                    count=count+1
+                end
+            end
+        end
+    end
+end
+
 function B.capture(data)
     local board=data.board
     local side=wesnoth.current.side
@@ -158,7 +263,8 @@ end
 -- those competing for the same entry hex or hindered by a friendly screen.
 function B.risk(s,a,h,omit)
     local dangers=s.threats[h.k]
-    if not dangers then return 0 end
+    local unknown=(s.haze and s.haze[h.k]) or 0
+    if not dangers then return unknown end
     local hit=1-B.defense(a,h)*.01
     local high,sum,count=0,0,0
     for _,e in ipairs(dangers) do
@@ -172,7 +278,7 @@ function B.risk(s,a,h,omit)
             count=count+1; high=math.max(high,best); sum=sum+best
         end
     end
-    if count<2 then return high end
+    if count<2 then return unknown+high end
     local cover=0
     for _,n in ipairs(h.near) do
         local u=s.occ[n.k]
@@ -182,6 +288,6 @@ function B.risk(s,a,h,omit)
     -- engage one of the units inside its range. Never discount a lone hit.
     local focus=(a.leader or a.protected) and .83 or .59
     if h.village and not (a.leader or a.protected) then focus=focus*.87 end
-    return high+(sum-high)*math.min(1,(4.5-cover*.65)/(count-1))*(focus-.078*cover)
+    return unknown+high+(sum-high)*math.min(1,(4.5-cover*.65)/(count-1))*(focus-.078*cover)
 end
 return B
