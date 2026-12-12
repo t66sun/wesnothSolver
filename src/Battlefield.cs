@@ -39,6 +39,7 @@ internal sealed partial class Battlefield
     internal readonly int[] Schedule;
     internal readonly int[] Villages,Keeps;
     readonly int height,first,baseIncome,villageGold,support;
+    internal int First { get { return first; } }
     internal readonly int Sequence;
     readonly int[] terrain,village;
     readonly int[][] near;

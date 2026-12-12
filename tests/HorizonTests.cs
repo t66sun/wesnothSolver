@@ -33,6 +33,22 @@ static class HorizonTests
         map.Move(b,2,5002);
         map.Move(b,1,6002);
         Check(b.Owner[1]==1 && root.Owner[1]==-1,"capture affects only this branch");
+        var fight=map.Start.Copy();
+        var wing=fight.Units[2]; wing.At=7004;
+        fight.Units[fight.Count++]=wing;
+        map.AssignZones(fight);
+        map.Begin(fight,-1);
+        var actions=map.Play(fight,-1,0,0,2,false);
+        Check(actions==2 && fight.Units[2].At!=fight.Units[3].At,"both enemies take legal distinct turns");
+        var zones=new Battlefield(Fixture().Replace(",4,1,3,",",1,1,3,").Replace(",4,0,0,",",1,0,0,").Replace(",3,-1,0,",",1,-1,0,"));
+        var far=zones.Start.Copy(); far.Units[1].At=1001; far.Units[2].At=7004;
+        Check(zones.AssignZones(far)==2,"independent fronts are separate components");
+        var message="1800;1200;#0,6;1,8,26,12,0,0,0,0,0,0,0,0,,;2,8,26,12,0,0,0,0,0,0,0,0,,;"+
+            "@450,0,0,4,0,0;1,1,3002,4002,0,0,0;1,2,3002,2003,0,0,0;~"+Fixture();
+        int pick=Planner.Choose(message);
+        Check((pick==1 || pick==2) && Planner.LastSearch.Contains("plies=") && !Planner.LastSearch.Contains("plies=1 "),
+            "planner evaluates a complete opponent turn");
+        Console.WriteLine(Planner.LastSearch);
         return 0;
     }
 }

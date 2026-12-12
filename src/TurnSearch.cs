@@ -293,10 +293,10 @@ static partial class Planner
             var plans=BeamTurn(previous);
             if(plans.Count==0) return previous;
             plans.Sort((a,b)=>b.Score.CompareTo(a.Score));
-            Plan best=Refine(plans);
+            Plan best=LookAhead(plans,Refine(plans));
             if(previous==0 && best.Score<=0) return 0;
             SearchReport="budget="+limit+" depth="+depth+" expanded="+expansions+" focus="+focusCount+
-                " simulations="+samples+" elapsed="+clock.ElapsedMilliseconds+" prior="+previous+" pick="+best.Board.First.Id+(map==null ? "" : " units="+map.Start.Count);
+                " simulations="+samples+" elapsed="+clock.ElapsedMilliseconds+" prior="+previous+" pick="+best.Board.First.Id+HorizonReport();
             return best.Board.First.Id;
         }
     }
