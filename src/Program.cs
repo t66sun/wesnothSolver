@@ -34,6 +34,7 @@ internal sealed class Program
     bool trace, quiet, baseline, visionChecked;
     int side = 1, turns = 60, seed = 1;
     string root, reply;
+    double[] weights;
     int steps, fallbacks, overruns, winner, endTurn, requests, rollouts;
     readonly int[] maxima = new int[3];
     bool draw, error;
@@ -61,6 +62,7 @@ WesDuel.exe play [options]
   --side 1|2         our seat, default 1
   --seed N           engine seed, default 1
   --turns N          turn cap, default 60
+  --weights VECTOR    six comma-separated multipliers (0.4 to 2.4)
   --policy NAME      search (default), rollout or baseline
   --vision MODE      fog (default, both sides), open (both without fog)
                      fog and open filter units using our side's visibility
@@ -102,6 +104,10 @@ Only side-visible units. Engine-checked actions only. No online play.");
                 case "--vision":
                     if(value!="fog" && value!="open") throw new ArgumentException("Unknown vision mode");
                     vision=value;
+                    break;
+                case "--weights":
+                    weights=Array.ConvertAll(value.Split(','),x=>double.Parse(x,NumberStyles.Float,CultureInfo.InvariantCulture));
+                    if(weights.Length!=6 || weights.Any(x=>!(x>=.4 && x<=2.4))) throw new ArgumentException("Invalid weights");
                     break;
                 case "--policy":
                     if(value!="baseline" && value!="rollout" && value!="search") throw new ArgumentException("Unknown policy");
@@ -221,7 +227,10 @@ Only side-visible units. Engine-checked actions only. No online play.");
             int pos=line.IndexOf(' ',4);
             var id=line.Substring(4,pos-4);
             if(line.IndexOf('#',pos+1)>=0) rollouts++;
-            int decision=Planner.Choose(line.Substring(pos+1));
+            int decision;
+            Planner.Tuning=weights;
+            try { decision=Planner.Choose(line.Substring(pos+1)); }
+            finally { Planner.Tuning=null; }
             if(Planner.SearchReport!=null && trace && !quiet) Console.WriteLine("SEARCH "+Planner.SearchReport);
             // Only complete, matching lines are accepted. The Lua reader may briefly
             // hold the previous answer open, so retry within a small bounded window.
