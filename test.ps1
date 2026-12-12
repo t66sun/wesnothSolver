@@ -54,12 +54,12 @@ try {
     }
 } finally { $teacher.Dispose() }
 Write-Output 'PASS frozen teacher'
-foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opponent invalid','--policy invalid') {
+foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opponent invalid','--policy invalid','--vision invalid') {
     $params=$bad.Split(' ')
     $null=& $exe play @params 2>&1
     if ($LASTEXITCODE -ne 2) {throw "Expected failure for $bad"}
 }
-Write-Output 'PASS six invalid command lines'
+Write-Output 'PASS seven invalid command lines'
 if ($WithGame) {
     $names='freelands','statues','weldyn','hamlets','sullas','den','basilisk','ruined'
     $factions='Undead','Loyalists','Rebels','Northerners','Drakes','Knalgan'

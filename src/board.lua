@@ -55,18 +55,26 @@ function B.capture(data)
     local board=data.board
     local side=wesnoth.current.side
     local turn=wesnoth.current.turn
-    local s={board=board,campaign=data.live and data.live.campaign,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},threats={},
+    local s={board=board,limited=data.limited,campaign=data.live and data.live.campaign,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},threats={},
         army={},foes={},owner={},count=0,theirs=0,ready={},bank=wesnoth.sides[side].gold}
     s.tod=wesnoth.schedule.get_time_of_day(nil).lawful_bonus
     local nextTurn=turn+(side==2 and 1 or 0)
     s.nextTod=nextTurn<=wesnoth.scenario.turns and wesnoth.schedule.get_time_of_day(nil,nextTurn).lawful_bonus or s.tod
     for _,h in ipairs(board.villages) do
-        local owner=wesnoth.map.get_owner(h) or 0
+        local owner
+        if data.limited and wesnoth.sides.is_fogged(side,h.x,h.y) then
+            owner=data.owners[h.k] or 0
+        else
+            owner=wesnoth.map.get_owner(h) or 0
+            if data.limited then data.owners[h.k]=owner end
+        end
         s.owner[h.k]=owner
         if owner==side then s.count=s.count+1 elseif owner>0 then s.theirs=s.theirs+1 end
     end
-    -- Deliberately use the local engine's whole board, including the fogged hexes.
-    for _,u in ipairs(wesnoth.units.find_on_map{}) do
+    -- Restrict reads before building occupancy, targets and threat maps.
+    -- With no fog the vision filter still respects hiding abilities.
+    local filter=data.limited and {{'filter_vision',{side=side,visible='yes'}}} or {}
+    for _,u in ipairs(wesnoth.units.find_on_map(filter)) do
         local h=board.hex[key(u.x,u.y)]
         if h then
             local a=profile(u,h)
@@ -87,11 +95,19 @@ function B.capture(data)
         end
     end
     s.home,s.enemyHome=data.home,data.enemyHome
+    if data.limited and s.home and not s.enemyHome then
+        -- Starting keeps are public on an unshrouded map. A waypoint is
+        -- not evidence that a unit or leader actually occupies the hex.
+        s.enemyHome=s.home
+        for _,h in ipairs(board.keeps) do
+            if distance(h,s.home)>distance(s.enemyHome,s.home) then s.enemyHome=h end
+        end
+    end
     if s.campaign then
         local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
         C.classify(s)
     end
-    s.siege=#s.ours>=2*#s.enemies+2 and s.count>=s.theirs+3
+    s.siege=(not s.limited or s.king~=nil) and #s.ours>=2*#s.enemies+2 and s.count>=s.theirs+3
     return s
 end
 function B.defense(a,h)
@@ -118,7 +134,7 @@ function B.prepare(s,expired)
         local copy=e.raw:clone()
         copy.moves=e.speed
         local seen={}
-        for _,p in ipairs(wesnoth.paths.find_reach(copy,{viewing_side=e.raw.side})) do
+        for _,p in ipairs(wesnoth.paths.find_reach(copy,{viewing_side=s.limited and s.side or e.raw.side})) do
             local h=s.board.hex[key(p[1],p[2])]
             if h and (not s.occ[h.k] or not s.occ[h.k].own) then
                 for _,n in ipairs(h.near) do

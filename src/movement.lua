@@ -34,7 +34,7 @@ local function route(s,a,reserved,expired)
             offer(h,v)
         end
     end
-    if s.king then
+    if #s.enemies>0 then
         for _,e in ipairs(s.enemies) do
             local v=14+(1-e.hp/e.max)*7
             if e.leader then v=v+(s.siege and 25 or 4) end

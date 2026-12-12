@@ -30,7 +30,8 @@ internal sealed class Program
 
     internal Program(Action<string> observer = null) { this.observer=observer; }
     string faction = "auto", enemy = "Loyalists", map = "freelands", opponent = "teacher";
-    bool trace, quiet, baseline;
+    string vision="full";
+    bool trace, quiet, baseline, visionChecked;
     int side = 1, turns = 60, seed = 1;
     string root, reply;
     int steps, fallbacks, overruns, winner, endTurn, requests, rollouts;
@@ -61,10 +62,12 @@ WesDuel.exe play [options]
   --seed N           engine seed, default 1
   --turns N          turn cap, default 60
   --policy NAME      rollout (default) or baseline
+  --vision MODE      full (original), fog (both sides), open (no fog)
+                     fog and open filter units using our side's visibility
   --trace            print individual decisions
   --quiet            print the RESULT line only
 Factions: Undead, Loyalists, Rebels, Northerners, Drakes, Knalgan
-Uses full board information. Engine-checked actions only. No online play.");
+Full board by default. Engine-checked actions only. No online play.");
     }
     static string Faction(string value)
     {
@@ -96,6 +99,10 @@ Uses full board information. Engine-checked actions only. No online play.");
                 case "--faction": faction=value=="auto" ? "auto" : Faction(value); break;
                 case "--enemy": enemy=Faction(value); break;
                 case "--map": if(!Maps.ContainsKey(value)) throw new ArgumentException("Unknown map: "+value); map=value; break;
+                case "--vision":
+                    if(value!="fog" && value!="open" && value!="full") throw new ArgumentException("Unknown vision mode");
+                    vision=value;
+                    break;
                 case "--policy":
                     if(value!="baseline" && value!="rollout") throw new ArgumentException("Unknown policy");
                     baseline=value=="baseline";
@@ -144,6 +151,7 @@ Uses full board information. Engine-checked actions only. No online play.");
                 }
             }
         }
+        if(vision!="full") File.WriteAllText(Path.Combine(ai,"vision.txt"),vision);
         if(baseline) File.WriteAllText(Path.Combine(ai,"baseline.txt"),"1");
         if(observer!=null) File.WriteAllText(Path.Combine(ai,"stream.txt"),"1");
         reply=Path.Combine(ai,"answer.txt");
@@ -152,10 +160,12 @@ Uses full board information. Engine-checked actions only. No online play.");
     ProcessStartInfo Command()
     {
         int other=3-side;
+        string fog=vision=="fog" ? "yes" : "no";
         string args = "--wnoconsole --no-log-to-file --nogui --nodelay --nosound --exit-at-end --multiplayer --era era_default"
             +" --log-info=ai/testing,ai/config --userdata-dir \""+root+"\" --userconfig-dir \""+root+"\" --usercache-dir \""+root+"\\cache\""
             +" --scenario "+Maps[map]+" --rng-seed "+seed+" --turns "+turns
             +" --controller 1:ai --controller 2:ai --side \""+side+":"+faction+"\" --side \""+other+":"+enemy+"\""
+            +(vision=="full" ? "" : " --parm 1:fog:"+fog+" --parm 2:fog:"+fog)
             +" --ai-config "+side+":~add-ons/WesDuel/ai.cfg"
             +(opponent=="teacher"?" --log-debug=ai/stage/rca --ai-config "+other+":~add-ons/selected_teacher/ai.cfg":"");
         var info=new ProcessStartInfo(exe,args) {
@@ -234,6 +244,11 @@ Uses full board information. Engine-checked actions only. No online play.");
             if(observer!=null) observer(line);
             if(trace && !quiet) Console.WriteLine(line);
         } else if(line.StartsWith("WD# ")) {
+            if(line.StartsWith("WD# vision=")) {
+                var flags=vision=="fog" ? "true,true" : "false,false";
+                visionChecked=line=="WD# vision="+vision+" fog="+flags+" shroud=false,false";
+                if(!visionChecked) { error=true; Stop(); }
+            }
             try {
                 child.Refresh();
                 peakBytes=Math.Max(peakBytes,child.PeakWorkingSet64);
@@ -288,6 +303,10 @@ Uses full board information. Engine-checked actions only. No online play.");
             }
             if(watchdogFired) { overruns++; error=true; }
             if(steps!=requests || pending!=0 || overruns>0) error=true;
+            if(vision!="full" && !visionChecked) {
+                Console.Error.WriteLine("Unconfirmed side visibility. Ignoring game result.");
+                error=true;
+            }
             if(opponent=="teacher" && (!teacherLoaded || teacherActions==0)) {
                 Console.Error.WriteLine("No verified reference actions. Ignoring game result.");
                 error=true;
@@ -297,10 +316,10 @@ Uses full board information. Engine-checked actions only. No online play.");
             Outcome=cancelled?"cancelled":result;
             if(observer!=null) return cancelled || error ? 2 : 0;
             var me=Process.GetCurrentProcess();
-            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} skipped={20}",
+            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} vision={22} skipped={20}",
                 result,map,seed,side,faction.Replace(" ","_"),enemy.Replace(" ","_"),opponent,endTurn,steps,
                 maxima[0],maxima[1],maxima[2],overruns,fallbacks,elapsed.Elapsed.TotalSeconds,
-                me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped,rollouts);
+                me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped,rollouts,vision);
             return error || overruns!=0 ? 2:0;
         } finally {
             Stop();
