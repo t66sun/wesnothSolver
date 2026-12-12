@@ -15,7 +15,9 @@ for _,other in ipairs(wesnoth.sides) do
     if not other.is_local then send('STOP network'); return end
 end
 
-local function text(v) return (tostring(v or ''):gsub('[%c]',' '):sub(1,160)) end
+-- Match the protocol delimiters literally. Locale-dependent %c can
+-- classify some UTF-8 continuation bytes as control characters on Windows.
+local function text(v) return (tostring(v or ''):gsub('[\r\n\t]',' ')) end
 local previous=events.on_event
 local handler
 local active=true
