@@ -2,7 +2,7 @@
 
 Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
-[三组对照](verification/ROLLOUT.md) · [历史对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
+[小村同视野测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
 
 ## 接管已打开的本地对局
 
@@ -125,6 +125,29 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 **English** — To run separate practice matches, start `WesnothSolver.exe --duel` and choose **EN** in the title bar. Click the bottom-left status to locate `wesnoth.exe` if needed. Select a scenario, factions, opponent and turn order, then choose **Start match**. The map shows the full board before your solver’s latest decision. **Stop match** ends the local game.
 
+### 小村 1v1 同等视野测试
+
+2026-12-13，Wesnoth 1.18.8 无界面运行，Solver 使用默认 `rollout` 策略，回合上限 60。每组用保王党人、精灵、北方民族、亡灵、龙族各打两场。双方使用相同阵营，Solver 先后手各一次。对应种子为 261213 至 261217。
+
+| 对手 | 战争迷雾 | 先手胜场 | 后手胜场 | 总计 | 胜率 |
+| --- | --- | ---: | ---: | --- | ---: |
+| 交付包参考 AI | 双方开启 | 4/5 | 5/5 | 9 胜 1 负 | 90% |
+| 原版 RCA | 双方关闭 | 5/5 | 5/5 | 10 胜 0 负 | 100% |
+
+参考 AI 按己方视野读取单位。该组 10 场 Solver 首次决策时均看不到敌军。根据 [Wesnoth 的 SideWML 文档](https://wiki.wesnoth.org/SideWML)，原版 AI 忽略战争迷雾，所以对阵 RCA 时双方都关闭迷雾。两组都关闭地图遮罩。Solver 在两组都按己方可见性读取单位，雾内村庄使用上次观察到的归属，未见敌方首领时用地图上的城堡估计方向。
+
+共 3,274 次决策，开局首步、后续回合首步和普通步的最大用时依次为 76、72、79 毫秒。没有超时、回退或跳过。唯一一负发生在龙族先手第 23 回合。每组只有 10 局，两个对手的迷雾条件不同。此前 11/12 使用全图信息和自动选阵营，不能据此单独推算视野带来的收益。
+
+[逐局数据](verification/vision.csv) · [开局和判胜日志摘录](verification/vision-evidence.txt) · [上轮测试](verification/ROLLOUT.md)
+
+复跑需要 PowerShell 7。每次运行使用新的输出目录，脚本在结束时自动校验结果。保留原 EXE 和输出目录即可再次核对日志。
+
+```powershell
+$run = "scratch/vision-$(Get-Date -Format yyyyMMdd-HHmmss)"
+.\bench-vision.ps1 -Jobs 2 -Output $run
+.\verify-vision.ps1 -Directory $run
+```
+
 ## 命令行版
 
 在本目录打开 PowerShell，运行一场 1 对 1 对局。
@@ -157,6 +180,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 | `--enemy` | 对手阵营，默认 `Loyalists` |
 | `--faction` | 我方阵营，默认 `auto`。对 `Rebels` 选 `Drakes`，其余选 `Undead` |
 | `--opponent` | `teacher` 对交付包中的 AI，`default` 对游戏自带 RCA |
+| `--vision` | `full` 默认读取完整棋盘，`fog` 双方开雾，`open` 双方关雾。后两种模式按己方视野读取单位，要求双方关闭地图遮罩 |
 | `--policy` | `rollout` 启用默认局面评分与抽样，`baseline` 使用上一版对战算法 |
 | `--turns` | 回合上限，默认 60。到上限时按引擎判定和棋 |
 | `--seed` | 传给引擎的随机种子，默认 1。同一种子仍可能得到不同的首领、战斗结果和行动序列 |
@@ -171,7 +195,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 ## 命令行和独立陪练模式的运行方式
 
 - EXE 通过 `--multiplayer` 和双方的 `--ai-config` 启动引擎。引擎中的 Lua 插件用标准输出发送候选动作，EXE 计算并返回带序号的动作编号。插件只读取本场临时目录里的数字响应。
-- 我方读取完整棋盘，包括雾区内的单位和村庄归属。参考 AI 按照它自己的可见性逻辑决策。这一信息优势影响胜率。程序没有改写金钱、生命值、战斗结果、敌方代码或胜负判定。
+- 独立陪练和 CLI 默认读取完整棋盘，包括雾区内的单位和村庄归属。CLI 可用 `--vision fog` 或 `--vision open` 限制读盘。参考 AI 按照它自己的可见性逻辑决策。这一信息优势影响胜率。程序没有改写金钱、生命值、战斗结果、敌方代码或胜负判定。
 - Lua 调用原生寻路和战斗模拟，评估集火、夺村、治疗、掩护和首领风险。EXE 用六个相邻格的位掩码计算后续可投入的攻击，排除重复的攻击者或站位。引擎确认动作合法后执行，下一步重新读盘。
 - 每次候选动作的评估与执行合并计时。招募、移动、移动后攻击、结束回合各计一次。首步限 10 秒，之后每回合第一步 5 秒，其他步 1 秒。游戏加载、敌方思考不计入我方步时。Lua 通常在 630 毫秒前停止扩展，等 EXE 最多 180 毫秒，留出执行时间。超时未收回复则选当前最高本地评分。外层计时器在动作卡死时中止该局，记为错误。Windows 调度无法提供硬实时保证。
 - 制胜攻击可能令引擎在 Lua 回调返回前直接结束，此时使用 EXE 收到动作开始和胜负消息之间的时间，日志标记为 `terminal`。
