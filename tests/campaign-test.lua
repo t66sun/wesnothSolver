@@ -134,6 +134,13 @@ local function run()
     check(not move(s,data,expired),'a minor raid cannot drive a healthy recruiter off a keep')
     local crisis=wesnoth.require '~add-ons/WesDuel/campaign.lua'
     check(crisis.danger and not crisis.danger(s),'a weak threat alone permits ending the turn')
+    local olddef=commander.def[keep.t]
+    local oldres=commander.res.blade
+    commander.def[keep.t]=70; commander.res.blade=1
+    intruder.power[1].d=24; intruder.power[1].blows=2
+    check(B.risk(s,commander,keep)*1.65+4<commander.hp and crisis.danger(s)==commander,
+        'two low-accuracy hits can kill a hero despite harmless mean damage')
+    commander.def[keep.t]=olddef; commander.res.blade=oldres
     intruder.power[1].d=120
     check(crisis.danger and crisis.danger(s)==commander,'flag a lethal threat before ending the turn')
     check(move(s,data,expired),'the recruiter retreats from a lethal raid')

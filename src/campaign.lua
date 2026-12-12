@@ -203,17 +203,23 @@ end
 -- Before evacuating the keep, block open approaches with ordinary troops.
 -- Recompute enemy reach after every move, including changes to zones of control.
 function C.screen(s,expired)
-    if not s.intruder or not s.threats[s.home.k] then return end
+    local anchor,intruder=s.home,s.intruder
+    if not intruder or not s.threats[anchor.k] then
+        local exposed=C.danger(s)
+        if not exposed or not s.threats[exposed.h.k] then return end
+        anchor=exposed.h
+        intruder=s.threats[anchor.k][1]
+    end
     local best
     for _,a in ipairs(s.ready) do
         if expired() then return best end
-        if not a.protected and a.moves>0 and a.hp>=a.max*.55 and dist(a.h,s.home)>1 then
+        if not a.protected and a.moves>0 and a.hp>=a.max*.55 and dist(a.h,anchor)>1 then
             for _,h in ipairs(a.reach) do
-                if dist(h,s.home)==1 then
+                if dist(h,anchor)==1 then
                     local risk=B.risk(s,a,h)
-                    local rating=a.hp-risk-3*dist(h,s.intruder.h)+B.defense(a,h)*.12
+                    local rating=a.hp-risk-3*dist(h,intruder.h)+B.defense(a,h)*.12
                     if risk<a.hp and (not best or rating>best.rating) then
-                        best={kind='move',actor=a,to=h,goal=s.home,rating=rating,score=90}
+                        best={kind='move',actor=a,to=h,goal=anchor,rating=rating,score=90}
                     end
                 end
             end
@@ -250,9 +256,46 @@ end
 
 -- Final safety check after recruits, rescues and combat have had a chance
 -- to remove threats. Include characters with no movement remaining.
+-- Last check also runs for forced actions and the final end-turn packet,
+-- which do not necessarily enter the multi-candidate C# search. Preserve
+-- small lethal tails that disappear in an average damage estimate.
+local function tail(s,a,h)
+    local sources=s.threats[h.k]
+    if not sources or a.hp<=0 or a.hp>200 then return 0 end
+    local volleys={}
+    local ordinary=math.max(0,math.min(1,1-B.defense(a,h)*.01))
+    for _,e in ipairs(sources) do
+        local top
+        for _,w in ipairs(e.power) do
+            local hit=w.magical and .70 or ordinary
+            local n=math.max(1,math.min(32,w.blows or 1))
+            local res=a.res[w.kind] or (1-a.raw:resistance_against(w.kind)/100)
+            local damage=math.max(1,math.floor(w.d*res/n+.5))
+            local score=hit*n*damage
+            if not top or score>top.score then top={p=hit,n=n,d=damage,score=score} end
+        end
+        if top then volleys[#volleys+1]=top end
+    end
+    table.sort(volleys,function(l,r) return l.score>r.score end)
+    local mass={[0]=1}
+    for i=1,math.min(6,#volleys) do
+        local w=volleys[i]
+        for strike=1,w.n do
+            for j=a.hp-1,0,-1 do
+                local m=mass[j]
+                if m then
+                    local k=math.min(a.hp,j+w.d)
+                    mass[k]=(mass[k] or 0)+m*w.p
+                    mass[j]=m*(1-w.p)
+                end
+            end
+        end
+    end
+    return mass[a.hp] or 0
+end
 local function lethal(s,a,h)
     local risk=B.risk(s,a,h)
-    return risk>0 and risk*1.65+4>=a.hp
+    return risk>0 and (risk*1.65+4>=a.hp or tail(s,a,h)>=.05)
 end
 function C.danger(s)
     for _,a in ipairs(s.ours) do
