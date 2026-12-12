@@ -32,7 +32,8 @@ local function decide(data,list)
         if a.target then
             local e=a.target
             msg[#msg+1]=table.concat({value,a.actor.h.k,a.to.k,e.h.k,e.hp,e.leader and 1 or 0,
-                math.floor(a.damage*100),math.floor(a.kill*1000),math.floor(a.isolated*100)},',')..';'
+                math.floor(a.damage*100),math.floor(a.kill*1000),math.floor(a.isolated*100)},',')..
+                (a.odds and ','..a.odds or '')..';'
         else msg[#msg+1]=value..';' end
     end
     emit(data,table.concat(msg))

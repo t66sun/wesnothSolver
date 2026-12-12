@@ -2,13 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-static class Planner
+static partial class Planner
 {
-    internal sealed class Attack
+    sealed class Attack
     {
         public int Id, Source, Slot, Hp;
         public double Score, Damage, Kill, Isolated;
         public bool Leader;
+        public Outcome[] Odds;
     }
 
     // For each proposed opening strike, estimate the damage available from the
@@ -54,13 +55,21 @@ static class Planner
             int target=int.Parse(fields[3]);
             List<Attack> row;
             if(!targets.TryGetValue(target,out row)) targets.Add(target,row=new List<Attack>());
+            int hp=int.Parse(fields[4]);
             row.Add(new Attack {Id=index, Score=score, Source=int.Parse(fields[1]),Slot=int.Parse(fields[2]),
-                Hp=int.Parse(fields[4]),Leader=fields[5]=="1",Damage=int.Parse(fields[6])/100.0,Kill=int.Parse(fields[7])/1000.0, Isolated=int.Parse(fields[8])/100.0});
+                Hp=hp,Odds=fields.Length==10 ? ReadOdds(fields[9],hp) : null,
+                Leader=fields[5]=="1",Damage=int.Parse(fields[6])/100.0,Kill=int.Parse(fields[7])/1000.0, Isolated=int.Parse(fields[8])/100.0});
         }
+        Beam beam=null;
         foreach(var row in targets.Values) {
             var cells=row.Select(a=>a.Slot).Distinct().ToList();
             if(cells.Count>6) throw new InvalidOperationException("Invalid adjacency");
             foreach(var a in row) a.Slot=1<<cells.IndexOf(a.Slot);
+            if(row.TrueForAll(a=>a.Odds!=null && a.Hp==row[0].Hp)) {
+                if(beam==null) beam=new Beam();
+                beam.Search(row,cells.Count,ref best,ref chosen);
+                continue;
+            }
             var groups=row.GroupBy(a=>a.Source).Select(g=>g.ToArray()).ToList();
             int size=1<<cells.Count;
             var dp=new double[size];

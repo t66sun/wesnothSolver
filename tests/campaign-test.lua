@@ -85,6 +85,15 @@ local function run()
     hero.ellipse=''
     hero.name='Cylanna'
     check(not capture().occ[a.h.k].protected,'an ordinary soldier is free to advance')
+    s=capture()
+    s.ready={s.occ[a.h.k]}
+    local options={}
+    tactics(s,options,expired)
+    local mass=0
+    if options[1] and options[1].odds then
+        for value in options[1].odds:gmatch(':(%d+)') do mass=mass+tonumber(value) end
+    end
+    check(math.abs(mass-10000)<=12,'native attack simulation supplies a full probability distribution')
     team.objectives='<span foreground="#ff0000">Death of Cylanna</span>'
     check(capture().occ[a.h.k].protected,'protect characters named in defeat conditions without an ellipse')
     local leader,enemy=s.leader.raw,s.king.raw

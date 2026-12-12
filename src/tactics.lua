@@ -1,5 +1,21 @@
 local B=wesnoth.require '~add-ons/WesDuel/board.lua'
 
+-- Send a sparse distribution, in basis points. Drain can heal the target,
+-- and very long special attacks can exceed the live transport's line budget.
+-- Leave these on the original planner instead of silently losing probability.
+local function outcomes(hp,chances)
+    if hp>160 then return end
+    local result={}
+    for left,chance in pairs(chances) do
+        local n=math.floor(chance*10000+.5)
+        if n>0 then
+            if left>hp or #result>=12 then return end
+            result[#result+1]=(hp-left)..':'..n
+        end
+    end
+    return table.concat(result,'|')
+end
+
 -- Generate all reachable engagements with the native combat simulator. Its
 -- result accounts for terrain, specials, time of day, resistance and retaliation.
 return function(s,out,expired)
@@ -53,7 +69,8 @@ return function(s,out,expired)
                                 if a.hp<.48*a.max and not h.village then score=score-5 end
                                 if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk)) then
                                     out[#out+1]={kind='attack',actor=a,to=h,target=e,weapon=i,damage=math.max(0,deal),
-                                        score=score,kill=kill,isolated=isolated}
+                                        score=score,kill=kill,isolated=isolated,
+                                        odds=s.campaign and outcomes(e.hp,def.hp_chance)}
                                 end
                             end
                         end

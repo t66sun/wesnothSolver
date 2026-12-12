@@ -20,6 +20,21 @@ Assert-Choice 'same hex' ("900;"+$one+"100,2,5,8,24,0,1200,0,0;") 1
 Assert-Choice 'different enemies' ("900;"+$one+"100,2,6,9,24,0,1200,0,0;") 1
 Assert-Choice 'lone attacker risk' '500,1,5,8,40,0,800,0,1000;' 0
 Assert-Choice 'leader priority' '2600;100,1,5,8,10,1,1000,1000,0;' 2
+# The shipped CLI stays pinned to the archived duel benchmark. Campaign
+# messages must be exercised against the solver that runs live games.
+$solverPath=Join-Path $PSScriptRoot 'WesnothSolver.exe'
+$solver=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($solverPath))
+$choose=$solver.GetType('Planner').GetMethod('Choose')
+# A campaign attack appends the damage distribution from simulate_combat.
+# The first pair averages 15 damage but has just a 25% chance to reach 20.
+$coin='100,1,5,8,20,0,750,0,0,0:5000|15:5000;'
+Assert-Choice 'a speculative kill loses to a useful move' ("400;"+$coin+"100,2,6,8,20,0,750,0,0,0:5000|15:5000;") 1
+$sure='100,1,5,8,20,0,1000,0,0,10:10000;'
+Assert-Choice 'beam confirms a guaranteed kill' ("900;"+$sure+"100,2,6,8,20,0,1000,0,0,10:10000;") 2
+Assert-Choice 'beam excludes a repeated unit' ("900;"+$sure+"100,1,6,8,20,0,1000,0,0,10:10000;") 1
+Assert-Choice 'beam excludes a repeated hex' ("900;"+$sure+"100,2,5,8,20,0,1000,0,0,10:10000;") 1
+Assert-Choice 'beam can plan three strikes' '700;300,1,5,8,21,0,700,0,0,7:10000;200,2,6,8,21,0,700,0,0,7:10000;200,3,7,8,21,0,700,0,0,7:10000;' 2
+Assert-Choice 'incomplete odds use the original planner' ("900;"+$sure+"100,2,6,8,20,0,1000,0,0,10:5;") 2
 $teacher=$assembly.GetManifestResourceStream('teacher.zip')
 try {
     if ((Get-FileHash -InputStream $teacher).Hash -ne '6b461de4e99303321b0119a7b88babd575c2d786500b28da4cb45d3c2bdabdb3') {
