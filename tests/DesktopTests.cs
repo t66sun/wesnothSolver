@@ -1,0 +1,171 @@
+using System;
+using System.Collections;
+using System.Diagnostics;
+using System.Drawing;
+using System.IO;
+using System.Drawing.Imaging;
+using System.Linq;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+// Load the shipped assembly so the smoke test exercises its actual Lua resources,
+// bundled opponent, controls and executable build, without touching user settings.
+class DesktopTests
+{
+    [DllImport("user32.dll")]
+    static extern bool SetProcessDPIAware();
+
+    const BindingFlags Hidden=BindingFlags.Instance|BindingFlags.NonPublic;
+    static Type desktop;
+    static string settings;
+    static Form window;
+    static bool full;
+    static Exception failure;
+
+    static object Read(object obj,string field)
+    {
+        return obj.GetType().GetField(field,Hidden).GetValue(obj);
+    }
+    static Button Control(string name) { return (Button)window.Controls[name]; }
+    static void Click(string name) { Control(name).PerformClick(); }
+    static void Check(bool pass,string message)
+    {
+        if(!pass) throw new Exception(message);
+        Console.WriteLine("PASS "+message);
+    }
+    static async Task Until(Func<bool> ready,int seconds=10)
+    {
+        var elapsed=Stopwatch.StartNew();
+        while(!ready()) {
+            if(elapsed.Elapsed.TotalSeconds>seconds)
+                throw new TimeoutException(Control("status").Text+" | "+Control("primary").Text);
+            await Task.Delay(30);
+        }
+    }
+    static void Capture(string name)
+    {
+        using(var bmp=new Bitmap(window.Width,window.Height)) {
+            window.DrawToBitmap(bmp,window.ClientRectangle);
+            var jpeg=ImageCodecInfo.GetImageEncoders().Single(x=>x.MimeType=="image/jpeg");
+            using(var options=new EncoderParameters(1)) {
+                options.Param[0]=new EncoderParameter(Encoder.Quality,94L);
+                bmp.Save(Path.Combine("scratch",name+".jpg"),jpeg,options);
+            }
+        }
+    }
+    static Form Create()
+    {
+        var form=(Form)Activator.CreateInstance(desktop,Hidden,null,new object[]{settings,full?60:3},null);
+        form.StartPosition=FormStartPosition.Manual;
+        form.Location=new Point(-4000,-4000);
+        form.ShowInTaskbar=false;
+        return form;
+    }
+    static void Choose(string field,int index)
+    {
+        Click(field);
+        var menu=(ContextMenuStrip)Read(Control(field),"menu");
+        if(menu.Width!=Control(field).Width || !menu.Visible)
+            throw new Exception("Unexpected menu width or visibility for "+field);
+        menu.Items[index].PerformClick();
+        menu.Close();
+    }
+    static async Task Exercise()
+    {
+        await Until(()=>!((bool)Read(window,"loading")));
+        Check(Control("primary").Enabled && Control("primary").Text=="开始对局","Chinese startup with a ready map");
+        Capture("gui-zh");
+        Click("en");
+        Check(Control("ours").Text=="Automatic" && Control("enemy").Text=="Loyalists" &&
+            Control("primary").Text=="Start match","English setup");
+        Capture("gui-en");
+        using(var missing=Create()) {
+            desktop.GetField("exe",Hidden).SetValue(missing,null);
+            desktop.GetMethod("ActivateGame",Hidden).Invoke(missing,null);
+            Check(!missing.Controls["primary"].Enabled && missing.Controls["status"].Text=="Select wesnoth.exe",
+                "No game disables start and offers a file picker");
+        }
+        Choose("ours",6);
+        Choose("enemy",2);
+        Choose("opponent",1);
+        Click("second");
+        Click("zh");
+        Check(Control("ours").Text=="纳尔迦联盟" && Control("enemy").Text=="忠勇义军" &&
+            Control("opponent").Text=="原版 AI" && (bool)Read(window,"goSecond"),"Switch language without losing choices");
+        Click("en");
+        using(var next=Create())
+            Check(next.Controls["primary"].Text=="Start match","Remember language across launches");
+        Choose("ours",0);
+        Choose("enemy",1);
+        Choose("opponent",0);
+        for(int i=1;i<=8;i++) {
+            Click("next");
+            await Until(()=>!(bool)Read(window,"loading"));
+            Check(Control("primary").Enabled && (int)Read(window,"mapIndex")==i%8,"Map "+i);
+        }
+        Click("previous");
+        await Until(()=>Control("primary").Enabled);
+        Click("next");
+        await Until(()=>Control("primary").Enabled);
+        Click("first");
+        Click("zh");
+        Console.WriteLine("Setup working set after cycling all maps {0:F1} MiB",
+            Process.GetCurrentProcess().WorkingSet64/1048576.0);
+        Click("primary");
+        object match=Read(window,"match");
+        await Until(()=>(int)Read(match,"Turn")>=(full?5:2) || Read(match,"Result")!=null,40);
+        Check((int)Read(match,"Steps")>0 && ((IList)Read(match,"Units")).Count>2,"Live board and decision telemetry");
+        Capture("match-zh");
+        Click("en");
+        Capture("match-en");
+        Check(Control("primary").Text=="Stop match","Language switch during match");
+        await Until(()=>Read(match,"Result")!=null,180);
+        var result=(string)Read(match,"Result");
+        Check((full?(result=="win" || result=="draw" || result=="loss"):result=="draw") &&
+            !(bool)Read(match,"TimedOut"),"Verified reference match "+result+" at turn "+Read(match,"Turn")+
+            " with "+Read(match,"Steps")+" decisions");
+        Capture("result");
+        Click("primary");
+        Check(Control("ours").Visible && Control("primary").Text=="Start match","Return to setup");
+        Choose("opponent",1);
+        Click("second");
+        Click("primary");
+        match=Read(window,"match");
+        await Until(()=>(int)Read(match,"Steps")>0,20);
+        Click("primary");
+        await Until(()=>Read(match,"Result")!=null);
+        Check((string)Read(match,"Result")=="cancelled","Stop a second-seat match against Wesnoth AI");
+        Click("primary");
+        Click("primary");
+        window.Close();
+    }
+
+    [STAThread]
+    static int Main(string[] args)
+    {
+        SetProcessDPIAware();
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+        full=Array.IndexOf(args,"-full")>=0;
+        settings=Path.GetFullPath(Path.Combine("scratch","test-settings-"+Guid.NewGuid().ToString("N")));
+        desktop=Assembly.LoadFrom("WesnothSolver.exe").GetType("Desktop",true);
+        try {
+            window=Create();
+            window.Shown+=async (s,e)=>{
+                try { await Exercise(); }
+                catch(Exception ex) { failure=ex; window.Close(); }
+            };
+            Application.Run(window);
+            if(failure!=null) {
+                Console.Error.WriteLine(failure);
+                return 1;
+            }
+            Check(Read(window,"game")==null && window.IsDisposed,"Close during startup");
+            Console.WriteLine("GUI test host peak working set {0:F1} MiB",
+                Process.GetCurrentProcess().PeakWorkingSet64/1048576.0);
+            return 0;
+        } finally { if(File.Exists(settings)) File.Delete(settings); }
+    }
+}
