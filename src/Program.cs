@@ -31,7 +31,8 @@ internal sealed class Program
     internal Program(Action<string> observer = null) { this.observer=observer; }
     string faction = "auto", enemy = "Loyalists", map = "freelands", opponent = "teacher";
     string vision="fog", policy="search";
-    bool trace, quiet, baseline, visionChecked;
+    bool trace, quiet, baseline, visionChecked, capture;
+    int framesThisTurn;
     int side = 1, turns = 60, seed = 1;
     string root, reply;
     double[] weights;
@@ -67,6 +68,7 @@ WesDuel.exe play [options]
   --vision MODE      fog (default, both sides), open (both without fog)
                      fog and open filter units using our side's visibility
   --trace            print individual decisions
+  --capture          emit up to two visible-side training frames per turn
   --quiet            print the RESULT line only
 Factions: Undead, Loyalists, Rebels, Northerners, Drakes, Knalgan
 Only side-visible units. Engine-checked actions only. No online play.");
@@ -89,6 +91,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
         if (args[0]!="play") throw new ArgumentException("Expected play or --help");
         for (int i=1;i<args.Length;i++) {
             string key=args[i];
+            if (key=="--capture") { capture=true; continue; }
             if (key=="--trace") { trace=true; continue; }
             if (key=="--quiet") { quiet=true; continue; }
             if (++i>=args.Length) throw new ArgumentException("Missing value for "+key);
@@ -231,6 +234,10 @@ Only side-visible units. Engine-checked actions only. No online play.");
             Planner.Tuning=weights;
             try { decision=Planner.Choose(line.Substring(pos+1)); }
             finally { Planner.Tuning=null; }
+            if(capture && !quiet && framesThisTurn<2 && Planner.SearchReport!=null && line.IndexOf('~',pos)>=0) {
+                framesThisTurn++;
+                Console.WriteLine("FRAME "+line.Substring(pos+1));
+            }
             if(Planner.SearchReport!=null && trace && !quiet) Console.WriteLine("SEARCH "+Planner.SearchReport);
             // Only complete, matching lines are accepted. The Lua reader may briefly
             // hold the previous answer open, so retry within a small bounded window.
@@ -256,6 +263,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
             if(observer!=null) observer(line);
             if(trace && !quiet) Console.WriteLine(line);
         } else if(line.StartsWith("WD# ")) {
+            if(line.StartsWith("WD# turn=")) framesThisTurn=0;
             if(line.StartsWith("WD# vision=")) {
                 var flags=vision=="fog" ? "true,true" : "false,false";
                 visionChecked=line=="WD# vision="+vision+" fog="+flags+" shroud=false,false";
