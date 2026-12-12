@@ -95,7 +95,7 @@ internal sealed class LiveDesktop : Form
         } else if(startAt!=0) {
             if(clock.ElapsedMilliseconds>=startAt) {
                 startAt=0;
-                if(game.Alive() && WindowState!=FormWindowState.Minimized && ActiveForm==this) ActivateSession();
+                if(game.Alive() && WindowState!=FormWindowState.Minimized) ActivateSession();
                 else UpdateView();
             } else if(countdown!=Remaining()) UpdateView();
         } else if(clock.ElapsedMilliseconds>=nextSearch) {
