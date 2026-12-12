@@ -25,6 +25,25 @@ local function run()
     check(action and second and second.type~=action.type,'try another legal type when the preferred one is unavailable')
     s.bank=0
     check(not recruit(s,expired,ai),'do not overspend')
+    -- Core types from campaign rosters, tested on the same native keep so
+    -- the test isolates roster handling from scripts and story events.
+    local rosters={
+        {'Heir to the Throne','Elvish Scout','Elvish Fighter','Elvish Archer','Elvish Shaman'},
+        {'Northern Rebirth','Peasant','Woodsman'},
+        {'Descent into Darkness','Walking Corpse'},
+        {'The South Guard','Peasant'},
+        {'Secrets of the Ancients','Vampire Bat'},
+        {'Sceptre of Fire / The Hammer of Thursagan','Dwarvish Fighter','Dwarvish Thunderer','Dwarvish Guardsman','Dwarvish Scout'},
+        {'Son of the Black-Eye','Wolf Rider','Orcish Grunt','Orcish Archer'},
+        {'The Rise of Wesnoth','Bowman','Horseman','Mage','Spearman'},
+        {'A Tale of Two Brothers','Horseman','Bowman','Spearman','Footpad'}
+    }
+    for _,row in ipairs(rosters) do
+        local name=table.remove(row,1)
+        team.recruit=row
+        local pick=recruit(capture(),expired,ai)
+        check(pick and ai.check_recruit(pick.type,pick.to).ok,name..' legal roster choice')
+    end
     team.recruit={}
     s.bank=50
     s.leader.raw.extra_recruit={'Merman Fighter'}
@@ -83,6 +102,19 @@ local function run()
     local back=move(s,data,expired)
     check(back and back.to==keep,'return to an unoccupied keep for reinforcements')
     leader:to_map(keep.x,keep.y)
+    team.objectives='<span foreground="#00ff00">Move any unit to the signpost</span>'
+    wesnoth.wml_actions.item{x=1,y=1,image='scenery/signpost.png'}
+    s=capture()
+    check(s.objective==s.board.hex[B.key(1,1)] and s.courier,'route an escort to an unambiguous signpost')
+    team.objectives='<span foreground="#ff0000">Enemy unit reaches a signpost</span>'
+    s=capture()
+    check(not s.objective,'never chase a signpost in a defeat condition')
+    team.objectives='<span foreground="#00ff00">Move Cylanna to the signpost</span>'
+    s=capture()
+    check(s.courier and s.courier.raw.id=='Cylanna','bind a named objective to the correct character')
+    team.objectives='<span foreground="#00ff00">Survive until turns run out</span>'
+    s=capture()
+    check(s.hold and not s.objective,'hold position for survival missions')
     std_print('CAMPAIGN DONE')
 end
 local done=false

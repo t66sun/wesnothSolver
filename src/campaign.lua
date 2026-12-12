@@ -9,9 +9,94 @@ local function mentions(text,u)
     return (name~='' and text:find(name,1,true)) or (u.id~='' and text:find(u.id,1,true))
 end
 
+-- Exact moveto filters for fixed, single-character exits in the 1.18
+-- campaigns. Multiple exits and item puzzles require a specific objective.
+local exits={
+    ['01_The_Elves_Besieged']={'Konrad',1,1},
+    ['02_Flight']={'Kai Krellis',1,1,1},
+    ['01_Slipping_Away']={'Ardonna',39,2},
+    ['04_Spring_of_Reprisal']={'Malin Keshar',17,1},
+    ['09a_Introductions']={'Tallin',1,1},
+    ['03_Toward_Mountains_of_Haag']={"Kapou'e",1,5},
+    ['04_High_Pass']={'Aiglondur',30,11},
+    ['02_The_Escape_Tunnel']={false,28,5}
+}
+
+local function signpost(board)
+    if board.signpost~=nil then return board.signpost end
+    local goal=false
+    for _,h in pairs(board.hex) do
+        for _,item in ipairs(wesnoth.interface.get_items(h.x,h.y)) do
+            if tostring(item.image):find('signpost',1,true) then
+                if goal and goal~=h then board.signpost=false; return false end
+                goal=h
+            end
+        end
+    end
+    board.signpost=goal
+    return goal
+end
+
+local function objectives(s,wins)
+    local id=wesnoth.scenario.id
+    local exit=exits[id]
+    local target,actor,any
+    if exit then
+        target=s.board.hex[B.key(exit[2],exit[3])]
+        any=not exit[1]
+        for _,a in ipairs(s.ours) do
+            if a.raw.id==exit[1] and a.level>=(exit[4] or 0) then actor=a end
+        end
+    else
+        for _,line in ipairs(wins) do
+            local text=line:lower()
+            if text:find('survive') or text:find('hold out') or text:find('坚守') or text:find('存活') or text:find('生存') then
+                s.hold=true
+            end
+            if text:find('signpost') or text:find('路标') or text:find('指路牌') then
+                target=signpost(s.board)
+                any=text:find('any unit') or text:find('任意单位') or text:find('任一单位')
+                for _,a in ipairs(s.ours) do
+                    if mentions(line,a.raw) then
+                        if actor and actor~=a then return end
+                        actor=a
+                    end
+                end
+            end
+        end
+    end
+    if not target then return end
+    if any then
+        local best
+        for _,a in ipairs(s.ours) do
+            local cost=dist(a.h,target)/math.max(1,a.speed)+(a.protected and 12 or 0)
+            if not best or cost<best then actor,best=a,cost end
+        end
+    end
+    if not actor or actor.h==target then return end
+    s.objective,s.courier=target,actor
+    actor.protected=true
+end
+
+-- Follow a terrain-aware route even when the next bend increases direct distance.
+local function next_step(s,a,goal)
+    local path,cost=wesnoth.paths.find_path(a.raw,goal.x,goal.y,{ignore_units=true})
+    if not path or not path[2] or cost>=10000 then return end
+    local left,via=a.moves,a.h
+    for i=2,#path do
+        local h=s.board.hex[B.key(path[i][1],path[i][2])]
+        if not h then break end
+        left=left-a.raw:movement_on(h.t)*(a.slow and 2 or 1)
+        if left<0 then break end
+        via=h
+    end
+    return via
+end
+
 function C.classify(s)
-    local losses={}
+    local losses,wins={},{}
     for line in tostring(s.team.objectives or ''):gmatch('[^\r\n]+') do
+        if line:find('#00ff00',1,true) then wins[#wins+1]=line:gsub('<[^>]->','') end
         if line:find('#ff0000',1,true) then losses[#losses+1]=line:gsub('<[^>]->','') end
     end
     local defeat=table.concat(losses,'\n')
@@ -33,7 +118,8 @@ function C.classify(s)
         if not s.king or (e.leader and not s.king.leader) or
             (e.leader==s.king.leader and dist(s.home,e.h)<dist(s.home,s.king.h)) then s.king=e end
     end
-    s.enemyHome=s.king and s.king.h or s.home
+    objectives(s,wins)
+    s.enemyHome=s.king and s.king.h or s.objective or s.home
 end
 
 local function nearby_keep(s,a)
@@ -77,14 +163,17 @@ end
 -- Stay near the recruiting leader. Never trade a safe position for a
 -- threatened village. When cut off, prefer a clear retreat to a fight.
 function C.guard(s,a,expired)
-    local keep=nearby_keep(s,a)
-    local anchor=keep or s.leader.h
+    local destination=s.courier==a and s.objective
+    local keep=not destination and nearby_keep(s,a)
+    local anchor=destination or keep or s.leader.h
+    local via=(destination or keep) and next_step(s,a,anchor)
     local current=B.risk(s,a,a.h)
     local hurt=a.poisoned or a.hp<a.max*.68
     local function value(h,risk)
         local cover,wounded=guards(s,a,h)
         local v=-3*math.max(0,dist(h,anchor)-1)+math.min(3,cover)*1.5
-        if h==keep then v=v+45 end
+        if via then v=v-dist(h,via)*9 end
+        if h==keep or h==destination then v=v+45 end
         if hurt and h.village then v=v+18 end
         if h.castle and not a.leader and s.bank>=8 then v=v-5 end
         if not a.leader then v=v+math.min(2,wounded)*2 end
@@ -95,11 +184,11 @@ function C.guard(s,a,expired)
         if expired() then break end
         if h~=a.h then
             local risk=B.risk(s,a,h)
-            if (risk==0 or risk<current) and (not a.leader or current>0 or keep) then
+            if (risk==0 or risk<current) and (not a.leader or current>0 or keep or destination) then
                 local gain=value(h,risk)-baseline
                 if current>0 and risk==0 then gain=gain+100 end
                 if gain>.8 and (not best or gain>best.rating) then
-                    best={kind='move',actor=a,to=h,score=current>0 and 95 or 5,rating=gain,goal=anchor}
+                    best={kind='move',actor=a,to=h,score=current>0 and 95 or (destination and 19 or 5),rating=gain,goal=anchor}
                 end
             end
         end

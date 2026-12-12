@@ -9,7 +9,8 @@ return function(s,out,expired)
         if a.attacks>0 then
             local proxy
             for _,h in ipairs(a.reach) do
-                if h==a.h or (not a.protected and (not a.leader or B.distance(h,s.home)<=2)) then
+                if h==a.h or (not a.protected and h~=s.objective and
+                    (not s.hold or B.distance(h,s.home)<=7) and (not a.leader or B.distance(h,s.home)<=2)) then
                     for _,n in ipairs(h.near) do
                         local e=s.occ[n.k]
                         if e and e.index then

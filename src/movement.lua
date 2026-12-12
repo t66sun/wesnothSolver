@@ -15,6 +15,8 @@ local function route(s,a,reserved,expired)
         if a.h~=s.home then return s.home,s.home end
         return
     end
+    if s.objective and not damaged then offer(s.objective,65+dist(a.h,s.objective)*1.45) end
+    if s.hold and not damaged then offer(s.home,24) end
     local scout=a.speed>=7 or a.level==0
     local behind=dist(a.h,s.home)<dist(a.h,s.enemyHome)
     for _,h in ipairs(s.board.villages) do
@@ -22,7 +24,9 @@ local function route(s,a,reserved,expired)
         local occ=s.occ[h.k]
         if damaged and (not occ or occ==a) and (owner==s.side or not s.threats[h.k]) then
             offer(h,65-(s.threats[h.k] and 17 or 0))
-        elseif owner~=s.side and not reserved[h.k] and not occ then
+        elseif owner~=s.side and not reserved[h.k] and not occ and
+            (not s.campaign or owner==0 or wesnoth.sides.is_enemy(s.side,owner)) and
+            (not s.hold or dist(h,s.home)<=6) then
             local v=19+(owner~=0 and 8 or 0)+(scout and 12 or 0)
             if s.turn<5 or (behind and dist(h,s.home)<dist(h,s.enemyHome)) then v=v+10 end
             if s.threats[h.k] then v=v-4 end
@@ -41,7 +45,7 @@ local function route(s,a,reserved,expired)
             end
             if e.h.village then v=v+3 end
             if not e.leader and e.level==0 then v=v-6 end
-            offer(e.h,v)
+            if not s.hold or dist(e.h,s.home)<=8 then offer(e.h,v) end
         end
     end
     table.sort(goals,function(l,r) return l.estimate>r.estimate end)
@@ -105,8 +109,9 @@ return function(s,data,expired)
             local baseline=B.defense(a,a.h)
             local best
             for _,h in ipairs(a.reach) do
-                if h~=a.h then
-                    local claim=h.village and s.owner[h.k]~=s.side
+                if h~=a.h and h~=s.objective and (not s.hold or dist(h,s.home)<=7 or dist(h,s.home)<dist(a.h,s.home)) then
+                    local claim=h.village and s.owner[h.k]~=s.side and
+                        (not s.campaign or s.owner[h.k]==0 or wesnoth.sides.is_enemy(s.side,s.owner[h.k]))
                     local risk=exposure(s,a,h)
                     local rating,priority
                     if a.leader then
@@ -133,6 +138,7 @@ return function(s,data,expired)
                             rating=rating+healing*1.6+4
                             if claim then rating=rating+(s.owner[h.k]==0 and 22 or 30) end
                         end
+                        if s.objective and a.h==s.objective then rating=rating+40 end
                         if h.castle and dist(h,s.home)<=2 then rating=rating-2 end
                         if a.h.castle and dist(a.h,s.home)<=2 then rating=rating+2 end
                         priority=math.min(4,rating*.24)

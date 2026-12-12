@@ -105,7 +105,7 @@ function M:evaluation(cfg,data)
                 end
             end
         end
-        if s.campaign and not s.king and not list[1] then data.mode='objective'; return 0 end
+        if s.campaign and not s.king and not s.objective and not s.hold and not list[1] then data.mode='objective'; return 0 end
         if not list[1] or (not s.campaign and s.threats[s.leader.h.k]) then
             if not expired() then tactics(s,list,expired) end
             if not expired() then list[#list+1]=movement(s,data,expired) end
