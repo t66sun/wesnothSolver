@@ -1,0 +1,7 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+HTTT,search,False,False,NORMAL,301,victory,9,8,68,88,20,41,41,0,0
+DW,search,False,False,HARD,301,handoff,9,18,129,166,38,77,141,0,0
+HTTT,search,False,False,NORMAL,607,victory,9,8,67,89,21,47,71,0,0
+DW,search,False,False,HARD,607,victory,22,54,482,560,23,73,123,0,0
+DW,search,False,False,HARD,911,handoff,13,19,185,239,29,96,212,0,0
+HTTT,search,False,False,NORMAL,911,victory,11,8,88,111,23,63,69,0,0

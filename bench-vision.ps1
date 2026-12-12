@@ -3,6 +3,7 @@
 param(
     [ValidateRange(1,4)][int]$Jobs=2,
     [ValidateRange(1,2147483643)][int]$Seed=261213,
+    [string]$Weights='1,1,1,1,1,1',
     [string]$Output=('scratch/vision-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 )
 $ErrorActionPreference='Stop'
@@ -10,6 +11,7 @@ $exe=(Resolve-Path "$PSScriptRoot/WesDuel.exe").Path
 $dir=(New-Item -ItemType Directory -Path $Output).FullName
 $hash=(Get-FileHash $exe).Hash
 $hash | Set-Content "$dir/sha256.txt"
+$Weights | Set-Content "$dir/weights.txt"
 # Five mirrored faction pairs. Give each opponent the same starting
 # conditions, with a separate choice of fog because native RCA ignores it.
 $panel=foreach ($faction in 'Loyalists','Rebels','Northerners','Undead','Drakes') {
@@ -25,7 +27,7 @@ $panel | Export-Csv "$dir/panel.csv" -NoTypeInformation
 $panel | ForEach-Object -Parallel {
     $case=$_
     $file=Join-Path $using:dir "$($case.opponent)-$($case.seed)-$($case.side)"
-    & $using:exe play --map hamlets --vision $case.vision --opponent $case.opponent --faction $case.faction --enemy $case.faction --seed $case.seed --side $case.side --turns 60 --trace *> "$file.log"
+    & $using:exe play --map hamlets --vision $case.vision --opponent $case.opponent --faction $case.faction --enemy $case.faction --seed $case.seed --side $case.side --turns 60 --weights $using:Weights --trace *> "$file.log"
     $LASTEXITCODE | Set-Content "$file.exit"
     Write-Host "$($case.opponent) $($case.faction) side=$($case.side) $(Get-Content "$file.log" -Tail 1)"
 } -ThrottleLimit $Jobs
