@@ -1,3 +1,4 @@
+param([switch]$Gui)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath $PSScriptRoot
 try {
@@ -7,8 +8,14 @@ try {
     }
     $compiler = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
     $resources = Get-ChildItem -Path src/*.cfg,src/*.lua | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
-    & $compiler /nologo /optimize+ /platform:x64 /out:WesDuel.exe /r:System.IO.Compression.dll "/resource:$teacher,teacher.zip" @resources src\*.cs
+    $output = 'WesDuel.exe'
+    $options = @()
+    if ($Gui) {
+        $output = 'WesnothSolver.exe'
+        $options = '/target:winexe','/main:Desktop','/codepage:65001','/win32icon:gui\solver.ico',
+            '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','gui\*.cs'
+    }
+    & $compiler /nologo /optimize+ /platform:x64 "/out:$output" /r:System.IO.Compression.dll "/resource:$teacher,teacher.zip" @resources @options src\*.cs
     if ($LASTEXITCODE) { throw "Build failed" }
-    Get-Item -LiteralPath WesDuel.exe | Select-Object Name,Length
+    Get-Item -LiteralPath $output | Select-Object Name,Length
 } finally { Pop-Location }
-

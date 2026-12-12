@@ -24,6 +24,7 @@ internal sealed class Program
     readonly Action<string> observer;
     volatile bool cancelled;
     internal string Outcome { get; private set; }
+    internal string PlayerFaction { get { return faction; } }
     internal int EndTurn { get { return endTurn; } }
     internal bool TimedOut { get { return overruns > 0; } }
 

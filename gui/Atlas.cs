@@ -39,6 +39,7 @@ internal sealed class Atlas
         internal bool Road { get { return Code[0]=='R' || Code.Contains("^B"); } }
     }
     readonly List<Cell> cells=new List<Cell>();
+    readonly List<Cell> keeps=new List<Cell>();
     readonly Cell[,] grid;
     readonly int left,top;
     readonly float dx,dy;
@@ -67,6 +68,7 @@ internal sealed class Atlas
                 var cell=new Cell { X=x,Y=y,Code=code,Start=start };
                 grid[x,y]=cell;
                 cells.Add(cell);
+                if(start!=0) keeps.Add(cell);
                 left=Math.Min(x,left); right=Math.Max(x,right);
                 top=Math.Min(y,top); bottom=Math.Max(y,bottom);
             }
@@ -206,13 +208,27 @@ internal sealed class Atlas
         Stroke(g,Ink,1.1f,-2,0,-2,3);
     }
 
-    static void Castle(Graphics g,int seat)
+    // The map is cached. Flags are drawn separately so changing seats is instant.
+    internal void DrawFlags(Graphics g,Rectangle area,bool second)
+    {
+        foreach(var tile in keeps) {
+            var p=Position(tile.X,tile.Y,area);
+            var state=g.Save();
+            g.SmoothingMode=SmoothingMode.AntiAlias;
+            g.TranslateTransform(p.X,p.Y);
+            g.ScaleTransform((float)area.Width/Width,(float)area.Height/Height);
+            bool ally=tile.Start==(second?2:1);
+            Shape(g,ally?0x234c75:0xa83824,0,-22,8,-23,15,-20,11,-18,14,-15,7,-17,0,-16);
+            Stroke(g,Ink,.65f,0,-22,8,-23,15,-20,11,-18,14,-15,7,-17,0,-16);
+            g.Restore(state);
+        }
+    }
+
+    static void Castle(Graphics g)
     {
         Spot(g,0xe8cf95,170,-19,-13,38,28);
         Spot(g,Ink,95,-17,3,36,10);
         Stroke(g,Ink,1.4f,0,-22,0,-8);
-        Shape(g,seat==1?0xa83824:0x234c75,0,-22,8,-23,15,-20,11,-18,14,-15,7,-17,0,-16);
-        Stroke(g,Ink,.65f,0,-22,8,-23,15,-20,11,-18,14,-15,7,-17,0,-16);
         Stroke(g,0xedbe76,.6f,1,-21,7,-22,12,-20);
         for(int i=0;i<3;i++) {
             var s=g.Save();
@@ -300,11 +316,11 @@ internal sealed class Atlas
                 Spot(g,i%2==0?0xffe9bb:0x846343,10,random.Next(-60,Width),random.Next(-50,Height),random.Next(20,100),random.Next(10,72));
             Ground(g);
             foreach(var t in cells) Detail(g,t);
-            foreach(var t in cells) if(t.Start!=0) {
+            foreach(var t in keeps) {
                 var p=Center(t.X,t.Y);
                 var save=g.Save();
                 g.TranslateTransform(p.X,p.Y);
-                Castle(g,t.Start);
+                Castle(g);
                 g.Restore(save);
             }
         }
