@@ -1,0 +1,13 @@
+Map,Seed,Seat,Faction,Vision,Frames
+hamlets,294101,1,Loyalists,fog,25
+hamlets,294101,2,Loyalists,fog,27
+ruined,294102,1,Rebels,fog,28
+ruined,294102,2,Rebels,fog,28
+freelands,294103,1,Northerners,fog,28
+freelands,294103,2,Northerners,fog,28
+hamlets,294104,1,Undead,open,28
+hamlets,294104,2,Undead,open,28
+ruined,294105,1,Drakes,open,28
+ruined,294105,2,Drakes,open,28
+freelands,294106,1,Knalgan,open,24
+freelands,294106,2,Knalgan,open,28
