@@ -65,6 +65,19 @@ local function run()
     busy=false
     if not ok then stop('lua '..text(err)) end
 end
+-- Standard multiplayer advancements come from the unit's legal choices.
+-- Limit this one pending promotion to the first option, on our side only.
+local function advance()
+    local ev=wesnoth.current.event_context
+    if not ev.x1 or not ev.y1 then return end
+    local unit=wesnoth.units.get(ev.x1,ev.y1)
+    if not unit or unit.side~=side or not enabled() then return end
+    local choices=unit.advances_to
+    if choices and #choices>1 then
+        unit.advances_to={choices[1]}
+        send('ADVANCE '..text(unit.type)..' -> '..text(choices[1]))
+    end
+end
 local function attach()
     if not enabled() then return end
     bot=wesnoth.require(folder..'bot.lua')
@@ -79,7 +92,10 @@ local function attach()
         if previous then previous(event) end
         if not active then return end
         local name=event:gsub('_',' ')
-        if name==refresh then run()
+        if name=='pre advance' then
+            local ok,err=pcall(advance)
+            if not ok then send('MANUAL '..text(err)) end
+        elseif name==refresh then run()
         elseif name=='victory' or name=='defeat' or name=='time over' then stop('finished') end
     end
     events.on_event=handler
