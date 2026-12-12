@@ -70,5 +70,5 @@ return function(data,s,orders,prior)
     budget=math.min(available,budget)
     if budget<12 then return prior end
     data.searchMs=budget
-    return prior..'@'..table.concat({budget,s.count-s.theirs,s.nextTod,s.turn,s.unseen or 0},',')..';'..table.concat(rows)
+    return prior..'@'..table.concat({budget,s.count-s.theirs,s.nextTod,s.turn,s.unseen or 0,s.campaign and 1 or 0},',')..';'..table.concat(rows)
 end

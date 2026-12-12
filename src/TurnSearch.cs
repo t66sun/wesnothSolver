@@ -7,6 +7,10 @@ static partial class Planner
 {
     [ThreadStatic] internal static string SearchReport;
     [ThreadStatic] internal static double[] Tuning;
+    // Measured distribution center in verification/cma-centers.csv.
+    // Campaign scenarios retain the separately tested neutral multipliers.
+    internal static readonly double[] DuelWeights={1.28314,1.07814,.81342,.75122,1.32457,1.14296};
+    static readonly double[] CampaignWeights={1,1,1,1,1,1};
 
     // Wire keys are x*1000+y. The origin identifies an actor during this
     // decision only. The engine supplies a new snapshot after each action.
@@ -85,9 +89,9 @@ static partial class Planner
         public Turn(string text,string context,string raw,Stopwatch watch,double[] parameters)
         {
             clock=watch;
-            weights=parameters ?? new double[]{1,1,1,1,1,1};
             var rows=text.Split(';');
             var head=rows[0].Split(',');
+            weights=parameters ?? (head.Length>5 && head[5]=="0" ? DuelWeights : CampaignWeights);
             limit=Math.Min(7500,Num(head,0));
             if(Expired()) return;
             var state=context.Split(';');

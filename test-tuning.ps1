@@ -20,3 +20,9 @@ foreach($bad in '1,1','NaN,1,1,1,1,1','1,1,1,1,0,1','3,1,1,1,1,1') {
     if ($LASTEXITCODE -ne 2) {throw "Should have rejected $bad"}
 }
 Write-Output 'PASS invalid parameter vectors are rejected'
+$expected=Get-Content "$PSScriptRoot/verification/duel-weights.txt"
+$line=& "$PSScriptRoot/WesDuel.exe" play --turns 2 --map hamlets --opponent default --quiet
+if($LASTEXITCODE -or !$line.Contains("weights=$expected ")) {throw 'The default profile must be the measured CMA center'}
+$line=& "$PSScriptRoot/WesDuel.exe" play --turns 2 --map hamlets --opponent default --weights '1,1,1,1,1,1' --quiet
+if($LASTEXITCODE -or !$line.Contains("weights=1,1,1,1,1,1 ")) {throw 'Missing neutral override'}
+Write-Output 'PASS measured profile and explicit neutral override'

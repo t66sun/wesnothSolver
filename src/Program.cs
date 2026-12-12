@@ -62,7 +62,7 @@ WesDuel.exe play [options]
   --side 1|2         our seat, default 1
   --seed N           engine seed, default 1
   --turns N          turn cap, default 60
-  --weights VECTOR    six comma-separated multipliers (0.4 to 2.4)
+  --weights VECTOR    override CMA-ES duel weights, six values (0.4 to 2.4)
   --policy NAME      search (default), rollout or baseline
   --vision MODE      fog (default, both sides), open (both without fog)
                      fog and open filter units using our side's visibility
@@ -328,10 +328,11 @@ Only side-visible units. Engine-checked actions only. No online play.");
             Outcome=cancelled?"cancelled":result;
             if(observer!=null) return cancelled || error ? 2 : 0;
             var me=Process.GetCurrentProcess();
-            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} vision={22} policy={23} skipped={20}",
+            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} vision={22} policy={23} weights={24} skipped={20}",
                 result,map,seed,side,faction.Replace(" ","_"),enemy.Replace(" ","_"),opponent,endTurn,steps,
                 maxima[0],maxima[1],maxima[2],overruns,fallbacks,elapsed.Elapsed.TotalSeconds,
-                me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped,rollouts,vision,policy);
+                me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped,rollouts,vision,policy,
+                policy=="search" ? String.Join(",",(weights ?? Planner.DuelWeights).Select(x=>x.ToString("G",CultureInfo.InvariantCulture))) : "none");
             return error || overruns!=0 ? 2:0;
         } finally {
             Stop();
