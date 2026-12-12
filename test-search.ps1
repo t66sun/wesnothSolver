@@ -34,3 +34,6 @@ $third=$move.Replace('1,20,','3,20,')
 $split='2000;1200;1700;#0,10;'+$move+$other+$third+$header+
     '1,1,5005,6005,0,0,0;1,2,5005,4005,0,0,0;1,3,6004,6005,0,0,0;'
 Test-Plan $split 3 'reserve the shared hex for the ally with no alternative'
+Test-Plan ($prefix+$header+$choices+$threats) 2 'a safe plan survives adversarial sampling'
+$report=$type.GetProperty('LastSearch').GetValue($null)
+Assert-Search ($report -match 'simulations=[1-9]' -and $report -match 'focus=[1-9]') 'the tree explores and backs up opponent replies'
