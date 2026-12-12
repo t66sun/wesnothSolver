@@ -92,7 +92,11 @@ return function(s,data,expired)
     local top
     for _,a in ipairs(s.ready) do
         if expired() then break end
-        if a.moves>0 then
+        if a.moves>0 and a.protected then
+            local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+            local guard=C.guard(s,a,expired)
+            if guard and (not top or guard.score>top.score) then top=guard end
+        elseif a.moves>0 then
             local goal,via=route(s,a,data.reserved,expired)
             local exposed=exposure(s,a,a.h)
             local healing=a.poisoned and 20 or min(9,a.max-a.hp)

@@ -96,7 +96,16 @@ function M:evaluation(cfg,data)
     if s.leader and s.king and data.calls<=150 and data.failures<2 then
         B.prepare(s,expired)
         if not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
-        if not list[1] or s.threats[s.leader.h.k] then
+        if s.campaign and not expired() then
+            local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+            for _,a in ipairs(s.ready) do
+                if a.protected and a.moves>0 and s.threats[a.h.k] then
+                    local retreat=C.guard(s,a,expired)
+                    if retreat then list={retreat}; break end
+                end
+            end
+        end
+        if not list[1] or (not s.campaign and s.threats[s.leader.h.k]) then
             if not expired() then tactics(s,list,expired) end
             if not expired() then list[#list+1]=movement(s,data,expired) end
         end

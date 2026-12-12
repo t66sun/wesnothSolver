@@ -86,6 +86,10 @@ function B.capture(data)
             end
         end
     end
+    if s.campaign then
+        local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+        C.classify(s)
+    end
     s.home,s.enemyHome=data.home,data.enemyHome
     s.siege=#s.ours>=2*#s.enemies+2 and s.count>=s.theirs+3
     return s
@@ -162,8 +166,8 @@ function B.risk(s,a,h,omit)
     end
     -- Our mobile neighbours can cover a retreat, and each enemy can only
     -- engage one of the units inside its range. Never discount a lone hit.
-    local focus=a.leader and .83 or .59
-    if h.village and not a.leader then focus=focus*.87 end
+    local focus=(a.leader or a.protected) and .83 or .59
+    if h.village and not (a.leader or a.protected) then focus=focus*.87 end
     return high+(sum-high)*math.min(1,(4.5-cover*.65)/(count-1))*(focus-.078*cover)
 end
 return B

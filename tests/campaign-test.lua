@@ -40,6 +40,30 @@ local function run()
             mode='cli',turn=1,seq=1,began=wesnoth.ms_since_init(),limit=10000,desc='recall',failures=0})
         check(wesnoth.units.get('Veteran') and team.gold<100,'native recall places the veteran and spends gold')
     end
+    local hero=wesnoth.units.create{side=1,type='Mermaid Priestess',id='Cylanna',ellipse='misc/ellipse-hero'}
+    hero:to_map(9,12)
+    s=capture()
+    local a=s.occ[B.key(hero.x,hero.y)]
+    check(a.protected,'recognize a non-recruiting hero')
+    s.ready={a}
+    local movement=move(s,data,expired)
+    check(not movement or B.distance(movement.to,s.leader.h)<B.distance(a.h,s.leader.h),'an isolated hero regroups instead of scouting')
+    hero.hitpoints=6
+    local foe=wesnoth.units.create{side=2,type='Skeleton',id='Nearby'}
+    foe:to_map(10,12)
+    s=capture()
+    a=s.occ[B.key(hero.x,hero.y)]
+    s.ready={a}
+    local out={}
+    tactics(s,out,expired)
+    check(#out==0,'wounded hero refuses attacks even when the planner could award a kill bonus')
+    local escape=move(s,data,expired)
+    check(escape and B.risk(s,a,escape.to)<B.risk(s,a,a.h),'retreat from reachable enemies')
+    hero.ellipse=''
+    hero.name='Cylanna'
+    check(not capture().occ[a.h.k].protected,'an ordinary soldier is free to advance')
+    team.objectives='<span foreground="#ff0000">Death of Cylanna</span>'
+    check(capture().occ[a.h.k].protected,'protect characters named in defeat conditions without an ellipse')
     std_print('CAMPAIGN DONE')
 end
 local done=false

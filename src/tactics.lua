@@ -3,12 +3,13 @@ local B=wesnoth.require '~add-ons/WesDuel/board.lua'
 -- Generate all reachable engagements with the native combat simulator. Its
 -- result accounts for terrain, specials, time of day, resistance and retaliation.
 return function(s,out,expired)
+    local C=s.campaign and wesnoth.require '~add-ons/WesDuel/campaign.lua'
     for _,a in ipairs(s.ready) do
         if expired() then return end
         if a.attacks>0 then
             local proxy
             for _,h in ipairs(a.reach) do
-                if not a.leader or h==a.h or B.distance(h,s.home)<=2 then
+                if h==a.h or (not a.protected and (not a.leader or B.distance(h,s.home)<=2)) then
                     for _,n in ipairs(h.near) do
                         local e=s.occ[n.k]
                         if e and e.index then
@@ -47,7 +48,7 @@ return function(s,out,expired)
                                     score=score+kill*8+deal*.18
                                 end
                                 if a.hp<.48*a.max and not h.village then score=score-5 end
-                                if not a.leader or score>0 then
+                                if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk)) then
                                     out[#out+1]={kind='attack',actor=a,to=h,target=e,weapon=i,damage=math.max(0,deal),
                                         score=score,kill=kill,isolated=isolated}
                                 end
