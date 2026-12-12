@@ -95,7 +95,7 @@ static partial class Planner
             for (int i=0; i<nodes.Length; i++) nodes[i]=new Volley();
         }
 
-        public void Search(List<Attack> row, int slots, ref double best, ref int chosen)
+        public void Search(List<Attack> row, int slots, ref double best, ref int chosen, double[] scores)
         {
             int current=0, next=Width, count=1;
             var start=nodes[current];
@@ -115,6 +115,7 @@ static partial class Planner
                         if (depth>0 && --remaining<0) return;
                         var node=nodes[2*Width];
                         double score=node.Extend(parent,a);
+                        if (scores!=null && (depth==0 || score>scores[node.First.Id])) scores[node.First.Id]=score;
                         if (score>best) { best=score; chosen=node.First.Id; }
                         if (node.Mass[a.Hp]>.9999 || depth+1==slots) continue;
                         if (kept==Width && node.Rank<=nodes[next+Width-1].Rank) continue;

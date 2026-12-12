@@ -70,7 +70,9 @@ return function(s,out,expired)
                                 if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk)) then
                                     out[#out+1]={kind='attack',actor=a,to=h,target=e,weapon=i,damage=math.max(0,deal),
                                         score=score,kill=kill,isolated=isolated,
-                                        odds=s.campaign and outcomes(e.hp,def.hp_chance)}
+                                        odds=s.campaign and outcomes(e.hp,def.hp_chance),
+                                        damageOdds=not s.campaign and outcomes(e.hp,def.hp_chance),
+                                        lossOdds=outcomes(a.hp,atk.hp_chance),other=risk,full=full}
                                 end
                             end
                         end

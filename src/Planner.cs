@@ -6,7 +6,7 @@ static partial class Planner
 {
     sealed class Attack
     {
-        public int Id, Source, Slot, Hp;
+        public int Id, Source, Slot, Hp, Target;
         public double Score, Damage, Kill, Isolated;
         public bool Leader;
         public Outcome[] Odds;
@@ -40,14 +40,21 @@ static partial class Planner
 
     public static int Choose(string message)
     {
+        int split=message.IndexOf('#');
+        string context=split<0 ? null : message.Substring(split+1);
+        if(split>=0) message=message.Substring(0,split);
+        var records=message.Split(';');
+        var scores=context==null ? null : new double[records.Length+1];
+        var attacks=context==null ? null : new Attack[records.Length+1];
         int index=0, chosen=0;
         double best=0;
         var targets=new Dictionary<int,List<Attack>>();
-        foreach(var text in message.Split(';')) {
+        foreach(var text in records) {
             if(text.Length==0) continue;
             index++;
             var fields=text.Split(',');
             double score=int.Parse(fields[0])/100.0;
+            if(scores!=null) scores[index]=score;
             if(fields.Length==1) {
                 if(score>best) {chosen=index;best=score;}
                 continue;
@@ -56,9 +63,10 @@ static partial class Planner
             List<Attack> row;
             if(!targets.TryGetValue(target,out row)) targets.Add(target,row=new List<Attack>());
             int hp=int.Parse(fields[4]);
-            row.Add(new Attack {Id=index, Score=score, Source=int.Parse(fields[1]),Slot=int.Parse(fields[2]),
+            row.Add(new Attack {Id=index, Target=target, Score=score, Source=int.Parse(fields[1]),Slot=int.Parse(fields[2]),
                 Hp=hp,Odds=fields.Length==10 ? ReadOdds(fields[9],hp) : null,
                 Leader=fields[5]=="1",Damage=int.Parse(fields[6])/100.0,Kill=int.Parse(fields[7])/1000.0, Isolated=int.Parse(fields[8])/100.0});
+            if(attacks!=null) attacks[index]=row[row.Count-1];
         }
         Beam beam=null;
         foreach(var row in targets.Values) {
@@ -67,7 +75,7 @@ static partial class Planner
             foreach(var a in row) a.Slot=1<<cells.IndexOf(a.Slot);
             if(row.TrueForAll(a=>a.Odds!=null && a.Hp==row[0].Hp)) {
                 if(beam==null) beam=new Beam();
-                beam.Search(row,cells.Count,ref best,ref chosen);
+                beam.Search(row,cells.Count,ref best,ref chosen,scores);
                 continue;
             }
             var groups=row.GroupBy(a=>a.Source).Select(g=>g.ToArray()).ToList();
@@ -79,9 +87,10 @@ static partial class Planner
                 double score=a.Score+finish*(1-a.Kill)*14-a.Isolated*(1-finish*.94);
                 if(a.Leader) score+=a.Isolated*.45;
                 if(a.Leader) score+=finish*finish*110;
+                if(scores!=null) scores[a.Id]=score;
                 if(score>best) {best=score;chosen=a.Id;}
             }
         }
-        return chosen;
+        return context==null ? chosen : Rollout(context,scores,attacks,chosen);
     }
 }

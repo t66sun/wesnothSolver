@@ -93,7 +93,7 @@ local function exposure(s,a,h)
     return factor*(r*.36+max(0,r-a.hp*.65)*1.1)
 end
 
-return function(s,data,expired)
+return function(s,data,expired,moves)
     local top
     for _,a in ipairs(s.ready) do
         if expired() then break end
@@ -163,6 +163,7 @@ return function(s,data,expired)
                     end
                 end
             end
+            if best and moves then moves[#moves+1]=best end
             if best and (not top or best.score>top.score) then top=best end
         end
     end

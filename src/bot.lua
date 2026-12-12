@@ -21,9 +21,54 @@ local function finish(data,detail)
     data.action=nil
 end
 
+-- Numeric sidecar for the shared position evaluator. Keep the candidate
+-- indices and the legacy score stream intact for both planning modes.
+local function rollout(s,list,payload)
+    local function material(units)
+        local value=0
+        for _,u in ipairs(units) do value=value+u.cost*(.42+.58*u.hp/u.max) end
+        return value
+    end
+    local own=material(s.ours)+s.bank+4*s.count
+    local enemy=material(s.enemies)
+    for _,h in ipairs(s.board.villages) do
+        local side=s.owner[h.k]
+        if side>0 and wesnoth.sides.is_enemy(s.side,side) then enemy=enemy+4 end
+    end
+    local left=wesnoth.scenario.turns
+    left=left>0 and math.max(1,left-s.turn+1) or 5
+    local extra={'#'..math.floor(100*(own-enemy)/math.max(1,own+enemy))..','..left..';'}
+    local function tenths(n) return math.floor(n*10+.5) end
+    local length=#payload+32
+    for i,p in ipairs(list) do
+        local a,e,h=p.actor,p.target,p.to
+        if not a then return payload end
+        local income=0
+        if h.village then
+            local side=s.owner[h.k]
+            if side==0 then income=1 elseif wesnoth.sides.is_enemy(s.side,side) then income=2 end
+        end
+        local progress=0
+        if s.courier then
+            local goal=a==s.courier and s.objective or s.courier.h
+            progress=B.distance(a.h,goal)-B.distance(h,goal)
+            if a==s.courier then progress=progress*3 end
+        end
+        local row=table.concat({i,a.hp,a.max,a.cost,e and e.max or 0,e and e.cost or 0,
+            tenths(B.risk(s,a,a.h)),tenths(p.other or B.risk(s,a,h)),tenths(p.full or B.risk(s,a,h)),
+            income,progress,(a.protected or a.leader) and 1 or 0,p.damageOdds or '',p.lossOdds or ''},',')..';'
+        length=length+#row
+        -- Never let a partially described set bias the result or truncate
+        -- the 128 KiB line in the desktop log reader.
+        if length>122880 then return payload end
+        extra[#extra+1]=row
+    end
+    return payload..table.concat(extra)
+end
+
 -- One message per decision. Only numeric data crosses this boundary. The file
 -- is a sequenced acknowledgement, never loaded as code or as a file name.
-local function decide(data,list)
+local function decide(data,list,s)
     local msg={'WD? '..data.seq..' '}
     local chosen,score=0,0
     for i,a in ipairs(list) do
@@ -36,7 +81,11 @@ local function decide(data,list)
                 (a.odds and ','..a.odds or '')..';'
         else msg[#msg+1]=value..';' end
     end
-    emit(data,table.concat(msg))
+    local payload=table.concat(msg)
+    if #list>1 and not data.baseline and now()-data.began<data.limit-280 then
+        payload=rollout(s,list,payload)
+    end
+    emit(data,payload)
     -- A visible game may render a whole frame (or scroll to the leader)
     -- during interface.delay. Use the remaining live budget, not the short
     -- fallback window reserved for unattended command-line matches.
@@ -79,7 +128,10 @@ function M:evaluation(cfg,data)
     local s=B.capture(data)
     local cutoff=s.campaign and data.limit-370 or math.min(630,data.limit-370)
     local function expired() return now()-data.began>=cutoff end
-    if not data.live and data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
+    if not data.live and data.seq==1 then
+        data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt')
+        data.baseline=filesystem.have_file('~add-ons/WesDuel/baseline.txt')
+    end
     if data.live then
         data.live.status(s)
         if not s.leader or (not s.king and not s.campaign) then
@@ -114,7 +166,20 @@ function M:evaluation(cfg,data)
         if s.campaign and not s.king and not s.objective and not s.hold and not list[1] then data.mode='objective'; return 0 end
         if not list[1] or (not s.campaign and s.threats[s.leader.h.k]) then
             if not expired() then tactics(s,list,expired) end
-            if not expired() then list[#list+1]=movement(s,data,expired) end
+            if not expired() then
+                local moves={}
+                local top=movement(s,data,expired,moves)
+                if top then
+                    list[#list+1]=top
+                    -- Compare nearby alternatives without changing forced
+                    -- rescues or flooding the transport with quiet moves.
+                    if not data.baseline and top.score<70 then
+                        for _,m in ipairs(moves) do
+                            if m~=top and m.score>=top.score-4 then list[#list+1]=m end
+                        end
+                    end
+                end
+            end
         end
     end
     -- Large story maps can exhaust the scan budget before a single
@@ -122,7 +187,7 @@ function M:evaluation(cfg,data)
     if s.campaign and expired() and not list[1] then
         data.mode='late'; data.action=nil; return 0
     end
-    data.action=decide(data,list)
+    data.action=decide(data,list,s)
     if data.mode=='offline' then return 0 end
     if s.campaign and not data.action then
         local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'

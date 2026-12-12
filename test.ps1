@@ -35,6 +35,18 @@ Assert-Choice 'beam excludes a repeated unit' ("900;"+$sure+"100,1,6,8,20,0,1000
 Assert-Choice 'beam excludes a repeated hex' ("900;"+$sure+"100,2,5,8,20,0,1000,0,0,10:10000;") 1
 Assert-Choice 'beam can plan three strikes' '700;300,1,5,8,21,0,700,0,0,7:10000;200,2,6,8,21,0,700,0,0,7:10000;200,3,7,8,21,0,700,0,0,7:10000;' 2
 Assert-Choice 'incomplete odds use the original planner' ("900;"+$sure+"100,2,6,8,20,0,1000,0,0,10:5;") 2
+# Same immediate movement score. The first move walks into a lethal reply,
+# while the second claims a village outside enemy reach.
+$bad='1,14,32,16,0,0,0,250,250,0,0,0,,'
+$safe='2,14,32,16,0,0,0,0,0,1,0,0,,'
+Assert-Choice 'prefer a safe village over exposure' ("800;800;#0,10;"+$bad+";"+$safe+";") 2
+$strike='1200,1,5,8,40,0,1000,0,0;1200,2,6,8,40,0,1000,0,0;'
+$loss='1,24,24,18,40,20,0,0,0,0,0,0,10:10000,24:10000;'
+$healthy='2,24,24,18,40,20,0,0,0,0,0,0,10:10000,0:10000;'
+Assert-Choice 'sampled counterattack breaks an equal-score tie' ($strike+'#0,6;'+$loss+$healthy) 2
+Assert-Choice 'avoid risking a critical character on the reply' ('1800;400;#0,6;1,12,20,20,0,0,0,350,350,0,0,1,,;'+$safe+';') 2
+Assert-Choice 'preserve beam when a distribution is unavailable' ($strike+'#0,6;'+$loss.Replace('24:10000','24:10')+$healthy) 1
+Assert-Choice 'shorten the escort route on equal safety' ('800;800;#0,6;1,24,24,18,0,0,0,0,0,0,-2,0,,;2,24,24,18,0,0,0,0,0,0,2,0,,;') 2
 $teacher=$assembly.GetManifestResourceStream('teacher.zip')
 try {
     if ((Get-FileHash -InputStream $teacher).Hash -ne '6b461de4e99303321b0119a7b88babd575c2d786500b28da4cb45d3c2bdabdb3') {
@@ -42,12 +54,12 @@ try {
     }
 } finally { $teacher.Dispose() }
 Write-Output 'PASS frozen teacher'
-foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opponent invalid') {
+foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opponent invalid','--policy invalid') {
     $params=$bad.Split(' ')
     $null=& $exe play @params 2>&1
     if ($LASTEXITCODE -ne 2) {throw "Expected failure for $bad"}
 }
-Write-Output 'PASS five invalid command lines'
+Write-Output 'PASS six invalid command lines'
 if ($WithGame) {
     $names='freelands','statues','weldyn','hamlets','sullas','den','basilisk','ruined'
     $factions='Undead','Loyalists','Rebels','Northerners','Drakes','Knalgan'
