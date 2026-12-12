@@ -10,7 +10,7 @@ end
 local function pos(h) return h.x..','..h.y end
 local function label(a)
     if not a then return 'end' end
-    if a.kind=='recruit' then return 'recruit '..a.type..' '..pos(a.to) end
+    if a.kind=='recruit' or a.kind=='recall' then return a.kind..' '..a.type..' '..pos(a.to) end
     local desc=a.kind..' '..a.actor.type..' '..pos(a.actor.h)..'>'..pos(a.to)
     if a.target then desc=desc..' '..a.target.type..'@'..pos(a.target.h)..' w'..a.weapon end
     return desc
@@ -125,7 +125,9 @@ function M:execution(cfg,data)
         if data.live then return data.live.allowed() end
         return now()-data.began<data.limit-100
     end
-    if a.kind=='recruit' then
+    if a.kind=='recall' then
+        if within() and ai.check_recall(a.id,h).ok then changed=ai.recall(a.id,h).ok end
+    elseif a.kind=='recruit' then
         if within() and ai.check_recruit(a.type,h).ok then changed=ai.recruit(a.type,h).ok end
     else
         local u=a.actor.raw

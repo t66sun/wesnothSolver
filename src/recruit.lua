@@ -73,6 +73,19 @@ local function reinforce(s,expired,ai)
             choices[#choices+1]={type=id,value=value}
         end
     end
+    -- Omit restricted or unaffordable recalls. Native checks also enforce
+    -- leader-specific filters and scenario rules at the proposed destination.
+    for _,u in ipairs(wesnoth.units.find_on_recall{side=s.side}) do
+        if expired() then return end
+        local cost=u.recall_cost or -1
+        if cost<0 then cost=s.team.recall_cost or 20 end
+        if cost<=s.bank and not u.status.petrified and u.id~='' then
+            local exp=u.experience/math.max(1,u.max_experience)
+            local value=(1+3*math.max(0,u.level-1)+3*exp+u.cost/math.max(1,cost))
+            value=value*math.min(2,20/math.max(1,cost))/(1+.25*(s.army[u.type] or 0))
+            choices[#choices+1]={type=u.type,id=u.id,value=value}
+        end
+    end
     for _,h in pairs(cells) do
         local value=-dist(h,s.enemyHome)
         for _,a in ipairs(leaders) do
@@ -82,7 +95,7 @@ local function reinforce(s,expired,ai)
         spots[#spots+1]={h=h,value=value}
     end
     table.sort(choices,function(a,b)
-        if a.value==b.value then return a.type<b.type end
+        if a.value==b.value then return (a.id or a.type)<(b.id or b.type) end
         return a.value>b.value
     end)
     table.sort(spots,function(a,b)
@@ -92,7 +105,11 @@ local function reinforce(s,expired,ai)
     for _,choice in ipairs(choices) do
         for _,spot in ipairs(spots) do
             if expired() then return end
-            if ai.check_recruit(choice.type,spot.h).ok then
+            if choice.id then
+                if ai.check_recall(choice.id,spot.h).ok then
+                    return {kind='recall',id=choice.id,type=choice.type,to=spot.h,score=26}
+                end
+            elseif ai.check_recruit(choice.type,spot.h).ok then
                 return {kind='recruit',type=choice.type,to=spot.h,score=26}
             end
         end

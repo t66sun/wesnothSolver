@@ -30,6 +30,16 @@ local function run()
     s.leader.raw.extra_recruit={'Merman Fighter'}
     local extra=recruit(s,expired,ai)
     check(extra and extra.type=='Merman Fighter','leader-specific recruit list')
+    local veteran=wesnoth.units.create{side=1,type='Swordsman',id='Veteran'}
+    veteran:to_recall()
+    local recall=recruit(s,expired,ai)
+    check(recall and recall.kind=='recall' and recall.id=='Veteran','a veteran on the recall list is eligible')
+    if recall and recall.kind=='recall' then
+        local bot=wesnoth.require '~add-ons/WesDuel/bot.lua'
+        bot:execution({},{action=recall,live={ai=ai,allowed=function()return true end,send=function()end},
+            mode='cli',turn=1,seq=1,began=wesnoth.ms_since_init(),limit=10000,desc='recall',failures=0})
+        check(wesnoth.units.get('Veteran') and team.gold<100,'native recall places the veteran and spends gold')
+    end
     std_print('CAMPAIGN DONE')
 end
 local done=false
