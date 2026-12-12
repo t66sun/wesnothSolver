@@ -98,9 +98,12 @@ static partial class Planner
             var paths=selected.ConvertAll(p=>Sequence(p));
             int maxDepth=battle ? (limit>900?5:4) : 3;
             stop=Math.Min(limit,clock.ElapsedMilliseconds+(battle ? (limit>=900?540:116) : 18));
+            var complete=selected.ConvertAll(p=>p.Score).ToArray();
             double initial=map.Evaluate(map.Start,weights);
+            if(map.Contacts>0) stop=Math.Min(stop,limit*3/4);
             try {
                 for(int depth=2;depth<=maxDepth;depth++) {
+                    var iteration=new double[selected.Count];
                     Plan winner=best;
                     double high=double.NegativeInfinity;
                     for(int j=0;j<selected.Count;j++) {
@@ -116,16 +119,18 @@ static partial class Planner
                         // The tactical prior retains information about mission
                         // objectives and specials missing from the portable model.
                         double score=plan.Score+.34*change+(j==0?1.5:0);
+                        iteration[j]=score;
                         if(score>high) { high=score; winner=plan; }
                     }
-                    best=winner; plies=depth;
+                    complete=iteration; best=winner; plies=depth;
                 }
             } catch(OutOfTime) { }
-            return best;
+            return ExploreFog(selected,paths,best,complete);
         }
         string HorizonReport() {
             return map==null ? "" : " units="+map.Start.Count+" zones="+map.ZoneCount+
-                " plies="+plies+" turns="+map.Plays+" nodes="+horizonNodes+" cuts="+starCuts+" extensions="+extensions;
+                " plies="+plies+" turns="+map.Plays+" nodes="+horizonNodes+" cuts="+starCuts+" extensions="+extensions+
+                " contacts="+map.Contacts+" ismcts="+infoRuns+" info_nodes="+infoNodes+" reveals="+reveals;
         }
     }
 }

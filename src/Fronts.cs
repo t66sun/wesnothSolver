@@ -96,7 +96,7 @@ internal sealed partial class Battlefield
         }
         for(int j=0;j<b.Count;j++) {
             var t=b.Units[j];
-            if(t.Side!=-a.Side || !t.Alive) continue;
+            if(t.Side!=-a.Side || !t.Alive || (t.Flags&Hidden)!=0) continue;
             int d=Distance(a.At,t.At)-(t.Important && style==1?6:0);
             if(d<goalCost) { goalCost=d; goal=t.At; }
         }
@@ -127,7 +127,7 @@ internal sealed partial class Battlefield
                 if(!noisy && pos>best.Value) best=new Action{To=k,Target=-1,Value=pos};
                 foreach(int n in near[c]) {
                     int j=occupants[Cell(n)]-1;
-                    if(j<0 || b.Units[j].Side!=-a.Side) continue;
+                    if(j<0 || b.Units[j].Side!=-a.Side || (b.Units[j].Flags&Hidden)!=0) continue;
                     var defender=b.Units[j];
                     if(noisy && !defender.Important && !a.Important && defender.Hp*2>defender.Stats.Hp &&
                        !(a.Need>0 && a.Need<=8*defender.Stats.Level)) continue;
@@ -181,6 +181,7 @@ internal sealed partial class Battlefield
     void Battle(State b,int i,Action action,ref Chance dice) {
         int j=action.Target;
         Troop a=b.Units[i],e=b.Units[j];
+        a.Flags&=~Hidden;
         Weapon w=action.Attack,r=action.Reply;
         int hurt=Strike(b,a,e,w),back=Strike(b,e,a,r);
         int rate=Hit(e,e.At,w,true),counter=Hit(a,a.At,r,false);

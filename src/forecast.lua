@@ -77,6 +77,16 @@ return function(data,s,space)
         local side=a.statue and 0 or rel(a.raw.side)
         rows[#rows+1]='3,'..profile(a.raw,side,a.h.k,a.protected,g.types)..';'
     end
+    for _,contact in ipairs(s.contacts or {}) do
+        local tickets={}
+        for k,w in pairs(contact.points) do
+            tickets[#tickets+1]=k*1000+math.floor(128*w+.5)
+        end
+        table.sort(tickets)
+        if #tickets>0 then
+            rows[#rows+1]='4,'..profile(contact.unit,-1,0,false,g.types)..','..contact.age..','..table.concat(tickets,'|')..';'
+        end
+    end
     local wire=table.concat(rows)
     if #wire<=space then return wire end
 end

@@ -65,6 +65,7 @@ return function(data,s,orders,prior)
     local wire=forecast(data,s,122800-length)
     local available=data.limit-(now()-data.began)-290
     local budget=attacks==0 and 45 or math.min(460,90+attacks*6+#orders*2)
+    if (s.unseen or 0)>0 then budget=math.max(budget,220) end
     if dangerous then budget=680 end
     if data.limit>=5000 and (attacks>0 or dangerous) then
         budget=math.min(data.limit==10000 and 6500 or 3000,budget*4)

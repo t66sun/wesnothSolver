@@ -101,6 +101,8 @@ internal sealed partial class Battlefield
                     castle[at]=true;
                     if(f[2]=="3") { keep[at]=true; forts.Add(key); }
                 }
+            } else if(f[0]=="4") {
+                Remember(f);
             } else if(f[0]=="3") {
                 var unit=ReadUnit(f);
                 if(!Known(key)) throw new FormatException("Unit outside known terrain");

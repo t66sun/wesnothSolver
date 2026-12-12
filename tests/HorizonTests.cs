@@ -55,6 +55,16 @@ static class HorizonTests
         Check(map.Unstable(edge,-1),"nearby wounded target extends a volatile leaf");
         edge.Units[2].Hp=0;
         Check(!map.Unstable(edge,-1),"peaceful leaf terminates immediately");
+        var belief=new Battlefield(Fixture()+"4,0,-1,9,28,14,1,3,-1,0,0,6,2,0,0,0,0,0,1,40,1,6002064|7004064;");
+        var example=belief.Draw(89);
+        Check(example.Count==4 && example.Units[3].At==7004 && belief.Start.Count==3,
+            "determinization respects occupied cells and leaves the public board unchanged");
+        Check(belief.Observation(example,1)==belief.Observation(belief.Start,1),
+            "unrevealed coordinates do not split our information set");
+        Check(belief.Observation(example,-1)!=belief.Observation(belief.Start,-1),
+            "opponent knows its own troops");
+        example.Units[1].At=6004;
+        Check(belief.Reveal(example)>0 && belief.Reveal(example)==0,"a scout earns information once");
         return 0;
     }
 }

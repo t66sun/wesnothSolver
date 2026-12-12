@@ -87,7 +87,7 @@ end
 -- Deterministic systematic resampling. An empty visible hex rules out a
 -- hypothesis immediately, including after a scout moves mid-turn.
 function B.remember(tracks,s,hidden,expired)
-    s.haze={}; s.unseen=0; s.reserve=0
+    s.haze={}; s.unseen=0; s.reserve=0; s.contacts={}
     local visible={}
     for _,e in ipairs(s.enemies) do
         local id=e.raw.id
@@ -125,17 +125,29 @@ function B.remember(tracks,s,hidden,expired)
                     local points,acc,index={},0,0
                     for _,k in ipairs(keys) do
                         acc=acc+t.points[k]/total
-                        while index<12 and (index+.5)/12<=acc do
-                            points[k]=(points[k] or 0)+1/12; index=index+1
+                        while index<128 and (index+.5)/128<=acc do
+                            points[k]=(points[k] or 0)+1/128; index=index+1
                         end
                     end
                     t.points=points
+                    if count<12 then
+                        s.contacts[#s.contacts+1]={unit=t.copy,age=age,points=points}
+                    end
                     s.unseen=s.unseen+1
                     local confidence=.76^age
                     s.reserve=s.reserve+confidence*t.worth
                     -- Only project a reply from the surviving hypotheses.
                     if count<24 then
-                        for k,w in pairs(points) do
+                        -- A smaller stratified quadrature suffices for the
+                        -- static heat map. The tree receives the full density.
+                        local stencil,cursor,totalWeight={},0,0
+                        for _,k in ipairs(keys) do
+                            totalWeight=totalWeight+(points[k] or 0)
+                            while cursor<16 and (cursor+.5)/16<=totalWeight do
+                                stencil[k]=(stencil[k] or 0)+1/16; cursor=cursor+1
+                            end
+                        end
+                        for k,w in pairs(stencil) do
                             local h=s.board.hex[k]
                             local r=t.speed+1
                             for x=h.x-r,h.x+r do for y=h.y-r,h.y+r do
