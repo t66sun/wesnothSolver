@@ -64,6 +64,25 @@ local function run()
     check(not capture().occ[a.h.k].protected,'an ordinary soldier is free to advance')
     team.objectives='<span foreground="#ff0000">Death of Cylanna</span>'
     check(capture().occ[a.h.k].protected,'protect characters named in defeat conditions without an ellipse')
+    local leader,enemy=s.leader.raw,s.king.raw
+    enemy.canrecruit=false
+    s=capture()
+    check(s.king and not s.king.leader,'enemy troops still matter without an enemy commander')
+    leader.canrecruit=false
+    s=capture()
+    check(s.leader and not s.leader.leader and not recruit(s,expired,ai),'leaderless detachment has an anchor but cannot recruit')
+    leader.canrecruit=true
+    enemy.canrecruit=true
+    local keep=s.board.hex[B.key(leader.x,leader.y)]
+    local gap
+    for _,h in ipairs(keep.near) do if not s.occ[h.k] then gap=h; break end end
+    leader:to_map(gap.x,gap.y)
+    leader.moves=leader.max_moves
+    s=capture()
+    s.ready={s.leader}
+    local back=move(s,data,expired)
+    check(back and back.to==keep,'return to an unoccupied keep for reinforcements')
+    leader:to_map(keep.x,keep.y)
     std_print('CAMPAIGN DONE')
 end
 local done=false

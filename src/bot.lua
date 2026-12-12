@@ -80,7 +80,7 @@ function M:evaluation(cfg,data)
     if not data.live and data.seq==1 then data.stream=filesystem.have_file('~add-ons/WesDuel/stream.txt') end
     if data.live then
         data.live.status(s)
-        if not s.leader or not s.king then
+        if not s.leader or (not s.king and not s.campaign) then
             data.mode=data.seq==1 and 'unsupported' or (s.leader and 'enemy_gone' or 'leader_gone')
             return 0
         end
@@ -93,7 +93,7 @@ function M:evaluation(cfg,data)
     end
     data.calls=data.calls+1
     local list={}
-    if s.leader and s.king and data.calls<=150 and data.failures<2 then
+    if s.leader and (s.king or s.campaign) and data.calls<=150 and data.failures<2 then
         B.prepare(s,expired)
         if not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
         if s.campaign and not expired() then
@@ -105,6 +105,7 @@ function M:evaluation(cfg,data)
                 end
             end
         end
+        if s.campaign and not s.king and not list[1] then data.mode='objective'; return 0 end
         if not list[1] or (not s.campaign and s.threats[s.leader.h.k]) then
             if not expired() then tactics(s,list,expired) end
             if not expired() then list[#list+1]=movement(s,data,expired) end

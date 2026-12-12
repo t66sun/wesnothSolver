@@ -15,11 +15,39 @@ function C.classify(s)
         if line:find('#ff0000',1,true) then losses[#losses+1]=line:gsub('<[^>]->','') end
     end
     local defeat=table.concat(losses,'\n')
+    local commander,hero
     for _,a in ipairs(s.ours) do
         local u=a.raw
         a.protected=a.leader or (u.ellipse or ''):find('hero',1,true)~=nil or
             not not mentions(defeat,u) or (not u.id:match('%-%d+$') and u.__cfg.unrenamable==true)
+        if a.leader and (not commander or (a.h.keep and not commander.h.keep)) then commander=a end
+        if a.protected then hero=hero or a end
     end
+    -- Some scenarios start with a detachment and no recruiter. The anchor
+    -- supplies positions for the heuristics without granting recruitment.
+    s.leader=commander or hero or s.ours[1]
+    if not s.leader then return end
+    s.home=s.leader.h
+    s.king=nil
+    for _,e in ipairs(s.enemies) do
+        if not s.king or (e.leader and not s.king.leader) or
+            (e.leader==s.king.leader and dist(s.home,e.h)<dist(s.home,s.king.h)) then s.king=e end
+    end
+    s.enemyHome=s.king and s.king.h or s.home
+end
+
+local function nearby_keep(s,a)
+    if not a.leader or a.h.keep or s.bank<1 then return end
+    if #s.team.recruit==0 and #a.raw.extra_recruit==0 and
+        #wesnoth.units.find_on_recall{side=s.side}==0 then return end
+    local best,distance
+    for _,h in ipairs(s.board.keeps) do
+        local d=dist(a.h,h)
+        if not s.occ[h.k] and not s.threats[h.k] and d<=a.speed*2 and (not best or d<distance) then
+            best,distance=h,d
+        end
+    end
+    return best
 end
 
 local function guards(s,a,h)
@@ -49,12 +77,14 @@ end
 -- Stay near the recruiting leader. Never trade a safe position for a
 -- threatened village. When cut off, prefer a clear retreat to a fight.
 function C.guard(s,a,expired)
-    local anchor=s.leader.h
+    local keep=nearby_keep(s,a)
+    local anchor=keep or s.leader.h
     local current=B.risk(s,a,a.h)
     local hurt=a.poisoned or a.hp<a.max*.68
     local function value(h,risk)
         local cover,wounded=guards(s,a,h)
         local v=-3*math.max(0,dist(h,anchor)-1)+math.min(3,cover)*1.5
+        if h==keep then v=v+45 end
         if hurt and h.village then v=v+18 end
         if h.castle and not a.leader and s.bank>=8 then v=v-5 end
         if not a.leader then v=v+math.min(2,wounded)*2 end
@@ -65,7 +95,7 @@ function C.guard(s,a,expired)
         if expired() then break end
         if h~=a.h then
             local risk=B.risk(s,a,h)
-            if (risk==0 or risk<current) and (not a.leader or current>0) then
+            if (risk==0 or risk<current) and (not a.leader or current>0 or keep) then
                 local gain=value(h,risk)-baseline
                 if current>0 and risk==0 then gain=gain+100 end
                 if gain>.8 and (not best or gain>best.rating) then

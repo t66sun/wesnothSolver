@@ -86,11 +86,11 @@ function B.capture(data)
             end
         end
     end
+    s.home,s.enemyHome=data.home,data.enemyHome
     if s.campaign then
         local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
         C.classify(s)
     end
-    s.home,s.enemyHome=data.home,data.enemyHome
     s.siege=#s.ours>=2*#s.enemies+2 and s.count>=s.theirs+3
     return s
 end
