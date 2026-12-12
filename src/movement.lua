@@ -15,7 +15,7 @@ local function route(s,a,reserved,expired)
         if a.h~=s.home then return s.home,s.home end
         return
     end
-    if s.objective and not damaged then offer(s.objective,65+dist(a.h,s.objective)*1.45) end
+    if s.objective and not damaged then offer(s.vanguard or s.objective,65+dist(a.h,s.objective)*1.45) end
     if a.guarding then offer(s.intruder.h,85+1.45*dist(a.h,s.intruder.h)) end
     if s.hold and not damaged then offer(s.home,24) end
     local scout=a.speed>=7 or a.level==0
@@ -149,6 +149,11 @@ return function(s,data,expired,moves)
                             if d>limit and d>=from then rating=-100 end
                             if from==1 and d>1 and s.threats[s.home.k] then rating=-100 end
                             if claim and d>limit then rating=rating-32 end
+                        end
+                        if s.vanguard and a.hp>.52*a.max then
+                            local outside=max(0,dist(h,s.courier.h)-5)
+                            rating=rating+step*2.5-outside*2
+                            if claim then rating=rating-20 end
                         end
                         if s.objective and a.h==s.objective then rating=rating+40 end
                         if h.castle and dist(h,s.home)<=2 then rating=rating-2 end

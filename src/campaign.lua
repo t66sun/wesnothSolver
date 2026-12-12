@@ -93,6 +93,42 @@ local function next_step(s,a,goal)
     return via
 end
 
+-- Score paths by terrain, reachable enemy attacks and reserve forces near
+-- hostile keeps. Only the leading one-turn segment is used before replanning.
+-- A route through the middle of the enemy army is often the shortest one.
+function C.route(s,expired)
+    local a,goal=s.courier,s.objective
+    if not a or not goal then return end
+    local strongholds={}
+    for _,e in ipairs(s.enemies) do
+        if e.leader and e.h.keep then strongholds[#strongholds+1]=e.h end
+    end
+    local function cost(x,y)
+        local h=s.board.hex[B.key(x,y)]
+        if not h then return 10000 end
+        local step=a.raw:movement_on(h.t)
+        if step>a.speed then return 10000 end
+        local danger=s.threats[h.k]
+        if danger then step=step+math.min(10,3*#danger) end
+        for _,keep in ipairs(strongholds) do
+            local gap=dist(h,keep)
+            if gap<11 then step=step+(11-gap)*.7 end
+        end
+        return step
+    end
+    local path,total=wesnoth.paths.find_path(a.raw,goal.x,goal.y,{calculate=cost})
+    if expired() or not path or not path[2] or total>=10000 then return end
+    local left=a.moves
+    for i=2,#path do
+        local h=s.board.hex[B.key(path[i][1],path[i][2])]
+        left=left-a.raw:movement_on(h.t)*(a.slow and 2 or 1)
+        if left>=0 then s.via=h end
+        -- Send escorts just ahead of the character, even after it moved.
+        if left< -a.speed then break end
+        s.vanguard=h
+    end
+end
+
 -- Reserve a small screen on the approach to the keep when enemies close in.
 -- Include spent units so a fresh set of defenders is not assigned after each move.
 local function protect_keep(s)
@@ -242,7 +278,7 @@ function C.guard(s,a,expired)
     local destination=s.courier==a and s.objective
     local keep=not destination and nearby_keep(s,a)
     local anchor=destination or keep or s.leader.h
-    local via=(destination or keep) and next_step(s,a,anchor)
+    local via=(destination and s.via) or ((destination or keep) and next_step(s,a,anchor))
     local current=B.risk(s,a,a.h)
     if not destination and current>0 and (a.h.keep or dist(a.h,s.home)<=2) and can_hold(s,a) then
         return
@@ -267,7 +303,7 @@ function C.guard(s,a,expired)
                 local gain=value(h,risk)-baseline
                 if current>0 and risk==0 then gain=gain+100 end
                 if gain>.8 and (not best or gain>best.rating) then
-                    best={kind='move',actor=a,to=h,score=current>0 and 95 or (destination and 19 or 5),rating=gain,goal=anchor}
+                    best={kind='move',actor=a,to=h,score=current>0 and 95 or (destination and (s.vanguard and 55 or 19) or 5),rating=gain,goal=anchor}
                 end
             end
         end

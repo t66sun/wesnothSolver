@@ -163,6 +163,14 @@ local function run()
     team.objectives='<span foreground="#00ff00">Move Cylanna to the signpost</span>'
     s=capture()
     check(s.courier and s.courier.raw.id=='Cylanna','bind a named objective to the correct character')
+    local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+    if C.route then C.route(s,expired) end
+    -- Ruined Passage cuts off (1,1) behind a wall of impassable void.
+    check(not s.vanguard,'no invented escort path across impassable terrain')
+    s.objective=s.board.hex[B.key(32,10)]
+    C.route(s,expired)
+    check(s.vanguard and s.vanguard~=s.courier.h and s.vanguard~=s.objective and B.distance(s.vanguard,s.courier.h)<=s.courier.speed*2,
+        'escort screen stays within two moves of its courier')
     team.objectives='<span foreground="#00ff00">Survive until turns run out</span>'
     s=capture()
     check(s.hold and not s.objective,'hold position for survival missions')

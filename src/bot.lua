@@ -154,6 +154,7 @@ function M:evaluation(cfg,data)
         -- leader's movement. Re-evaluate the threat after each placement.
         if s.campaign and not list[1] and not expired() then
             local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+            if s.objective and not data.baseline then C.route(s,expired) end
             list[1]=C.screen(s,expired)
             for _,a in ipairs(s.ready) do
                 if list[1] then break end
