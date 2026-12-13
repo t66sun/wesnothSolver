@@ -1,4 +1,4 @@
-param([switch]$Full)
+param([switch]$Full,[switch]$SwitchOnly)
 $ErrorActionPreference = 'Stop'
 Push-Location -LiteralPath "$PSScriptRoot/../.."
 try {
@@ -8,6 +8,7 @@ try {
     if ($LASTEXITCODE) { throw 'GUI test build failed' }
     $options = @()
     if ($Full) { $options += '-full' }
+    if ($SwitchOnly) { $options += '-switch-only' }
     & .\scratch\DesktopTests.exe @options
     if ($LASTEXITCODE) { throw 'GUI smoke test failed' }
 } finally { Pop-Location }

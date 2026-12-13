@@ -49,6 +49,37 @@ internal static class Theme
     }
 }
 
+// Let the native checkbox expose its state to keyboard and screen reader users.
+internal sealed class CampaignSwitch : CheckBox
+{
+    internal CampaignSwitch()
+    {
+        SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer,true);
+        BackColor=Theme.Night;
+        Cursor=Cursors.Hand;
+        AutoSize=false;
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g=e.Graphics;
+        g.Clear(Theme.Night);
+        g.SmoothingMode=SmoothingMode.AntiAlias;
+        float u=Font.Size/17f, y=Height/2f;
+        using(var track=new Pen(Checked?Theme.Gold:Theme.Border,22*u)) {
+            track.StartCap=track.EndCap=LineCap.Round;
+            g.DrawLine(track,12*u,y,33*u,y);
+        }
+        using(var b=new SolidBrush(Checked?Theme.Night:Theme.Text))
+            g.FillEllipse(b,(Checked?25:4)*u,y-8*u,16*u,16*u);
+        int label=(int)(58*u);
+        Theme.Label(g,Text,Font,Checked?Theme.Gold:Enabled?Theme.Text:Theme.Muted,
+            new Rectangle(label,0,Width-label,Height));
+        if(Focused && ShowFocusCues)
+            ControlPaint.DrawFocusRectangle(g,ClientRectangle,Theme.Gold,Theme.Night);
+    }
+}
+
 internal enum Kind { Field, Segment, Language, Primary, Previous, Next, Minimize, Close, Status }
 
 // Keep native tab order, keyboard activation, default-button and accessibility

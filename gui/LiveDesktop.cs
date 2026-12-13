@@ -13,6 +13,7 @@ internal sealed class LiveDesktop : Form
     readonly float scale;
     readonly Font body,small,heading,title,action;
     readonly InkButton zh,en,mini,exit,primary;
+    readonly CampaignSwitch fortune;
     ExistingGame game;
     LiveSession session;
     LiveState info=new LiveState {Phase="idle"};
@@ -39,8 +40,8 @@ internal sealed class LiveDesktop : Form
         DoubleBuffered=true;
         var area=Screen.PrimaryScreen.WorkingArea;
         using(var g=Graphics.FromHwnd(IntPtr.Zero))
-            scale=Math.Min(g.DpiX/96f,Math.Min(area.Width/576f,area.Height/366f));
-        ClientSize=new Size(D(576),D(366));
+            scale=Math.Min(g.DpiX/96f,Math.Min(area.Width/576f,area.Height/418f));
+        ClientSize=new Size(D(576),D(418));
         const string face="Microsoft YaHei UI";
         body=new Font(face,D(17),GraphicsUnit.Pixel);
         small=new Font(face,D(15),GraphicsUnit.Pixel);
@@ -51,7 +52,10 @@ internal sealed class LiveDesktop : Form
         en=Button("en",Kind.Language,403,6,44,44,small,()=>Switch(true));
         mini=Button("minimize",Kind.Minimize,466,6,44,44,body,()=>WindowState=FormWindowState.Minimized);
         exit=Button("exit",Kind.Close,513,6,44,44,body,Close);
-        primary=Button("primary",Kind.Primary,361,293,189,49,action,ActivateSession);
+        fortune=new CampaignSwitch {Name="fortune",Bounds=Box(26,272,211,50),Font=body,TabIndex=Controls.Count};
+        fortune.CheckedChanged+=(s,e)=>{ startAt=0; UpdateView(); };
+        Controls.Add(fortune);
+        primary=Button("primary",Kind.Primary,361,345,189,49,action,ActivateSession);
         zh.Text="中文"; en.Text="EN";
         zh.AccessibleName="简体中文"; en.AccessibleName="English";
         Shown+=(s,e)=>{
@@ -117,13 +121,14 @@ internal sealed class LiveDesktop : Form
         if(session!=null) { StopSession(); return; }
         game=ExistingGame.Find();
         if(game.Problem!=null) { UpdateView(); return; }
-        session=new LiveSession(game);
+        session=new LiveSession(game,fortune.Checked);
         info=session.Snapshot();
         UpdateView();
         await Task.Run(()=>session.Run());
         info=session.Snapshot();
         session=null;
         stopping=false;
+        fortune.Checked=false;
         if(closing) Close();
         else UpdateView();
     }
@@ -155,6 +160,8 @@ internal sealed class LiveDesktop : Form
             case "leader_gone": return T("我方首领已阵亡","Your leader fell");
             case "closed": return T("游戏窗口已关闭","Game closed");
             case "late": return T("决策超时，已停止","Decision timed out");
+            case "luck_campaign": return T("战役作弊仅限单人战役","Single-player campaigns only");
+            case "luck_rng": return T("战斗投点异常，已停止接管","Unexpected roll, control released");
             case "busy": return T("本局已接管","Already connected");
             default: return info.Side>0?T("接管已停止","Control stopped"):T("未能接管","Unable to take control");
         }
@@ -172,6 +179,8 @@ internal sealed class LiveDesktop : Form
             case "log": return T("找不到本局日志，请使用启用日志的 1.18 版。","Wesnoth 1.18 file logging is required.");
             case "timeout": return T("没有收到回传，请确认本局允许调试命令。","No reply. Check that debug commands are available.");
             case "network": case "human": return T("仅支持本地对局中当前可操作的人类方。","Use this on your local human turn.");
+            case "luck_campaign": return T("请进入单人战役，或关闭作弊后再接管。","Open a solo campaign or leave the cheat off.");
+            case "luck_rng": return T("请检查随机模式。已结算的攻击无法撤回。","Check the RNG mode. Resolved strikes still count.");
             case "blocked": case "unsupported": return T("没有可执行的方案，请手动继续本回合。","No supported plan. Continue this turn manually.");
             case "lua": case "failure": return T("请检查游戏版本及用户数据目录的写入权限。","Check the game version and user data folder permissions.");
             case "offline": return T("游戏没有及时收到决策，已停止操作。","The game missed a reply. Control has been released.");
@@ -192,6 +201,10 @@ internal sealed class LiveDesktop : Form
         zh.Selected=!english; en.Selected=english;
         mini.AccessibleName=T("最小化","Minimize");
         exit.AccessibleName=T("关闭","Close");
+        fortune.Enabled=session==null;
+        fortune.Text=T("战役作弊","Campaign cheat");
+        fortune.AccessibleName=fortune.Text;
+        fortune.AccessibleDescription=T("仅限单人战役，调整投点使我方命中、敌方落空。请先另存。","Solo campaigns only. Favor our hits and enemy misses. Save separately first.");
         primary.Enabled=!stopping && game!=null && (session!=null || game.Problem==null);
         primary.Text=startAt!=0?T("取消接管","Cancel"):
             session!=null?T("停止接管","Release control"):T("接管当前方","Take control");
@@ -223,6 +236,7 @@ internal sealed class LiveDesktop : Form
         using(var p=new Pen(Theme.Brass)) {
             g.DrawLine(p,0,D(56),Width,D(56));
             g.DrawLine(p,D(26),D(271),D(550),D(271));
+            g.DrawLine(p,D(26),D(323),D(550),D(323));
         }
         using(var p=new Pen(Theme.Border)) g.DrawLine(p,D(457),D(18),D(457),D(38));
         Theme.Label(g,Phase(),heading,Theme.Text,Box(26,80,520,43));
@@ -249,12 +263,17 @@ internal sealed class LiveDesktop : Form
                 T("停止接管会保留游戏窗口。","Releasing control keeps your game open."),
                 small,Theme.Muted,Box(26,222,524,30));
         }
+        string hint=fortune.Checked
+            ? (session==null?T("请先另存，可能影响回放","Save separately. Replays may differ.")
+                :T("已启用 · 我方命中，敌方落空","On · Favor hits and dodges"))
+            : T("仅限单人 · 我方命中，敌方落空","Solo only · Favor hits and dodges");
+        Theme.Label(g,hint,small,fortune.Checked?Theme.Gold:Theme.Muted,Box(240,272,310,50),TextFormatFlags.Right);
         bool found=game!=null && game.Id!=0;
         using(var b=new SolidBrush(live?Theme.Green:found?Theme.Gold:Theme.Border))
-            g.FillEllipse(b,Box(26,313,10,10));
+            g.FillEllipse(b,Box(26,365,10,10));
         var status=live?T("已决策 "+info.Steps+" 步","Decisions  "+info.Steps):
             found?"Wesnoth    ·    PID "+game.Id:T("尚未连接","Disconnected");
-        Theme.Label(g,status,small,Theme.Muted,Box(49,293,290,49));
+        Theme.Label(g,status,small,Theme.Muted,Box(49,345,290,49));
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)

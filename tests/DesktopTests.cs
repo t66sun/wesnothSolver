@@ -48,6 +48,8 @@ class DesktopTests
     {
         using(var bmp=new Bitmap(window.Width,window.Height)) {
             window.DrawToBitmap(bmp,window.ClientRectangle);
+            if(!window.Visible) foreach(Control child in window.Controls)
+                child.DrawToBitmap(bmp,child.Bounds);
             var jpeg=ImageCodecInfo.GetImageEncoders().Single(x=>x.MimeType=="image/jpeg");
             using(var options=new EncoderParameters(1)) {
                 options.Param[0]=new EncoderParameter(Encoder.Quality,94L);
@@ -142,6 +144,56 @@ class DesktopTests
         window.Close();
     }
 
+    // Draw the live form without raising Shown or attaching to a real game.
+    static void CampaignSwitch()
+    {
+        var assembly=desktop.Assembly;
+        var live=assembly.GetType("LiveDesktop",true);
+        var target=assembly.GetType("ExistingGame",true);
+        var session=assembly.GetType("LiveSession",true);
+        var game=Activator.CreateInstance(target,true);
+        var root=settings+"-session";
+        target.GetField("Root",Hidden).SetValue(game,root);
+        target.GetField("Problem",Hidden).SetValue(game,"missing");
+        using(window=(Form)Activator.CreateInstance(live,Hidden,null,new object[]{settings},null)) {
+            live.GetField("game",Hidden).SetValue(window,game);
+            live.GetMethod("UpdateView",Hidden).Invoke(window,null);
+            var toggle=(CheckBox)window.Controls["fortune"];
+            Check(!toggle.Checked && toggle.Enabled && toggle.Text=="战役作弊","Campaign cheat defaults off");
+            Capture("fortune-off");
+            live.GetField("startAt",Hidden).SetValue(window,10000L);
+            toggle.Checked=true;
+            Check((long)Read(window,"startAt")==0,"Opt-in cancels automatic takeover");
+            live.GetMethod("Switch",Hidden).Invoke(window,new object[]{true});
+            Check(toggle.Checked && toggle.Text=="Campaign cheat","Language change keeps opt-in");
+            Capture("fortune-on");
+            foreach(bool enabled in new[]{false,true}) {
+                toggle.Checked=enabled;
+                var connection=Activator.CreateInstance(session,Hidden,null,new object[]{game,enabled},null);
+                live.GetField("session",Hidden).SetValue(window,connection);
+                live.GetMethod("UpdateView",Hidden).Invoke(window,null);
+                Check(!toggle.Enabled,"Mode is locked during takeover");
+                session.GetMethod("Install",Hidden).Invoke(connection,null);
+                string folder=(string)Read(connection,"folder");
+                try {
+                    Check(File.Exists(Path.Combine(folder,"fortune.lua"))==enabled,"Optional module installed only on request");
+                    session.GetMethod("Cancel",Hidden).Invoke(connection,null);
+                    Check(!File.Exists(Path.Combine(folder,"active.txt")),"Release removes the session flag");
+                } finally {
+                    session.GetMethod("Cleanup",Hidden).Invoke(connection,null);
+                    live.GetField("session",Hidden).SetValue(window,null);
+                }
+                Check(!Directory.Exists(folder),"Session files removed");
+            }
+        }
+        Directory.Delete(Path.Combine(root,"data","add-ons"));
+        Directory.Delete(Path.Combine(root,"data"));
+        Directory.Delete(root);
+        using(var fresh=(Form)Activator.CreateInstance(live,Hidden,null,new object[]{settings},null))
+            Check(!((CheckBox)fresh.Controls["fortune"]).Checked,"Opt-in is never saved");
+        File.Delete(settings);
+    }
+
     [STAThread]
     static int Main(string[] args)
     {
@@ -152,6 +204,8 @@ class DesktopTests
         settings=Path.GetFullPath(Path.Combine("scratch","test-settings-"+Guid.NewGuid().ToString("N")));
         desktop=Assembly.LoadFrom(Path.Combine("release","WesnothSolver.exe")).GetType("Desktop",true);
         try {
+            CampaignSwitch();
+            if(Array.IndexOf(args,"-switch-only")>=0) return 0;
             window=Create();
             window.Shown+=async (s,e)=>{
                 try { await Exercise(); }
