@@ -5,6 +5,6 @@
 批测脚本默认列出了 24 个场次。取得这两场结果后即停止附加队列。已启动的 97242 两个进程也随之中止，留下的日志不完整。这里的场次均未计入 [交付版 24 场复测](../final/results.csv)。
 
 ```powershell
-.\WesDuel.exe play --map statues --enemy Loyalists --side 1 --seed 97241 --trace
-.\WesDuel.exe play --map statues --enemy Loyalists --side 2 --seed 97241 --trace
+.\release\WesDuel.exe play --map statues --enemy Loyalists --side 1 --seed 97241 --trace
+.\release\WesDuel.exe play --map statues --enemy Loyalists --side 2 --seed 97241 --trace
 ```

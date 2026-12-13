@@ -1,13 +1,17 @@
 # Wesnoth Solver
 
+**[下载最新版 Windows x64 ZIP](https://github.com/t66sun/wesnothSolver/releases/latest/download/WesnothSolver-win-x64.zip)** · [全部版本](https://github.com/t66sun/wesnothSolver/releases) · [中英快速说明](docs/QUICKSTART.txt)
+
+解压后双击 `WesnothSolver.exe` 接管已打开的本地游戏。命令行版为 `WesDuel.exe`。下载包里的两个程序可直接运行，以下开发命令以仓库根目录为基准。
+
 Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
-[跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](verification/REPORT.md) · [逐局成绩](verification/final/results.csv) · [图形版](WesnothSolver.exe) · [命令行版](WesDuel.exe)
+[跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
 
 ## 接管已打开的本地对局
 
 1. 自己打开《韦诺之战》1.18.8，进入本地对局。等到要交给 Solver 的人类方行动，关掉目标说明、聊天框等弹窗，停留在地图上。
-2. 双击 [WesnothSolver.exe](WesnothSolver.exe)。如果当前只有一个可见游戏窗口，3 秒倒计时后自动接管。可点击 **取消接管**。先开 Solver 也可以，进入对局后点击 **接管当前方**。
+2. 双击 [WesnothSolver.exe](release/WesnothSolver.exe)。如果当前只有一个可见游戏窗口，3 秒倒计时后自动接管。可点击 **取消接管**。先开 Solver 也可以，进入对局后点击 **接管当前方**。
 3. 连接时请让游戏保持在前台几秒。Solver 会自动读取地图、当前席位、阵营、金币和单位，调用游戏原生招募、移动和攻击接口，结束本方回合。之后只在该席位行动时继续决策。热座模式下，另一方仍由原玩家操作。
 4. 点击 **停止接管** 或关闭 Solver。游戏保持运行，已经交给引擎的动作可能仍会完成。若要退出调试模式，在游戏里输入 `:nodebug` 并回车。
 
@@ -15,7 +19,7 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 | --- | --- |
 | ![接管当前方](docs/takeover-zh.png) | ![Playing a live turn](docs/takeover-en.png) |
 
-**English** — Start a local game in Wesnoth 1.18.8. On your human turn, dismiss any dialogs and open [WesnothSolver.exe](WesnothSolver.exe). With one game window visible, takeover starts after a three-second countdown. If you opened Solver first, choose **Take control**. The solver plays only the side active at attachment. **Release control** keeps the game open. Use `:nodebug` in Wesnoth to switch off debug mode.
+**English** — Start a local game in Wesnoth 1.18.8. On your human turn, dismiss any dialogs and open [WesnothSolver.exe](release/WesnothSolver.exe). With one game window visible, takeover starts after a three-second countdown. If you opened Solver first, choose **Take control**. The solver plays only the side active at attachment. **Release control** keeps the game open. Use `:nodebug` in Wesnoth to switch off debug mode.
 
 ### 原版单人战役
 
@@ -81,12 +85,12 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 以下为复测示例。请先构建两个 EXE，或使用本分支中的版本。战役脚本需要本地原版游戏数据。设置 `WESNOTH_EXE` 可以指定安装路径。
 
 ```powershell
-.\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label old -Baseline
-.\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label new -Trace
-.\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label old -Baseline
-.\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label new
-.\bench.ps1 -Maps hamlets -Seed 18713 -Policy baseline -Output verification/run-hamlets-base
-.\bench.ps1 -Maps hamlets -Seed 18713 -Policy rollout -Output verification/run-hamlets-new
+.\scripts\benchmarks\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label old -Baseline
+.\scripts\benchmarks\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label new -Trace
+.\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label old -Baseline
+.\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label new
+.\archive\scripts\bench.ps1 -Maps hamlets -Seed 18713 -Policy baseline -Output verification/run-hamlets-base
+.\archive\scripts\bench.ps1 -Maps hamlets -Seed 18713 -Policy rollout -Output verification/run-hamlets-new
 ```
 
 战役脚本的 `-Baseline` 保留上一版的束搜索，同时关闭蒙特卡洛评分和护送改进。`-ExpectedDamageOnly` 还会关闭概率束搜索。小村 1v1 的 `-Policy baseline` 使用对战原评分。批测请为每轮选择新输出目录。
@@ -108,13 +112,13 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 束搜索版共提交 8,925 次决策，开局首步、后续回合首步、普通步最长分别为 36、54、67 毫秒，未记录超时或跳过。以下命令可在当前源码和对应的图形版 EXE 上复测。加 `-ExpectedDamageOnly` 可关闭概率列，使用原评分方式。`-Trace` 会在结束后用最多 128 组相同候选比较两种算法的选择。原始日志位于 `scratch/strength/`，相同难度、标签和种子的复测会覆盖该份日志。
 
 ```powershell
-.\bench-campaign.ps1 -Difficulty HARD -Seed 73 -Label beam -Trace
-.\bench-campaign.ps1 -Difficulty HARD -Seed 73 -Label base -ExpectedDamageOnly
+.\scripts\benchmarks\bench-campaign.ps1 -Difficulty HARD -Seed 73 -Label beam -Trace
+.\scripts\benchmarks\bench-campaign.ps1 -Difficulty HARD -Seed 73 -Label base -ExpectedDamageOnly
 ```
 
 ### 接管实测
 
-在 Steam 版 1.18.8 的「破败通路」上，先打开本地对局，再启动 Solver。第 1 方亡灵军团对第 2 方保王党人（原版 AI），游戏在第 27 回合判定我方获胜。[逐步记录](verification/live-takeover.csv) 包含 21 次招募、120 次移动、62 次攻击和 26 次结束回合。229 次决策都有对应的引擎执行记录，超时和跳过均为 0。本局仅验证接管流程，对参考 AI 的独立测试见[三组对照](verification/ROLLOUT.md) · [历史对局报告](verification/REPORT.md)。
+在 Steam 版 1.18.8 的「破败通路」上，先打开本地对局，再启动 Solver。第 1 方亡灵军团对第 2 方保王党人（原版 AI），游戏在第 27 回合判定我方获胜。[逐步记录](verification/live-takeover.csv) 包含 21 次招募、120 次移动、62 次攻击和 26 次结束回合。229 次决策都有对应的引擎执行记录，超时和跳过均为 0。本局仅验证接管流程，对参考 AI 的独立测试见[三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md)。
 
 | 决策 | 次数 | 最长用时 | 限时 |
 | --- | ---: | ---: | ---: |
@@ -127,7 +131,7 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 只有显式指定 `--duel` 才会打开旧的陪练配置窗口。这个入口会在启动对局后另外打开无窗口的游戏进程。
 
 ```powershell
-.\WesnothSolver.exe --duel
+.\release\WesnothSolver.exe --duel
 ```
 
 | 简体中文 | English |
@@ -161,8 +165,8 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 
 ```powershell
 $run = "scratch/vision-$(Get-Date -Format yyyyMMdd-HHmmss)"
-.\bench-vision.ps1 -Jobs 2 -Output $run
-.\verify-vision.ps1 -Directory $run
+.\scripts\benchmarks\bench-vision.ps1 -Jobs 2 -Output $run
+.\scripts\benchmarks\verify-vision.ps1 -Directory $run
 ```
 
 ## 命令行版
@@ -170,20 +174,20 @@ $run = "scratch/vision-$(Get-Date -Format yyyyMMdd-HHmmss)"
 在本目录打开 PowerShell，运行一场 1 对 1 对局。
 
 ```powershell
-.\WesDuel.exe play
+.\release\WesDuel.exe play
 ```
 
 默认在自由之地先手对战参考 AI，敌方为保王党人（Loyalists）。下例将我方放在第 2 席，显示每一步。
 
 ```powershell
-.\WesDuel.exe play --map ruined --side 2 --enemy Rebels --seed 42 --trace
+.\release\WesDuel.exe play --map ruined --side 2 --enemy Rebels --seed 42 --trace
 ```
 
 若游戏不在程序自动查找的路径，可用 `--wesnoth` 指定文件，也可以设置当前 PowerShell 会话的环境变量。
 
 ```powershell
 $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
-.\WesDuel.exe play --map basilisk --enemy Knalgan --faction Undead
+.\release\WesDuel.exe play --map basilisk --enemy Knalgan --faction Undead
 ```
 
 程序启动一个无窗口的本地游戏进程。它不能接管已打开的对局，也不连接联机服务器。每局在系统临时目录单独解包，结束时清理。用 Ctrl+C 中止当前对局。
@@ -205,7 +209,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 | `--seed` | 传给引擎的随机种子，默认 1。同一种子仍可能得到不同的首领、战斗结果和行动序列 |
 | `--trace` | 输出加载记录、每步用时、坐标和攻击结果 |
 | `--quiet` | 正常情况仅输出一行 `RESULT` |
-| `--help` | 列出用法，例如 `.\WesDuel.exe --help` |
+| `--help` | 列出用法，例如 `.\release\WesDuel.exe --help` |
 
 双方阵营支持 `Undead`、`Loyalists`、`Rebels`、`Northerners`、`Drakes`、`Knalgan`。采用游戏默认时代和地图开局设置。
 
@@ -240,10 +244,10 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 
 ```powershell
 $tag = Get-Date -Format yyyyMMdd-HHmmss
-.\collect-positions.ps1 -Jobs 2 -Output "scratch/frames-$tag"
-.\compare-horizon.ps1 -Directory "scratch/frames-$tag" -Output "scratch/choices-$tag.csv"
-.\replay-tune.ps1 -Directory "scratch/frames-$tag" -Output "scratch/fit-$tag" -Generations 200 -Population 14
-.\compare-profiles.ps1 -Jobs 2 -Weights (Get-Content "scratch/fit-$tag/weights.txt") -Output "scratch/compare-$tag"
+.\scripts\tuning\collect-positions.ps1 -Jobs 2 -Output "scratch/frames-$tag"
+.\scripts\tuning\compare-horizon.ps1 -Directory "scratch/frames-$tag" -Output "scratch/choices-$tag.csv"
+.\scripts\tuning\replay-tune.ps1 -Directory "scratch/frames-$tag" -Output "scratch/fit-$tag" -Generations 200 -Population 14
+.\scripts\tuning\compare-profiles.ps1 -Jobs 2 -Weights (Get-Content "scratch/fit-$tag/weights.txt") -Output "scratch/compare-$tag"
 ```
 
 也可以直接在引擎中训练。
@@ -254,60 +258,79 @@ $tag = Get-Date -Format yyyyMMdd-HHmmss
 
 ```powershell
 $dir = "scratch/cma-$(Get-Date -Format yyyyMMdd-HHmmss)"
-.\tune.ps1 -Jobs 2 -Generations 2 -Population 6 -Output $dir
+.\scripts\tuning\tune.ps1 -Jobs 2 -Generations 2 -Population 6 -Output $dir
 $weights = Get-Content "$dir/weights.txt"
-.\WesDuel.exe play --map hamlets --faction Rebels --enemy Rebels --weights $weights --trace
+.\release\WesDuel.exe play --map hamlets --faction Rebels --enemy Rebels --weights $weights --trace
 $panel = "scratch/check-$(Get-Date -Format yyyyMMdd-HHmmss)"
-.\bench-vision.ps1 -Jobs 2 -Weights $weights -Output $panel
-.\verify-horizon.ps1 -Directory $panel
+.\scripts\benchmarks\bench-vision.ps1 -Jobs 2 -Weights $weights -Output $panel
+.\scripts\benchmarks\verify-horizon.ps1 -Directory $panel
 ```
 
 `SEARCH` 中的 `depth` 是同一回合内的行动数，`plies` 是跨回合完整搜索层数。`turns`、`nodes`、`hits`、`cuts`、`extensions` 记录模拟的单方行动轮数、展开的节点、缓存命中、剪枝和战术延伸次数，包含耗尽预算前做过的部分计算。`ismcts` 记录迷雾推演次数，`reused` 记录上一步引导新搜索的次数。只在完成搜索选招时写入这行。
 
+## 目录与发布
+
+| 目录 | 用途 |
+| --- | --- |
+| [release/](release/) | 当前图形版、命令行版和构建校验文件 |
+| [scripts/](scripts/) | 构建和发布入口，测试、基准对局、调参工具分别在 `tests/`、`benchmarks/`、`tuning/` |
+| [src/](src/) · [gui/](gui/) · [tests/](tests/) | 决策引擎、桌面接管及测试源文件 |
+| [delivery/](delivery/) | 构建依赖的参考 AI |
+| [verification/](verification/) · [archive/](archive/) | 对照报告及历史脚本、早期对局证据 |
+
+使用 PowerShell 7.2 或更高版本。构建脚本核对源码和两份 EXE 的 SHA-256，输入变化或文件缺失时重新编译。发布脚本只打包两个 EXE 和 `QUICKSTART.txt`。不带参数时执行本地验证并清理临时包。
+
+```powershell
+.\scripts\build.ps1 -IfNeeded
+.\scripts\publish.ps1
+```
+
+程序更新推送到 `main` 后，[工作流](.github/workflows/release.yml) 自动测试并创建 GitHub Release。分支需要提前发版时，先提交并推送已验证的构建，再运行 `.\scripts\publish.ps1 -Publish`。同一提交复用同一标签。下载地址保持不变，历史版本保留在 GitHub。
+
 ## 构建和验证
 
 ```powershell
-.\test-horizon.ps1
-.\test-search.ps1
-.\test-search.ps1 -Binary .\WesnothSolver.exe
-.\test-vision.ps1
-.\test-tuning.ps1
+.\scripts\tests\test-horizon.ps1
+.\scripts\tests\test-search.ps1
+.\scripts\tests\test-search.ps1 -Binary .\release\WesnothSolver.exe
+.\scripts\tests\test-vision.ps1
+.\scripts\tests\test-tuning.ps1
 ```
 
 构建图形版后，可在单独的测试对局中验证实际接管。测试会推进对局，需先进入本地人类对电脑的测试局并关闭目标提示。请使用测试专用的游戏窗口。此测试检查同一个游戏进程中的跨回合操作、切换语言和停止接管。
 
 ```powershell
-.\build.ps1 -Gui
-.\test-live.ps1 -GameId (Get-Process -Name wesnoth).Id
+.\scripts\build.ps1 -Gui
+.\scripts\tests\test-live.ps1 -GameId (Get-Process -Name wesnoth).Id
 ```
 
 战役回归测试在独立的引擎进程中运行，覆盖 11 部战役的代表性兵种组合、召回、角色保护、主堡防守、路标和坚守目标。测试使用同一张地图逐项验证，不代表完整通关。游戏路径也可通过 `WESNOTH_EXE` 指定。
 
 ```powershell
-.\test-campaign.ps1 -Game 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
+.\scripts\tests\test-campaign.ps1 -Game 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 ```
 
 以下为独立陪练模式的实机测试。默认用三回合的短局验证对战和清理流程，`-Full` 使用正常的 60 回合上限。测试会把窗口截图放进 `scratch/`，使用独立的临时偏好设置。
 
 ```powershell
-.\test-gui.ps1
-.\test-gui.ps1 -Full
+.\scripts\tests\test-gui.ps1
+.\scripts\tests\test-gui.ps1 -Full
 ```
 
 以下为 CLI 构建和历史对局验证。构建使用 Windows 自带的 .NET Framework x64 C# 编译器，测试脚本使用 PowerShell 7。构建时对照原交付说明校验 `delivery/search_teacher_20261107/selected_teacher.zip` 的 SHA-256。
 
 ```powershell
-.\test.ps1
-.\test.ps1 -WithGame
-.\verify.ps1
+.\scripts\tests\test.ps1
+.\scripts\tests\test.ps1 -WithGame
+.\archive\scripts\verify.ps1
 ```
 
-`verify.ps1` 对照二进制哈希、原始日志和汇总表检查每局及每步。默认面板使用 `verification/final/` 内封存的原 CLI。指定新面板目录时校验工作区当前的 `WesDuel.exe`。重新生成的二进制可能有不同的哈希。
+`verify.ps1` 对照二进制哈希、原始日志和汇总表检查每局及每步。默认面板从 Git 提交 `59dd259` 流式读取原 CLI 以校验哈希，需保留相应 Git 历史。指定新面板目录时校验当前的 `release/WesDuel.exe`。重新生成的二进制可能有不同的哈希。
 
 ```powershell
-.\build.ps1
-.\bench.ps1 -Jobs 1 -Output verification/new-run
-.\verify.ps1 -Directory verification/new-run
+.\scripts\build.ps1
+.\archive\scripts\bench.ps1 -Jobs 1 -Output verification/run-new
+.\archive\scripts\verify.ps1 -Directory verification/run-new
 ```
 
 默认批测用两张地图、六个敌方阵营和两个席位共 24 局。输出目录应使用新名称。默认一次开一局，增加 `-Jobs` 会同时运行多个游戏进程，每局都需要独立的 CPU 和内存。

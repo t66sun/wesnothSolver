@@ -17,7 +17,7 @@
 唯一败局是 [90542-1](final/90542-1.log)。Ruined Passage 先手对龙族，第 9 回合村庄数为 5 比 11，第 11 至 12 回合首领 Revenant 向地图边缘退却，敌方 Drake Burner 仍在近处。第 12 回合引擎判第 2 席获胜。复跑相同设置可用下面的命令。引擎种子无法保证每次生成相同首领和战斗过程。
 
 ```powershell
-.\WesDuel.exe play --map ruined --enemy Drakes --side 1 --seed 90542 --trace
+.\release\WesDuel.exe play --map ruined --enemy Drakes --side 1 --seed 90542 --trace
 ```
 
 ## 计时和资源
@@ -38,7 +38,7 @@
 
 交付 EXE 的 SHA-256 是 `1B0A1967ECB20CC2E97A08EC052C94ABDC0C86538986C4ADFAEDEB5E60845CE6`。
 
-内嵌 `selected_teacher.zip` 的 SHA-256 是 `6B461DE4E99303321B0119A7B88BABD575C2D786500B28DA4CB45D3C2BDABDB3`，与[原交付说明](../delivery/search_teacher_20261107/README.md)一致。程序检查引擎加载了对应配置并实际执行了 `arena_bot`。复测合计记录到对手执行 3,426 个候选动作。
+内嵌 `selected_teacher.zip` 的 SHA-256 是 `6B461DE4E99303321B0119A7B88BABD575C2D786500B28DA4CB45D3C2BDABDB3`，与[原交付说明](../../delivery/search_teacher_20261107/README.md)一致。程序检查引擎加载了对应配置并实际执行了 `arena_bot`。复测合计记录到对手执行 3,426 个候选动作。
 
 ## 其他验证
 
@@ -53,8 +53,8 @@
 在项目根目录用 PowerShell 7 执行。前两条命令检查已有程序和实测记录。后两条命令重新运行相同组合，耗时取决于本机，输出目录需为新目录。
 
 ```powershell
-.\test.ps1
-.\verify.ps1
-.\bench.ps1 -Jobs 3 -Seed 90531 -Output verification/retest
-.\verify.ps1 -Directory verification/retest
+.\scripts\tests\test.ps1
+.\archive\scripts\verify.ps1
+.\archive\scripts\bench.ps1 -Jobs 3 -Seed 90531 -Output verification/retest
+.\archive\scripts\verify.ps1 -Directory verification/retest
 ```

@@ -46,20 +46,20 @@
 - 局面模拟用当前合法候选作为每次搜索的起点。战斗伤害与反击使用边际分布，敌方集火假设单次命中独立并对攻击格做剪枝。多处交火、特殊技能、雾内位置和脚本变化仍有近似误差。首领安全没有绝对保证。
 
 ```powershell
-.\test.ps1 -WithGame
-.\test-search.ps1
-.\test-search.ps1 -Binary .\WesnothSolver.exe
-.\test-vision.ps1
-.\test-campaign.ps1
-.\test-tuning.ps1
+.\scripts\tests\test.ps1 -WithGame
+.\scripts\tests\test-search.ps1
+.\scripts\tests\test-search.ps1 -Binary .\release\WesnothSolver.exe
+.\scripts\tests\test-vision.ps1
+.\scripts\tests\test-campaign.ps1
+.\scripts\tests\test-tuning.ps1
 $run = "scratch/final-$(Get-Date -Format yyyyMMdd-HHmmss)"
-.\bench-vision.ps1 -Seed 261313 -Jobs 4 -Output $run
-.\verify-search.ps1 -Directory $run
+.\scripts\benchmarks\bench-vision.ps1 -Seed 261313 -Jobs 4 -Output $run
+.\scripts\benchmarks\verify-search.ps1 -Directory $run
 $control = "scratch/control-$(Get-Date -Format yyyyMMdd-HHmmss)"
-.\bench-vision.ps1 -Seed 261313 -Jobs 4 -Policy rollout -Output $control
+.\scripts\benchmarks\bench-vision.ps1 -Seed 261313 -Jobs 4 -Policy rollout -Output $control
 foreach ($seed in 1213,1511,1811) {
-    .\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed $seed -Label reproduce
-    .\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed $seed -Label reproduce
+    .\scripts\benchmarks\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed $seed -Label reproduce
+    .\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed $seed -Label reproduce
 }
 ```
 

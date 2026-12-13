@@ -6,6 +6,13 @@
 - Make a separate Git commit for each small change that affects functionality.
 - At the end of every work session, push all commits from that session to the appropriate branch on `origin` and verify that the local and remote commit IDs match. For an open pull request, push updates to its source branch.
 
+## Windows releases
+
+- For every product update, run `./scripts/build.ps1 -IfNeeded` and `./scripts/publish.ps1` from the repository root with PowerShell 7.2 or newer. Commit the matching `release/WesnothSolver.exe`, `release/WesDuel.exe` and `release/build.json` with the update.
+- Publish a new downloadable GitHub Release for each completed product update. The main-branch workflow publishes automatically. For a pre-merge release, run `./scripts/publish.ps1 -Publish` once from the clean, tested, pushed commit. Verify the tag, download the ZIP and compare both executable hashes with the local pair.
+- Keep only the current pair in `release/`. Remove obsolete local Solver copies and temporary packages after verification. Preserve GitHub release history, user saves, benchmark records and the original teacher archive.
+- Keep active PowerShell tools under `scripts/` and retire outdated tools and their evidence under `archive/`. Never publish `archive/local/` or `scratch/`.
+
 ## Strategy testing
 
 - Prefer headless Wesnoth runs with `--nogui --nodelay` when tuning strategy. Use a visible game to verify desktop takeover, dialogs, or other behavior that depends on the UI.

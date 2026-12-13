@@ -79,24 +79,24 @@ CMA-ES 使用完整协方差矩阵，随机种子 903，200 代，每代 14 组�
 在项目根目录使用 PowerShell 7。游戏路径可通过 `WESNOTH_EXE` 指定。复测可使用当前构建，输出需使用新目录。换成旧版对照时用旧版自己的批测脚本和 `verify-search.ps1`。重新编译的 EXE 哈希可能不同。
 
 ```powershell
-.\test-horizon.ps1
-.\test-search.ps1
-.\test-search.ps1 -Binary .\WesnothSolver.exe
-.\test-campaign.ps1
-.\test-vision.ps1
-.\test-tuning.ps1
-.\test.ps1 -WithGame
-.\test-gui.ps1
+.\scripts\tests\test-horizon.ps1
+.\scripts\tests\test-search.ps1
+.\scripts\tests\test-search.ps1 -Binary .\release\WesnothSolver.exe
+.\scripts\tests\test-campaign.ps1
+.\scripts\tests\test-vision.ps1
+.\scripts\tests\test-tuning.ps1
+.\scripts\tests\test.ps1 -WithGame
+.\scripts\tests\test-gui.ps1
 $tag = Get-Date -Format yyyyMMdd-HHmmss
 foreach ($seed in 262401,262501) {
     $out = "scratch/duel-$tag-$seed"
-    .\bench-vision.ps1 -Jobs 4 -Seed $seed -Output $out
-    .\verify-horizon.ps1 -Directory $out
+    .\scripts\benchmarks\bench-vision.ps1 -Jobs 4 -Seed $seed -Output $out
+    .\scripts\benchmarks\verify-horizon.ps1 -Directory $out
 }
 foreach ($seed in 321,627,931,301,607,911,73,101,167,1213,1511,1811) {
-    .\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed $seed -Label $tag
+    .\scripts\benchmarks\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed $seed -Label $tag
     if ($seed -in 321,627,931) {
-        .\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed $seed -Label $tag
+        .\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed $seed -Label $tag
     }
 }
 ```
@@ -105,13 +105,15 @@ foreach ($seed in 321,627,931,301,607,911,73,101,167,1213,1511,1811) {
 
 ### 构建 SHA-256
 
+下表记录当时测试使用的构建。当前发行版的文件哈希见 [release/build.json](../release/build.json)。
+
 | 用途 | SHA-256 |
 | --- | --- |
 | 旧版 CLI | `74BBBE82EE7FD37CCBD488886F72F122BBD70CABAA0F1F599EF4A4433E4DDF25` |
 | 训练及参数对照 CLI | `2A2D6F0B5984DA9D44E082F01F9A0F21C212B9F231BF35494208D70A48BBEBD1` |
 | A 组新版 CLI | `487E71E3266E02E06880A73D96141035F9D7E5EFC75C75A3012BE22E01EC452D` |
-| B 组及交付 CLI | `FBFABAEA076101BBF5D06DFFFB083BFAF3693CB34034E2671BB2B57233B38A4E` |
+| B 组及当时交付的 CLI | `FBFABAEA076101BBF5D06DFFFB083BFAF3693CB34034E2671BB2B57233B38A4E` |
 | 旧版战役 GUI | `EAFDD93F01DB97FE7E9B39B615641CD91086440868EE6CA8F2D222903CE2CB02` |
-| 战役及交付 GUI | `6B34CB8913D182B7A3B9315E3CBB383A291A2072AA1EB1DEA33CFF0CF63A05B2` |
+| 战役及当时交付的 GUI | `6B34CB8913D182B7A3B9315E3CBB383A291A2072AA1EB1DEA33CFF0CF63A05B2` |
 
 A、B 两个新版对战构建使用相同的搜索代码。两者内嵌资源逐项比较，只有战役专用的 `campaign.lua` 有变化。交付 CLI 和 GUI 的 11 个共用资源一致，接管脚本也和源码匹配。
