@@ -25,6 +25,14 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 按上面的方式进入战役关卡并启动 Solver。它会自动启用战役策略，无需选择战役或阵营。游戏中的剧情对话、奖励和分支仍由你确认。进入下一关或重新读档后，请点 **接管当前方**。
 
+**可选的「战役作弊」开关**　先另存游戏。在接管前打开开关，倒计时会取消，再点 **接管当前方**。已经接管时请先停止。开关只在本次接管期间生效，结束后自动关闭。仅限本地单人战役，普通接管不会安装投点脚本，独立陪练和 CLI 也不启用它。
+
+在 1.18.8 的默认模式下，每次[同步行动](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/synced_context.cpp#L244-L252)都可能取得新种子。可选脚本通过 [mathx.random](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/scripting/lua_mathx.cpp#L32-L38) 取得当前序列，按[原版命中规则](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/actions/attack.cpp#L969-L1001)跳过不利投点，让接管方命中、敌方落空，包括双方反击。规划器仍按普通概率评估风险。
+
+默认和确定性模式已用无界面单人测试关验证。固定的 0% 和 100% 不变，不支持 `biased` 模式。剧情脚本可能改变结果。检测到异常会交还控制，已提交的战斗仍会结算。回放可能失步，确定性模式中的后续随机事件也可能变化。
+
+**Campaign cheat** is off by default. Save separately, turn it on before takeover and click **Take control**. It favors your strikes and dodges in local single-player campaigns, including retaliation. The switch resets after each session. Fixed odds still apply. Biased RNG is unsupported. Replays may desync and later deterministic events may change.
+
 - **征兵和召回**　每一步读取当前阵营和首领能招募的兵种，比较费用、现有部队数量及老兵等级与经验。游戏引擎会核验每次招募或召回。首选兵种受限时尝试其他选择，离开主堡后会寻找附近可用的安全主堡。
 - **围攻决策**　战役中根据游戏提供的单次战斗伤害分布，估算同一目标遭受多次攻击后的剩余血量和击杀概率。每层保留最多 12 条候选攻击序列，最多看 6 次攻击，排除重复单位和落脚格。每次实际出手后读盘重算。这个局部计算为跨回合规划提供先验评分，后续攻击估计没有完整模拟升级、状态变化和脚本事件。目标超过 160 血、伤害结果超过 12 种或概率列不可用时，该目标沿用原有评分。
 - **关键角色**　保护首领、英雄标记单位、匹配失败条件的角色，以及部分不可改名的剧情单位。通常只允许这些角色在原地低风险攻击。护送任务中，德法多等随行角色也可以移动后攻击挡路敌军，前提是反击和下一轮集火风险较低。敌人靠近主堡或重要角色在堡外遇险时，会尝试调普通部队掩护。

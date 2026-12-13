@@ -13,6 +13,14 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 请先存档。接管会开启游戏调试模式，只支持允许调试命令的本地游戏。
 结束后在游戏中输入 :nodebug 并回车即可关闭调试。读档或换关后需要重新接管。
 
+可选的单人战役作弊
+先另存一份。接管前打开“战役作弊”，再点“接管当前方”。切换会取消倒计时。
+已在接管时，请先停止接管。开关默认关闭，接管结束后自动关闭。
+在默认和确定性模式下，程序会选择有利投点，让我方攻击和反击命中、敌方落空。
+固定命中率 0% 和 100% 不受影响。不支持 biased 模式。特殊剧情可能干扰投点。
+发生异常时程序会停止接管，已经结算的攻击仍然有效。回放可能失步，
+确定性模式下后续随机事件也可能变化。普通模式、独立陪练和 CLI 不使用此功能。
+
 独立陪练和命令行
 在解压目录打开终端，按需使用以下命令。
 .\WesnothSolver.exe --duel
@@ -31,6 +39,16 @@ takeover starts after a countdown. Choose EN for English and Release control to 
 Takeover enables debug mode and requires a local game allowing debug commands.
 Use :nodebug in the game to turn debug mode off. Reconnect after loading a save
 or entering a new scenario.
+
+Optional single-player campaign cheat
+Save separately first. Turn on Campaign cheat before takeover, then click Take
+control. Toggling cancels the countdown. Release an active session to change
+modes. The switch starts off and resets when control ends.
+In default and deterministic modes, favorable rolls make your strikes and
+counterstrikes hit and enemy strikes miss. Fixed 0% and 100% chances still
+apply. Biased mode is unsupported. Scripted events may interfere. A roll
+mismatch releases control without undoing combat. Replays can desync and
+later deterministic events can change. Practice and CLI runs are unaffected.
 
 For standalone practice use WesnothSolver.exe --duel. Run WesDuel.exe --help
 for CLI options. Set --wesnoth "C:\path\to\wesnoth.exe" if needed.
