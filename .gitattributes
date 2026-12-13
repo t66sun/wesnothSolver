@@ -3,3 +3,4 @@
 *.zip binary
 # Keep engine transcripts byte-for-byte, including their original line endings.
 *.log -text
+docs/QUICKSTART.txt text eol=lf

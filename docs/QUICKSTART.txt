@@ -1,0 +1,36 @@
+Wesnoth Solver  |  Windows x64
+https://github.com/t66sun/wesnothSolver/releases/latest
+
+简体中文
+
+需要本机安装《韦诺之战》和 .NET Framework 4.8。已测试游戏版本为 1.18.8。
+解压到任意可写目录。程序已内置 AI 和脚本，不需要下载源码或安装 PowerShell。
+
+接管本地对局
+1. 先打开游戏，进入本地战役或对局，等到自己行动，关闭弹窗。
+2. 双击 WesnothSolver.exe。只有一个游戏窗口时，会在倒计时后接管当前方。
+3. 连接时让游戏保持前台。点击“停止接管”可随时取回控制权。
+请先存档。接管会开启游戏调试模式，只支持允许调试命令的本地游戏。
+结束后在游戏中输入 :nodebug 并回车即可关闭调试。读档或换关后需要重新接管。
+
+独立陪练和命令行
+在解压目录打开终端，按需使用以下命令。
+.\WesnothSolver.exe --duel
+.\WesDuel.exe --help
+.\WesDuel.exe play --map hamlets --opponent default --turns 2
+找不到游戏时，请通过 --wesnoth "完整的 wesnoth.exe 路径" 指定 CLI 游戏路径。
+
+English
+
+Install Battle for Wesnoth (tested on 1.18.8) and .NET Framework 4.8.
+Extract this ZIP to a writable folder. The AI and scripts are embedded.
+
+Save your local game. On your human turn, close dialogs, start WesnothSolver.exe
+and keep the game in the foreground while connecting. With one visible game,
+takeover starts after a countdown. Choose EN for English and Release control to stop.
+Takeover enables debug mode and requires a local game allowing debug commands.
+Use :nodebug in the game to turn debug mode off. Reconnect after loading a save
+or entering a new scenario.
+
+For standalone practice use WesnothSolver.exe --duel. Run WesDuel.exe --help
+for CLI options. Set --wesnoth "C:\path\to\wesnoth.exe" if needed.

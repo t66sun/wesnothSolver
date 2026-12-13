@@ -1,0 +1,73 @@
+name: Windows release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/**'
+      - 'src/**'
+      - 'gui/**'
+      - 'delivery/search_teacher_20261107/selected_teacher.zip'
+      - 'scripts/build.ps1'
+      - 'scripts/publish.ps1'
+      - 'docs/QUICKSTART.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    if: github.repository == 't66sun/wesnothSolver'
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and verify the Windows pair
+        shell: pwsh
+        run: ./scripts/publish.ps1 -ArtifactDirectory "$env:RUNNER_TEMP/bundle"
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: portable
+          path: ${{ runner.temp }}/bundle/WesnothSolver-win-x64.zip
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
+
+  publish:
+    if: github.repository == 't66sun/wesnothSolver' && github.ref == 'refs/heads/main'
+    needs: package
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      # This job never checks out or executes code from the repository or the ZIP.
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7
+        with:
+          name: portable
+      - name: Publish the verified asset for this main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          asset=WesnothSolver-win-x64.zip
+          stamp=$(gh api "repos/$repo/commits/$GITHUB_SHA" --jq '.commit.committer.date')
+          tag="v$(TZ=Asia/Shanghai date -d "$stamp" +%Y.%m.%d)-${GITHUB_SHA:0:10}"
+          if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+            echo "Already released $tag"
+            exit 0
+          fi
+          hash=$(sha256sum "$asset" | cut -d ' ' -f1)
+          printf '%s\n\n' 'Windows x64 · Wesnoth 1.18.8 · .NET Framework 4.8' \
+            "[下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)" \
+            '解压运行 WesnothSolver.exe，接管前请先存档。中英文使用说明见 QUICKSTART.txt。' \
+            'Extract and run WesnothSolver.exe on a local human turn. Save first. Run WesDuel.exe --help for the CLI.' \
+            "SHA-256 $hash" > notes.md
+          gh release create "$tag" "$asset" --repo "$repo" --target "$GITHUB_SHA" --latest \
+            --title "Wesnoth Solver $tag" --notes-file notes.md
+          digest=$(gh api "repos/$repo/releases/tags/$tag" --jq '.assets[] | select(.name == "WesnothSolver-win-x64.zip") | .digest')
+          test "$digest" = "sha256:$hash"
