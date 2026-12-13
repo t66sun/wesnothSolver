@@ -46,6 +46,16 @@ static class HorizonTests
         var free=new Battlefield(Fixture()+"5,1002,7002,0;");
         late=free.Start.Copy(); late.TurnsUsed=22;
         Check(!free.Terminal(late,out verdict),"unlimited scenarios have no synthetic deadline");
+        var sprint=new Battlefield(Fixture()+"5,1002,4002,1;");
+        var lastTurn=sprint.Start.Copy();
+        lastTurn.TurnsUsed=sprint.Remaining-1;
+        lastTurn.Units[1].At=7002;
+        lastTurn.Units[2].At=7004;
+        sprint.AssignZones(lastTurn);
+        sprint.Play(lastTurn,1,0,0,1,false);
+        Check(lastTurn.TurnsUsed==sprint.Remaining && lastTurn.Units[0].At==4002 &&
+            sprint.Terminal(lastTurn,out verdict) && verdict==500,
+            "a simulated leader leaves its keep to reach the exit on the last turn");
         var b=root.Copy();
         map.Begin(b,-1);
         Check(b.Units[2].Hp==17 && b.Units[1].Hp==8,"enemy turn heals only its own village occupant");
