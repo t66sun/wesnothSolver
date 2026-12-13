@@ -18,6 +18,11 @@ local function run()
     local s=capture()
     local action=recruit(s,expired,ai)
     check(action and action.kind=='recruit' and ai.check_recruit(action.type,action.to).ok,'Dead Water recruits a legal merfolk unit')
+    check(not s.siegeDefense and action.type=='Merman Fighter','normal roster priorities outside the invasion')
+    s.siegeDefense=true
+    local defense=recruit(s,expired,ai)
+    check(defense and defense.type=='Mermaid Initiate','anti-undead defense prioritizes a magical recruit')
+    s.siegeDefense=false
     local second=recruit(s,expired,{check_recruit=function(t,h)
         if action and t==action.type then return {ok=false} end
         return ai.check_recruit(t,h)

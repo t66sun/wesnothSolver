@@ -146,7 +146,7 @@ local function protect_keep(s)
     local candidates={}
     for _,a in ipairs(s.ours) do
         if not a.protected and a.hp>=a.max*.52 and not a.poisoned then
-            local cost=dist(a.h,s.home)+dist(a.h,s.intruder.h)-a.level*2
+            local cost=dist(a.h,s.home)+dist(a.h,s.intruder.h)-a.level*(s.siegeDefense and 5 or 2)
             candidates[#candidates+1]={unit=a,cost=cost}
         end
     end
@@ -155,7 +155,7 @@ local function protect_keep(s)
         return a.cost<b.cost
     end)
     s.perimeter=math.max(3,math.min(6,distance-2))
-    local reserve=math.min(10,math.max(4,count+2),#candidates)
+    local reserve=math.min(s.siegeDefense and 14 or 10,math.max(4,count+2),#candidates)
     for i=1,reserve do candidates[i].unit.guarding=true end
 end
 
@@ -204,6 +204,7 @@ function C.classify(s)
             (e.leader==s.king.leader and dist(s.home,e.h)<dist(s.home,s.king.h)) then s.king=e end
     end
     objectives(s,wins)
+    s.siegeDefense=wesnoth.scenario.id=='01_Invasion' and s.leader.raw.id=='Kai Krellis'
     protect_keep(s)
     s.enemyHome=s.king and s.king.h or s.objective or s.enemyHome or s.home
 end
@@ -341,6 +342,7 @@ function C.guard(s,a,expired)
     local anchor=destination or keep or s.leader.h
     local via=(destination and s.via) or ((destination or keep) and next_step(s,a,anchor))
     local current=B.risk(s,a,a.h)
+    if s.siegeDefense and a.leader and a.h.keep and not lethal(s,a,a.h) then return end
     if not destination and current>0 and (a.h.keep or dist(a.h,s.home)<=2) and can_hold(s,a,a.h) then
         return
     end

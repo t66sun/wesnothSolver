@@ -70,6 +70,10 @@ local function reinforce(s,expired,ai)
             local weight=weights[id] or math.max(1.2,math.min(5,u.max_hitpoints/10))
             if u.level==0 then weight=weight*.65 end
             local value=weight/(1+.8*(s.army[id] or 0))
+            if s.siegeDefense then
+                if id=='Mermaid Initiate' then value=value*3
+                elseif id=='Merman Hunter' then value=value*.35 end
+            end
             choices[#choices+1]={type=id,value=value}
         end
     end
