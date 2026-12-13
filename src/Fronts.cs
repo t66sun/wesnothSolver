@@ -90,7 +90,7 @@ internal sealed partial class Battlefield
         Troop a=b.Units[index];
         var best=new Action {To=a.At,Target=-1,Value=0};
         int start=Cell(a.At), goal=0, goalCost=99999, retreat=0, back=99999;
-        if((a.Flags&Leader)!=0) foreach(int k in Keeps) {
+        if(index!=courier && (a.Flags&Leader)!=0) foreach(int k in Keeps) {
             int d=Distance(a.At,k);
             if(d<back && (k==a.At || occupants[Cell(k)]==0)) { retreat=k; back=d; }
         }
@@ -121,10 +121,16 @@ internal sealed partial class Battlefield
                     if(b.Owner[v-1]!=a.Side) pos+=style==2?14:7;
                     pos+=Math.Min(8,a.Stats.Hp-a.Hp)*.65;
                 }
-                if(retreat!=0) pos+=3*(back-Distance(k,retreat))+(keep[c]?9:0);
+                if(index==courier) pos=9*(Travel(a.At)-Travel(k))+(k==exit?500:0);
+                else if(Escaping && a.Side==1) {
+                    int anchor=b.Units[courier].At;
+                    pos+=2*(Distance(a.At,anchor)-Distance(k,anchor))+(k==exit?-100:0);
+                }
+                else if(retreat!=0) pos+=3*(back-Distance(k,retreat))+(keep[c]?9:0);
                 else if(goal!=0 && !a.Important) pos+=Distance(a.At,goal)-Distance(k,goal);
                 if(a.Important && InControl(b,c,a.Side)) pos-=17;
                 if(!noisy && pos>best.Value) best=new Action{To=k,Target=-1,Value=pos};
+                if(index==courier && k==exit && !noisy) return best;
                 foreach(int n in near[c]) {
                     int j=occupants[Cell(n)]-1;
                     if(j<0 || b.Units[j].Side!=-a.Side || (b.Units[j].Flags&Hidden)!=0) continue;
@@ -229,8 +235,14 @@ internal sealed partial class Battlefield
                 occupants[Cell(action.To)]=i+1;
             } else if(action.Target<0) continue;
             acted++;
+            if(Arrived(b)) break;
             if(action.Target>=0) Battle(b,i,action,ref dice);
+            if(Escaping && action.Target>=0) {
+                double result;
+                if(Terminal(b,out result)) break;
+            }
         }
+        if(Escaping && side==1 && !noisy) b.TurnsUsed++;
         return acted;
     }
 
@@ -246,6 +258,11 @@ internal sealed partial class Battlefield
             }
         }
         if(lost) { score=-500; return true; }
+        if(Escaping) {
+            if(Arrived(b)) { score=500; return true; }
+            if(!b.Units[courier].Alive || (timed && b.TurnsUsed>=Remaining)) { score=-500; return true; }
+            return false;
+        }
         if(leader && !survivor) { score=500; return true; }
         return false;
     }
@@ -263,13 +280,14 @@ internal sealed partial class Battlefield
             double material=u.Stats.Cost*(.42+.58*hp);
             if(u.Important) material-=34*(1-hp)*(1-hp);
             if((u.Flags&Poison)!=0) material-=3;
-            if((u.Flags&Leader)!=0 && b.Gold[Index(u.Side)]>=12) {
+            if(i!=courier && (u.Flags&Leader)!=0 && b.Gold[Index(u.Side)]>=12) {
                 int gap=10;
                 foreach(int k in Keeps) gap=Math.Min(gap,Distance(k,u.At));
                 material+=weights[4]*(keep[Cell(u.At)] ? 7 : -gap*1.3);
             }
             value+=u.Side*material*(u.Side==1?weights[2]:weights[0]);
         }
+        if(Escaping) value=EscapeValue(b,value);
         return Math.Max(-360,Math.Min(360,value));
     }
 }

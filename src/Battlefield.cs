@@ -27,10 +27,10 @@ internal sealed partial class Battlefield
     {
         internal Troop[] Units;
         internal int[] Owner,Gold;
-        internal int Count,Phase,Side;
+        internal int Count,Phase,Side,TurnsUsed;
         internal State Copy() {
             return new State {Units=(Troop[])Units.Clone(),Gold=(int[])Gold.Clone(),
-                Owner=(int[])Owner.Clone(),Count=Count,Phase=Phase,Side=Side};
+                Owner=(int[])Owner.Clone(),Count=Count,Phase=Phase,Side=Side,TurnsUsed=TurnsUsed};
         }
     }
 
@@ -86,6 +86,7 @@ internal sealed partial class Battlefield
                 if(Known(k+step)) adj.Add(k+step);
             near[i]=adj.ToArray();
         }
+        int runner=0;
         var troops=new List<Troop>();
         var towns=new List<int>(); var owners=new List<int>(); var forts=new List<int>();
         for(int i=2;i<rows.Length;i++) {
@@ -101,6 +102,8 @@ internal sealed partial class Battlefield
                     castle[at]=true;
                     if(f[2]=="3") { keep[at]=true; forts.Add(key); }
                 }
+            } else if(f[0]=="5") {
+                runner=key; exit=int.Parse(f[2]); timed=f[3]=="1";
             } else if(f[0]=="4") {
                 Remember(f);
             } else if(f[0]=="3") {
@@ -118,6 +121,12 @@ internal sealed partial class Battlefield
         Start=new State{Side=1,Units=new Troop[troops.Count+48],Count=troops.Count,
             Owner=owners.ToArray(),Gold=new[]{int.Parse(h[3]),int.Parse(h[4])}};
         troops.CopyTo(Start.Units);
+        if(runner!=0) {
+            courier=Find(Start,runner);
+            if(courier<0 || Start.Units[courier].Side!=1 || !Known(exit))
+                throw new FormatException("Invalid escape objective");
+            BuildRoute(Start.Units[courier].Stats);
+        }
     }
     internal int Bonus(State b,Troop u) {
         int tod=Schedule[Math.Min(Schedule.Length-1,b.Phase)];

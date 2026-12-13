@@ -69,6 +69,9 @@ return function(data,s,space)
     local rows={table.concat({wesnoth.current.map.width,wesnoth.current.map.height,
         s.side==1 and 1 or -1,s.bank,projected,s.team.base_income or 2,s.team.village_gold or 2,
         left,table.concat(cycle,'|'),data.seq,s.team.village_support or 1},',')..';',g.body}
+    if s.courier then
+        rows[#rows+1]=table.concat({5,s.courier.h.k,s.objective.k,wesnoth.scenario.turns>0 and 1 or 0},',')..';'
+    end
     for _,h in ipairs(s.board.villages) do
         rows[#rows+1]='2,'..h.k..',1,'..rel(s.owner[h.k])..';'
     end

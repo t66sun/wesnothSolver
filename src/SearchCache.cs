@@ -17,6 +17,10 @@ internal sealed partial class Battlefield
     internal ulong Hash(State b,bool observed=false) {
         unchecked {
             ulong h=Token((uint)(b.Phase*3+b.Side))^Token((ulong)(uint)b.Gold[0]<<32|(uint)b.Gold[1]);
+            if(Escaping) {
+                h^=Token((ulong)(uint)exit<<32|(uint)b.Units[courier].At);
+                h^=Token(0xd2500000UL+(uint)(timed?Remaining:0)*2+(uint)(observed?0:b.TurnsUsed*65537));
+            }
             for(int i=0;i<b.Count;i++) {
                 var a=b.Units[i];
                 if(observed && !a.Alive) continue;

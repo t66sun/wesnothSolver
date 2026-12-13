@@ -22,6 +22,30 @@ static class HorizonTests
         Check(string.Join(",",shortlist)=="4,1,3","deepening keeps the best completed lines with stable ties");
         var map=new Battlefield(Fixture());
         var root=map.Start;
+        double verdict;
+        var escape=new Battlefield(Fixture()+"5,1002,7002,1;");
+        var mission=escape.Start.Copy();
+        mission.Units[2].Flags|=Battlefield.Leader;
+        mission.Units[2].Hp=0;
+        Check(!escape.Terminal(mission,out verdict),"eliminating all leaders does not end an escape");
+        escape.Move(mission,1,7002);
+        Check(!escape.Terminal(mission,out verdict),"an escort cannot finish for the courier");
+        escape.Move(mission,1,3002);
+        escape.Move(mission,0,7002);
+        Check(escape.Terminal(mission,out verdict) && verdict==500,"the designated courier wins on arrival");
+        mission.Units[0].Hp=0;
+        Check(escape.Terminal(mission,out verdict) && verdict<0,"a dead courier cannot win");
+        Check(map.Hash(root,true)!=escape.Hash(escape.Start,true),"mission and duel history cannot collide");
+        var late=escape.Start.Copy();
+        late.TurnsUsed=6;
+        Check(escape.Terminal(late,out verdict) && verdict==-500,"missing the deadline loses");
+        escape.Move(late,0,7002);
+        Check(escape.Terminal(late,out verdict) && verdict==500,"arrival on the final move still wins");
+        var rough=new Battlefield((Fixture()+"5,1002,7002,1;").Replace(",1,40;",",2,40;"));
+        Check(rough.Travel(1002)==12 && rough.Travel(7002)==0,"courier ETA charges actual terrain");
+        var free=new Battlefield(Fixture()+"5,1002,7002,0;");
+        late=free.Start.Copy(); late.TurnsUsed=22;
+        Check(!free.Terminal(late,out verdict),"unlimited scenarios have no synthetic deadline");
         var b=root.Copy();
         map.Begin(b,-1);
         Check(b.Units[2].Hp==17 && b.Units[1].Hp==8,"enemy turn heals only its own village occupant");
@@ -99,7 +123,7 @@ static class HorizonTests
         terminal.Units[0].Hp=0;
         terminal.Units[2].Flags|=Battlefield.Leader;
         terminal.Units[2].Hp=0;
-        double verdict;
+
         Check(map.Terminal(terminal,out verdict) && verdict<0,"losing a protected character overrides a simultaneous kill");
         return 0;
     }

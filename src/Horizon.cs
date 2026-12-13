@@ -44,6 +44,7 @@ static partial class Planner
                 if(m.Target!=0 && j<0) continue;
                 if(m.To!=m.From && map.Find(b,m.To)>=0) continue;
                 map.Move(b,i,m.To);
+                if(map.Arrived(b)) break;
                 if(j<0) continue;
                 b.Units[j].Hp-=SampleOdds(m.Hits,ref dice);
                 b.Units[i].Hp-=SampleOdds(m.Loss,ref dice);
@@ -51,6 +52,7 @@ static partial class Planner
                 double terminal;
                 if(map.Terminal(b,out terminal)) break;
             }
+            if(map.Escaping) b.TurnsUsed++;
             return b;
         }
 

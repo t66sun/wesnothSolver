@@ -77,7 +77,7 @@ local function decide(data,list,s)
         local value=math.floor(a.score*100)
         if a.target then
             local e=a.target
-            msg[#msg+1]=table.concat({value,a.actor.h.k,a.to.k,e.h.k,e.hp,e.leader and 1 or 0,
+            msg[#msg+1]=table.concat({value,a.actor.h.k,a.to.k,e.h.k,e.hp,(e.leader and not s.objective) and 1 or 0,
                 math.floor(a.damage*100),math.floor(a.kill*1000),math.floor(a.isolated*100)},',')..
                 (a.odds and ','..a.odds or '')..';'
         else msg[#msg+1]=value..';' end
