@@ -95,11 +95,14 @@ end
 
 return function(s,data,expired,moves)
     local top
+    local mission=s.mission and wesnoth.require '~add-ons/WesDuel/mission.lua'
     for _,a in ipairs(s.ready) do
         if expired() then break end
         if a.moves>0 and a.protected then
             local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
-            local guard=C.guard(s,a,expired)
+            local guard
+            if not s.mission or a~=s.courier then guard=C.guard(s,a,expired) end
+            if guard and s.mission and moves then moves[#moves+1]=guard end
             if guard and (not top or guard.score>top.score) then top=guard end
         elseif a.moves>0 then
             local goal,via=route(s,a,data.reserved,expired)
@@ -156,6 +159,7 @@ return function(s,data,expired,moves)
                             if claim then rating=rating-20 end
                         end
                         if s.objective and a.h==s.objective then rating=rating+40 end
+                        if mission then rating=rating+mission.support(s,a,h) end
                         if h.castle and dist(h,s.home)<=2 then rating=rating-2 end
                         if a.h.castle and dist(a.h,s.home)<=2 then rating=rating+2 end
                         priority=math.min(4,rating*.24)

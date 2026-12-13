@@ -169,15 +169,17 @@ function M:evaluation(cfg,data)
     local list={}
     if s.leader and data.calls<=150 and data.failures<2 then
         B.prepare(s,expired)
-        if not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
+        if s.courier then list[1]=(wesnoth.require '~add-ons/WesDuel/mission.lua').finish(s) end
+        if not list[1] and not expired() then list[1]=recruit(s,expired,data.live and data.live.ai or ai) end
         -- A recruit immediately covers an approach without spending the
         -- leader's movement. Re-evaluate the threat after each placement.
         if s.campaign and not list[1] and not expired() then
             local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
-            if s.objective and not data.baseline then C.route(s,expired) end
-            list[1]=C.screen(s,expired)
+            if s.objective and not data.baseline then C.plan(s,expired) end
+            local screen=C.screen(s,expired)
+            if s.mission then s.mission.screen=screen else list[1]=screen end
             for _,a in ipairs(s.ready) do
-                if list[1] then break end
+                if list[1] or s.mission then break end
                 if a.protected and a.moves>0 and s.threats[a.h.k] then
                     local retreat=C.guard(s,a,expired)
                     if retreat then list={retreat}; break end
@@ -186,6 +188,14 @@ function M:evaluation(cfg,data)
         end
         if s.campaign and not s.king and not s.team.fog and not s.team.shroud and not s.objective and not s.hold and not list[1] then data.mode='objective'; return 0 end
         if not list[1] or (not s.campaign and s.threats[s.leader.h.k]) then
+            if s.mission then
+                local plans=s.mission.choices
+                for i=1,math.min(3,#plans) do list[#list+1]=plans[i] end
+                if s.mission.screen then
+                    s.mission.screen.score=35
+                    list[#list+1]=s.mission.screen
+                end
+            end
             if not expired() then tactics(s,list,expired) end
             if not expired() then
                 local moves={}
@@ -194,7 +204,7 @@ function M:evaluation(cfg,data)
                     list[#list+1]=top
                     -- Compare nearby alternatives without changing forced
                     -- rescues or flooding the transport with quiet moves.
-                    if not data.baseline and top.score<70 then
+                    if not data.baseline and (top.score<70 or s.mission) then
                         for _,m in ipairs(moves) do
                             if m~=top and (data.search or m.score>=top.score-4) then list[#list+1]=m end
                         end

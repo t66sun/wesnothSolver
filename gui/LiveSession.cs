@@ -14,7 +14,7 @@ internal sealed class LiveState
 
 internal sealed class LiveSession
 {
-    static readonly string[] Files={"attach.lua","bot.lua","board.lua","campaign.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua"};
+    static readonly string[] Files={"attach.lua","bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua"};
     readonly ExistingGame target;
     readonly string token="WS"+Guid.NewGuid().ToString("N").Substring(0,16);
     readonly LiveState state=new LiveState();

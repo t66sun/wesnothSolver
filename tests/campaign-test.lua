@@ -197,6 +197,27 @@ local function run()
     C.route(s,expired)
     check(s.vanguard and s.vanguard~=s.courier.h and s.vanguard~=s.objective and B.distance(s.vanguard,s.courier.h)<=s.courier.speed*2,
         'escort screen stays within two moves of its courier')
+    local M=wesnoth.require '~add-ons/WesDuel/mission.lua'
+    C.plan(s,expired)
+    check(s.mission and s.mission.cost[s.objective.k]==0 and s.mission.cost[s.courier.h.k]>=B.distance(s.courier.h,s.objective),
+        'the reverse route charges at least one point per hex')
+    -- An exposed runner can retreat or cross a low-risk hex to stay on time.
+    -- Use a tiny fork with two legal destinations and one distant target.
+    local function tile(k) return {x=k,r=0,k=k,t='Gg',near={}} end
+    local back,start,step,exit=tile(1),tile(2),tile(3),tile(4)
+    back.near={start}; start.near={back,step}; step.near={start,exit}; exit.near={step}
+    local runner={h=start,raw={id='runner',movement_on=function()return 1 end},type='runner',
+        moves=1,speed=1,hp=30,def={Gg=50},reach={start,back,step}}
+    local fork={board={},courier=runner,objective=exit,via=step,turn=wesnoth.scenario.turns-1,
+        enemies={{h=exit}},occ={},threats={},haze={[start.k]=25,[step.k]=2}}
+    M.plan(fork,expired,function()return 0 end)
+    check(fork.mission.urgent and fork.mission.spare==0 and #fork.mission.choices==2 and
+        fork.mission.reserve==step,'urgent escape retains both an advance and a safe retreat')
+    check(fork.mission.blockers[exit.k] and M.support(fork,runner,step)<0,
+        'identify blockers and reserve a landing hex')
+    check(not M.finish(fork),'no direct win outside legal reach')
+    runner.reach={start,exit}
+    check(M.finish(fork).to==exit,'a reachable exit takes priority over combat')
     team.objectives='<span foreground="#00ff00">Survive until turns run out</span>'
     s=capture()
     check(s.hold and not s.objective,'hold position for survival missions')

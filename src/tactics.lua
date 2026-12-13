@@ -20,12 +20,13 @@ end
 -- result accounts for terrain, specials, time of day, resistance and retaliation.
 return function(s,out,expired)
     local C=s.campaign and wesnoth.require '~add-ons/WesDuel/campaign.lua'
+    local mission=s.mission and wesnoth.require '~add-ons/WesDuel/mission.lua'
     for _,a in ipairs(s.ready) do
         if expired() then return end
         if a.attacks>0 then
             local proxy
             for _,h in ipairs(a.reach) do
-                if h==a.h or (not a.protected and h~=s.objective and
+                if h==a.h or ((not a.protected or (s.mission and a~=s.courier)) and h~=s.objective and
                     (not a.guarding or B.distance(h,s.home)<=s.perimeter+1) and
                     (not s.hold or B.distance(h,s.home)<=7) and (not a.leader or B.distance(h,s.home)<=2)) then
                     for _,n in ipairs(h.near) do
@@ -60,14 +61,16 @@ return function(s,out,expired)
                                     score=score-5-death*700-math.max(0,(risk+counter)*1.65+14-atk.average_hp)*5
                                     if h~=a.h then score=score-7 end
                                 end
-                                if e.leader then
+                                if mission then
+                                    score=score+mission.engage(s,e,h,deal,kill,def.slowed)
+                                elseif e.leader then
                                     score=score+deal*(s.siege and 1.5 or .42)+kill*350
                                 elseif B.distance(e.h,s.leader.h)<=2 then
                                     score=score+kill*8+deal*.18
                                 end
                                 if a.guarding and e==s.intruder then score=score+10 end
                                 if a.hp<.48*a.max and not h.village then score=score-5 end
-                                if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk)) then
+                                if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk,e)) then
                                     out[#out+1]={kind='attack',actor=a,to=h,target=e,weapon=i,damage=math.max(0,deal),
                                         score=score,kill=kill,isolated=isolated,
                                         odds=s.campaign and outcomes(e.hp,def.hp_chance),

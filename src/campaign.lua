@@ -3,6 +3,7 @@
 local B=wesnoth.require '~add-ons/WesDuel/board.lua'
 local dist=B.distance
 local C={}
+local Mission=wesnoth.require '~add-ons/WesDuel/mission.lua'
 
 local function mentions(text,u)
     local name=tostring(u.name or '')
@@ -305,13 +306,22 @@ local function lethal(s,a,h)
     local risk=B.risk(s,a,h)
     return risk>0 and (risk*1.65+4>=a.hp or tail(s,a,h)>=.05)
 end
+function C.plan(s,expired)
+    C.route(s,expired)
+    if not expired() then Mission.plan(s,expired,tail) end
+end
 function C.danger(s)
     for _,a in ipairs(s.ours) do
         if a.protected and lethal(s,a,a.h) then return a end
     end
 end
 
-function C.attack(s,a,h,atk)
+function C.attack(s,a,h,atk,e)
+    if s.mission and a~=s.courier and e and s.mission.blockers[e.h.k] and
+       not a.poisoned and a.hp>=a.max*.65 and atk.hp_chance[0]==0 then
+        local risk=B.risk(s,a,h)
+        if atk.average_hp>risk*1.7+10 and tail(s,a,h)<.015 then return true end
+    end
     if h~=a.h or a.poisoned or a.hp<a.max*.65 or atk.hp_chance[0]>0 then return false end
     local dangers=s.threats[h.k]
     if dangers and #dangers>1 then return false end
