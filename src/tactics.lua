@@ -26,7 +26,8 @@ return function(s,out,expired)
         if a.attacks>0 then
             local proxy
             for _,h in ipairs(a.reach) do
-                if h==a.h or ((not a.protected or (s.mission and a~=s.courier)) and h~=s.objective and
+                if h==a.h or ((not a.protected or (s.mission and a~=s.courier) or
+                    (s.siegeDefense and not a.leader and B.distance(h,s.home)<=4)) and h~=s.objective and
                     (not a.guarding or B.distance(h,s.home)<=s.perimeter+1) and
                     (not s.hold or B.distance(h,s.home)<=7) and (not a.leader or B.distance(h,s.home)<=2)) then
                     for _,n in ipairs(h.near) do
@@ -69,6 +70,9 @@ return function(s,out,expired)
                                     score=score+kill*8+deal*.18
                                 end
                                 if a.guarding and e==s.intruder then score=score+10 end
+                                if s.siegeDefense and B.distance(e.h,s.home)<=5 then
+                                    score=score+kill*16+math.min(e.hp,deal)*.38
+                                end
                                 if a.hp<.48*a.max and not h.village then score=score-5 end
                                 if (not a.leader or score>0) and (not a.protected or C.attack(s,a,h,atk,e)) then
                                     out[#out+1]={kind='attack',actor=a,to=h,target=e,weapon=i,damage=math.max(0,deal),

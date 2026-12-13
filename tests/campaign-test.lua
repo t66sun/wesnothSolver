@@ -69,6 +69,16 @@ local function run()
     s=capture()
     local a=s.occ[B.key(hero.x,hero.y)]
     check(a.protected,'recognize a non-recruiting hero')
+    local defenseAI=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+    local casting=a.h.near[1]
+    local siege={home=a.h,threats={},siegeDefense=true}
+    local safe={average_hp=a.hp,hp_chance={[0]=0,[a.hp]=1}}
+    check(not defenseAI.attack(s,a,casting,safe),'a story unit cannot roam to attack outside its assignment')
+    check(defenseAI.attack(siege,a,casting,safe),'a healthy priestess can move to relieve a siege')
+    check(not defenseAI.attack(siege,a,casting,{average_hp=a.hp-1,hp_chance={[0]=.01}}),
+        'reject even a small risk of losing the priestess to retaliation')
+    siege.haze={[casting.k]=a.hp}
+    check(not defenseAI.attack(siege,a,casting,safe),'reject an exposed casting location')
     s.ready={a}
     local movement=move(s,data,expired)
     check(not movement or B.distance(movement.to,s.leader.h)<B.distance(a.h,s.leader.h),'an isolated hero regroups instead of scouting')

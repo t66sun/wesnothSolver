@@ -318,6 +318,8 @@ function C.danger(s)
 end
 
 function C.attack(s,a,h,atk,e)
+    if s.siegeDefense and not a.leader and not a.poisoned and a.hp>=a.max*.7 and atk.hp_chance[0]==0
+        and dist(h,s.home)<=4 and atk.average_hp>2*B.risk(s,a,h)+10 and tail(s,a,h)<.01 then return true end
     if s.mission and a~=s.courier and e and s.mission.blockers[e.h.k] and
        not a.poisoned and a.hp>=a.max*.65 and atk.hp_chance[0]==0 then
         local risk=B.risk(s,a,h)
