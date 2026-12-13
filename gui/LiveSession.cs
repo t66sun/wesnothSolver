@@ -14,15 +14,16 @@ internal sealed class LiveState
 
 internal sealed class LiveSession
 {
-    static readonly string[] Files={"attach.lua","bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua"};
+    static readonly string[] Files={"attach.lua","bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua","fortune.lua"};
     readonly ExistingGame target;
+    readonly bool fortune;
     readonly string token="WS"+Guid.NewGuid().ToString("N").Substring(0,16);
     readonly LiveState state=new LiveState();
     readonly object gate=new object();
     volatile bool stopping;
     string folder,reply,flag;
     int requested;
-    internal LiveSession(ExistingGame game) { target=game; }
+    internal LiveSession(ExistingGame game,bool fortune=false) { target=game; this.fortune=fortune; }
     internal LiveState Snapshot() { lock(state) return state.Copy(); }
     void Set(string phase,string details=null) { lock(state) { state.Phase=phase; state.Details=details; } }
 
@@ -33,6 +34,7 @@ internal sealed class LiveSession
         Directory.CreateDirectory(path);
         folder=path;
         foreach(var name in Files) {
+            if(name=="fortune.lua" && !fortune) continue;
             using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name))) {
                 var lua=reader.ReadToEnd().Replace("~add-ons/WesDuel/","~add-ons/"+token+"/").Replace("__SESSION__",token);
                 File.WriteAllText(Path.Combine(path,name),lua);

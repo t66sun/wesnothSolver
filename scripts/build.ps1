@@ -13,10 +13,10 @@ try {
     $options = $resources | ForEach-Object { "/resource:$($_.FullName),$($_.Name)" }
     $desktop = '/target:winexe','/main:Desktop','/win32icon:gui\solver.ico',
         '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Management.dll',
-        '/resource:gui\attach.lua,attach.lua','gui\*.cs'
+        '/resource:gui\attach.lua,attach.lua','/resource:gui\fortune.lua,fortune.lua','gui\*.cs'
 
     # Include paths as well as contents so renaming an embedded Lua module invalidates the pair.
-    $inputs = Get-Item -Path src/*.cs,src/*.cfg,src/*.lua,gui/*.cs,gui/attach.lua,gui/solver.ico,$teacher,$PSCommandPath
+    $inputs = Get-Item -Path src/*.cs,src/*.cfg,src/*.lua,gui/*.cs,gui/attach.lua,gui/fortune.lua,gui/solver.ico,$teacher,$PSCommandPath
     $lines = foreach ($item in $inputs | Sort-Object FullName) {
         $relative = [IO.Path]::GetRelativePath($root,$item.FullName).Replace('\','/')
         $hash = if ($item.Extension -in '.zip','.ico') {
@@ -27,14 +27,19 @@ try {
         }
         "$hash  $relative"
     }
-    $source = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($lines -join [char]10))))
+    function Get-SourceHash([string[]]$records) {
+        [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData([Text.Encoding]::UTF8.GetBytes(($records -join [char]10))))
+    }
+    $source = Get-SourceHash $lines
+    $cliSource = Get-SourceHash ($lines -notmatch '  gui/')
     $null = New-Item -ItemType Directory -Path release -Force
     $manifest = 'release/build.json'
     $last = if (Test-Path $manifest) { Get-Content $manifest -Raw | ConvertFrom-Json }
-    $next = [ordered]@{source=$source}
+    $next = [ordered]@{source=$source; cliSource=$cliSource}
     foreach ($name in 'WesDuel.exe','WesnothSolver.exe') {
         $file = "release/$name"
-        $current = $last.source -eq $source -and (Test-Path $file) -and (Get-FileHash $file).Hash -eq $last.$name
+        $key = if ($name -eq 'WesDuel.exe') { 'cliSource' } else { 'source' }
+        $current = $last.$key -eq $next[$key] -and (Test-Path $file) -and (Get-FileHash $file).Hash -eq $last.$name
         if (!$current -or (!$IfNeeded -and (!$Gui -or $name -eq 'WesnothSolver.exe'))) {
             $extra = if ($name -eq 'WesnothSolver.exe') { $desktop }
             & $compiler /nologo /optimize+ /platform:x64 /codepage:65001 "/out:$file" /r:System.IO.Compression.dll "/resource:$teacher,teacher.zip" @options @extra src\*.cs

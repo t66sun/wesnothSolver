@@ -14,6 +14,11 @@ if not local_human() then send('STOP human'); return end
 for _,other in ipairs(wesnoth.sides) do
     if not other.is_local then send('STOP network'); return end
 end
+local fortune=filesystem.have_file(folder..'fortune.lua')
+if fortune and (wesnoth.scenario.type~='scenario' or not wesnoth.scenario.campaign) then
+    send('STOP luck_campaign')
+    return
+end
 
 -- Match the protocol delimiters literally. Locale-dependent %c can
 -- classify some UTF-8 continuation bytes as control characters on Windows.
@@ -78,6 +83,10 @@ local function advance()
 end
 local function attach()
     if not enabled() then return end
+    local onCombat
+    if fortune then
+        onCombat=wesnoth.require(folder..'fortune.lua').listener(side,enabled)
+    end
     bot=wesnoth.require(folder..'bot.lua')
     data={live={campaign=wesnoth.scenario.type=='scenario',ai=wesnoth.sides.debug_ai(side).ai,send=send,status=status,allowed=function() return enabled() and local_human() end}}
     local map=wesnoth.current.map
@@ -90,6 +99,11 @@ local function attach()
         if previous then previous(event) end
         if not active then return end
         local name=event:gsub('_',' ')
+        if onCombat then
+            local ok,err=pcall(onCombat,name)
+            if not ok then stop('luck_rng '..text(err)); return end
+            if not active then return end
+        end
         if name=='pre advance' then
             local ok,err=pcall(advance)
             if not ok then send('MANUAL '..text(err)) end
