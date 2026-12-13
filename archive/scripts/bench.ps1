@@ -11,7 +11,8 @@ param(
     [string] $Output = ('verification/run-' + (Get-Date -Format 'yyyyMMdd-HHmmss'))
 )
 $ErrorActionPreference='Stop'
-$exe=(Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'WesDuel.exe')).Path
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
+$exe=(Resolve-Path -LiteralPath (Join-Path $repoRoot 'release/WesDuel.exe')).Path
 $directory=(New-Item -ItemType Directory -Path $Output).FullName
 $hash=(Get-FileHash -LiteralPath $exe).Hash
 $hash | Set-Content -LiteralPath (Join-Path $directory 'sha256.txt')

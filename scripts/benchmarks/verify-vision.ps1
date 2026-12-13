@@ -1,8 +1,9 @@
 #Requires -Version 7.0
 param([Parameter(Mandatory)][string]$Directory)
 $ErrorActionPreference='Stop'
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
 $hash=Get-Content "$Directory/sha256.txt"
-if ((Get-FileHash "$PSScriptRoot/WesDuel.exe").Hash -ne $hash) { throw 'Executable hash mismatch' }
+if ((Get-FileHash "$repoRoot/release/WesDuel.exe").Hash -ne $hash) { throw 'Executable hash mismatch' }
 $panel=Import-Csv "$Directory/panel.csv"
 if ($panel.Count -ne 20) {throw 'Expected twenty matches'}
 $seen=@{}

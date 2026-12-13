@@ -9,3 +9,8 @@
 /.vs/
 *.user
 *.pdb
+
+# Local upstream archives and transient release packages.
+/archive/local/
+/release/*.zip
+/release/*.sha256

@@ -2,7 +2,8 @@
 param([ValidateRange(1,4)][int]$Jobs=2,[string]$Output=('scratch/positions-'+(Get-Date -Format 'yyyyMMdd-HHmmss')),
     [ValidateRange(1,2000000000)][int]$Seed=294101)
 $ErrorActionPreference='Stop'
-$exe=(Resolve-Path "$PSScriptRoot/WesDuel.exe").Path
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
+$exe=(Resolve-Path "$repoRoot/release/WesDuel.exe").Path
 $dir=(New-Item -Path $Output -ItemType Directory).FullName
 $hash=(Get-FileHash $exe).Hash
 $hash | Set-Content "$dir/sha256.txt"

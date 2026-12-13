@@ -83,7 +83,7 @@ class LiveTests
         game=Process.GetProcessById(int.Parse(args[0]));
         if(game.ProcessName.ToLowerInvariant()!="wesnoth") throw new Exception("Wrong process");
         var settings=Path.GetFullPath("scratch/live-settings-"+Guid.NewGuid().ToString("N"));
-        var type=Assembly.LoadFrom("WesnothSolver.exe").GetType("LiveDesktop",true);
+        var type=Assembly.LoadFrom(Path.Combine("release","WesnothSolver.exe")).GetType("LiveDesktop",true);
         form=(Form)Activator.CreateInstance(type,Hidden,null,new object[]{settings},null);
         form.Shown+=async delegate {
             try { await Exercise(); }

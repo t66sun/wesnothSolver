@@ -1,8 +1,9 @@
 #Requires -Version 7
 param([Parameter(Mandatory)][string]$Directory,[Parameter(Mandatory)][string]$Output)
 $ErrorActionPreference='Stop'
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
 if(Test-Path -LiteralPath $Output){throw 'Use a new output file'}
-$exe=(Resolve-Path "$PSScriptRoot/WesDuel.exe").Path
+$exe=(Resolve-Path "$repoRoot/release/WesDuel.exe").Path
 $sha=(Get-FileHash $exe).Hash
 $solver=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe)).GetType('Planner')
 $choose=$solver.GetMethod('Choose')

@@ -3,10 +3,10 @@ param([Parameter(Mandatory)][string]$Directory,[ValidateRange(1,1000)][int]$Gene
     [ValidateRange(4,60)][int]$Population=14,[ValidateRange(1,2147483647)][int]$Seed=903,
     [string]$Output=('scratch/fit-'+(Get-Date -Format 'yyyyMMdd-HHmmss')))
 $ErrorActionPreference='Stop'
-Push-Location -LiteralPath $PSScriptRoot
+Push-Location -LiteralPath "$PSScriptRoot/../.."
 try {
     $from=(Resolve-Path $Directory).Path
-    if((Get-FileHash ./WesDuel.exe).Hash -ne (Get-Content "$from/sha256.txt")) {throw 'Use the capture build for replay'}
+    if((Get-FileHash ./release/WesDuel.exe).Hash -ne (Get-Content "$from/sha256.txt")) {throw 'Use the capture build for replay'}
     $panel=Import-Csv "$from/panel.csv"
     foreach($case in $panel) {
         $file="$from/$($case.Map)-$($case.Seed)-$($case.Seat).frames"

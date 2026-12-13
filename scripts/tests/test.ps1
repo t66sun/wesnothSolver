@@ -1,7 +1,8 @@
 #Requires -Version 7.0
 param([switch]$WithGame)
 $ErrorActionPreference='Stop'
-$exe=Join-Path $PSScriptRoot 'WesDuel.exe'
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
+$exe=Join-Path $repoRoot 'release/WesDuel.exe'
 $assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($exe))
 $choose=$assembly.GetType('Planner').GetMethod('Choose')
 function Assert-Choice([string]$Name,[string]$Message,[int]$Expected) {
@@ -20,9 +21,8 @@ Assert-Choice 'same hex' ("900;"+$one+"100,2,5,8,24,0,1200,0,0;") 1
 Assert-Choice 'different enemies' ("900;"+$one+"100,2,6,9,24,0,1200,0,0;") 1
 Assert-Choice 'lone attacker risk' '500,1,5,8,40,0,800,0,1000;' 0
 Assert-Choice 'leader priority' '2600;100,1,5,8,10,1,1000,1000,0;' 2
-# The shipped CLI stays pinned to the archived duel benchmark. Campaign
-# messages must be exercised against the solver that runs live games.
-$solverPath=Join-Path $PSScriptRoot 'WesnothSolver.exe'
+# Check campaign messages against the desktop build that runs live games.
+$solverPath=Join-Path $repoRoot 'release/WesnothSolver.exe'
 $solver=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes($solverPath))
 $choose=$solver.GetType('Planner').GetMethod('Choose')
 # A campaign attack appends the damage distribution from simulate_combat.

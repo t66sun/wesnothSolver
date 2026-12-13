@@ -1,16 +1,23 @@
 #Requires -Version 7.0
-param([string] $Directory = (Join-Path $PSScriptRoot 'verification/final'))
+param([string] $Directory = (Join-Path $PSScriptRoot '../verification/final'))
 $ErrorActionPreference='Stop'
 $hash=Get-Content -LiteralPath (Join-Path $Directory 'sha256.txt')
-# Historical panels keep their exact executable. New runs still check the
-# active binary against the hash captured by bench.ps1.
-$exe=Join-Path $PSScriptRoot 'WesDuel.exe'
-if ((Resolve-Path $Directory).Path -eq (Resolve-Path "$PSScriptRoot/verification/final").Path) {
-    $exe=Join-Path $Directory 'WesDuel.exe'
+if ((Resolve-Path $Directory).Path -eq (Resolve-Path "$PSScriptRoot/../verification/final").Path) {
+    # Stream the original CLI from Git history without restoring a second executable.
+    $info=[Diagnostics.ProcessStartInfo]::new('git','cat-file blob 59dd259:WesDuel.exe')
+    $info.WorkingDirectory=(Resolve-Path "$PSScriptRoot/../..").Path
+    $info.UseShellExecute=$false
+    $info.RedirectStandardOutput=$true
+    $process=[Diagnostics.Process]::Start($info)
+    try {
+        $actual=(Get-FileHash -InputStream $process.StandardOutput.BaseStream).Hash
+        $process.WaitForExit()
+        if ($process.ExitCode) { throw 'The historical benchmark requires Git history including 59dd259.' }
+    } finally { $process.Dispose() }
+} else {
+    $actual=(Get-FileHash -LiteralPath "$PSScriptRoot/../../release/WesDuel.exe").Hash
 }
-if ((Get-FileHash -LiteralPath $exe).Hash -ne $hash) {
-    throw 'The local binary does not match the tested executable.'
-}
+if ($actual -ne $hash) { throw 'The binary does not match the tested executable.' }
 $panel=Import-Csv -LiteralPath (Join-Path $Directory 'panel.csv')
 $rows=Import-Csv -LiteralPath (Join-Path $Directory 'results.csv')
 if (!$rows -or $panel.Count -ne $rows.Count) {throw 'Missing results'}

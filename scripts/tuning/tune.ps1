@@ -10,11 +10,12 @@ param(
     [string]$Output=('scratch/cma-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 )
 $ErrorActionPreference='Stop'
-$exe=(Resolve-Path "$PSScriptRoot/WesDuel.exe").Path
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
+$exe=(Resolve-Path "$repoRoot/release/WesDuel.exe").Path
 $dir=(New-Item -ItemType Directory -Path $Output).FullName
 $hash=(Get-FileHash $exe).Hash
 $hash | Set-Content "$dir/sha256.txt"
-Add-Type -Path "$PSScriptRoot/tests/Cma.cs"
+Add-Type -Path "$repoRoot/tests/Cma.cs"
 $cma=[Cma]::new(6,$Population,$Seed)
 $vision=if ($Opponent -eq 'teacher') { 'fog' } else { 'open' }
 $factions='Loyalists','Rebels','Northerners','Undead','Drakes','Knalgan'

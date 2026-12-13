@@ -8,15 +8,16 @@ param(
     [string]$Output=('scratch/vision-'+(Get-Date -Format 'yyyyMMdd-HHmmss'))
 )
 $ErrorActionPreference='Stop'
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
 if($Policy -ne 'search' -and $Weights) { throw 'Weight overrides require the search policy' }
 $Policy=$Policy.ToLowerInvariant()
-$exe=(Resolve-Path "$PSScriptRoot/WesDuel.exe").Path
+$exe=(Resolve-Path "$repoRoot/release/WesDuel.exe").Path
 $dir=(New-Item -ItemType Directory -Path $Output).FullName
 $hash=(Get-FileHash $exe).Hash
 $hash | Set-Content "$dir/sha256.txt"
 $weightArgs=if($Weights) { @('--weights',$Weights) } else { @() }
 if ($Policy -ne 'search') { $Weights='none' }
-if(!$Weights) { $Weights=Get-Content "$PSScriptRoot/verification/duel-weights.txt" }
+if(!$Weights) { $Weights=Get-Content "$repoRoot/verification/duel-weights.txt" }
 $Weights | Set-Content "$dir/weights.txt"
 # Five mirrored faction pairs. Give each opponent the same starting
 # conditions, with a separate choice of fog because native RCA ignores it.

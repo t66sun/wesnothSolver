@@ -1,5 +1,5 @@
 #Requires -Version 7
-param([string]$Binary="$PSScriptRoot/WesDuel.exe")
+param([string]$Binary="$PSScriptRoot/../../release/WesDuel.exe")
 $ErrorActionPreference='Stop'
 $asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $Binary)))
 $type=$asm.GetType('Planner')

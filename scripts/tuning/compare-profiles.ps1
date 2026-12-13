@@ -1,10 +1,11 @@
 #Requires -Version 7
 param([Parameter(Mandatory)][string]$Weights,
-    [string]$Control=(Get-Content "$PSScriptRoot/verification/duel-weights.txt"),
+    [string]$Control=(Get-Content "$PSScriptRoot/../../verification/duel-weights.txt"),
     [string]$Output=('scratch/profiles-'+(Get-Date -Format 'yyyyMMdd-HHmmss')),
     [ValidateRange(1,4)][int]$Jobs=2,[ValidateRange(1,2100000000)][int]$Seed=294701)
 $ErrorActionPreference='Stop'
-$exe=(Resolve-Path "$PSScriptRoot/WesDuel.exe").Path
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
+$exe=(Resolve-Path "$repoRoot/release/WesDuel.exe").Path
 $dir=(New-Item $Output -ItemType Directory).FullName
 $hash=(Get-FileHash $exe).Hash
 $hash|Set-Content "$dir/sha256.txt"

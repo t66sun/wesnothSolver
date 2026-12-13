@@ -1,6 +1,6 @@
 #Requires -Version 7
 $ErrorActionPreference='Stop'
-Push-Location -LiteralPath $PSScriptRoot
+Push-Location -LiteralPath "$PSScriptRoot/../.."
 try {
     $null=New-Item -Path scratch -ItemType Directory -Force
     $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'

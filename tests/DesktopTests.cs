@@ -150,7 +150,7 @@ class DesktopTests
         Application.SetCompatibleTextRenderingDefault(false);
         full=Array.IndexOf(args,"-full")>=0;
         settings=Path.GetFullPath(Path.Combine("scratch","test-settings-"+Guid.NewGuid().ToString("N")));
-        desktop=Assembly.LoadFrom("WesnothSolver.exe").GetType("Desktop",true);
+        desktop=Assembly.LoadFrom(Path.Combine("release","WesnothSolver.exe")).GetType("Desktop",true);
         try {
             window=Create();
             window.Shown+=async (s,e)=>{

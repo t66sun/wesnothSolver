@@ -1,10 +1,11 @@
 #Requires -Version 7
 param([string]$Game=$env:WESNOTH_EXE)
 $ErrorActionPreference='Stop'
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
 if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
-$gui=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes("$PSScriptRoot/WesnothSolver.exe"))
+$gui=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes("$repoRoot/release/WesnothSolver.exe"))
 foreach($shroud in 'no','yes'){
-    $dir=Join-Path $PSScriptRoot ('scratch/visibility-tests/'+[guid]::NewGuid().ToString('N'))
+    $dir=Join-Path $repoRoot ('scratch/visibility-tests/'+[guid]::NewGuid().ToString('N'))
     $addon=Join-Path $dir 'data/add-ons/WesDuel'
     $null=New-Item -Path $addon -ItemType Directory -Force
     foreach ($resource in $gui.GetManifestResourceNames() | Where-Object { $_.EndsWith('.lua') }) {
@@ -12,8 +13,8 @@ foreach($shroud in 'no','yes'){
         $out=[IO.File]::Create((Join-Path $addon $resource))
         try { $stream.CopyTo($out) } finally { $stream.Dispose(); $out.Dispose() }
     }
-    Copy-Item "$PSScriptRoot/tests/vision-test.lua" -Destination $addon
-    (Get-Content "$PSScriptRoot/src/ai.cfg" -Raw).Replace('bot.lua','vision-test.lua') | Set-Content "$addon/ai.cfg"
+    Copy-Item "$repoRoot/tests/vision-test.lua" -Destination $addon
+    (Get-Content "$repoRoot/src/ai.cfg" -Raw).Replace('bot.lua','vision-test.lua') | Set-Content "$addon/ai.cfg"
     [IO.File]::WriteAllText("$addon/answer.txt","1 1`n")
     $opts=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--exit-at-end',
         '--multiplayer','--era','era_default','--scenario','multiplayer_Hamlets',

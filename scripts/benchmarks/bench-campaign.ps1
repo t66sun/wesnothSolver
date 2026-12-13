@@ -4,9 +4,10 @@ param([string]$Game=$env:WESNOTH_EXE, [ValidateRange(1,2147483647)][int]$Seed=41
       [ValidateRange(1,32)][int]$Turns, [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Label='run',
       [ValidateSet('EASY','NORMAL','HARD','NIGHTMARE')][string]$Difficulty,
       [ValidateSet('DW','HTTT')][string]$Scenario='DW',
-      [string]$Solver=(Join-Path $PSScriptRoot 'WesnothSolver.exe'),
-      [string]$Source=(Join-Path $PSScriptRoot 'src'), [switch]$Baseline, [switch]$ExpectedDamageOnly, [switch]$Trace)
+      [string]$Solver=(Join-Path $PSScriptRoot '../../release/WesnothSolver.exe'),
+      [string]$Source=(Join-Path $PSScriptRoot '../../src'), [switch]$Baseline, [switch]$ExpectedDamageOnly, [switch]$Trace)
 $ErrorActionPreference='Stop'
+$repoRoot=(Resolve-Path "$PSScriptRoot/../..").Path
 if (!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
 $heir=$Scenario -eq 'HTTT'
 $Scenario=$Scenario.ToUpperInvariant()
@@ -35,7 +36,7 @@ if ($heir) {
 }
 if (!$Turns) { $Turns=$limit }
 if ($Turns -gt $limit) { throw "Scenario only allows $limit turns" }
-$root=Join-Path $PSScriptRoot "scratch/strength/$Scenario-$Difficulty-$Label-$Seed"
+$root=Join-Path $repoRoot "scratch/strength/$Scenario-$Difficulty-$Label-$Seed"
 $addon=Join-Path $root 'data/add-ons/WesDuel'
 $null=New-Item -Path $addon -ItemType Directory -Force
 $campaign=Join-Path (Split-Path $Game) "data/campaigns/$folder"
@@ -126,8 +127,8 @@ $era=for ($i=1;$i -le $rosters.Count;$i++) {
 $header=$header.Replace('NIGHTMARE',$Difficulty).Replace('Dead_Water',$folder).Replace('TRIAL_SIDES',($era -join "`n"))
 "$header`n$wml`n#endif" | Set-Content -LiteralPath "$addon/_main.cfg"
 Copy-Item "$Source/*.lua" -Destination $addon
-Copy-Item "$PSScriptRoot/tests/campaign-bench.lua" -Destination $addon
-(Get-Content "$PSScriptRoot/src/ai.cfg" -Raw).Replace('bot.lua','campaign-bench.lua') | Set-Content "$addon/ai.cfg"
+Copy-Item "$repoRoot/tests/campaign-bench.lua" -Destination $addon
+(Get-Content "$repoRoot/src/ai.cfg" -Raw).Replace('bot.lua','campaign-bench.lua') | Set-Content "$addon/ai.cfg"
 [int]($Baseline -or $ExpectedDamageOnly) | Set-Content "$addon/baseline.txt"
 "0 0" | Set-Content "$addon/answer.txt"
 $opt=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--exit-at-end',

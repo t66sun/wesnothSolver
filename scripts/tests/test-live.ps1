@@ -1,6 +1,6 @@
 param([Parameter(Mandatory)][int]$GameId)
 $ErrorActionPreference='Stop'
-Push-Location -LiteralPath $PSScriptRoot
+Push-Location -LiteralPath "$PSScriptRoot/../.."
 try {
     $game=Get-Process -Id $GameId
     if ($game.ProcessName -ne 'wesnoth' -or !$game.MainWindowHandle -or
