@@ -6,7 +6,7 @@
 
 Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
-[跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
+[限时突围实测](verification/MISSIONS.md) · [跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
 
 ## 接管已打开的本地对局
 
@@ -27,9 +27,11 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 - **征兵和召回**　每一步读取当前阵营和首领能招募的兵种，比较费用、现有部队数量及老兵等级与经验。游戏引擎会核验每次招募或召回。首选兵种受限时尝试其他选择，离开主堡后会寻找附近可用的安全主堡。
 - **围攻决策**　战役中根据游戏提供的单次战斗伤害分布，估算同一目标遭受多次攻击后的剩余血量和击杀概率。每层保留最多 12 条候选攻击序列，最多看 6 次攻击，排除重复单位和落脚格。每次实际出手后读盘重算。这个局部计算为跨回合规划提供先验评分，后续攻击估计没有完整模拟升级、状态变化和脚本事件。目标超过 160 血、伤害结果超过 12 种或概率列不可用时，该目标沿用原有评分。
-- **关键角色**　保护首领、英雄标记单位、匹配失败条件的角色，以及部分不可改名的剧情单位。这些单位会避免单独占村或追击，只有在原地且风险较低时才会主动攻击。敌人靠近主堡或重要角色在堡外遇险时，会尝试调普通部队掩护。结束回合还会检查连续攻击的致死概率，以捕捉平均伤害掩盖的危险。
+- **关键角色**　保护首领、英雄标记单位、匹配失败条件的角色，以及部分不可改名的剧情单位。通常只允许这些角色在原地低风险攻击。护送任务中，德法多等随行角色也可以移动后攻击挡路敌军，前提是反击和下一轮集火风险较低。敌人靠近主堡或重要角色在堡外遇险时，会尝试调普通部队掩护。
 - **遇险交还**　结束回合前再次评估敌方下一轮的攻击范围。如果仍有关键角色面临估计致命的威胁，Solver 会显示该角色的坐标并交还控制，不自动结束本回合。已经执行的行动不会撤销。
 - **关卡目标**　除常规对战外，支持无首领队伍、部分坚守任务和前往路标的任务。内置 8 个固定出口规则，另用中英文目标文字识别部分单一路标和生存目标。没有可识别的敌人或目标且无法继续征兵时，Solver 会提示手动推进。
+- **限时突围**　根据已知地形和指定角色的移动消耗估算时间余量，比较前进、绕路、撤退和护卫开路。期限临近时会接受更高风险。指定角色能直接抵达就优先前往出口。跨回合推演会核对角色、出口和剩余回合。见[《王位继承人》挑战难度首关对照](verification/MISSIONS.md)。
+- **主堡防守**　《死水》首关会优先招募法术单位，安排有等级的部队回防。祭司可以在首领附近低风险移动施法，主力优先集火逼近主堡的敌军。
 - **限制**　脚本可能在行动过程中改变地形、敌军或胜负条件。复杂护送、隐蔽目标、物品解谜和多阶段事件仍可能需要你接手。风险估计不能保证角色存活。接管前建议先存档。
 
 **English** — Open a local campaign on your turn and use the same **Take control** button. Solver recruits and recalls available units, protects identified story characters, and handles some escape and survival objectives. Confirm story prompts yourself. Reconnect after loading or changing scenarios. Save before takeover, especially for scripted missions.
@@ -69,7 +71,7 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 模拟采用本步可生成的候选和敌方可达范围。临时让路后才出现的走法需要下次读盘才能发现。对方的存款和可招单位由可见信息估算，多个敌对阵营合并建模。区域策略和战斗抽样没有穷举全部走法、特殊技能和剧情事件。历史战绩使用的不同视野及算法见各自报告。
 
-[本轮验证结果与逐局记录](verification/HORIZON.md) · [复测及调参方法](#离线调参)
+[战役与小村回归](verification/MISSIONS.md) · [跨回合搜索逐局记录](verification/HORIZON.md) · [复测及调参方法](#离线调参)
 
 ### 早期 rollout 策略
 
@@ -89,6 +91,8 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 .\scripts\benchmarks\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label new -Trace
 .\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label old -Baseline
 .\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty NORMAL -Seed 301 -Label new
+.\scripts\benchmarks\bench-campaign.ps1 -Scenario HTTT -Difficulty HARD -Seed 1701 -Label escape
+.\scripts\benchmarks\verify-missions.ps1
 .\archive\scripts\bench.ps1 -Maps hamlets -Seed 18713 -Policy baseline -Output verification/run-hamlets-base
 .\archive\scripts\bench.ps1 -Maps hamlets -Seed 18713 -Policy rollout -Output verification/run-hamlets-new
 ```

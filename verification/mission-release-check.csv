@@ -1,0 +1,14 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+HTTT,releaseCheck,False,False,HARD,2001,victory,10,6,61,82,36,1510,383,0,0
+HTTT,releaseCheck,False,False,HARD,2002,handoff,6,6,39,53,27,1551,325,0,0
+HTTT,releaseCheck,False,False,HARD,2003,defeat,12,6,62,84,37,1482,346,0,0
+HTTT,releaseCheck,False,False,HARD,2004,victory,11,6,68,91,27,1457,317,0,0
+HTTT,releaseCheck,False,False,HARD,2005,victory,10,6,60,81,29,1450,323,0,0
+HTTT,releaseCheck,False,False,HARD,2006,victory,12,6,69,94,32,1470,323,0,0
+HTTT,releaseCheck,False,False,HARD,2007,victory,10,6,57,81,25,1454,320,0,0
+HTTT,releaseCheck,False,False,HARD,2008,victory,10,6,61,80,21,1399,312,0,0
+HTTT,releaseCheck,False,False,HARD,2009,victory,11,6,67,87,22,1433,307,0,0
+HTTT,releaseCheck,False,False,HARD,2010,victory,11,6,65,87,22,1423,296,0,0
+HTTT,releaseCheck,False,False,NORMAL,321,victory,9,8,64,89,27,1428,300,0,0
+HTTT,releaseCheck,False,False,NORMAL,627,victory,9,8,68,89,35,1042,210,0,0
+HTTT,releaseCheck,False,False,NORMAL,931,victory,9,8,67,89,40,1502,317,0,0

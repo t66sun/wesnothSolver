@@ -1,0 +1,7 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+DW,dwControl,False,False,HARD,1901,victory,22,56,445,526,41,465,591,0,0
+DW,dwControl,False,False,HARD,1902,handoff,12,20,171,217,36,512,630,0,0
+DW,dwControl,False,False,HARD,1903,handoff,13,26,173,233,44,1684,615,0,0
+DW,dwControl,False,False,HARD,1904,handoff,16,25,192,261,29,405,599,0,0
+DW,dwControl,False,False,HARD,1905,handoff,13,24,174,231,40,780,551,0,0
+DW,dwControl,False,False,HARD,1906,handoff,12,25,165,227,24,326,512,0,0

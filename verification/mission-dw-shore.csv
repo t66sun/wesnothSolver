@@ -1,0 +1,13 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+DW,shore,False,False,HARD,73,handoff,11,22,147,210,46,1915,593,0,0
+DW,shore,False,False,HARD,101,victory,21,52,428,520,32,428,612,0,0
+DW,shore,False,False,HARD,167,handoff,15,18,164,212,39,467,595,0,0
+DW,shore,False,False,HARD,301,victory,19,51,376,443,28,212,512,0,0
+DW,shore,False,False,HARD,321,victory,27,68,666,756,29,265,642,0,0
+DW,shore,False,False,HARD,607,handoff,17,25,225,297,26,234,668,0,0
+DW,shore,False,False,HARD,627,handoff,11,23,150,203,29,238,634,0,0
+DW,shore,False,False,HARD,911,handoff,23,33,268,379,41,392,626,0,0
+DW,shore,False,False,HARD,931,handoff,10,23,147,192,36,442,581,0,0
+DW,shore,False,False,HARD,1213,handoff,15,21,156,225,27,251,557,0,0
+DW,shore,False,False,HARD,1511,victory,21,49,353,451,23,358,556,0,0
+DW,shore,False,False,HARD,1811,handoff,11,21,147,196,42,441,641,0,0
