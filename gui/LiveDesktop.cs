@@ -13,7 +13,9 @@ internal sealed class LiveDesktop : Form
     readonly float scale;
     readonly Font body,small,heading,title,action;
     readonly InkButton zh,en,mini,exit,primary;
-    readonly CampaignSwitch fortune,reserveFinish;
+    readonly CampaignSwitch fortune,reserveFinish,multiplayer;
+    readonly string profile,modeFile;
+    Process launched;
     ExistingGame game;
     LiveSession session;
     LiveSession.PendingTurn pending;
@@ -28,6 +30,8 @@ internal sealed class LiveDesktop : Form
     internal LiveDesktop(string settings)
     {
         this.settings=settings;
+        profile=MultiplayerProfile.Root(settings);
+        modeFile=settings+".multiplayer";
         try {
             if(File.Exists(settings)) using(var file=File.OpenText(settings)) english=file.ReadLine()=="en";
         } catch(IOException) { } catch(UnauthorizedAccessException) { }
@@ -41,8 +45,8 @@ internal sealed class LiveDesktop : Form
         DoubleBuffered=true;
         var area=Screen.PrimaryScreen.WorkingArea;
         using(var g=Graphics.FromHwnd(IntPtr.Zero))
-            scale=Math.Min(g.DpiX/96f,Math.Min(area.Width/576f,area.Height/470f));
-        ClientSize=new Size(D(576),D(470));
+            scale=Math.Min(g.DpiX/96f,Math.Min(area.Width/576f,area.Height/522f));
+        ClientSize=new Size(D(576),D(522));
         const string face="Microsoft YaHei UI";
         body=new Font(face,D(17),GraphicsUnit.Pixel);
         small=new Font(face,D(15),GraphicsUnit.Pixel);
@@ -53,18 +57,32 @@ internal sealed class LiveDesktop : Form
         en=Button("en",Kind.Language,403,6,44,44,small,()=>Switch(true));
         mini=Button("minimize",Kind.Minimize,466,6,44,44,body,()=>WindowState=FormWindowState.Minimized);
         exit=Button("exit",Kind.Close,513,6,44,44,body,Close);
-        fortune=new CampaignSwitch {Name="fortune",Bounds=Box(26,272,211,50),Font=body,TabIndex=Controls.Count};
+        multiplayer=new CampaignSwitch {Name="multiplayer",Bounds=Box(26,272,218,50),Font=body,TabIndex=Controls.Count,
+            Checked=File.Exists(modeFile)};
+        Controls.Add(multiplayer);
+        fortune=new CampaignSwitch {Name="fortune",Bounds=Box(26,324,211,50),Font=body,TabIndex=Controls.Count};
         fortune.CheckedChanged+=(s,e)=>{ startAt=0; UpdateView(); };
         Controls.Add(fortune);
-        reserveFinish=new CampaignSwitch {Name="reserveFinish",Bounds=Box(26,324,211,50),Font=body,TabIndex=Controls.Count};
+        reserveFinish=new CampaignSwitch {Name="reserveFinish",Bounds=Box(26,376,211,50),Font=body,TabIndex=Controls.Count};
         reserveFinish.CheckedChanged+=(s,e)=>{ startAt=0; UpdateView(); };
         Controls.Add(reserveFinish);
-        primary=Button("primary",Kind.Primary,361,397,189,49,action,ActivateSession);
+        primary=Button("primary",Kind.Primary,361,449,189,49,action,ActivateSession);
+        multiplayer.CheckedChanged+=(s,e)=>{
+            startAt=0;
+            if(multiplayer.Checked) fortune.Checked=false;
+            try {
+                Directory.CreateDirectory(Path.GetDirectoryName(settings));
+                if(multiplayer.Checked) File.WriteAllText(modeFile,"1"); else File.Delete(modeFile);
+            } catch(IOException) { } catch(UnauthorizedAccessException) { }
+            game=FindTarget();
+            info=new LiveState {Phase="idle"};
+            UpdateView();
+        };
         zh.Text="中文"; en.Text="EN";
         zh.AccessibleName="简体中文"; en.AccessibleName="English";
         Shown+=(s,e)=>{
-            game=ExistingGame.Find();
-            if(game.Problem==null) startAt=clock.ElapsedMilliseconds+3000;
+            game=FindTarget();
+            if(!multiplayer.Checked && game.Problem==null) startAt=clock.ElapsedMilliseconds+3000;
             nextSearch=clock.ElapsedMilliseconds+1200;
             UpdateView();
             timer.Start();
@@ -109,10 +127,10 @@ internal sealed class LiveDesktop : Form
             } else if(countdown!=Remaining()) UpdateView();
         } else if(clock.ElapsedMilliseconds>=nextSearch) {
             nextSearch=clock.ElapsedMilliseconds+1200;
-            var found=ExistingGame.Find();
-            if(found.Id!=game.Id || found.Problem!=game.Problem) {
+            var found=FindTarget();
+            if(found.Id!=game.Id || found.Problem!=game.Problem || (info.Phase=="starting" && !Starting)) {
                 game=found;
-                info=new LiveState {Phase="idle"};
+                info=new LiveState {Phase=info.Phase=="starting" && !Starting?"launch_error":"idle"};
                 UpdateView();
             }
         }
@@ -120,18 +138,51 @@ internal sealed class LiveDesktop : Form
 
     int Remaining() { return (int)Math.Max(0,(startAt-clock.ElapsedMilliseconds+999)/1000); }
 
+    ExistingGame FindTarget()
+    {
+        return ExistingGame.Find(multiplayer.Checked?profile:null);
+    }
+
+    bool Starting { get { return launched!=null && !launched.HasExited; } }
+    bool NeedsLaunch { get { return multiplayer.Checked && game!=null && game.Problem=="missing"; } }
+
+    void LaunchClient()
+    {
+        if(Starting) return;
+        try {
+            string exe=Program.FindGame();
+            if(File.Exists(settings)) {
+                string[] lines=File.ReadAllLines(settings);
+                if(lines.Length>1 && Desktop.IsGame(lines[1])) exe=lines[1];
+            }
+            if(!Desktop.IsGame(exe)) {
+                using(var dialog=new OpenFileDialog {Filter="Wesnoth (wesnoth.exe)|wesnoth.exe",RestoreDirectory=true}) {
+                    if(dialog.ShowDialog(this)!=DialogResult.OK || !Desktop.IsGame(dialog.FileName)) return;
+                    exe=dialog.FileName;
+                }
+            }
+            if(launched!=null) launched.Dispose();
+            launched=MultiplayerProfile.Launch(exe,profile);
+            info=new LiveState {Phase="starting"};
+        } catch(Exception e) { info=new LiveState {Phase="launch_error",Details=e.Message}; }
+        UpdateView();
+    }
+
     async void ActivateSession()
     {
         if(startAt!=0) { startAt=0; UpdateView(); return; }
         if(session!=null) { StopSession(); return; }
-        game=ExistingGame.Find();
+        game=FindTarget();
+        if(NeedsLaunch) { LaunchClient(); return; }
         if(game.Problem!=null) { UpdateView(); return; }
-        session=new LiveSession(game,fortune.Checked,reserveFinish.Checked) {Pending=pending};
+        session=new LiveSession(game,fortune.Checked,reserveFinish.Checked) {
+            Pending=multiplayer.Checked?null:pending, MultiplayerRoot=multiplayer.Checked?profile:null
+        };
         info=session.Snapshot();
         UpdateView();
         await Task.Run(()=>session.Run());
         info=session.Snapshot();
-        pending=session.Pending;
+        if(!multiplayer.Checked) pending=session.Pending;
         session=null;
         stopping=false;
         fortune.Checked=false;
@@ -151,10 +202,17 @@ internal sealed class LiveDesktop : Form
     {
         if(stopping) return T("正在交还控制…","Releasing control…");
         if(startAt!=0) return T(countdown+" 秒后接管当前方","Taking over in "+countdown+" s");
+        if(NeedsLaunch) return Starting?T("正在启动多人客户端…","Starting multiplayer client…"):
+            info.Phase=="launch_error"?T("启动失败","Launch failed"):T("免调试多人模式","Multiplayer without debug");
         if(game==null || game.Problem=="missing") return T("等待游戏窗口","Waiting for Wesnoth");
         if(game.Problem=="multiple") return T("找到多个游戏窗口","Multiple game windows");
         switch(info.Phase) {
-            case "idle": return T("已找到游戏窗口","Game detected");
+            case "idle": return multiplayer.Checked?T("多人客户端已就绪","Multiplayer client ready"):T("已找到游戏窗口","Game detected");
+            case "ready": return T("等待我方可操作","Waiting for a playable turn");
+            case "mp_profile": return T("请使用多人模式","Use the multiplayer client");
+            case "mp_timeout": return T("尚未连接多人对局","No multiplayer match connected");
+            case "human": return multiplayer.Checked?T("当前无法操作你的席位","Your seat is not playable yet"):T("未能接管","Unable to take control");
+            case "changed": return T("已切换对局，请重新接管","Match changed. Reconnect to play.");
             case "connecting": return T("正在读取当前对局…","Reading the board…");
             case "queued": return T("等待我方回合后重新接管","Reconnecting on your next turn");
             case "expired": return T("重连已过期","Reconnection expired");
@@ -180,10 +238,15 @@ internal sealed class LiveDesktop : Form
 
     string Guidance()
     {
+        if(NeedsLaunch) return info.Phase=="launch_error"?T("请检查游戏路径及配置目录的写入权限。","Check the game path and profile permissions."):
+            T("从这里启动游戏，在新窗口登录并加入他人的房间。","Launch here, then sign in and join a room.");
         if(game==null || game.Problem=="missing") return T("先打开 Wesnoth，进入本地对局。","Open a local match in Wesnoth.");
         if(game.Problem=="multiple") return T("请只保留要接管的游戏窗口。","Leave only the target Wesnoth window open.");
         switch(info.Phase) {
             case "connecting": return T("连接时请让游戏保持在前台。","Keep the game in front while connecting.");
+            case "mp_profile": return T("请开启免调试多人模式，从 Solver 启动游戏。","Enable multiplayer mode and launch from Solver.");
+            case "ready": return T("请保持游戏在前台。若未行动，关闭弹窗后按 F8。","Keep the map in front. If idle, close dialogs and press F8.");
+            case "mp_timeout": return T("请在自己的回合关闭弹窗，再点接管当前方。","Dismiss dialogs on your turn and click Take control.");
             case "queued": return T("轮到原阵营时自动接管。若已读档，请取消后再接管。","Loaded a save? Cancel and reconnect on your turn.");
             case "expired": return T("轮到你时，请在地图上重新接管。","On your turn, reconnect from the map.");
             case "busy": return T("另一个 Solver 已接管本局，请在原窗口操作。","This match is already controlled by another Solver.");
@@ -191,7 +254,9 @@ internal sealed class LiveDesktop : Form
             case "prompt": return T("请关闭弹窗和输入框，确认冒号能打开命令栏。","Close dialogs and ensure the colon key opens commands.");
             case "log": return T("找不到本局日志，请使用启用日志的 1.18 版。","Wesnoth 1.18 file logging is required.");
             case "timeout": return T("没有收到回传，请确认本局允许调试命令。","No reply. Check that debug commands are available.");
-            case "network": case "human": return T("仅支持本地对局中当前可操作的人类方。","Use this on your local human turn.");
+            case "network": case "human": return multiplayer.Checked?
+                T("请等到自己的回合，关闭弹窗后再接管。","Wait for your turn, close dialogs and try again."):
+                T("仅支持本地对局中当前可操作的人类方。","Use this on your local human turn.");
             case "luck_campaign": return T("请进入单人战役，或关闭作弊后再接管。","Open a solo campaign or leave the cheat off.");
             case "luck_rng": return T("请检查随机模式。已结算的攻击无法撤回。","Check the RNG mode. Resolved strikes still count.");
             case "blocked": case "unsupported": return T("没有可执行的方案，请手动继续本回合。","No supported plan. Continue this turn manually.");
@@ -218,16 +283,20 @@ internal sealed class LiveDesktop : Form
         zh.Selected=!english; en.Selected=english;
         mini.AccessibleName=T("最小化","Minimize");
         exit.AccessibleName=T("关闭","Close");
-        reserveFinish.Enabled=fortune.Enabled=session==null;
+        reserveFinish.Enabled=multiplayer.Enabled=session==null;
+        multiplayer.Text=T("免调试多人模式","Multiplayer");
+        multiplayer.AccessibleName=multiplayer.Text;
+        multiplayer.AccessibleDescription=T("使用独立客户端，仅操作你的多人席位。","Use an isolated client without debug for your own side.");
+        fortune.Enabled=session==null && !multiplayer.Checked;
         reserveFinish.Text=T("保留最后一步","Finish manually");
         reserveFinish.AccessibleName=reserveFinish.Text;
         reserveFinish.AccessibleDescription=T("在可能斩杀目标、抵达出口或结束坚守前交还控制。","Pause before a potential finishing blow, exit move or final survival turn end.");
         fortune.Text=T("战役作弊","Campaign cheat");
         fortune.AccessibleName=fortune.Text;
         fortune.AccessibleDescription=T("仅限单人战役，调整投点使我方命中、敌方落空。请先另存。","Solo campaigns only. Favor our hits and enemy misses. Save separately first.");
-        primary.Enabled=!stopping && game!=null && (session!=null || game.Problem==null);
+        primary.Enabled=!stopping && game!=null && (session!=null || game.Problem==null || (NeedsLaunch && !Starting));
         primary.Text=startAt!=0 || info.Phase=="queued"?T("取消接管","Cancel"):
-            session!=null?T("停止接管","Release control"):T("接管当前方","Take control");
+            session!=null?T("停止接管","Release control"):NeedsLaunch?T("启动游戏","Launch game"):T("接管当前方","Take control");
         AccessibleDescription=Phase()+" "+Guidance();
         Invalidate();
     }
@@ -258,6 +327,7 @@ internal sealed class LiveDesktop : Form
             g.DrawLine(p,D(26),D(271),D(550),D(271));
             g.DrawLine(p,D(26),D(323),D(550),D(323));
             g.DrawLine(p,D(26),D(375),D(550),D(375));
+            g.DrawLine(p,D(26),D(427),D(550),D(427));
         }
         using(var p=new Pen(Theme.Border)) g.DrawLine(p,D(457),D(18),D(457),D(38));
         Theme.Label(g,Phase(),heading,Theme.Text,Box(26,80,520,43));
@@ -277,29 +347,33 @@ internal sealed class LiveDesktop : Form
         } else {
             Theme.Label(g,Guidance(),body,Theme.Text,Box(26,133,524,38));
             bool released=info.Phase=="released" || info.Phase.StartsWith("finish_");
-            Theme.Label(g,released?T("在游戏内输入 :nodebug 可关闭调试模式。","Use :nodebug in the game to leave debug mode."):
+            Theme.Label(g,multiplayer.Checked?T("使用独立配置和存档，只操作当前本地人类方。","Separate profile and saves. Only your own side is played."):
+                released?T("在游戏内输入 :nodebug 可关闭调试模式。","Use :nodebug in the game to leave debug mode."):
                 T("通过游戏调试命令读取棋盘，只操作接管时的当前方。","Uses debug commands to play only the current local side."),
                 small,Theme.Muted,Box(26,192,524,33));
             Theme.Label(g,released?T("已提交 "+info.Steps+" 次决策","Decisions sent  "+info.Steps):
-                T("停止接管会保留游戏窗口。","Releasing control keeps your game open."),
+                multiplayer.Checked?T("请在允许 AI 的房间使用，轮到自己后再点接管。","Use in AI-friendly games. Take control on your turn."):
+                    T("停止接管会保留游戏窗口。","Releasing control keeps your game open."),
                 small,Theme.Muted,Box(26,222,524,30));
         }
-        string hint=fortune.Checked
+        Theme.Label(g,T("独立窗口 · 无需 Debug","Separate client · No debug"),small,
+            multiplayer.Checked?Theme.Gold:Theme.Muted,Box(247,272,303,50),TextFormatFlags.Right);
+        string hint=multiplayer.Checked?T("多人模式下不可用","Unavailable in multiplayer"):fortune.Checked
             ? (session==null?T("请先另存，可能影响回放","Save separately. Replays may differ.")
                 :!info.Fortune?T("接管成功后启用","Activates after connection")
                 :T("已启用 · 我方命中，敌方落空","On · Favor hits and dodges"))
             : T("仅限单人 · 我方命中，敌方落空","Solo only · Favor hits and dodges");
-        Theme.Label(g,hint,small,fortune.Checked?Theme.Gold:Theme.Muted,Box(240,272,310,50),TextFormatFlags.Right);
+        Theme.Label(g,hint,small,fortune.Checked?Theme.Gold:Theme.Muted,Box(240,324,310,50),TextFormatFlags.Right);
         Theme.Label(g,T("斩杀、抵达或坚守到期前交还","Pause before a kill, exit or final turn"),
-            small,reserveFinish.Checked?Theme.Gold:Theme.Muted,Box(240,324,310,50),TextFormatFlags.Right);
+            small,reserveFinish.Checked?Theme.Gold:Theme.Muted,Box(240,376,310,50),TextFormatFlags.Right);
         bool found=game!=null && game.Id!=0;
         using(var b=new SolidBrush(live?Theme.Green:found?Theme.Gold:Theme.Border))
-            g.FillEllipse(b,Box(26,417,10,10));
+            g.FillEllipse(b,Box(26,469,10,10));
         var status=live?T("已决策 "+info.Steps+" 步","Decisions  "+info.Steps):
             found?"Wesnoth    ·    PID "+game.Id:T("尚未连接","Disconnected");
         if(info.Timeouts>0 || info.Mismatches>0)
             status=T("超时 ","Timeouts ")+info.Timeouts+"/10  ·  "+T("投点不符 ","Roll errors ")+info.Mismatches+"/5";
-        Theme.Label(g,status,small,Theme.Muted,Box(49,397,290,49));
+        Theme.Label(g,status,small,Theme.Muted,Box(49,449,290,49));
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -321,6 +395,7 @@ internal sealed class LiveDesktop : Form
     {
         if(disposing && !IsDisposed) {
             timer.Dispose();
+            if(launched!=null) launched.Dispose();
             body.Dispose(); small.Dispose(); heading.Dispose(); action.Dispose(); title.Dispose();
         }
         base.Dispose(disposing);

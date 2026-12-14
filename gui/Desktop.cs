@@ -127,7 +127,7 @@ internal sealed partial class Desktop : Form
         } catch(IOException) { } catch(UnauthorizedAccessException) { }
     }
 
-    static bool IsGame(string path)
+    internal static bool IsGame(string path)
     {
         return File.Exists(path) && Path.GetFileName(path).Equals("wesnoth.exe",StringComparison.OrdinalIgnoreCase)
             && Directory.Exists(Path.Combine(Path.GetDirectoryName(path),"data","multiplayer","maps"));

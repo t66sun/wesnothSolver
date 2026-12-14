@@ -172,6 +172,32 @@ class DesktopTests
             live.GetMethod("Switch",Hidden).Invoke(window,new object[]{true});
             Check(toggle.Checked && toggle.Text=="Campaign cheat" && finish.Checked && finish.Text=="Finish manually","Language change keeps both choices");
             Capture("fortune-on");
+            var multiplayer=(CheckBox)window.Controls["multiplayer"];
+            Check(!multiplayer.Checked && multiplayer.Enabled,"Multiplayer is opt-in");
+            live.GetField("startAt",Hidden).SetValue(window,10000L);
+            multiplayer.Checked=true;
+            Check(!toggle.Checked && !toggle.Enabled && finish.Enabled && (long)Read(window,"startAt")==0,
+                  "Multiplayer cancels countdown and blocks campaign cheats");
+            Check(window.Controls["primary"].Text=="Launch game" && window.Controls["primary"].Enabled,
+                  "Launch an isolated client instead of attaching to a stock window");
+            Capture("multiplayer-en");
+            live.GetMethod("Switch",Hidden).Invoke(window,new object[]{false});
+            Check(multiplayer.Checked && multiplayer.Text=="免调试多人模式" &&
+                  window.Controls["primary"].Text=="启动游戏","Multiplayer launch in Chinese");
+            Capture("multiplayer-zh");
+            using(var reopened=(Form)Activator.CreateInstance(live,Hidden,null,new object[]{settings},null))
+                Check(((CheckBox)reopened.Controls["multiplayer"]).Checked,"Remember multiplayer mode");
+            var mp=Activator.CreateInstance(session,Hidden,null,new object[]{game,false,false},null);
+            session.GetField("MultiplayerRoot",Hidden).SetValue(mp,root);
+            session.GetMethod("Install",Hidden).Invoke(mp,null);
+            try {
+                string dir=(string)Read(mp,"folder");
+                Check(File.Exists(Path.Combine(dir,"bot.lua")) && !File.Exists(Path.Combine(dir,"fortune.lua"))
+                      && !File.Exists(Path.Combine(dir,"attach.lua")),"No debug or RNG scripts in multiplayer");
+            } finally { session.GetMethod("Cleanup",Hidden).Invoke(mp,null); }
+            multiplayer.Checked=false;
+            Check(!toggle.Checked && toggle.Enabled,"Returning to local mode keeps cheats off");
+            live.GetField("game",Hidden).SetValue(window,game);
             target.GetField("Window",Hidden).SetValue(game,window.Handle);
             target.GetField("Id",Hidden).SetValue(game,Process.GetCurrentProcess().Id);
             foreach(bool enabled in new[]{false,true}) {
@@ -180,7 +206,7 @@ class DesktopTests
                 var connection=Activator.CreateInstance(session,Hidden,null,new object[]{game,enabled,finish.Checked},null);
                 live.GetField("session",Hidden).SetValue(window,connection);
                 live.GetMethod("UpdateView",Hidden).Invoke(window,null);
-                Check(!toggle.Enabled && !finish.Enabled,"Modes are locked during takeover");
+                    Check(!toggle.Enabled && !finish.Enabled && !multiplayer.Enabled,"Modes are locked during takeover");
                 session.GetMethod("Install",Hidden).Invoke(connection,null);
                 string folder=(string)Read(connection,"folder");
                 try {
