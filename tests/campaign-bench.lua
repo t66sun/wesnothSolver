@@ -5,13 +5,13 @@ local function check_opening(s)
     local id=wesnoth.scenario.id
     if id=='01_The_Elves_Besieged' then
         if #wesnoth.sides~=6 or #s.ours~=2 or #s.enemies~=3 or s.leader.raw.id~='Konrad'
-            or not wesnoth.units.get('Delfador') or not s.objective or s.objective.k~=1001 then return end
+            or not wesnoth.units.get('Delfador') or not s.board.hex[1001] then return end
         for side=2,6 do
             if wesnoth.sides.is_enemy(1,side)~=(side<=4) then return end
         end
     elseif id=='01_Invasion' then
         if #s.ours~=9 or #s.enemies~=2 or s.count~=6 or s.leader.raw.id~='Kai Krellis'
-            or s.leader.type~='Merman Child King' or s.king.type~='Dark Sorcerer' then return end
+            or s.leader.type~='Merman Child King' or not (s.enemies[1].type=='Dark Sorcerer' or s.enemies[2].type=='Dark Sorcerer') then return end
     else return end
     std_print('TRIAL READY')
 end

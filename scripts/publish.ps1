@@ -21,6 +21,7 @@ try {
 
     & "$PSScriptRoot/build.ps1" -IfNeeded
     & "$PSScriptRoot/tests/test.ps1"
+    & "$PSScriptRoot/tests/test-engine.ps1"
     & "$PSScriptRoot/tests/test-search.ps1"
     & "$PSScriptRoot/tests/test-search.ps1" -Binary ./release/WesnothSolver.exe
     & "$PSScriptRoot/tests/test-horizon.ps1"

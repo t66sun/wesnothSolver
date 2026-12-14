@@ -36,7 +36,7 @@ internal sealed class Piece
 {
     internal string Type,Id,Name;
     internal Cell At;
-    internal int Side,Hp,Max,Moves,Speed,Attacks,Level,Cost,Xp,Need,Align;
+    internal int Side,Hp,Max,Moves,Speed,Attacks,Level,Cost,Xp,Need,Align,ObservationOrder;
     internal bool Leader,Hero,Fixed,Poison,Slow,Heals,Skirmish,Regen,Statue,Protected,Guarding;
     internal int[] Res,Move,Defense;
     internal readonly List<Arm> Weapons=new List<Arm>();

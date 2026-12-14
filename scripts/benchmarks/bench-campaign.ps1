@@ -139,6 +139,8 @@ $opt=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--ex
 for ($i=1;$i -le $rosters.Count;$i++) { $opt+=@('--controller',"${i}:ai",'--side',"${i}:Trial$i") }
 $asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $Solver)))
 $choose=$asm.GetType('Planner').GetMethod('Choose')
+$engine=[Activator]::CreateInstance($asm.GetType('SolverSession'))
+$engine.ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent
 # Strip only the optional probability column to replay the original planner
 # with the exact same candidate generator. Compare up to 128 decisions
 # after the game so the second search cannot consume the live time budget.
@@ -147,13 +149,12 @@ $probes=[Collections.Generic.List[string]]::new()
 $rollouts=0
 $log=& $Game @opt 2>&1 | ForEach-Object {
     $line="$_"
-    if($line -match '^WD\? (\d+) (.*)$'){
+    if($line -match '^WD\? (\d+(?:\.\d+)?) (.*)$'){
         $step=$matches[1]
-        $message=$matches[2]
+        $pick=$engine.Reply($matches[2])
+        $message=[string]$engine.Payload
         if ($message.Contains('#')) { $rollouts++ }
         if ($Trace -and $probes.Count -lt 128 -and ($message.Contains(':') -or $message.Contains('#'))) { $probes.Add($message) }
-        if ($ExpectedDamageOnly) { $message=$message -replace $distribution,'' }
-        $pick=$choose.Invoke($null,@($message))
         [IO.File]::WriteAllText("$addon/answer.txt","$step $pick`n")
     } else { $line }
 }

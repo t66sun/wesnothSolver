@@ -21,7 +21,16 @@ local function run()
             summary=s.count..'/'..s.theirs
         end
         function live.send(line)
-            if line:match('^WD%? ') then plan=line end
+            if line:match('^WD%? ') then
+                std_print(line)
+                if line:find(' B,',1,true) then
+                    -- Only the capture duration may differ.
+                    local fields={}
+                    for v in line:gmatch('[^,]+') do fields[#fields+1]=v end
+                    fields[12]='0'
+                    plan=table.concat(fields,',')
+                end
+            end
         end
         local data={live=live}
         assert(bot:evaluation({},data)>0 and data.action.kind=='recruit','cannot recruit with an unseen leader')

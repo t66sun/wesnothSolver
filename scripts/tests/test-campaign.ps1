@@ -14,7 +14,15 @@ $opts=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--e
     '--userdata-dir',$room,'--userconfig-dir',$room,'--usercache-dir',"$repoRoot/scratch/campaign-tests/cache",
     '--turns','1','--controller','1:ai','--controller','2:ai','--side','1:Loyalists','--side','2:Undead',
     '--parm','1:fog:no','--parm','2:fog:no','--rng-seed','17','--ai-config','1:~add-ons/WesDuel/ai.cfg')
-$log=@(& $Game @opts 2>&1 | ForEach-Object { "$_" })
+$assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes("$repoRoot/release/WesnothSolver.exe"))
+$engine=[Activator]::CreateInstance($assembly.GetType('SolverSession'))
+$log=@(& $Game @opts 2>&1 | ForEach-Object {
+    if("$_" -match '^WD\? (\d+(?:\.\d+)?) (.*)$'){
+        $step=$matches[1]
+        $answer=$engine.Reply($matches[2])
+        [IO.File]::WriteAllText("$addon/answer.txt","$step $answer`n")
+    } else { "$_" }
+})
 $code=$LASTEXITCODE
 $log | Set-Content "$room/test.log"
 $log | Where-Object {$_ -match '^CAMPAIGN |error (scripting|lua)'}

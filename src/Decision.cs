@@ -12,6 +12,8 @@ public sealed class SolverSession
     NativeRules native;
     string identity;
     public string Payload { get; private set; }
+    internal int FinishAt { get; private set; }
+    public bool ExpectedDamageOnly { get; set; }
     public int Unseen { get; private set; }
     public string Reply(string message) {
         if(message.StartsWith("B,",StringComparison.Ordinal)) {
@@ -34,6 +36,7 @@ public sealed class SolverSession
         Begin(board,rules);
         var choice=Select();
         stop=current.Stop;
+        FinishAt=current.Finish==null?0:current.Finish.Key;
         current=null;
         return choice;
     }
@@ -190,7 +193,8 @@ internal sealed partial class Decision
         if(rules.Pending) return null;
         if(Expired && list.Count==0) { Stop="late"; return null; }
         Payload=Describe(list);
-        int picked=Planner.Choose(Payload);
+        int picked=Planner.Choose(session.ExpectedDamageOnly?
+            System.Text.RegularExpressions.Regex.Replace(Payload,@",\d+:\d+(?:\|\d+:\d+)*(?=;)",""):Payload);
         var action=picked==0?null:list[picked-1];
         if(b.ReserveFinish) Finisher(action);
         if(Stop!=null) return null;

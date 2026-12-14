@@ -58,7 +58,7 @@ internal sealed class NativeRules : IGameRules
                         Skirmish=(flags&32)!=0,Regen=(flags&64)!=0,Statue=(flags&128)!=0,Fixed=(flags&256)!=0,
                         Hp=Num(f[4]),Max=Num(f[5]),Moves=Num(f[6]),Speed=Num(f[7]),Attacks=Num(f[8]),
                         Level=Num(f[9]),Cost=Num(f[10]),Xp=Num(f[11]),Need=Num(f[12]),Align=Num(f[13]),
-                        Type=Decode(f[14]),Id=Decode(f[15]),Name=Decode(f[16]),
+                        Type=Decode(f[14]),Id=Decode(f[15]),Name=Decode(f[16]),ObservationOrder=Num(f[17]),
                         Res=Vector(f[18]),Move=Vector(f[19]),Defense=Vector(f[20])};
                     foreach(var encoded in f[21].Split(new[]{'|'},StringSplitOptions.RemoveEmptyEntries)) {
                         var w=encoded.Split(':');
@@ -76,6 +76,7 @@ internal sealed class NativeRules : IGameRules
                 default: throw new InvalidDataException("Unknown observation");
             }
         }
+        b.Units.Sort((a,c)=>a.ObservationOrder.CompareTo(c.ObservationOrder));
         return b;
     }
 

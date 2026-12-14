@@ -212,6 +212,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
         } else if(trace && !quiet && line.Length>0) Console.Error.WriteLine(line);
     }
 
+    readonly SolverSession engine=new SolverSession();
     void Receive(string line)
     {
         if(line.StartsWith("WD@ ")) {
@@ -226,19 +227,20 @@ Only side-visible units. Engine-checked actions only. No online play.");
             return;
         }
         if(line.StartsWith("WD? ")) {
-            requests++;
             int pos=line.IndexOf(' ',4);
             var id=line.Substring(4,pos-4);
-            if(line.IndexOf('#',pos+1)>=0) rollouts++;
-            int decision;
+            if(!id.Contains(".")) requests++;
+            string decision;
             Planner.Tuning=weights;
-            try { decision=Planner.Choose(line.Substring(pos+1)); }
+            try { decision=engine.Reply(line.Substring(pos+1)); }
             finally { Planner.Tuning=null; }
-            if(capture && !quiet && framesThisTurn<2 && Planner.SearchReport!=null && line.IndexOf('~',pos)>=0) {
+            string payload=engine.Payload;
+            if(payload!=null && payload.Contains("#")) rollouts++;
+            if(payload!=null && capture && !quiet && framesThisTurn<2 && Planner.SearchReport!=null && payload.Contains("~")) {
                 framesThisTurn++;
-                Console.WriteLine("FRAME "+line.Substring(pos+1));
+                Console.WriteLine("FRAME "+payload);
             }
-            if(Planner.SearchReport!=null && trace && !quiet) Console.WriteLine("SEARCH "+Planner.SearchReport);
+            if(payload!=null && Planner.SearchReport!=null && trace && !quiet) Console.WriteLine("SEARCH "+Planner.SearchReport);
             // Only complete, matching lines are accepted. The Lua reader may briefly
             // hold the previous answer open, so retry within a small bounded window.
             for(int i=0;i<15;i++) {

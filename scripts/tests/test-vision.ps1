@@ -15,13 +15,20 @@ foreach($shroud in 'no','yes'){
     }
     Copy-Item "$repoRoot/tests/vision-test.lua" -Destination $addon
     (Get-Content "$repoRoot/src/ai.cfg" -Raw).Replace('bot.lua','vision-test.lua') | Set-Content "$addon/ai.cfg"
-    [IO.File]::WriteAllText("$addon/answer.txt","1 1`n")
+    $engine=$null
     $opts=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--exit-at-end',
         '--multiplayer','--era','era_default','--scenario','multiplayer_Hamlets',
         '--userdata-dir',$dir,'--userconfig-dir',$dir,'--usercache-dir',"$dir/cache",
         '--turns','1','--controller','1:ai','--controller','2:ai','--side','1:Loyalists','--side','2:Undead',
         '--parm','1:fog:yes','--parm',"1:shroud:$shroud",'--ai-config','1:~add-ons/WesDuel/ai.cfg')
-    $log=@(& $Game @opts 2>&1 | ForEach-Object { "$_" })
+    $log=@(& $Game @opts 2>&1 | ForEach-Object {
+        if("$_" -match '^WD\? (\d+(?:\.\d+)?) (.*)$'){
+            $step=$matches[1]
+            if($step -eq '1'){$engine=[Activator]::CreateInstance($gui.GetType('SolverSession'))}
+            $answer=$engine.Reply($matches[2])
+            [IO.File]::WriteAllText("$addon/answer.txt","$step $answer`n")
+        } else { "$_" }
+    })
     $code=$LASTEXITCODE
     $log | Set-Content "$dir/test.log"
     $expected=($shroud -eq 'yes').ToString().ToLowerInvariant()

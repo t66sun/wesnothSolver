@@ -33,7 +33,7 @@ internal sealed partial class LiveSession
     int wakeAttempts;
     readonly Stopwatch wake=new Stopwatch();
     static readonly string[] Bootstrap={"initialize.lua","attach.lua"};
-    static readonly string[] Files={"bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua","fortune.lua"};
+    static readonly string[] Files={"bot.lua","board.lua","fortune.lua"};
     readonly ExistingGame target;
     readonly bool fortune,reserveFinish;
     readonly string token="WS"+Guid.NewGuid().ToString("N").Substring(0,16);
@@ -42,7 +42,8 @@ internal sealed partial class LiveSession
     volatile bool stopping;
     string folder,reply,flag,resume;
     long waitPosition;
-    int requested;
+    int requested,round;
+    readonly SolverSession engine=new SolverSession();
     readonly Stopwatch settlement=new Stopwatch();
     internal LiveSession(ExistingGame game,bool fortune=false):this(game,fortune,false) { }
     internal LiveSession(ExistingGame game,bool fortune,bool reserveFinish)
@@ -168,13 +169,18 @@ internal sealed partial class LiveSession
     void Decide(string line)
     {
         int space=line.IndexOf(' ',4);
-        int step=int.Parse(line.Substring(4,space-4));
-        if(step!=requested+1 || state.Side==0) throw new InvalidDataException("Unexpected decision number");
+        string id=line.Substring(4,space-4);
+        string[] parts=id.Split('.');
+        int step=int.Parse(parts[0]);
+        if(state.Side==0 || (parts.Length==1 ? step!=requested+1 :
+            parts.Length!=2 || step!=requested || int.Parse(parts[1])!=round+1))
+            throw new InvalidDataException("Unexpected decision number");
+        round=parts.Length==1?0:round+1;
         requested=step;
-        int choice=Planner.Choose(line.Substring(space+1));
+        string choice=engine.Reply(line.Substring(space+1));
         for(int i=0;i<15 && !stopping;i++) {
             try {
-                lock(gate) if(!stopping) File.WriteAllText(reply,step+" "+choice+"\n");
+                lock(gate) if(!stopping) File.WriteAllText(reply,id+" "+choice+"\n");
                 return;
             } catch(IOException) { Thread.Sleep(1); }
         }
@@ -286,7 +292,7 @@ internal sealed partial class LiveSession
                         if(!Receive(message)) return;
                         // Allow for both the reader buffer and the current chunk.
                         if(state.Phase=="waiting") waitPosition=Math.Max(0,log.Position-2*chars.Length);
-                    } else if(c!='\r' && line.Length<131072) line.Append(c);
+                    } else if(c!='\r' && line.Length<4194304) line.Append(c);
                 }
             }
         }

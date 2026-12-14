@@ -68,8 +68,16 @@ foreach($mode in $Cases) {
         }
         'peril' {
             @'
-                local campaign=wesnoth.require '~add-ons/SESSION_ID/campaign.lua'
-                campaign.danger=function(s) return s.leader end
+                local bot=wesnoth.require '~add-ons/SESSION_ID/bot.lua'
+                local evaluate=bot.evaluation
+                function bot:evaluation(cfg,data)
+                    if data.seq==1 then
+                        local leader=wesnoth.units.get('One')
+                        leader.moves=0
+                        leader.hitpoints=1
+                    end
+                    return evaluate(self,cfg,data)
+                end
 '@
         }
         {$_ -in 'four','five'} {
