@@ -204,7 +204,12 @@ internal sealed partial class LiveSession
                 Thread.Sleep(520);
                 return true;
             case "recruit":
-                target.StockHover(map.Center(order.To));
+                // Ctrl+R uses the last hex recognized by the game. An
+                // invalid location lets the game pick another castle.
+                StockBoard.Cell castle;
+                if(!board.Map.TryGetValue(order.To,out castle) || !castle.Castle ||
+                    board.Units.ContainsKey(order.To)) return false;
+                PointAt(map,order.To);
                 CheckInput();
                 target.StockKey(82,19,true);
                 CheckDialog(true,false);
@@ -264,7 +269,9 @@ internal sealed partial class LiveSession
     static bool Changed(StockBoard b,StockBoard next,StockCommand a)
     {
         StockBoard.Unit u;
-        if(a.Name=="recruit") return next.Ours.Count>b.Ours.Count && next.Gold<b.Gold;
+        if(a.Name=="recruit") return !b.Units.ContainsKey(a.To) &&
+            next.Ours.Count>b.Ours.Count && next.Gold<b.Gold &&
+            next.Units.TryGetValue(a.To,out u) && u.Side==b.Side && u.Type==a.RecruitType;
         if(a.To!=a.Actor.Pos) {
             if(b.Ours.Any(v=>v!=a.Actor && !next.Units.ContainsKey(v.Pos)))
                 throw new InvalidOperationException("stock_selection");
@@ -344,7 +351,8 @@ internal sealed partial class LiveSession
                         (order.Target==null?"":" vs "+order.Target.Pos+" w"+order.Weapon);
                 }
                 if(!Execute(b,order)) {
-                    skip.Add(order.Actor.Pos);
+                    if(order.Name=="recruit") hire=false;
+                    else skip.Add(order.Actor.Pos);
                     watch.Restart();
                     continue;
                 }

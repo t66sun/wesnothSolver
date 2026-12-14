@@ -5,7 +5,7 @@ using Unit=StockBoard.Unit;
 
 internal sealed class StockCommand
 {
-    internal string Name="end",Recruit,Stop;
+    internal string Name="end",Recruit,RecruitType,Stop;
     internal Unit Actor,Target;
     internal int To,Weapon;
 
@@ -95,7 +95,8 @@ internal sealed partial class StockAdapter : IGameRules
         string stop;
         var order=engine.Pick(b,this,out stop);
         if(order==null) return new StockCommand{Stop=stop,To=engine.FinishAt};
-        if(order.Hire!=null) return new StockCommand{Name="recruit",Recruit=types.Label(types.Find(order.Hire.Type)),To=order.To.Key};
+        if(order.Hire!=null) return new StockCommand{Name="recruit",RecruitType=order.Hire.Type,
+            Recruit=types.Label(types.Find(order.Hire.Type)),To=order.To.Key};
         return new StockCommand{Name=order.Target==null?"move":"attack",To=order.To.Key,Weapon=order.Weapon,
             Actor=board.Units[order.Actor.At.Key],Target=order.Target==null?null:board.Units[order.Target.At.Key]};
     }

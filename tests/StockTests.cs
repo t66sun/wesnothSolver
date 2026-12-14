@@ -15,6 +15,9 @@ internal sealed partial class LiveSession
     internal bool ConfirmTestSelection(StockSight map,StockBoard b,StockCommand a) {
         return ConfirmSelection(map,b,a,false);
     }
+    internal static bool ConfirmTestReceipt(StockBoard b,StockBoard next,StockCommand a) {
+        return Changed(b,next,a);
+    }
 }
 
 // Desktop comparisons deliberately use one-way information flow. Only the
@@ -147,6 +150,19 @@ y=3
         var a=new StockAdapter(b,types,spent,true,false,10000,0,terrain).ReadOrder(game);
         Check(a.Name=="recruit" && a.Recruit==types.Label(types.Find("Ghost")) && a.To==1002 &&
             game.Payload=="2600;","same opening and prior as the native adapter");
+        var next=new Board{Side=1,Gold=80};
+        next.Ours.Add(chief);
+        next.Units.Add(chief.Pos,chief);
+        var hire=new Board.Unit{Id="new",Side=1,Type="Ghost",Pos=2002};
+        next.Ours.Add(hire);
+        next.Units.Add(hire.Pos,hire);
+        Check(!LiveSession.ConfirmTestReceipt(b,next,a),"recruitment at the wrong hex was confirmed");
+        next.Units.Remove(hire.Pos);
+        hire.Pos=1002; hire.Type="Skeleton";
+        next.Units.Add(hire.Pos,hire);
+        Check(!LiveSession.ConfirmTestReceipt(b,next,a),"wrong recruit type was confirmed");
+        hire.Type="Ghost";
+        Check(LiveSession.ConfirmTestReceipt(b,next,a),"matching recruit not confirmed");
         b.Turn=22;
         b.Gold=183;
         b.Units.Remove(chief.Pos);
