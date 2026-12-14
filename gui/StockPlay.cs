@@ -18,7 +18,7 @@ internal sealed partial class LiveSession
     void CheckInput()
     {
         if(stopping) throw new OperationCanceledException();
-        if(!target.StockFocused) throw new InvalidOperationException("focus");
+        if(!target.StockFocused || !target.StockPointerInside()) throw new InvalidOperationException("focus");
     }
 
     // A new random basename for every ordinary :w command. Never open an
@@ -243,8 +243,10 @@ internal sealed partial class LiveSession
                 if(!image.Hud) throw new InvalidOperationException("stock_layout");
                 if(image.Modal || !image.Active) throw new InvalidOperationException("stock_dialog");
             }
+            target.BeginStockInput();
             stockRules=new StockRules(game,target.StockLanguage());
             var b=ReadBoard(true);
+            int setupMs=(int)watch.ElapsedMilliseconds;
             ReportBoard(b);
             int turn=0,calls=0,errors=0;
             bool hire=true;
@@ -262,7 +264,8 @@ internal sealed partial class LiveSession
                 var order=pending;
                 pending=null;
                 if(order==null) {
-                    var adapter=new StockAdapter(b,stockRules,spent,hire,reserveFinish,limit,(int)watch.ElapsedMilliseconds,terrain);
+                    var adapter=new StockAdapter(b,stockRules,spent,hire,reserveFinish,limit,(int)watch.ElapsedMilliseconds,terrain,setupMs);
+                    setupMs=0;
                     order=adapter.ReadOrder(engine);
                 }
                 int planned=order.To;
@@ -335,6 +338,7 @@ internal sealed partial class LiveSession
         } catch(InvalidDataException) {
             Set("stock_save");
         } finally {
+            target.EndStockInput();
             if(zoomSteps>0 && target.StockFocused) {
                 try {
                     using(var f=target.Capture()) if(f.Hud && !f.Modal && f.Locate())

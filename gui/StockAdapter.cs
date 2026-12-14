@@ -34,13 +34,13 @@ internal sealed partial class StockAdapter : IGameRules
     static readonly string[] damage={"blade","pierce","impact","fire","cold","arcane"};
 
     internal StockAdapter(StockBoard stock,StockRules catalog,HashSet<int> spent,
-        bool hire,bool reserveFinish,int limit,int elapsed,Dictionary<string,int> terrain)
+        bool hire,bool reserveFinish,int limit,int elapsed,Dictionary<string,int> terrain,int setupMs=0)
     {
         board=stock; types=catalog;
         b=new Position{Width=board.Width,Height=board.Height,Side=board.Side,Turn=board.Turn,
             Gold=board.Gold,Last=board.Turns,Tod=board.Light,NextTod=board.Side==2 && board.Turn<board.Turns?
                 board.Cycle[1]:board.Light,BaseIncome=board.Income,VillageGold=board.VillageGold,
-            Support=board.VillageSupport,Limit=limit,Elapsed=elapsed,ReserveFinish=reserveFinish,
+            Support=board.VillageSupport,Limit=limit,Elapsed=elapsed,SetupMs=setupMs,ReserveFinish=reserveFinish,
             Cycle=board.Cycle.Take(board.Turns>0?Math.Max(1,board.Turns-board.Turn+1):7).ToArray(),
             Fog=board.Fog,Shroud=board.Shroud,Scenario=board.Scenario,Objectives=board.Objectives,Campaign=board.Campaign};
         foreach(var c in board.Map.Values.OrderBy(h=>h.Key)) {

@@ -3,13 +3,48 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Management;
+using System.Runtime.InteropServices;
 using System.Threading;
+using System.Windows.Forms;
 
-// Messages go only to this game HWND. Do not move the desktop cursor, use
-// the clipboard, send global keystrokes or type after another window takes focus.
+// Clicks and keys go only to this game HWND. No global input or clipboard.
 internal sealed partial class ExistingGame
 {
+    [DllImport("user32.dll")] static extern bool ClientToScreen(IntPtr window,ref Point p);
+    [DllImport("user32.dll")] static extern IntPtr WindowFromPoint(Point p);
+    Point previousPointer,parkedPointer;
+    bool parked;
     internal bool StockFocused { get { return Focused(); } }
+
+    // SDL ignores window mouse messages while the real pointer is outside
+    // the client. Establish mouse focus once on attach, never chase a user
+    // who moves away, and restore only an untouched pointer on release.
+    internal void BeginStockInput()
+    {
+        previousPointer=Cursor.Position;
+        if(StockPointerInside()) return;
+        parkedPointer=new Point(165,205);
+        if(!ClientToScreen(Window,ref parkedPointer) || WindowFromPoint(parkedPointer)!=Window ||
+           !StockFocused || Cursor.Position!=previousPointer) throw new InvalidOperationException("focus");
+        Cursor.Position=parkedPointer;
+        parked=true;
+        Thread.Sleep(90);
+        if(!StockPointerInside()) throw new InvalidOperationException("focus");
+    }
+    internal bool StockPointerInside()
+    {
+        var origin=Point.Empty;
+        Rectangle bounds;
+        Point p=Cursor.Position;
+        if(!GetClientRect(Window,out bounds) || !ClientToScreen(Window,ref origin)) return false;
+        bounds.Offset(origin);
+        return bounds.Contains(p) && WindowFromPoint(p)==Window;
+    }
+    internal void EndStockInput()
+    {
+        if(parked && Cursor.Position==parkedPointer) Cursor.Position=previousPointer;
+        parked=false;
+    }
     internal string StockPath()
     {
         Root=CustomDirectory(Id);

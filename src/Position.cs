@@ -100,6 +100,7 @@ internal sealed class Position
 {
     internal int Width,Height,Side,Turn,Gold,Last,Tod,NextTod,Spawn,BaseIncome,VillageGold,Support,Limit,Elapsed,Sequence;
     internal int[] Cycle;
+    internal int SetupMs { get; set; }
     internal bool Campaign,Fog,Shroud,ReserveFinish,Baseline,Rollout;
     internal string Scenario="",Objectives="";
     internal int Signpost;

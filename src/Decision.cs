@@ -84,7 +84,9 @@ internal sealed partial class Decision
 
     internal Decision(SolverSession memory,Position board,IGameRules gameRules) {
         session=memory; b=board; rules=gameRules;
-        cutoff=Math.Min(b.Limit-370,b.Campaign?3100:1150);
+        // Setup counts against the hard deadline. The soft scanning
+        // allowance starts once the adapter is ready to supply observations.
+        cutoff=Math.Min(b.Limit-370,b.SetupMs+(b.Campaign?3100:1150));
         foreach(var h in b.Villages) {
             if(h.Hidden) session.Owners.TryGetValue(h.Key,out h.Owner);
             else session.Owners[h.Key]=h.Owner;

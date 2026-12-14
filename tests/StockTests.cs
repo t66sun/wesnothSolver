@@ -309,7 +309,10 @@ y=3
             }
             Thread.Sleep(550);
             if(args[1].StartsWith("match")) Match(int.Parse(args[1].Substring(5)),int.Parse(args[4]));
-            else Compare(args[1]);
+            else {
+                try { window.BeginStockInput(); Compare(args[1]); }
+                finally { window.EndStockInput(); }
+            }
             return 0;
         } catch(Exception e) { Console.Error.WriteLine(e); return 1; }
     }

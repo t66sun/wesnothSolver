@@ -287,7 +287,7 @@ internal sealed class LiveDesktop : Form
             case "queued": return T("轮到原阵营时自动接管。若已读档，请取消后再接管。","Loaded a save? Cancel and reconnect on your turn.");
             case "expired": return T("轮到你时，请在地图上重新接管。","On your turn, reconnect from the map.");
             case "busy": return T("另一个 Solver 已接管本局，请在原窗口操作。","This match is already controlled by another Solver.");
-            case "focus": return T("请显示游戏窗口，点击接管后不要切换窗口。","Show the game and keep it focused during setup.");
+            case "focus": return T("请保持游戏在前台，接管时将鼠标留在游戏窗口内。","Keep the game focused and the pointer inside its window.");
             case "prompt": return T("请关闭弹窗和输入框，确认冒号能打开命令栏。","Close dialogs and ensure the colon key opens commands.");
             case "log": return T("找不到本局日志，请使用启用日志的 1.18 版。","Wesnoth 1.18 file logging is required.");
             case "timeout": return T("没有收到回传，请确认本局允许调试命令。","No reply. Check that debug commands are available.");
