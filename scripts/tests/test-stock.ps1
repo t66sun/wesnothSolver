@@ -40,10 +40,12 @@ function Write-Race([string]$path,[bool]$combat,[bool]$level) {
     }
     $units=$actors -join [Environment]::NewLine
     $targets=if($combat){foreach($x in 3,7,11,15,19,23){
+        $wound=if(!$level -and $x -eq 3){'hitpoints=1'}else{''}
         @"
         [unit]
             id=target$x
             type=Orcish Grunt
+            $wound
             random_traits=no
             x=$x
             y=6

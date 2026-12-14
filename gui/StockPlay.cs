@@ -165,7 +165,14 @@ internal sealed partial class LiveSession
         var p=map.Center(pos);
         for(int n=0;n<6;n++) {
             CheckInput();
-            target.StockHover(new System.Drawing.Point(p.X+(n%2)*map.Scale,p.Y));
+            // After combat the last hex can stay cached even when its
+            // sidebar has been cleared. Moving within that hex won't
+            // refresh it. Leave the board without clicking, then return.
+            if(n>0) {
+                target.StockHover(map.MarginPoint);
+                CheckInput();
+            }
+            target.StockHover(p);
             using(var f=target.Capture()) {
                 if(!f.Active || f.Modal) throw new InvalidOperationException("stock_dialog");
                 if(!f.Locate() || f.Scale!=map.Scale || f.Left!=map.Left || f.Top!=map.Top)

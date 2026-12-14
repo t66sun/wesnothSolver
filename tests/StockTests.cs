@@ -20,6 +20,7 @@ internal sealed partial class LiveSession
     }
     internal void AwaitTestOrder(StockBoard b,StockCommand a) { WaitForMap(b,a); }
     internal bool ConfirmTestCastle(int pos) { return CheckDialog(false,pos); }
+    internal void PointTestHex(StockSight map,int pos) { PointAt(map,pos); }
 }
 
 // Desktop comparisons deliberately use one-way information flow. Only the
@@ -316,6 +317,9 @@ y=3
             for(int i=0;i<=6;i++) using(var view=window.Capture()) {
                 Check(view.Locate(),"weapon test map");
                 var b=Snapshot(view);
+                // A newly freed castle can be the next recruitment target.
+                // Reacquire the last attack hex after reading the save.
+                if(i>0) session.PointTestHex(view,Board.Hex(3+4*(i-1),6));
                 if(i==6) return;
                 int p=Board.Hex(3+4*i,5);
                 var order=new StockCommand{Name="attack",Actor=b.Units[p],Target=b.Units[p+1],To=p,Weapon=1+i%2};
