@@ -8,7 +8,7 @@ using System.Threading;
 internal sealed class LiveState
 {
     internal string Phase="connecting",Faction,FactionName,Scenario,MapName,Last,Details;
-    internal int Side,Turn,Gold,Units,Enemies,Villages,Steps,Millis,Limit,Completed,Width,Height;
+    internal int Side,Turn,Gold,Units,Enemies,Villages,Steps,Millis,Limit,Completed,Width,Height,Timeouts;
     internal LiveState Copy() { return (LiveState)MemberwiseClone(); }
 }
 
@@ -100,11 +100,17 @@ internal sealed class LiveSession
                 state.Turn=int.Parse(f[1]); state.Gold=int.Parse(f[2]);
                 state.Villages=int.Parse(f[3]); state.Units=int.Parse(f[4]); state.Enemies=int.Parse(f[5]);
                 state.Phase="playing";
+            } else if(f[0]=="LATE") {
+                // A scan can time out before asking the desktop to choose.
+                int seq=int.Parse(f[1]);
+                if(seq!=requested && seq!=requested+1) throw new InvalidDataException("Unexpected timeout number");
+                requested=seq;
+                state.Timeouts=int.Parse(f[2]);
             } else if(f[0]=="SETTLE") {
                 state.Phase="settling";
                 settlement.Restart();
             } else if(f[0]=="PICK") {
-                state.Steps=int.Parse(f[1]); state.Millis=int.Parse(f[2]); state.Limit=int.Parse(f[3]);
+                state.Steps++; state.Millis=int.Parse(f[2]); state.Limit=int.Parse(f[3]);
                 state.Last=f[4];
             } else if(f[0]=="WD!") state.Completed=int.Parse(f[1]);
             else if(f[0]=="WAIT") state.Phase="waiting";

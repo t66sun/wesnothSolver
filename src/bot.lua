@@ -92,7 +92,7 @@ local function decide(data,list,s)
     -- A visible game may render a whole frame (or scroll to the leader)
     -- during interface.delay. Use the remaining live budget, not the short
     -- fallback window reserved for unattended command-line matches.
-    local untilTime=data.live and data.began+data.limit-25 or math.min(now()+data.searchMs+180,data.began+data.limit-135)
+    local untilTime=data.live and data.began+data.limit or math.min(now()+data.searchMs+180,data.began+data.limit-135)
     local pattern='^'..data.seq..' (%d+)\n$'
     local tries=0
     while now()<untilTime do
@@ -103,7 +103,7 @@ local function decide(data,list,s)
         if data.live and not data.live.allowed() then data.mode='offline'; return nil end
         if tries>2 then wesnoth.interface.delay(1) end
     end
-    if data.live then data.mode='offline'; return nil end
+    if data.live then data.mode=data.live.allowed() and 'late' or 'offline'; return nil end
     data.mode='local'
     return list[chosen]
 end
@@ -219,7 +219,7 @@ function M:evaluation(cfg,data)
         data.mode='late'; data.action=nil; return 0
     end
     data.action=decide(data,list,s)
-    if data.mode=='offline' then return 0 end
+    if data.mode=='offline' or data.mode=='late' then return 0 end
     data.desc=label(data.action)
     -- An interactive engine can spend seconds playing a move or attack animation.
     -- Check the full decision time before handing the action to the engine.

@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([string]$Game=$env:WESNOTH_EXE)
+param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','settle','retry','ten','extreme'))
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
@@ -12,15 +12,45 @@ $save=Get-Content "$root/tests/fortune-scenario.cfg" -Raw
 # Use the shipped installer and decision protocol in a private local game.
 # In plugin mode Wesnoth stays in its title loop after returning from a save.
 # Mark that boundary so the harness can stop its own isolated process there.
-foreach($mode in 'off','default','deterministic','biased') {
+foreach($mode in $Cases) {
     $room=Join-Path $root ('scratch/fortune-tests/'+[guid]::NewGuid().ToString('N'))
     $null=New-Item -ItemType Directory -Path "$room/saves","$room/data/add-ons/Trial" -Force
     $target.GetType().GetField('Root',$hidden).SetValue($target,$room)
     $session=[Activator]::CreateInstance($type,$hidden,$null,@($target,($mode -ne 'off')),$null)
     $token=$type.GetField('token',$hidden).GetValue($session)
     $receive=$type.GetMethod('Receive',$hidden)
-    $rng=switch($mode) { 'off' {'deterministic'} 'default' {''} default {$mode} }
-    $save.Replace('SESSION_ID',$token).Replace('RNG_MODE',$rng) | Set-Content "$room/saves/fortune"
+    $rng=switch($mode) { 'off' {'deterministic'} 'deterministic' {'deterministic'} 'biased' {'biased'} default {''} }
+    $setup=switch($mode) {
+        'settle' { "wesnoth.units.get('Two').hitpoints=1" }
+        {$_ -in 'retry','ten','extreme'} {
+            # Expire scans and replies on opposite sides of a successful attack.
+            # Move the test clock instead of sleeping or changing shipped code.
+            @'
+                local test='CASE'
+                local bot=wesnoth.require '~add-ons/SESSION_ID/bot.lua'
+                local evaluate=bot.evaluation
+                function bot:evaluation(cfg,data)
+                    local status,send=data.live.status,data.live.send
+                    local i=(data.seq or 0)+1
+                    if test~='retry' or i<5 or (i>5 and i<=10) then
+                        local function expire()
+                            data.began=wesnoth.ms_since_init()-data.limit*(test=='extreme' and 10 or 1)-1
+                        end
+                        if i%2==1 then data.live.status=function(s) status(s); expire() end
+                        else data.live.send=function(line)
+                            send(line)
+                            if line:sub(1,3)=='WD?' then expire() end
+                        end end
+                    end
+                    local score=evaluate(self,cfg,data)
+                    data.live.status,data.live.send=status,send
+                    return score
+                end
+'@.Replace('CASE',$mode)
+        }
+        default {''}
+    }
+    $save.Replace('-- EXTRA_TEST_SETUP',$setup).Replace('SESSION_ID',$token).Replace('RNG_MODE',$rng) | Set-Content "$room/saves/fortune"
     @'
 [campaign]
     id=FortuneTrial
@@ -71,12 +101,20 @@ end
             $proc.Dispose()
         }
         $log | Set-Content "$room/test.log"
-        $log | Where-Object {$_ -match '^(STRIKE|TRIAL)| STOP | PICK |error (scripting|lua)'}
-        $bad=$log -notcontains 'TRIAL RETURNED' -or ($log -match 'error (scripting|lua)') -or !($log -match ' PICK 1 \d+ \d+ attack$')
+        $log | Where-Object {$_ -match '^(STRIKE|TRIAL)| STOP | PICK | LATE | SETTLE|error (scripting|lua)'}
+        $bad=$log -notcontains 'TRIAL RETURNED' -or ($log -match 'error (scripting|lua)')
+        $late=@($log -match ' LATE ').Count
         $unfavorable=$log -match '^STRIKE (1 attacker misses|1 defender hits|2 attacker hits|2 defender misses)$'
-        if($mode -eq 'biased') {
+        if($mode -in 'ten','extreme') {
+            $expected=if($mode -eq 'ten'){10}else{1}
+            $bad=$bad -or $late -ne $expected -or ($log -match ' PICK | WAIT |^STRIKE') -or $log -notcontains "$token STOP late"
+        } elseif($mode -eq 'settle') {
+            $bad=$bad -or $log -notcontains "$token SETTLE" -or $log -notcontains "$token STOP finished" -or ($log -match ' WAIT | STOP objective')
+        } elseif($mode -eq 'biased') {
             $bad=$bad -or !($log -match ' STOP luck_rng ')
         } else {
+            $bad=$bad -or @($log -match ' PICK \d+ \d+ \d+ attack$').Count -ne 1
+            if($mode -eq 'retry') { $bad=$bad -or $late -ne 9 -or !($log -match ' PICK 11 \d+ \d+ end$') }
             $bad=$bad -or $log -notcontains "$token STOP finished" -or $log -notcontains 'RETURN true'
             if($mode -eq 'off') {
                 $bad=$bad -or !$unfavorable

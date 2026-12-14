@@ -27,6 +27,7 @@ local previous=events.on_event
 local handler
 local active=true
 local busy=false
+local timeouts=0
 local settling=false
 local function stop(reason)
     if not active then return end
@@ -51,23 +52,30 @@ local function play()
     data.board=nil
     while enabled() and local_human() do
         local score=bot:evaluation({},data)
-        if data.mode=='objective' then
+        if not enabled() or not local_human() then return end
+        if data.mode=='late' then
+            -- Discard this attempt. Never execute a late choice or reuse its
+            -- reply number, even when the budget expired before WD? was sent.
+            timeouts=timeouts+1
+            local elapsed=wesnoth.ms_since_init()-data.began
+            send(table.concat({'LATE',data.seq,timeouts,elapsed,data.limit},' '))
+            if timeouts>=10 or elapsed>=10*data.limit then stop('late'); return end
+            data.calls=data.calls-1
+            data.action=nil
+        elseif data.mode=='objective' then
             -- Victory checks run after this callback unwinds. Keep the event
             -- listener, but submit no further actions or end-turn commands.
             if wesnoth.scenario.end_level_data then stop('finished'); return end
             settling=true
             send('SETTLE')
             return
-        end
-        if data.mode~='cli' then stop(data.mode or 'offline'); return end
-        if not enabled() or not local_human() then return end
-        if score==0 then
+        elseif data.mode~='cli' then stop(data.mode or 'offline'); return
+        elseif score==0 then
             if data.failures>=2 or data.calls>150 then stop('blocked'); return end
             send('WAIT '..wesnoth.current.turn)
             wesnoth.wml_actions.end_turn{}
             return
-        end
-        bot:execution({},data)
+        else bot:execution({},data) end
     end
 end
 local function run()

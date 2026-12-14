@@ -92,7 +92,7 @@ internal sealed class LiveDesktop : Form
         if(session!=null) {
             var next=session.Snapshot();
             if(next.Phase!=info.Phase || next.Turn!=info.Turn || next.Steps!=info.Steps ||
-               next.Gold!=info.Gold || next.Units!=info.Units || next.Completed!=info.Completed) {
+               next.Gold!=info.Gold || next.Units!=info.Units || next.Completed!=info.Completed || next.Timeouts!=info.Timeouts) {
                 info=next;
                 UpdateView();
             }
@@ -152,7 +152,7 @@ internal sealed class LiveDesktop : Form
             case "connecting": return T("正在读取当前对局…","Reading the board…");
             case "playing": return T("我方行动中","Playing your turn");
             case "waiting": return T("等待我方回合","Waiting for your turn");
-            case "peril": return T("关键角色遇险，已交还控制","Hero at risk, control released");
+            case "settling": return T("等待游戏结算…","Waiting for scenario results…");
             case "objective": return T("请手动推进战役目标","Continue the objective manually");
             case "released": return T("已交还控制","Control released");
             case "finished": return T("对局结束","Match finished");
@@ -184,13 +184,10 @@ internal sealed class LiveDesktop : Form
             case "blocked": case "unsupported": return T("没有可执行的方案，请手动继续本回合。","No supported plan. Continue this turn manually.");
             case "lua": case "failure": return T("请检查游戏版本及用户数据目录的写入权限。","Check the game version and user data folder permissions.");
             case "offline": return T("游戏没有及时收到决策，已停止操作。","The game missed a reply. Control has been released.");
-            case "peril":
-                string hex=info.Details.Substring("STOP peril ".Length);
-                return T("请查看 ("+hex+") 附近的敌军。本回合尚未结束。",
-                    "Check the threat at ("+hex+"). Your turn is still open.");
+            case "settling": return T("正在等候胜负事件，当前回合保持打开。","Waiting for the result. Your turn stays open.");
             case "objective": return T("请推进剧情或移动到目标处，再重新接管。","Advance the story or reach the objective, then reconnect.");
             case "released": return T("游戏保持打开，可继续手动操作。","Your game is still open. Continue playing manually.");
-            case "late": return T("超时的动作未执行。","The late decision was discarded.");
+            case "late": return T("累计超时 10 次或单次用时达到时限的 10 倍。","10 timeouts or one decision at 10× its budget.");
             default: return T("轮到你时，关闭游戏弹窗并停留在地图上。","On your turn, dismiss dialogs and leave the map open.");
         }
     }
@@ -273,6 +270,7 @@ internal sealed class LiveDesktop : Form
             g.FillEllipse(b,Box(26,365,10,10));
         var status=live?T("已决策 "+info.Steps+" 步","Decisions  "+info.Steps):
             found?"Wesnoth    ·    PID "+game.Id:T("尚未连接","Disconnected");
+        if(info.Timeouts>0) status+=T(" · 超时 "," · Late ")+info.Timeouts;
         Theme.Label(g,status,small,Theme.Muted,Box(49,345,290,49));
     }
 

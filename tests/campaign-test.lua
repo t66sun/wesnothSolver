@@ -170,7 +170,7 @@ local function run()
     check(move(s,data,expired),'the recruiter retreats from a lethal raid')
     local routes=commander.reach
     commander.reach={keep}
-    check(not move(s,data,expired) and crisis.danger and crisis.danger(s)==commander,'trapped leader requires handoff')
+    check(not move(s,data,expired) and crisis.danger and crisis.danger(s)==commander,'trapped leader still triggers defensive planning')
     commander.reach=routes
     local guard=wesnoth.units.get('Veteran')
     if guard then
@@ -241,7 +241,7 @@ local function run()
         turn=wesnoth.current.turn,seq=4,calls=4,failures=0,reserved={}}
     slow.live.status=function() slow.began=wesnoth.ms_since_init()-850 end
     bot:evaluation({},slow)
-    check(slow.mode=='late' and not slow.action,'incomplete planning releases control instead of submitting an empty turn')
+    check(slow.mode=='late' and not slow.action,'incomplete planning reports a timeout instead of submitting an empty turn')
     std_print('CAMPAIGN DONE')
 end
 local done=false
