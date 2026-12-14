@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
-using Order=StockSearch.Action;
 
 internal sealed partial class LiveSession
 {
+    readonly Dictionary<string,int> terrain=new Dictionary<string,int>();
     int stockSerial,zoomSteps;
     string stockSlot;
     StockRules stockRules;
@@ -108,7 +108,7 @@ internal sealed partial class LiveSession
     }
     // Let animations and the end of the opponent's turn pass without issuing
     // commands. Stop at unknown dialogs instead of accepting a story choice.
-    void WaitForMap(StockBoard before,Order order)
+    void WaitForMap(StockBoard before,StockCommand order)
     {
         bool turn=order.Name=="end";
         bool move=order.Actor!=null && order.Actor.Pos!=order.To;
@@ -137,7 +137,7 @@ internal sealed partial class LiveSession
 
     // Rendering can lag the mouse event. Wait for the same map and a
     // selection cue without sending a second click to an unknown state.
-    bool ConfirmSelection(StockSight map,StockBoard board,Order order,bool attack)
+    bool ConfirmSelection(StockSight map,StockBoard board,StockCommand order,bool attack)
     {
         for(int i=0;i<7;i++) {
             Thread.Sleep(i==0?115:75);
@@ -156,7 +156,7 @@ internal sealed partial class LiveSession
         throw new InvalidOperationException("stock_selection");
     }
 
-    bool Execute(StockBoard board,Order order)
+    bool Execute(StockBoard board,StockCommand order)
     {
         CheckInput();
         using(var map=target.Capture()) {
@@ -169,6 +169,8 @@ internal sealed partial class LiveSession
                 Thread.Sleep(520);
                 return true;
             case "recruit":
+                target.StockHover(map.Center(order.To));
+                CheckInput();
                 target.StockKey(82,19,true);
                 CheckDialog(true,false);
                 CheckInput();
@@ -189,6 +191,13 @@ internal sealed partial class LiveSession
                 if(attack) {
                     if(!CheckDialog(false,true)) break;
                     CheckInput();
+                    // The attack dialog opens on its own recommended weapon.
+                    // Reset the list and select the engine's one-based index.
+                    if(order.Actor.Kind.Weapons.Count>1) {
+                        target.StockKey(36,71);
+                        for(int i=1;i<order.Weapon;i++) target.StockKey(40,80);
+                        CheckInput();
+                    }
                     target.StockKey(13,28);
                 }
                 break;
@@ -198,7 +207,7 @@ internal sealed partial class LiveSession
         return true;
     }
 
-    static bool Changed(StockBoard b,StockBoard next,Order a)
+    static bool Changed(StockBoard b,StockBoard next,StockCommand a)
     {
         StockBoard.Unit u;
         if(a.Name=="recruit") return next.Ours.Count>b.Ours.Count && next.Gold<b.Gold;
@@ -239,9 +248,10 @@ internal sealed partial class LiveSession
             ReportBoard(b);
             int turn=0,calls=0,errors=0;
             bool hire=true;
+            StockCommand pending=null;
             while(!stopping) {
                 if(turn!=b.Turn) {
-                    spent.Clear(); skip.Clear(); turn=b.Turn; calls=0; hire=true;
+                    spent.Clear(); skip.Clear(); turn=b.Turn; calls=0; hire=true; pending=null;
                 }
                 if(++calls>150) throw new InvalidOperationException("blocked");
                 int limit=calls==1?(b.Turn==1 && state.Steps==0?10000:5000):1000;
@@ -249,16 +259,25 @@ internal sealed partial class LiveSession
                     StockBoard.Unit u;
                     if(b.Units.TryGetValue(key,out u)) u.Moves=u.Attacks=0;
                 }
-                var order=new StockSearch(b,stockRules,spent).Pick(hire);
+                var order=pending;
+                pending=null;
+                if(order==null) {
+                    var adapter=new StockAdapter(b,stockRules,spent,hire,reserveFinish,limit,(int)watch.ElapsedMilliseconds,terrain);
+                    order=adapter.ReadOrder(engine);
+                }
+                int planned=order.To;
                 int ms=(int)watch.ElapsedMilliseconds;
-                if(ms>limit) {
+                if(ms>limit || order.Stop=="late") {
                     lock(state) state.Timeouts++;
                     if(state.Timeouts>=10 || ms>limit*10) { Set("late"); return; }
                     watch.Restart(); calls--; continue;
                 }
-                if(reserveFinish && order.Target!=null && order.Target.Leader &&
-                   order.Hits.Count*order.Hits.Damage>=order.Target.Hp) {
-                    Set("finish_attack","STOP finish_attack "+StockBoard.X(order.Target.Pos)+","+StockBoard.Y(order.Target.Pos)); return;
+                if(order.Stop!=null) {
+                    if(order.Stop=="objective") {
+                        for(int i=0;i<30 && !stopping && target.Alive();i++) Thread.Sleep(100);
+                    }
+                    Set(order.Stop,"STOP "+order.Stop+(order.To==0?"":" "+StockBoard.X(order.To)+","+StockBoard.Y(order.To)));
+                    return;
                 }
                 lock(state) {
                     state.Steps++; state.Millis=ms; state.Limit=limit;
@@ -289,7 +308,10 @@ internal sealed partial class LiveSession
                     }
                     if(!end && next.Turn!=b.Turn) { Set("changed"); return; }
                     if(end || Changed(b,next,order)) {
-                        if(!end && order.Actor!=null) spent.Add(order.To);
+                        if(!end && order.Actor!=null) {
+                            spent.Add(order.To);
+                            pending=order.FollowThrough(next,planned);
+                        }
                         errors=0;
                         lock(state) state.Completed++;
                     } else {

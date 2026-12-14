@@ -11,7 +11,9 @@ internal sealed class StockBoard
 {
     internal sealed class Unit
     {
-        internal int Pos,Side,Hp,Moves,Attacks,Max;
+        internal int Pos,Side,Hp,Moves,Attacks,Max,Xp,Speed,Need,Cost;
+        internal string Id,Name,Extra;
+        internal bool Fixed,Hero,Statue,Resilient,Intelligent,Dextrous,Fearless;
         internal string Type;
         internal bool Leader,Slow,Quick,Strong,Poisoned;
         internal StockRules.Kind Kind;
@@ -30,7 +32,11 @@ internal sealed class StockBoard
     internal int Width,Height,Side,Turn,Gold,Light,Turns;
     internal string Scenario,Name,Faction,Color;
     internal string[] Recruits;
-    internal bool Campaign,CanEnd;
+    internal bool Campaign,CanEnd,Fog,Shroud;
+    internal int Experience,Income,VillageGold,VillageSupport;
+    internal string Objectives;
+    internal int[] Cycle;
+    internal readonly HashSet<int> Allies=new HashSet<int>();
     internal Unit Leader { get { return Ours.Find(u=>u.Leader); } }
     internal int Villages { get { return Map.Values.Count(c=>c.Owner==Side); } }
 
@@ -214,14 +220,21 @@ internal sealed class StockBoard
             Side=active+1,Turn=fields.Num("turn_at"),Turns=fields.Num("turns"),Gold=own.Num("gold"),
             Scenario=fields.Get("id"),Name=fields.Get("name"),Faction=own.Get("faction"),Color=own.Get("color"),
             Recruits=own.Get("recruit").Split(new[]{','},StringSplitOptions.RemoveEmptyEntries),
+            Objectives=own.Get("objectives"),Fog=own.Yes("fog"),Shroud=own.Yes("shroud"),
+            Experience=fields.ContainsKey("experience_modifier")?fields.Num("experience_modifier"):100,
+            Income=own.Num("income")+2,VillageGold=own.ContainsKey("village_gold")?own.Num("village_gold"):2,
+            VillageSupport=own.ContainsKey("village_support")?own.Num("village_support"):1,
             Campaign=root.Get("campaign")!="", CanEnd=fields.Yes("can_end_turn")
         };
-        if(light.Count>0) b.Light=light[Math.Abs(fields.Num("current_time")%light.Count)];
+        if(light.Count==0) light.Add(0);
+        b.Cycle=Enumerable.Range(0,7).Select(i=>light[Math.Abs((fields.Num("current_time")+i)%light.Count)]).ToArray();
+        b.Light=b.Cycle[0];
         b.MakeMap(fields.Get("map_data"),own);
         foreach(var t in teams) {
             int n=t.Team.Num("side");
             bool us=n==b.Side;
             bool ally=!us && t.Team.Get("team_name").Split(',').Intersect(own.Get("team_name").Split(',')).Any(x=>x!="");
+            if(ally) b.Allies.Add(n);
             foreach(int k in t.Villages) {
                 Cell c;
                 if(b.Map.TryGetValue(k,out c) && (us || c.Visible)) c.Owner=n;
@@ -233,7 +246,10 @@ internal sealed class StockBoard
                 if(!us && (!c.Visible || !marker(f.Pos,t.Team.Get("color")))) continue;
                 var u=new Unit {Pos=f.Pos,Side=n,Type=f.Get("type"),Hp=f.Num("hitpoints"),Leader=f.Yes("canrecruit"),
                     Moves=us?f.Num("moves"):0,Attacks=us?f.Num("attacks_left"):0,Slow=f.Yes("slowed"),
-                    Poisoned=f.Yes("poisoned"),Quick=f.Yes("trait_quick"),Strong=f.Yes("trait_strong")};
+                    Id=f.Get("id"),Name=f.Get("name"),Fixed=f.Yes("unrenamable"),Hero=f.Get("ellipse").Contains("hero"),
+                    Xp=f.Num("experience"),Cost=f.Num("cost"),Extra=f.Get("extra_recruit"),Statue=f.Yes("petrified"),
+                    Resilient=f.Yes("trait_resilient"),Dextrous=f.Yes("trait_dextrous"),Intelligent=f.Yes("trait_intelligent"),
+                    Fearless=f.Yes("trait_fearless"),Poisoned=f.Yes("poisoned"),Quick=f.Yes("trait_quick"),Strong=f.Yes("trait_strong")};
                 if(u.Hp<1 || u.Hp>512 || u.Type.Length==0 || b.Units.ContainsKey(u.Pos)) continue;
                 b.Units.Add(u.Pos,u);
                 if(us) b.Ours.Add(u); else if(!ally) b.Enemy.Add(u);

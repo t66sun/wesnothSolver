@@ -89,6 +89,11 @@ internal sealed partial class ExistingGame
         StockKey(13,28);
     }
 
+    internal void StockHover(Point p)
+    {
+        Post(512,0,p.X+(p.Y<<16));
+        Thread.Sleep(70);
+    }
     internal void StockClick(Point p,Func<bool> cancel)
     {
         int xy=p.X+(p.Y<<16);

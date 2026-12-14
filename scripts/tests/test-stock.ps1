@@ -93,7 +93,13 @@ function Invoke-StockTest([string]$mode) {
     $prefs|Set-Content "$dir/preferences"
     $p=Start-Process -FilePath $Game -WorkingDirectory (Split-Path $Game) -WindowStyle Normal -PassThru -ArgumentList $opts
     try {
-        Start-Sleep -Seconds 6
+        $clock=[Diagnostics.Stopwatch]::StartNew()
+        while(!$p.HasExited -and $clock.Elapsed.TotalSeconds -lt 45) {
+            $p.Refresh()
+            if($p.MainWindowHandle -and ($mode -notlike 'match*' -or (Get-ChildItem "$dir/saves/*.gz"))){break}
+            Start-Sleep -Milliseconds 300
+        }
+        Start-Sleep -Seconds 2
         if($p.HasExited){throw 'Offline game exited'}
         & "$base/StockTests.exe" $Game $mode $dir $p.Id $Turns
         if($LASTEXITCODE){throw "Failure in $mode"}

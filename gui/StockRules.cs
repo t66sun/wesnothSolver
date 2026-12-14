@@ -12,13 +12,13 @@ internal sealed class StockRules
     {
         internal string DamageType="blade";
         internal int Damage,Blows;
-        internal bool Ranged,Magic,Marksman;
+        internal bool Ranged,Magic,Marksman,Slow,Poison,Drain,First,Charge,Backstab,Berserk,Swarm;
     }
     internal sealed class Kind
     {
-        internal string Id,Name,MoveType="smallfoot",Alignment;
-        internal int Hp=34,Speed=5,Cost=15,Level=1;
-        internal bool Skirmisher,Heals;
+        internal string Id,Name,MoveType="smallfoot",Alignment,Race;
+        internal int Hp=34,Speed=5,Cost=15,Level=1,Xp=150;
+        internal bool Skirmisher,Heals,Regen;
         internal readonly List<Weapon> Weapons=new List<Weapon>();
         internal readonly Dictionary<string,int> Stats=new Dictionary<string,int>();
         internal Kind Parent;
@@ -81,9 +81,18 @@ internal sealed class StockRules
                 w=null; group=""; continue;
             }
             if(w!=null) {
+                if(s.Contains("WEAPON_SPECIAL_SLOW")) w.Slow=true;
+                if(s.Contains("WEAPON_SPECIAL_POISON")) w.Poison=true;
+                if(s.Contains("WEAPON_SPECIAL_DRAINS")) w.Drain=true;
+                if(s.Contains("WEAPON_SPECIAL_FIRSTSTRIKE")) w.First=true;
+                if(s.Contains("WEAPON_SPECIAL_CHARGE")) w.Charge=true;
+                if(s.Contains("WEAPON_SPECIAL_BACKSTAB")) w.Backstab=true;
+                if(s.Contains("WEAPON_SPECIAL_BERSERK")) w.Berserk=true;
+                if(s.Contains("WEAPON_SPECIAL_SWARM")) w.Swarm=true;
                 if(s.Contains("WEAPON_SPECIAL_MAGICAL")) w.Magic=true;
                 if(s.Contains("WEAPON_SPECIAL_MARKSMAN")) w.Marksman=true;
             }
+            if(s.Contains("ABILITY_REGENERATES")) t.Regen=true;
             if(s.Contains("ABILITY_SKIRMISHER")) t.Skirmisher=true;
             if(s.Contains("ABILITY_HEALS") || s.Contains("ABILITY_CURES")) t.Heals=true;
             if(s[0]=='[') {
@@ -107,10 +116,12 @@ internal sealed class StockRules
                     case "name": if(t.Name==null) t.Name=v; break;
                     case "id": if(t.Id==null) t.Id=v; break;
                     case "hitpoints": if(n>0) t.Hp=n; break;
+                    case "experience": if(n>0) t.Xp=n; break;
                     case "level": t.Level=n; break;
                     case "movement": if(n>0) t.Speed=n; break;
                     case "movement_type": t.MoveType=v; break;
                     case "alignment": t.Alignment=v; break;
+                    case "race": t.Race=v; break;
                     case "cost": if(n>0) t.Cost=n; break;
                 }
             }
@@ -126,7 +137,13 @@ internal sealed class StockRules
         foreach(var u in b.Units.Values) {
             u.Kind=Find(u.Type);
             if(u.Kind==null || u.Kind.Parent==null) throw new InvalidOperationException("stock_units");
-            u.Max=Math.Max(u.Hp,u.Kind.Hp);
+            int hp=u.Kind.Hp+(u.Resilient?4+u.Kind.Level:0)+(u.Strong?1:0);
+            if(u.Quick) hp=(hp*95+50)/100;
+            u.Max=Math.Max(u.Hp,hp);
+            u.Speed=u.Kind.Speed+(u.Quick?1:0);
+            int xp=(u.Kind.Xp*b.Experience+50)/100;
+            u.Need=(u.Intelligent?(xp*80+50)/100:xp)-u.Xp;
+            if(u.Cost<=0) u.Cost=u.Kind.Cost;
         }
     }
     // The recruitment filter matches the displayed translation, not unit IDs.

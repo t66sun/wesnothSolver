@@ -95,15 +95,65 @@ y=3
             !b.Map.ContainsKey(3003) && !b.Map[3001].Visible,"fog or shroud leakage");
         Check(Board.Load(file,(p,c)=>false).Enemy.Count==0,"minimap visibility");
         types.Resolve(b);
-        var cells=StockSearch.Reach(b,b.Ours[0],4,b.Enemy);
+        var cells=StockAdapter.Reach(b,b.Ours[0],4,b.Enemy);
         Check(!cells.Contains(2001) && cells.Contains(1002),"movement");
         Check(types.Find("Cavalryman").CostTo(Board.Terrain("Gg^Fp",1))==3 &&
               types.Find("Elvish Fighter").CostTo(Board.Terrain("Gg^Fp",1))==1,"forest cost");
-        Check(new StockSearch(b,types,new HashSet<int>()).Pick(false).Name=="attack","planning");
+        b.Ours[0].Leader=true;
+        var adapter=new StockAdapter(b,types,new HashSet<int>(),false,false,5000,0,new Dictionary<string,int>());
+        var engine=new SolverSession();
+        var order=adapter.ReadOrder(engine);
+        Check(order.Name=="attack" && order.Weapon>0 && engine.Payload.Contains(",2001,"),"shared planning");
+        var strike=new StockCommand{Name="attack",Actor=new Board.Unit{Pos=1002,Type=b.Ours[0].Type,Id=b.Ours[0].Id},
+            Target=b.Enemy[0],To=1001,Weapon=1};
+        Check(strike.FollowThrough(b,1001)!=null && strike.FollowThrough(b,1003)==null,"move-attack identity");
+        b.Ours[0].Attacks=0;
+        Check(strike.FollowThrough(b,1001)==null,"spent attacker cannot follow through");
+        OpeningAndReturn();
         File.WriteAllText(file,File.ReadAllText(file).Replace("controller=human","controller=ai"));
         try { Board.Load(file,(p,c)=>true); throw new Exception("accepted AI turn"); }
         catch(InvalidOperationException e) { Check(e.Message=="human","invalid turn"); }
         Console.WriteLine("PASS stock visibility, ownership, movement and attack");
+    }
+
+    // Equivalent to the native protocol fixtures in test-engine.ps1. The
+    // snapshot starts afresh on turn 22, with no session memory to help it.
+    static void OpeningAndReturn()
+    {
+        var b=new Board{Side=1,Turn=1,Turns=32,Width=3,Height=3,Gold=100,
+            Experience=100,Cycle=new int[7],Recruits=new[]{"Skeleton","Ghost"}};
+        for(int x=1;x<=3;x++) for(int y=1;y<=3;y++) {
+            int k=Board.Hex(x,y);
+            b.Map[k]=Board.Terrain(k==1001 || k==3003?"Kh":k==1002?"Ch":"Gg",k);
+        }
+        b.Map[1001].Start=1;
+        b.Map[3003].Start=2;
+        b.Connect();
+        var chief=new Board.Unit{Id="Chief",Type="Bone Shooter",Side=1,Hp=42,Leader=true,Pos=1001,Moves=5};
+        b.Ours.Add(chief);
+        b.Units.Add(chief.Pos,chief);
+        types.Resolve(b);
+        var terrain=new Dictionary<string,int>();
+        var spent=new HashSet<int>();
+        var game=new SolverSession();
+        var a=new StockAdapter(b,types,spent,true,false,10000,0,terrain).ReadOrder(game);
+        Check(a.Name=="recruit" && a.Recruit==types.Label(types.Find("Ghost")) && a.To==1002 &&
+            game.Payload=="2600;","same opening and prior as the native adapter");
+        b.Turn=22;
+        b.Gold=183;
+        b.Units.Remove(chief.Pos);
+        chief.Pos=2001;
+        b.Units.Add(chief.Pos,chief);
+        game=new SolverSession();
+        a=new StockAdapter(b,types,spent,true,false,5000,0,terrain).ReadOrder(game);
+        Check(a.Name=="move" && a.To==1001 && game.Payload=="7500;","recover public starting keep on mid-game attach");
+        b.Units.Remove(chief.Pos);
+        chief.Pos=a.To;
+        b.Units.Add(chief.Pos,chief);
+        spent.Add(chief.Pos);
+        a=new StockAdapter(b,types,spent,true,false,1000,0,terrain).ReadOrder(game);
+        Check(a.Name=="recruit" && a.To==1002,"recruit after returning to the keep");
+        Console.WriteLine("PASS stock opening, keep recovery and immediate recruitment");
     }
     static Board Snapshot(StockSight frame)
     {
@@ -155,7 +205,7 @@ y=3
     }
     static int Destination(Board b,Board.Unit u,int speed)
     {
-        return StockSearch.Reach(b,u,speed,b.Enemy).Where(k=>Board.X(k)==Board.X(u.Pos)).Max();
+        return StockAdapter.Reach(b,u,speed,b.Enemy).Where(k=>Board.X(k)==Board.X(u.Pos)).Max();
     }
     static void Compare(string mode)
     {
@@ -248,6 +298,15 @@ y=3
             window=ExistingGame.Find(dir);
             Check(window.Id==int.Parse(args[3]) && window.Focus(),"wrong target");
             window.StockKey(13,28);
+            // A cold installation can still be on the loading screen when
+            // the process first has a window. Wait for the test game's HUD.
+            var ready=Stopwatch.StartNew();
+            while(ready.Elapsed.TotalSeconds<45) {
+                using(var f=window.Capture()) {
+                    if(f.Hud && f.Active && !f.Modal) break;
+                }
+                Thread.Sleep(250);
+            }
             Thread.Sleep(550);
             if(args[1].StartsWith("match")) Match(int.Parse(args[1].Substring(5)),int.Parse(args[4]));
             else Compare(args[1]);
