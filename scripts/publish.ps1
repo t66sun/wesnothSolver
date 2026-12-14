@@ -67,9 +67,9 @@ try {
 
 [下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)
 
-解压后运行 **WesnothSolver.exe** 接管本地人类回合。接管会开启调试模式，请先保存游戏。命令行版请运行 **WesDuel.exe --help**。使用说明见 QUICKSTART.txt。
+解压后运行 **WesnothSolver.exe**。加入原版多人房间请先打开 **免调试多人模式** 并点 **启动游戏**，在新窗口加入允许 AI 的对局，轮到自己时再接管。仅在本机测试。默认本地接管会开启调试，请先保存。详见 QUICKSTART.txt。
 
-Extract the ZIP and run **WesnothSolver.exe** on your local human turn. Save first, as takeover enables debug mode. Use **WesDuel.exe --help** for the CLI.
+Run **WesnothSolver.exe**. For standard multiplayer, enable **Multiplayer**, choose **Launch game**, join an AI-friendly room and take control on your turn. Tested locally only. Save before using the default local mode, which enables debug. Use **WesDuel.exe --help** for the CLI.
 
 [源码 / Source](https://github.com/$repo/tree/$sha)
 

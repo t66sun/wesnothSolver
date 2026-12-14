@@ -6,11 +6,21 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 需要本机安装《韦诺之战》和 .NET Framework 4.8。已测试游戏版本为 1.18.8。
 解压到任意可写目录。程序已内置 AI 和脚本，不需要下载源码或安装 PowerShell。
 
-接管本地对局
+免调试多人模式（实验性，原版房间）
+1. 先开 WesnothSolver.exe，打开“免调试多人模式”，点“启动游戏”。
+2. 用新窗口登录并加入允许 AI 的房间，选好阵营。房主无需安装或启用 Solver。
+3. 等到自己的回合，关闭弹窗，点“接管当前方”，让游戏保持前台。
+4. 若停在“等待我方可操作”，关闭弹窗并在游戏地图上按 F8。点“停止接管”可手动继续。
+此模式记住开关，使用独立的设置和存档，可能需要重新登录。已从其他入口打开的
+游戏无法临时切换。只操作自己的席位，遵守战争迷雾，禁用战役作弊。
+访客存档在 %LOCALAPPDATA%\WesnothSolver\Multiplayer118\saves，读取时使用同一配置。
+仅在本机测试，未连接官方服务器。请遵守服务器和房间的规则。
+
+接管本地对局（关闭“免调试多人模式”）
 1. 先打开游戏，进入本地战役或对局，等到自己行动，关闭弹窗。
 2. 双击 WesnothSolver.exe。只有一个游戏窗口时，会在倒计时后接管当前方。
 3. 连接时让游戏保持前台。点击“停止接管”可随时取回控制权。
-请先存档。接管会开启游戏调试模式，只支持允许调试命令的本地游戏。
+请先存档。此方式会开启游戏调试模式，只支持允许调试命令的本地游戏。
 结束后在游戏中输入 :nodebug 并回车即可关闭调试。读档或换关后需要重新接管。
 
 战役中途可以停止接管、切换模式，再点“接管当前方”。如果停止时正在等待
@@ -47,10 +57,24 @@ English
 Install Battle for Wesnoth (tested on 1.18.8) and .NET Framework 4.8.
 Extract this ZIP to a writable folder. The AI and scripts are embedded.
 
+Multiplayer without debug (experimental, standard rooms)
+1. Start WesnothSolver.exe, enable Multiplayer and choose Launch game.
+2. In the new window, sign in, join an AI-friendly room and select your faction.
+   The host does not need to install or select Solver.
+3. On your turn, close dialogs, click Take control and keep Wesnoth in front.
+4. If waiting for a playable turn, dismiss dialogs and press F8 on the map.
+   Click Release control to continue manually.
+Solver remembers the mode. The new window has separate settings and saves.
+You may need to sign in again. A stock window cannot switch profiles in a game.
+Open guest saves with the same profile under %LOCALAPPDATA%\WesnothSolver\Multiplayer118\saves.
+Only your own side is played. Fog applies and campaign cheats are disabled.
+Tested locally only. Follow server and room rules.
+
+Local games (turn Multiplayer off)
 Save your local game. On your human turn, close dialogs, start WesnothSolver.exe
 and keep the game in the foreground while connecting. With one visible game,
 takeover starts after a countdown. Choose EN for English and Release control to stop.
-Takeover enables debug mode and requires a local game allowing debug commands.
+Local takeover enables debug mode and requires a game allowing debug commands.
 Use :nodebug in the game to turn debug mode off. Reconnect after loading a save
 or entering a new scenario.
 

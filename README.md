@@ -8,6 +8,22 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 [限时突围实测](verification/MISSIONS.md) · [跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
 
+## 加入别人开的原版多人房间
+
+1. 打开 [WesnothSolver.exe](release/WesnothSolver.exe)，开启 **免调试多人模式**，点 **启动游戏**。需要从这个入口启动，无法给已打开的普通游戏窗口临时加上多人功能。
+2. 在新窗口里登录，加入允许 AI 的房间，选择自己的阵营。房主无需安装 Solver 或勾选模组。
+3. 轮到你时关闭弹窗，点 **接管当前方**。让游戏保持前台。若停在“等待我方可操作”，请关闭弹窗，在地图上按 **F8**。点 **停止接管** 即可自己继续。
+
+Solver 会记住这个开关。独立配置、缓存和存档保存在 `%LOCALAPPDATA%\WesnothSolver\Multiplayer118`，首次使用可能需要重新登录。访客存档中记录了独立核心，请用同一入口读取。回到单人战役前先关闭多人开关。
+
+此模式用本机客户端加载 Solver，只操作接管时的本地人类席位。复用原有决策器和视野过滤，禁用战役作弊。已在 Wesnoth 1.18.8 上用本机服务器、原版房主和独立访客测试小村。未连接官方服务器，未验证需要其他扩展的房间。请遵守服务器及房间规则。
+
+**English** — Enable **Multiplayer** and click **Launch game**. Use the new window to sign in and join an AI-friendly standard room. The host needs no Solver add-on. On your turn, close dialogs and click **Take control**. Keep the game in front. If waiting for a playable turn, press **F8** on the map. This mode uses a separate profile and saves, respects fog and disables campaign cheats. Tested with a local server only.
+
+<img src="docs/multiplayer-zh.png" alt="免调试多人模式在小村接管第二方" width="576">
+
+开发者可在构建后运行 `./scripts/tests/test-multiplayer.ps1` 做离线回归。它会打开一个独立游戏窗口，验证第二方连续接管、停止和存档中的回放指令。测试使用自带 AI 当对手，全程无需联网。
+
 ## 接管已打开的本地对局
 
 1. 自己打开《韦诺之战》1.18.8，进入本地对局。等到要交给 Solver 的人类方行动，关掉目标说明、聊天框等弹窗，停留在地图上。
