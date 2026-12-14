@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme','kill','fairKill','exit','hold','peril'))
+param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme','kill','fairKill','exit','hold','peril','reconnect','switchOff','cancelResume'))
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
@@ -17,12 +17,42 @@ foreach($mode in $Cases) {
     $null=New-Item -ItemType Directory -Path "$room/saves","$room/data/add-ons/Trial" -Force
     $target.GetType().GetField('Root',$hidden).SetValue($target,$room)
     $reserve=$mode -in 'kill','fairKill','exit','hold'
-    $cheat=$mode -notin 'off','fairKill','peril'
+    $cheat=$mode -notin 'off','fairKill','peril','switchOff'
     $session=[Activator]::CreateInstance($type,$hidden,$null,@($target,$cheat,$reserve),$null)
     $token=$type.GetField('token',$hidden).GetValue($session)
+    $previous=$null
+    $scenario=$save
     $receive=$type.GetMethod('Receive',$hidden)
-    $rng=switch($mode) { 'off' {'deterministic'} 'deterministic' {'deterministic'} 'biased' {'biased'} default {''} }
+    $rng=switch($mode) { {$_ -in 'off','deterministic','switchOff'} {'deterministic'} 'biased' {'biased'} default {''} }
     $setup=switch($mode) {
+        {$_ -in 'reconnect','switchOff','cancelResume'} {
+            # Exhaust the first turn, release during the AI turn and start a
+            # fresh session only on the original side's next refresh.
+            $previous=[Activator]::CreateInstance($type,$hidden,$null,@($target,(!$cheat),$false),$null)
+            $oldToken=$type.GetField('token',$hidden).GetValue($previous)
+            $between=@'
+        name=side 2 turn 1 refresh
+        [lua]
+            code=<<
+                std_print('TRIAL RECONNECT')
+                local limit=wesnoth.ms_since_init()+4000
+                while not filesystem.have_file('~add-ons/Trial/posted') do
+                    assert(wesnoth.ms_since_init()<limit,'missing handoff')
+                end
+                wesnoth.wml_actions.end_turn{}
+            >>
+        [/lua]
+    [/event]
+    [event]
+        name=side 2 turn 2 refresh
+'@
+            $scenario=$save.Replace('        name=side 2 turn refresh',$between).Replace('SESSION_ID',$oldToken)
+            @'
+                local u=wesnoth.units.get('One')
+                u.moves,u.attacks_left=0,0
+                delay=wesnoth.interface.delay
+'@
+        }
         {$_ -in 'settle','kill','fairKill'} { "wesnoth.units.get('Two').hitpoints=1" }
         'exit' {
             @'
@@ -92,7 +122,7 @@ foreach($mode in $Cases) {
         }
         default {''}
     }
-    $save.Replace('-- EXTRA_TEST_SETUP',$setup).Replace('SESSION_ID',$token).Replace('RNG_MODE',$rng) | Set-Content "$room/saves/fortune"
+    $scenario.Replace('-- EXTRA_TEST_SETUP',$setup).Replace('SESSION_ID',$token).Replace('RNG_MODE',$rng) | Set-Content "$room/saves/fortune"
     @'
 [campaign]
     id=FortuneTrial
@@ -117,7 +147,7 @@ end
         '--plugin',"$room/plugin.lua",'--load','fortune','--userdata-dir',$room,
         '--userconfig-dir',$room,'--usercache-dir',"$root/scratch/fortune-tests/cache")
     try {
-        $type.GetMethod('Install',$hidden).Invoke($session,$null)
+        $type.GetMethod('Install',$hidden).Invoke(($previous ?? $session),$null)
         $start=[Diagnostics.ProcessStartInfo]::new($Game)
         foreach($arg in $opts) { $start.ArgumentList.Add($arg) }
         $start.UseShellExecute=$false
@@ -134,6 +164,25 @@ end
                 $line=$next.Result
                 $log.Add($line)
                 if($line -eq 'TRIAL RETURNED') { break }
+                if($previous -and $line.StartsWith("$oldToken ")) { $null=$receive.Invoke($previous,@($line)) }
+                if($previous -and $line -eq 'TRIAL RECONNECT') {
+                    $type.GetMethod('Cancel',$hidden).Invoke($previous,$null)
+                    $type.GetMethod('Cleanup',$hidden).Invoke($previous,$null)
+                    $type.GetMethod('Install',$hidden).Invoke($session,$null)
+                    $field=$type.GetField('Pending',$hidden)
+                    $ticket=[Activator]::CreateInstance($field.FieldType,$true)
+                    $field.FieldType.GetField('Token',$hidden).SetValue($ticket,$oldToken)
+                    $field.SetValue($session,$ticket)
+                    $file=[IO.File]::Create("$room/cursor")
+                    try {
+                        if(!$type.GetMethod('QueueResume',$hidden).Invoke($session,@($file))) { throw 'No handoff' }
+                    } finally { $file.Dispose() }
+                    if($mode -eq 'cancelResume') {
+                        $type.GetMethod('Cancel',$hidden).Invoke($session,$null)
+                        $type.GetMethod('Cleanup',$hidden).Invoke($session,$null)
+                    }
+                    Set-Content "$room/data/add-ons/Trial/posted" 'yes'
+                }
                 if($line.StartsWith("$token ")) { $null=$receive.Invoke($session,@($line)) }
             }
             if(!$proc.HasExited) { $proc.Kill(); $proc.WaitForExit() }
@@ -148,7 +197,10 @@ end
         $late=@($log -match ' LATE ').Count
         $mismatches=@($log -match ' MISMATCH ').Count
         $unfavorable=$log -match '^STRIKE (1 attacker misses|1 defender hits|2 attacker hits|2 defender misses)$'
-        if($reserve) {
+        if($mode -eq 'cancelResume') {
+            $bad=$bad -or $log -notcontains "$oldToken STOP released" -or ($log -match "^$token |^STRIKE") -or
+                (Test-Path "$room/data/add-ons/$oldToken") -or (Test-Path "$room/data/add-ons/$token")
+        } elseif($reserve) {
             $expected=switch($mode) { 'exit' {'finish_move 1,2'} 'hold' {'finish_turn'} default {'finish_attack 3,2'} }
             $bad=$bad -or $log -notcontains "$token STOP $expected" -or ($log -match ' WAIT | PICK .* end$|^STRIKE 2')
             if($mode -ne 'hold') { $bad=$bad -or ($log -match ' PICK |^STRIKE') }
@@ -165,6 +217,11 @@ end
             if($mode -eq 'four') { $bad=$bad -or $mismatches -ne 4 -or !($log -match ' MISMATCH 4 ') }
             elseif($mismatches) { $bad=$true }
             $bad=$bad -or @($log -match ' PICK \d+ \d+ \d+ attack$').Count -ne 1
+            if($previous) {
+                $confirmed=if($cheat){'fortune'}else{'normal'}
+                $bad=$bad -or $log -notcontains "$oldToken WAIT 1" -or $log -notcontains "$oldToken STOP resume $token" -or
+                    !($log -match "^$token HELLO\t1\t2\t.*\t$confirmed\tcampaign$") -or @($log -match ' HELLO\t').Count -ne 2
+            }
             if($mode -eq 'retry') { $bad=$bad -or $late -ne 9 -or !($log -match ' PICK 11 \d+ \d+ end$') }
             $bad=$bad -or $log -notcontains "$token STOP finished" -or $log -notcontains 'RETURN true'
             if(!$cheat) {
@@ -181,5 +238,6 @@ end
         "PASS live campaign $mode"
     } finally {
         $type.GetMethod('Cleanup',$hidden).Invoke($session,$null)
+        if($previous) { $type.GetMethod('Cleanup',$hidden).Invoke($previous,$null) }
     }
 }

@@ -27,6 +27,8 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 **可选的「战役作弊」开关**　先另存游戏。在接管前打开开关，倒计时会取消，再点 **接管当前方**。已经接管时请先停止。开关只在本次接管期间生效，结束后自动关闭。仅限本地单人战役，普通接管不会安装投点脚本，独立陪练和 CLI 也不启用它。
 
+**中途切换模式**　在同一个 Solver 窗口点 **停止接管**，切换开关，再点 **接管当前方**。我方回合内可以直接继续。如果停止时正在等待其他阵营行动，Solver 会等到原阵营下一回合再接管，等待时不操作单位或干预投点。可以随时取消。等待超过 5 分钟会过期。若等待期间读档或换关，请取消等待，在自己的回合重新接管。
+
 在 1.18.8 的默认模式下，每次[同步行动](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/synced_context.cpp#L244-L252)都可能取得新种子。可选脚本通过 [mathx.random](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/scripting/lua_mathx.cpp#L32-L38) 取得当前序列，按[原版命中规则](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/actions/attack.cpp#L969-L1001)跳过不利投点，让接管方命中、敌方落空，包括双方反击。规划器仍按普通概率评估风险。
 
 默认和确定性模式已用无界面单人测试关验证。固定的 0% 和 100% 不变，不支持 `biased` 模式。剧情脚本可能改变结果。每次接管内，投点不符会重新校准，累计第 5 次交还控制，已提交的战斗仍会结算。回放可能失步，确定性模式中的后续随机事件也可能变化。
@@ -320,6 +322,8 @@ $panel = "scratch/check-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\scripts\build.ps1 -Gui
 .\scripts\tests\test-live.ps1 -GameId (Get-Process -Name wesnoth).Id
 ```
+
+用单人战役测试存档分别加上 `-Reconnect SameTurn`、`-Reconnect DuringWait` 或 `-Reconnect AfterWait`，可验证同回合反复切换、对方行动时重连、轮回我方后再重连。每次测试前重新载入存档，确保有足够的可执行动作。`./scripts/tests/test-fortune-live.ps1` 还会无界面检查切换前后的攻击、反击和取消重连。
 
 战役回归测试在独立的引擎进程中运行，覆盖 11 部战役的代表性兵种组合、召回、角色保护、主堡防守、路标和坚守目标。测试使用同一张地图逐项验证，不代表完整通关。游戏路径也可通过 `WESNOTH_EXE` 指定。
 

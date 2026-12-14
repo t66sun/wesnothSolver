@@ -13,6 +13,10 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 请先存档。接管会开启游戏调试模式，只支持允许调试命令的本地游戏。
 结束后在游戏中输入 :nodebug 并回车即可关闭调试。读档或换关后需要重新接管。
 
+战役中途可以停止接管、切换模式，再点“接管当前方”。如果停止时正在等待
+我方回合，请保留同一个 Solver 窗口。重连会等到原阵营行动，等待期间不改投点。
+等待时可点“取消接管”。如果已读档或换关，请取消等待，在自己的回合重新接管。
+
 保留最后一步
 接管前打开“保留最后一步”，再点“接管当前方”。普通和作弊模式都可使用。
 当选中的攻击可能击杀目标时，程序会在移动和攻击前停下，显示目标坐标。
@@ -49,6 +53,12 @@ takeover starts after a countdown. Choose EN for English and Release control to 
 Takeover enables debug mode and requires a local game allowing debug commands.
 Use :nodebug in the game to turn debug mode off. Reconnect after loading a save
 or entering a new scenario.
+
+To switch modes mid-campaign, release control, change the switch and click
+Take control in the same Solver window. If other sides are still playing,
+Solver waits for your original side. It leaves rolls alone until then.
+Cancel stops the wait. If you loaded a save or changed scenarios while
+waiting, cancel and reconnect on your own turn.
 
 Finish manually
 Enable this option before Take control, with or without the campaign cheat.

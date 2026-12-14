@@ -32,7 +32,55 @@ class LiveTests
             bmp.Save("scratch/"+name+".png",ImageFormat.Png);
         }
     }
-    static async Task Exercise()
+    static async Task Reconnect(string mode)
+    {
+        var toggle=(CheckBox)form.Controls["fortune"];
+        bool crossTurn=mode!="sameturn";
+        int attempt=0,side=0,turn=0;
+        foreach(bool cheat in crossTurn?new[]{false,true}:new[]{false,true,false}) {
+            Check(toggle.Enabled && !toggle.Checked,"Released campaign switch defaults off");
+            toggle.Checked=cheat;
+            form.Activate();
+            Click("primary");
+            var watch=Stopwatch.StartNew();
+            bool wait=attempt++==0 && crossTurn;
+            bool queued=false;
+            while(Read(form,"session")!=null && watch.Elapsed.TotalSeconds<240 &&
+                (wait?(string)Info("Phase")!="waiting":(int)Info("Steps")<2)) {
+                queued|=(string)Info("Phase")=="queued";
+                await Task.Delay(35);
+            }
+            if(wait) Check((string)Info("Phase")=="waiting","Stop while the other sides are playing");
+            Check(Read(form,"session")!=null && (int)Info("Steps")>=(wait?1:2) && (int)Info("Completed")>=1,
+                "Reconnected on turn "+Info("Turn")+" with cheat "+cheat);
+            Check((bool)Info("Fortune")==cheat,"Wesnoth confirmed the selected mode");
+            if(attempt==1) { side=(int)Info("Side"); turn=(int)Info("Turn"); }
+            else {
+                Check((int)Info("Side")==side,"Only the original side resumed");
+                if(crossTurn) Check((int)Info("Turn")==turn+1,"Reconnected on the next turn");
+                if(mode=="duringwait") Check(queued,"Waited without submitting another console command");
+            }
+            Click("primary");
+            for(int i=0;i<120 && Read(form,"session")!=null;i++) await Task.Delay(40);
+            Check((string)Info("Phase")=="released" && !game.HasExited,"Release without leaving the map");
+            if(wait && mode=="afterwait") {
+                var pending=Read(form,"pending");
+                string marker=Read(pending,"Token")+" STOP released";
+                string log=(string)Read(pending,"Log");
+                watch.Restart();
+                using(var stream=new FileStream(log,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete))
+                using(var reader=new StreamReader(stream)) {
+                    stream.Position=(long)Read(pending,"Position");
+                    while(!reader.ReadToEnd().Contains(marker)) {
+                        if(watch.Elapsed.TotalSeconds>240) throw new TimeoutException(marker);
+                        await Task.Delay(100);
+                    }
+                }
+                await Task.Delay(500);
+            }
+        }
+    }
+    static async Task Exercise(string reconnect)
     {
         await Task.Delay(250);
         Check((int)Read(Read(form,"game"),"Id")==game.Id,"Only the requested game window is present");
@@ -40,6 +88,7 @@ class LiveTests
         Capture("takeover-start");
         Click("primary");
         Check((long)Read(form,"startAt")==0 && Read(form,"session")==null,"Cancel automatic takeover");
+        if(reconnect!=null) { await Reconnect(reconnect); return; }
         Click("primary");
         var watch=Stopwatch.StartNew();
         int first=0,last=0,peak=0;
@@ -86,7 +135,7 @@ class LiveTests
         var type=Assembly.LoadFrom(Path.Combine("release","WesnothSolver.exe")).GetType("LiveDesktop",true);
         form=(Form)Activator.CreateInstance(type,Hidden,null,new object[]{settings},null);
         form.Shown+=async delegate {
-            try { await Exercise(); }
+            try { await Exercise(args.Length>1?args[1]:null); }
             catch(Exception e) { failure=e; }
             finally { form.Close(); }
         };

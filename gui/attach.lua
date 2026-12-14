@@ -15,7 +15,8 @@ for _,other in ipairs(wesnoth.sides) do
     if not other.is_local then send('STOP network'); return end
 end
 local fortune=filesystem.have_file(folder..'fortune.lua')
-if fortune and (wesnoth.scenario.type~='scenario' or not wesnoth.scenario.campaign) then
+local campaign=wesnoth.scenario.type=='scenario' and wesnoth.scenario.campaign
+if fortune and not campaign then
     send('STOP luck_campaign')
     return
 end
@@ -27,6 +28,7 @@ local previous=events.on_event
 local handler
 local active=true
 local busy=false
+local waiting=false
 local timeouts=0
 local settling=false
 local function stop(reason)
@@ -35,12 +37,32 @@ local function stop(reason)
     if events.on_event==handler then events.on_event=previous end
     send('STOP '..reason)
 end
+local function marked(path,token)
+    if not filesystem.have_file(path) then return false end
+    local ok,flag=pcall(filesystem.read_file,path)
+    return ok and flag==token
+end
 local function enabled()
     if not active then return false end
-    if not filesystem.have_file(folder..'active.txt') then stop('released'); return false end
-    local ok,flag=pcall(filesystem.read_file,folder..'active.txt')
-    if not ok or flag~=session then stop('released'); return false end
-    return true
+    if marked(folder..'active.txt',session) then return true end
+    -- During the other sides' turns the released listener is inert, including
+    -- for combat and promotion. Keep it only until our next refresh.
+    if not waiting then stop('released') end
+    return false
+end
+local function resume()
+    local ok,id=pcall(filesystem.read_file,folder..'resume.txt')
+    if ok and type(id)=='string' and #id==18 and id:match('^WS[0-9a-f]+$') and id~=session and local_human() then
+        local path='~add-ons/'..id..'/'
+        if marked(path..'active.txt',id) and filesystem.have_file(path..'attach.lua') then
+            -- Unhook first so the new session captures the campaign callback.
+            stop('resume '..id)
+            local loaded,err=pcall(wesnoth.dofile,path..'attach.lua')
+            if not loaded then std_print(id..' STOP lua '..text(err)) end
+            return
+        end
+    end
+    stop('released')
 end
 local function status(s)
     send(table.concat({'STATE',s.turn,s.bank,s.count,#s.ours,#s.enemies},' '))
@@ -72,6 +94,7 @@ local function play()
         elseif data.mode~='cli' then stop(data.mode or 'offline'); return
         elseif score==0 then
             if data.failures>=2 or data.calls>150 then stop('blocked'); return end
+            waiting=not not campaign
             send('WAIT '..wesnoth.current.turn)
             wesnoth.wml_actions.end_turn{}
             return
@@ -116,7 +139,8 @@ local function attach()
     data.live.reserveFinish='__RESERVE_FINISH__'=='yes'
     local map=wesnoth.current.map
     send(table.concat({'HELLO',side,wesnoth.current.turn,map.width,map.height,
-        text(team.faction),text(team.faction_name),text(wesnoth.scenario.id),text(wesnoth.scenario.name)},'\t'))
+        text(team.faction),text(team.faction_name),text(wesnoth.scenario.id),text(wesnoth.scenario.name),
+        fortune and 'fortune' or 'normal',campaign and 'campaign' or 'local'},'\t'))
     -- A runtime callback belongs to this game kernel only. Save files do not
     -- carry a controller change or a Lua event that cannot be serialized.
     local refresh='side '..side..' turn refresh'
@@ -127,6 +151,10 @@ local function attach()
         if name=='victory' or name=='defeat' or name=='time over' or name=='scenario end' then
             stop('finished')
             return
+        end
+        if waiting and name==refresh then
+            waiting=false
+            if not marked(folder..'active.txt',session) then resume(); return end
         end
         if settling then
             if enabled() and wesnoth.scenario.end_level_data then stop('finished') end

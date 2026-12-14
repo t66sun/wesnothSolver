@@ -8,12 +8,23 @@ using System.Threading;
 internal sealed class LiveState
 {
     internal string Phase="connecting",Faction,FactionName,Scenario,MapName,Last,Details;
+    internal bool Fortune,Campaign;
     internal int Side,Turn,Gold,Units,Enemies,Villages,Steps,Millis,Limit,Completed,Width,Height,Timeouts,Mismatches;
     internal LiveState Copy() { return (LiveState)MemberwiseClone(); }
 }
 
 internal sealed class LiveSession
 {
+    // Only a release while waiting can leave a one-shot refresh callback.
+    // Remember its log cursor in this window, never in a saved game.
+    internal sealed class PendingTurn
+    {
+        internal int GameId;
+        internal DateTime Started;
+        internal string Log,Token;
+        internal long Position;
+    }
+    internal PendingTurn Pending;
     static readonly string[] Files={"attach.lua","bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua","fortune.lua"};
     readonly ExistingGame target;
     readonly bool fortune,reserveFinish;
@@ -21,7 +32,8 @@ internal sealed class LiveSession
     readonly LiveState state=new LiveState();
     readonly object gate=new object();
     volatile bool stopping;
-    string folder,reply,flag;
+    string folder,reply,flag,resume;
+    long waitPosition;
     int requested;
     readonly Stopwatch settlement=new Stopwatch();
     internal LiveSession(ExistingGame game,bool fortune=false):this(game,fortune,false) { }
@@ -67,12 +79,54 @@ internal sealed class LiveSession
 
     void Cleanup()
     {
+        if(resume!=null) {
+            TryDelete(resume);
+            RemoveEmpty(Path.GetDirectoryName(resume));
+        }
         if(folder==null) return;
         foreach(string name in Files) TryDelete(Path.Combine(folder,name));
         TryDelete(Path.Combine(folder,"answer.txt"));
         TryDelete(Path.Combine(folder,"active.txt"));
-        // Never recursively delete a game directory, even on a failed install.
-        try { Directory.Delete(folder,false); } catch(IOException) { } catch(UnauthorizedAccessException) { }
+        TryDelete(Path.Combine(folder,"resume.txt"));
+        RemoveEmpty(folder);
+    }
+
+    // Never recursively delete a game directory, even on a failed install.
+    static void RemoveEmpty(string path)
+    {
+        try { Directory.Delete(path,false); } catch(IOException) { } catch(UnauthorizedAccessException) { }
+    }
+
+    bool Connect()
+    {
+        if(stopping || !target.Focus()) { Set("focus"); return false; }
+        string load="lua local p='~add-ons/"+token+"/attach.lua' if filesystem.have_file(p) then wesnoth.dofile(p) end";
+        if(!target.Command("debug",()=>stopping) || !target.Command(load,()=>stopping)) {
+            Set("prompt"); return false;
+        }
+        return true;
+    }
+
+    bool QueueResume(FileStream log)
+    {
+        if(Pending==null) return false;
+        if(Pending.GameId!=target.Id || Pending.Started!=target.Started ||
+            Pending.Log!=target.Log || Pending.Position>log.Length) {
+            Pending=null;
+            return false;
+        }
+        // Publish atomically, then read from before the previous WAIT. Even
+        // a refresh that raced with installation leaves a STOP in that range.
+        string old=Path.Combine(Path.GetDirectoryName(folder),Pending.Token);
+        Directory.CreateDirectory(old);
+        string tmp=Path.Combine(folder,"resume.txt");
+        File.WriteAllText(tmp,token);
+        string destination=Path.Combine(old,"resume.txt");
+        File.Move(tmp,destination);
+        resume=destination;
+        log.Position=Pending.Position;
+        Set("queued");
+        return true;
     }
 
     void Decide(string line)
@@ -102,6 +156,8 @@ internal sealed class LiveSession
                 state.Side=int.Parse(f[1]); state.Turn=int.Parse(f[2]);
                 state.Width=int.Parse(f[3]); state.Height=int.Parse(f[4]);
                 state.Faction=f[5]; state.FactionName=f[6]; state.Scenario=f[7]; state.MapName=f[8];
+                state.Fortune=f.Length>9 && f[9]=="fortune";
+                state.Campaign=f.Length>10 && f[10]=="campaign";
                 state.Phase="playing";
             } else if(f[0]=="STATE") {
                 state.Turn=int.Parse(f[1]); state.Gold=int.Parse(f[2]);
@@ -144,15 +200,34 @@ internal sealed class LiveSession
                     if(!target.Alive()) { Set("closed"); return; }
                     // Drain all available events before expiring the wait.
                     if(settlement.IsRunning && settlement.ElapsedMilliseconds>=3000) { Set("objective"); return; }
-                    if(state.Side==0 && elapsed.ElapsedMilliseconds>5500) { Set("timeout"); return; }
-                    Thread.Sleep(state.Phase=="waiting"?42:5);
+                    if(Pending!=null && elapsed.Elapsed.TotalMinutes>=5) { Pending=null; Set("expired"); return; }
+                    if(Pending==null && state.Side==0 && elapsed.ElapsedMilliseconds>5500) { Set("timeout"); return; }
+                    Thread.Sleep(Pending!=null || state.Phase=="waiting"?42:5);
                     continue;
                 }
                 for(int i=0;i<count && !stopping;i++) {
                     char c=chars[i];
                     if(c=='\n') {
-                        if(!Receive(line.ToString())) return;
+                        string message=line.ToString();
                         line.Clear();
+                        if(Pending!=null) {
+                            string prefix=Pending.Token+" STOP ";
+                            if(!message.StartsWith(prefix,StringComparison.Ordinal)) continue;
+                            Pending=null;
+                            Set("connecting");
+                            string reason=message.Substring(prefix.Length);
+                            if(reason=="released") {
+                                // The human turn was already open before we queued.
+                                if(!Connect()) return;
+                            } else if(reason!="resume "+token) {
+                                Set(reason=="finished"?"finished":"expired"); return;
+                            }
+                            elapsed.Restart();
+                            continue;
+                        }
+                        if(!Receive(message)) return;
+                        // Allow for both the reader buffer and the current chunk.
+                        if(state.Phase=="waiting") waitPosition=Math.Max(0,log.Position-2*chars.Length);
                     } else if(c!='\r' && line.Length<131072) line.Append(c);
                 }
             }
@@ -180,16 +255,17 @@ internal sealed class LiveSession
             Install();
             using(var log=new FileStream(target.Log,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)) {
                 log.Seek(0,SeekOrigin.End);
-                if(stopping || !target.Focus()) { Set("focus"); return; }
-                string load="lua local p='~add-ons/"+token+"/attach.lua' if filesystem.have_file(p) then wesnoth.dofile(p) end";
-                if(!target.Command("debug",()=>stopping) || !target.Command(load,()=>stopping)) {
-                    Set("prompt"); return;
-                }
+                if(stopping || (!QueueResume(log) && !Connect())) return;
                 Listen(log);
             }
         } catch(Exception e) {
             Set(e.Message=="focus"?"focus":"failure",e.Message);
         } finally {
+            // Cancelling a queued resume also forgets the old kernel. A save
+            // loaded in the same game process can then attach from scratch.
+            if(stopping && state.Phase=="queued") Pending=null;
+            if(stopping && state.Phase=="waiting" && state.Campaign)
+                Pending=new PendingTurn {GameId=target.Id,Started=target.Started,Log=target.Log,Token=token,Position=waitPosition};
             Cleanup();
             if(stopping) Set("released");
         }

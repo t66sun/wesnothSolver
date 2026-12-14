@@ -16,6 +16,7 @@ internal sealed class LiveDesktop : Form
     readonly CampaignSwitch fortune,reserveFinish;
     ExistingGame game;
     LiveSession session;
+    LiveSession.PendingTurn pending;
     LiveState info=new LiveState {Phase="idle"};
     bool english,closing,stopping;
     long startAt,nextSearch;
@@ -125,11 +126,12 @@ internal sealed class LiveDesktop : Form
         if(session!=null) { StopSession(); return; }
         game=ExistingGame.Find();
         if(game.Problem!=null) { UpdateView(); return; }
-        session=new LiveSession(game,fortune.Checked,reserveFinish.Checked);
+        session=new LiveSession(game,fortune.Checked,reserveFinish.Checked) {Pending=pending};
         info=session.Snapshot();
         UpdateView();
         await Task.Run(()=>session.Run());
         info=session.Snapshot();
+        pending=session.Pending;
         session=null;
         stopping=false;
         fortune.Checked=false;
@@ -154,6 +156,8 @@ internal sealed class LiveDesktop : Form
         switch(info.Phase) {
             case "idle": return T("已找到游戏窗口","Game detected");
             case "connecting": return T("正在读取当前对局…","Reading the board…");
+            case "queued": return T("等待我方回合后重新接管","Reconnecting on your next turn");
+            case "expired": return T("重连已过期","Reconnection expired");
             case "playing": return T("我方行动中","Playing your turn");
             case "waiting": return T("等待我方回合","Waiting for your turn");
             case "settling": return T("等待游戏结算…","Waiting for scenario results…");
@@ -180,6 +184,8 @@ internal sealed class LiveDesktop : Form
         if(game.Problem=="multiple") return T("请只保留要接管的游戏窗口。","Leave only the target Wesnoth window open.");
         switch(info.Phase) {
             case "connecting": return T("连接时请让游戏保持在前台。","Keep the game in front while connecting.");
+            case "queued": return T("轮到原阵营时自动接管。若已读档，请取消后再接管。","Loaded a save? Cancel and reconnect on your turn.");
+            case "expired": return T("轮到你时，请在地图上重新接管。","On your turn, reconnect from the map.");
             case "busy": return T("另一个 Solver 已接管本局，请在原窗口操作。","This match is already controlled by another Solver.");
             case "focus": return T("请显示游戏窗口，点击接管后不要切换窗口。","Show the game and keep it focused during setup.");
             case "prompt": return T("请关闭弹窗和输入框，确认冒号能打开命令栏。","Close dialogs and ensure the colon key opens commands.");
@@ -220,7 +226,7 @@ internal sealed class LiveDesktop : Form
         fortune.AccessibleName=fortune.Text;
         fortune.AccessibleDescription=T("仅限单人战役，调整投点使我方命中、敌方落空。请先另存。","Solo campaigns only. Favor our hits and enemy misses. Save separately first.");
         primary.Enabled=!stopping && game!=null && (session!=null || game.Problem==null);
-        primary.Text=startAt!=0?T("取消接管","Cancel"):
+        primary.Text=startAt!=0 || info.Phase=="queued"?T("取消接管","Cancel"):
             session!=null?T("停止接管","Release control"):T("接管当前方","Take control");
         AccessibleDescription=Phase()+" "+Guidance();
         Invalidate();
@@ -280,6 +286,7 @@ internal sealed class LiveDesktop : Form
         }
         string hint=fortune.Checked
             ? (session==null?T("请先另存，可能影响回放","Save separately. Replays may differ.")
+                :!info.Fortune?T("接管成功后启用","Activates after connection")
                 :T("已启用 · 我方命中，敌方落空","On · Favor hits and dodges"))
             : T("仅限单人 · 我方命中，敌方落空","Solo only · Favor hits and dodges");
         Theme.Label(g,hint,small,fortune.Checked?Theme.Gold:Theme.Muted,Box(240,272,310,50),TextFormatFlags.Right);
