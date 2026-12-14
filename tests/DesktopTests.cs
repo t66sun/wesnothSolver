@@ -163,27 +163,43 @@ class DesktopTests
             Check(!finish.Checked && finish.Enabled && finish.Text=="保留最后一步","Manual finish defaults off");
             Check(!toggle.Checked && toggle.Enabled && toggle.Text=="战役作弊","Campaign cheat defaults off");
             Capture("fortune-off");
-            live.GetField("startAt",Hidden).SetValue(window,10000L);
+            var init=window.Controls["initialize"];
+            var take=window.Controls["primary"];
+            Check(!init.Enabled && !take.Enabled && init.Text=="初始化" && take.Text=="接管当前方","Wait for a game before initializing");
+            Check(init.Right<take.Left && init.Height==take.Height && init.Width<take.Width && init.Top==take.Top,
+                  "Narrower initialization button aligned with takeover");
+            target.GetField("Problem",Hidden).SetValue(game,null);
+            target.GetField("Id",Hidden).SetValue(game,12345);
+            live.GetMethod("UpdateView",Hidden).Invoke(window,null);
+            Check(init.Enabled && !take.Enabled,"Local game requires explicit initialization");
+            Capture("local-init-zh");
+            var prep=Activator.CreateInstance(session,Hidden,null,new object[]{game,false,false},null);
+            session.GetField("InitializeOnly",Hidden).SetValue(prep,true);
+            session.GetMethod("Install",Hidden).Invoke(prep,null);
+            try {
+                string dir=(string)Read(prep,"folder");
+                Check(File.Exists(Path.Combine(dir,"attach.lua")) && File.Exists(Path.Combine(dir,"initialize.lua"))
+                      && Directory.GetFiles(dir).Length==2,"Initialization has no active session, AI or cheat files");
+            } finally { session.GetMethod("Cleanup",Hidden).Invoke(prep,null); }
+            live.GetField("initializedGame",Hidden).SetValue(window,game);
             finish.Checked=true;
-            Check((long)Read(window,"startAt")==0 && !toggle.Checked,"Manual finish is independent and cancels countdown");
-            live.GetField("startAt",Hidden).SetValue(window,10000L);
+            Check(init.Enabled && take.Enabled && !toggle.Checked,"Manual finish is independent after initialization");
             toggle.Checked=true;
-            Check((long)Read(window,"startAt")==0,"Opt-in cancels automatic takeover");
             live.GetMethod("Switch",Hidden).Invoke(window,new object[]{true});
             Check(toggle.Checked && toggle.Text=="Campaign cheat" && finish.Checked && finish.Text=="Finish manually","Language change keeps both choices");
             Capture("fortune-on");
             var multiplayer=(CheckBox)window.Controls["multiplayer"];
             Check(!multiplayer.Checked && multiplayer.Enabled,"Multiplayer is opt-in");
-            live.GetField("startAt",Hidden).SetValue(window,10000L);
+            Check(init.Text=="Initialize" && take.Text=="Take control" && toggle.Left>multiplayer.Left &&
+                  finish.Left==toggle.Left,"Localized controls and indented options");
             multiplayer.Checked=true;
-            Check(!toggle.Checked && !toggle.Enabled && finish.Enabled && (long)Read(window,"startAt")==0,
-                  "Multiplayer cancels countdown and blocks campaign cheats");
-            Check(window.Controls["primary"].Text=="Launch game" && window.Controls["primary"].Enabled,
+            Check(!toggle.Checked && !toggle.Enabled && finish.Enabled,"Multiplayer blocks campaign cheats");
+            Check(init.Text=="Launch game" && init.Enabled && !take.Enabled,
                   "Launch an isolated client instead of attaching to a stock window");
             Capture("multiplayer-en");
             live.GetMethod("Switch",Hidden).Invoke(window,new object[]{false});
             Check(multiplayer.Checked && multiplayer.Text=="免调试多人模式" &&
-                  window.Controls["primary"].Text=="启动游戏","Multiplayer launch in Chinese");
+                  init.Text=="启动游戏","Multiplayer launch in Chinese");
             Capture("multiplayer-zh");
             using(var reopened=(Form)Activator.CreateInstance(live,Hidden,null,new object[]{settings},null))
                 Check(((CheckBox)reopened.Controls["multiplayer"]).Checked,"Remember multiplayer mode");
@@ -206,12 +222,14 @@ class DesktopTests
                 var connection=Activator.CreateInstance(session,Hidden,null,new object[]{game,enabled,finish.Checked},null);
                 live.GetField("session",Hidden).SetValue(window,connection);
                 live.GetMethod("UpdateView",Hidden).Invoke(window,null);
-                    Check(!toggle.Enabled && !finish.Enabled && !multiplayer.Enabled,"Modes are locked during takeover");
+                    Check(!init.Enabled && !toggle.Enabled && !finish.Enabled && !multiplayer.Enabled,"Modes are locked during takeover");
                 session.GetMethod("Install",Hidden).Invoke(connection,null);
                 string folder=(string)Read(connection,"folder");
                 try {
                     Check(File.Exists(Path.Combine(folder,"fortune.lua"))==enabled,"Optional module installed only on request");
-                    Check(File.ReadAllText(Path.Combine(folder,"attach.lua")).Contains("reserveFinish='"+(finish.Checked?"yes":"no")+"'"),"Manual finish flag installed independently");
+                    Check(!File.Exists(Path.Combine(folder,"attach.lua")) && !File.Exists(Path.Combine(folder,"initialize.lua")),
+                          "Takeover cannot inject the initialization scripts");
+                    Check(File.Exists(Path.Combine(folder,"finish.txt"))==finish.Checked,"Manual finish flag installed independently");
                     string token=(string)Read(connection,"token");
                     string log=Path.Combine(folder,"test.log");
                     File.WriteAllText(log,token+" SETTLE\n"+(enabled?token+" STOP finished\n":""));

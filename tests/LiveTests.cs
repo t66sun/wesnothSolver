@@ -84,11 +84,21 @@ class LiveTests
     {
         await Task.Delay(250);
         Check((int)Read(Read(form,"game"),"Id")==game.Id,"Only the requested game window is present");
-        Check((long)Read(form,"startAt")>0,"Cancellable startup");
+        Check(!form.Controls["primary"].Enabled && form.Controls["initialize"].Enabled && Read(form,"session")==null,
+              "Startup leaves control with the human");
         Capture("takeover-start");
-        Click("primary");
-        Check((long)Read(form,"startAt")==0 && Read(form,"session")==null,"Cancel automatic takeover");
+        for(int attempt=0;attempt<2;attempt++) {
+            form.Activate();
+            Click("initialize");
+            Check(!form.Controls["primary"].Enabled && Read(form,"session")!=null,"Initialize without taking control");
+            for(int i=0;i<240 && Read(form,"session")!=null;i++) await Task.Delay(75);
+            Check((string)Info("Phase")=="initialized" && (int)Info("Steps")==0 && form.Controls["primary"].Enabled,
+                  "Initialized with no action");
+            if(attempt==1) Check((string)Info("Details")=="INIT reused","Reuse the Lua handler");
+        }
+        Capture("local-ready-zh");
         if(reconnect!=null) { await Reconnect(reconnect); return; }
+        form.Activate();
         Click("primary");
         var watch=Stopwatch.StartNew();
         int first=0,last=0,peak=0;
@@ -128,7 +138,8 @@ class LiveTests
     {
         await Task.Delay(300);
         Check(((CheckBox)form.Controls["multiplayer"]).Checked && !form.Controls["fortune"].Enabled
-            && (long)Read(form,"startAt")==0,"Multiplayer starts idle without a campaign cheat");
+            && !form.Controls["initialize"].Enabled && form.Controls["primary"].Enabled,
+            "Multiplayer starts idle without local initialization or a campaign cheat");
         Check((int)Read(Read(form,"game"),"Id")==game.Id,"Isolated profile selects the correct process");
         form.Activate();
         Click("primary");

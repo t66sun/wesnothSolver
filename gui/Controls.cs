@@ -52,6 +52,7 @@ internal static class Theme
 // Let the native checkbox expose its state to keyboard and screen reader users.
 internal sealed class CampaignSwitch : CheckBox
 {
+    internal bool MainMode;
     internal CampaignSwitch()
     {
         SetStyle(ControlStyles.UserPaint|ControlStyles.AllPaintingInWmPaint|ControlStyles.OptimizedDoubleBuffer,true);
@@ -65,22 +66,32 @@ internal sealed class CampaignSwitch : CheckBox
         var g=e.Graphics;
         g.Clear(Theme.Night);
         g.SmoothingMode=SmoothingMode.AntiAlias;
-        float u=Font.Size/17f, y=Height/2f;
-        using(var track=new Pen(Checked?Theme.Gold:Theme.Border,22*u)) {
-            track.StartCap=track.EndCap=LineCap.Round;
-            g.DrawLine(track,12*u,y,33*u,y);
+        float u=Font.Size/17f*(MainMode?1f:.9f), y=Height/2f;
+        var track=Hex(25*u,y,24*u,12*u,7*u);
+        var stone=Hex((Checked?37:13)*u,y,10*u,8.66f*u,5*u);
+        Color edge=Checked?Theme.Gold:MainMode?Theme.Brass:Theme.Border;
+        using(var fill=new SolidBrush(Checked?Theme.Blue:Theme.Panel))
+        using(var line=new Pen(edge,Math.Max(1,1.2f*u)))
+        using(var knob=new SolidBrush(Checked?Theme.Gold:Enabled?Theme.Text:Theme.Border)) {
+            g.FillPolygon(fill,track);
+            g.DrawPolygon(line,track);
+            g.FillPolygon(knob,stone);
         }
-        using(var b=new SolidBrush(Checked?Theme.Night:Theme.Text))
-            g.FillEllipse(b,(Checked?25:4)*u,y-8*u,16*u,16*u);
-        int label=(int)(58*u);
+        int label=(int)(62*u);
         Theme.Label(g,Text,Font,Checked?Theme.Gold:Enabled?Theme.Text:Theme.Muted,
             new Rectangle(label,0,Width-label,Height));
         if(Focused && ShowFocusCues)
             ControlPaint.DrawFocusRectangle(g,ClientRectangle,Theme.Gold,Theme.Night);
     }
+
+    static PointF[] Hex(float x,float y,float w,float h,float cut)
+    {
+        return new[]{new PointF(x-w,y),new PointF(x-w+cut,y-h),new PointF(x+w-cut,y-h),
+                     new PointF(x+w,y),new PointF(x+w-cut,y+h),new PointF(x-w+cut,y+h)};
+    }
 }
 
-internal enum Kind { Field, Segment, Language, Primary, Previous, Next, Minimize, Close, Status }
+internal enum Kind { Field, Segment, Language, Primary, Secondary, Previous, Next, Minimize, Close, Status }
 
 // Keep native tab order, keyboard activation, default-button and accessibility
 // behaviour. Only the drawing of each button is replaced.
@@ -130,7 +141,7 @@ internal class InkButton : Button
         float u=Font.Size/17f;
         int x=Width/2, y=Height/2;
         bool hot=Enabled && over;
-        bool outline=kind==Kind.Field || kind==Kind.Primary || kind==Kind.Segment;
+        bool outline=kind==Kind.Field || kind==Kind.Primary || kind==Kind.Secondary || kind==Kind.Segment;
         bool accent=kind==Kind.Primary || (kind==Kind.Segment && selected);
         Color fill=outline?Theme.Panel:Theme.Night;
         if(hot) fill=kind==Kind.Close?Color.FromArgb(128,53,49):Theme.Hover;
@@ -140,13 +151,13 @@ internal class InkButton : Button
         g.Clear(fill);
         g.SmoothingMode=SmoothingMode.AntiAlias;
         if(outline) {
-            var edge=accent || hot?Theme.Gold:Theme.Border;
+            var edge=Enabled && (accent || hot)?Theme.Gold:kind==Kind.Secondary && Enabled?Theme.Brass:Theme.Border;
             using(var p=new Pen(edge))
                 g.DrawRectangle(p,0,0,Width-1,Height-1);
-            if(kind==Kind.Primary) using(var p=new Pen(Color.FromArgb(88,Theme.Gold)))
+            if(kind==Kind.Primary && Enabled) using(var p=new Pen(Color.FromArgb(88,Theme.Gold)))
                 g.DrawRectangle(p,3,3,Width-7,Height-7);
         }
-        Color ink=Enabled?Theme.Text:Theme.Muted;
+        Color ink=Enabled?(kind==Kind.Secondary?Theme.Gold:Theme.Text):Theme.Muted;
         using(var pen=new Pen(hot?Theme.Text:Theme.Gold,Math.Max(1.4f,u*1.55f))) {
             pen.LineJoin=LineJoin.Round;
             switch(kind) {
