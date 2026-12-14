@@ -26,10 +26,13 @@ internal sealed class LiveSession
     }
     internal PendingTurn Pending;
     internal string MultiplayerRoot;
+    internal bool InitializeOnly;
+    string ControlName { get { return "WSLocal"+target.Id; } }
     string request;
     int wakeAttempts;
     readonly Stopwatch wake=new Stopwatch();
-    static readonly string[] Files={"attach.lua","bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua","fortune.lua"};
+    static readonly string[] Bootstrap={"initialize.lua","attach.lua"};
+    static readonly string[] Files={"bot.lua","board.lua","campaign.lua","mission.lua","movement.lua","recruit.lua","tactics.lua","turn.lua","forecast.lua","fortune.lua"};
     readonly ExistingGame target;
     readonly bool fortune,reserveFinish;
     readonly string token="WS"+Guid.NewGuid().ToString("N").Substring(0,16);
@@ -56,15 +59,16 @@ internal sealed class LiveSession
         if(Directory.Exists(path)) throw new IOException("Session already exists");
         Directory.CreateDirectory(path);
         folder=path;
-        foreach(var name in Files) {
-            if(MultiplayerRoot!=null && (name=="attach.lua" || name=="fortune.lua")) continue;
-            if(name=="fortune.lua" && !fortune) continue;
+        foreach(var name in InitializeOnly?Bootstrap:Files) {
+            if(name=="fortune.lua" && (!fortune || MultiplayerRoot!=null)) continue;
             using(var reader=new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream(name))) {
                 var lua=reader.ReadToEnd().Replace("~add-ons/WesDuel/","~add-ons/"+token+"/").Replace("__SESSION__",token)
-                    .Replace("__RESERVE_FINISH__",reserveFinish?"yes":"no");
+                    .Replace("__CONTROL__",ControlName);
                 File.WriteAllText(Path.Combine(path,name),lua);
             }
         }
+        if(InitializeOnly) return;
+        if(reserveFinish && MultiplayerRoot==null) File.WriteAllText(Path.Combine(path,"finish.txt"),token);
         reply=Path.Combine(path,"answer.txt");
         flag=Path.Combine(path,"active.txt");
         File.WriteAllText(reply,"0 0\n");
@@ -90,7 +94,9 @@ internal sealed class LiveSession
             RemoveEmpty(Path.GetDirectoryName(resume));
         }
         if(folder==null) return;
+        foreach(string name in Bootstrap) TryDelete(Path.Combine(folder,name));
         foreach(string name in Files) TryDelete(Path.Combine(folder,name));
+        TryDelete(Path.Combine(folder,"finish.txt"));
         TryDelete(Path.Combine(folder,"answer.txt"));
         TryDelete(Path.Combine(folder,"active.txt"));
         TryDelete(Path.Combine(folder,"resume.txt"));
@@ -104,22 +110,25 @@ internal sealed class LiveSession
         try { Directory.Delete(path,false); } catch(IOException) { } catch(UnauthorizedAccessException) { }
     }
 
-    bool Connect()
+    // Only initialization may type into the command prompt. Try the debug-only
+    // Lua command first so an enabled client can acknowledge its existing hook.
+    bool Initialize(bool enableDebug)
     {
         if(stopping || !target.Focus()) { Set("focus"); return false; }
-        string load="lua local p='~add-ons/"+token+"/attach.lua' if filesystem.have_file(p) then wesnoth.dofile(p) end";
-        if(!target.Command("debug",()=>stopping) || !target.Command(load,()=>stopping)) {
+        string load="lua local p='~add-ons/"+token+"/initialize.lua' if filesystem.have_file(p) then wesnoth.dofile(p) end";
+        if((enableDebug && !target.Command("debug",()=>stopping)) || !target.Command(load,()=>stopping)) {
             Set("prompt"); return false;
         }
         return true;
     }
 
-    bool ConnectMultiplayer()
+    bool Connect()
     {
         if(stopping || !target.Focus()) { Set("focus"); return false; }
         var tmp=Path.Combine(folder,"request.txt");
-        File.WriteAllText(tmp,token+(reserveFinish?" 1":" 0"));
-        request=Path.Combine(MultiplayerProfile.Folder(target.Root),"request.txt");
+        File.WriteAllText(tmp,MultiplayerRoot==null?token:token+(reserveFinish?" 1":" 0"));
+        request=MultiplayerRoot==null?Path.Combine(Path.GetDirectoryName(folder),ControlName+".txt"):
+            Path.Combine(MultiplayerProfile.Folder(target.Root),"request.txt");
         File.Delete(request);
         File.Move(tmp,request);
         Set("ready");
@@ -174,6 +183,9 @@ internal sealed class LiveSession
     {
         if(!line.StartsWith(token+" ",StringComparison.Ordinal)) return true;
         line=line.Substring(token.Length+1);
+        if(InitializeOnly && line.StartsWith("INIT ",StringComparison.Ordinal)) {
+            Set("initialized",line); return false;
+        }
         if(line.StartsWith("WD? ")) { Decide(line); return true; }
         lock(state) {
             var f=line.Split(' ');
@@ -182,8 +194,8 @@ internal sealed class LiveSession
                 if(MultiplayerRoot!=null) {
                     if(f.Length<11 || f[9]!="normal" || f[10]!="multiplayer")
                         throw new InvalidDataException("Unexpected client");
-                    TryDelete(request);
                 }
+                if(request!=null) TryDelete(request);
                 state.Side=int.Parse(f[1]); state.Turn=int.Parse(f[2]);
                 state.Width=int.Parse(f[3]); state.Height=int.Parse(f[4]);
                 state.Faction=f[5]; state.FactionName=f[6]; state.Scenario=f[7]; state.MapName=f[8];
@@ -228,6 +240,7 @@ internal sealed class LiveSession
         var line=new StringBuilder();
         var chars=new char[4096];
         var elapsed=Stopwatch.StartNew();
+        bool triedDebug=false;
         using(var reader=new StreamReader(log,Encoding.UTF8,false,4096,true)) {
             while(!stopping) {
                 int count=reader.Read(chars,0,chars.Length);
@@ -236,11 +249,16 @@ internal sealed class LiveSession
                     // Drain all available events before expiring the wait.
                     if(settlement.IsRunning && settlement.ElapsedMilliseconds>=3000) { Set("objective"); return; }
                     if(Pending!=null && elapsed.Elapsed.TotalMinutes>=5) { Pending=null; Set("expired"); return; }
-                    if(MultiplayerRoot!=null && state.Phase=="ready") WakeClient();
-                    if(Pending==null && state.Side==0 && elapsed.ElapsedMilliseconds>5500) {
-                        Set(MultiplayerRoot==null?"timeout":"mp_timeout"); return;
+                    if(InitializeOnly && !triedDebug && elapsed.ElapsedMilliseconds>=900) {
+                        triedDebug=true;
+                        if(!Initialize(true)) return;
+                        elapsed.Restart();
                     }
-                    Thread.Sleep(Pending!=null || state.Phase=="waiting" || state.Phase=="ready"?42:5);
+                    if(state.Phase=="ready") WakeClient();
+                    if(Pending==null && state.Side==0 && elapsed.ElapsedMilliseconds>5500) {
+                        Set(InitializeOnly?"timeout":MultiplayerRoot==null?"needs_init":"mp_timeout"); return;
+                    }
+                    Thread.Sleep(InitializeOnly || Pending!=null || state.Phase=="waiting" || state.Phase=="ready"?42:5);
                     continue;
                 }
                 for(int i=0;i<count && !stopping;i++) {
@@ -292,7 +310,7 @@ internal sealed class LiveSession
             if(!target.LocateLog()) { Set("log"); return; }
             if(MultiplayerRoot!=null) {
                 Pending=null;
-                if(fortune || !String.Equals(MultiplayerRoot,target.Root,StringComparison.OrdinalIgnoreCase) ||
+                if(InitializeOnly || fortune || !String.Equals(MultiplayerRoot,target.Root,StringComparison.OrdinalIgnoreCase) ||
                    !File.Exists(Path.Combine(MultiplayerProfile.Folder(target.Root),"player.lua"))) {
                     Set("mp_profile"); return;
                 }
@@ -304,8 +322,9 @@ internal sealed class LiveSession
             using(var log=new FileStream(target.Log,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete)) {
                 log.Seek(0,SeekOrigin.End);
                 if(stopping) return;
-                if(MultiplayerRoot!=null) {
-                    if(!ConnectMultiplayer()) return;
+                if(InitializeOnly) {
+                    Set("initializing");
+                    if(!Initialize(false)) return;
                 } else if(!QueueResume(log) && !Connect()) return;
                 Listen(log);
             }

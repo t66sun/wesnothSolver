@@ -7,7 +7,7 @@ local done=false
 local function run()
     -- Exercise the embedded adapter in a real kernel, without attaching to
     -- the user's game. It must stop before installing any callbacks.
-    wesnoth.dofile('~add-ons/WesDuel/attach.lua')
+    wesnoth.dofile('~add-ons/WesDuel/attach.lua')('__SESSION__')
     local side=wesnoth.sides[1]
     assert(side.fog,'test requires fog')
     local enemy=wesnoth.units.find_on_map{side=2}[1]

@@ -14,7 +14,7 @@ try {
     $desktop = '/target:winexe','/main:Desktop','/win32icon:gui\solver.ico',
         '/r:System.Drawing.dll','/r:System.Windows.Forms.dll','/r:System.Management.dll',
         '/resource:gui\attach.lua,attach.lua','/resource:gui\fortune.lua,fortune.lua',
-        '/resource:gui\player.lua,player.lua','gui\*.cs'
+        '/resource:gui\player.lua,player.lua','/resource:gui\initialize.lua,initialize.lua','gui\*.cs'
 
     # Include paths as well as contents so renaming an embedded Lua module invalidates the pair.
     $inputs = Get-Item -Path src/*.cs,src/*.cfg,src/*.lua,gui/*.cs,gui/*.lua,gui/solver.ico,$teacher,$PSCommandPath

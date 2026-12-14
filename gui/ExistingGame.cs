@@ -95,7 +95,7 @@ internal sealed class ExistingGame
 
     bool Focused() { return GetForegroundWindow()==Window && Alive(); }
 
-    // Only the Solver profile registers this unsynced, hotkey-only menu item.
+    // Each mode registers a hotkey-only menu item in its own game kernel.
     internal bool Wake()
     {
         if(!Focused()) return false;

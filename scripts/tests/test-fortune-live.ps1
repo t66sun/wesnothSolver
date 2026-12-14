@@ -148,6 +148,11 @@ end
         '--userconfig-dir',$room,'--usercache-dir',"$root/scratch/fortune-tests/cache")
     try {
         $type.GetMethod('Install',$hidden).Invoke(($previous ?? $session),$null)
+        # The headless fixture supplies the same factory that initialization loads in the GUI.
+        $initial=$type.GetField('folder',$hidden).GetValue(($previous ?? $session))
+        $inputStream=$gui.GetManifestResourceStream('attach.lua')
+        $outputStream=[IO.File]::Create((Join-Path $initial 'attach.lua'))
+        try { $inputStream.CopyTo($outputStream) } finally { $outputStream.Dispose(); $inputStream.Dispose() }
         $start=[Diagnostics.ProcessStartInfo]::new($Game)
         foreach($arg in $opts) { $start.ArgumentList.Add($arg) }
         $start.UseShellExecute=$false
