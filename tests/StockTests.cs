@@ -19,6 +19,7 @@ internal sealed partial class LiveSession
         return Changed(b,next,a);
     }
     internal void AwaitTestOrder(StockBoard b,StockCommand a) { WaitForMap(b,a); }
+    internal bool ConfirmTestCastle(int pos) { return CheckDialog(false,pos); }
 }
 
 // Desktop comparisons deliberately use one-way information flow. Only the
@@ -235,6 +236,37 @@ y=3
     static void Compare(string mode)
     {
         for(int i=0;i<8;i++) {window.StockKey(189,12); Thread.Sleep(110);}
+        if(mode=="recruit") {
+            window.StockPath();
+            var session=new LiveSession(window,false,false){Stock=true};
+            using(var map=window.Capture()) {
+                Check(map.Locate(),"recruit map");
+                var b=Snapshot(map);
+                Check(b.Side==2,"expected the southern keep");
+                // Simulate a pointer change after the destination check,
+                // before Ctrl+R. No money may be spent on the wrong hex.
+                window.StockHover(map.Center(16023));
+                window.StockHover(map.Center(13025));
+                window.StockKey(82,19,true);
+                Check(!session.ConfirmTestCastle(16023),"recruit dialog accepted the wrong hex");
+                Thread.Sleep(250);
+                foreach(int pos in new[]{15024,16023}) {
+                    string name=pos==15024?"Ghost":"Dark Adept";
+                    var a=new StockCommand{Name="recruit",Recruit=name,RecruitType=name,To=pos};
+                    Check(session.ExecuteTestOrder(b,a),"recruit refused");
+                    session.AwaitTestOrder(b,a);
+                    using(var f=window.Capture()) {
+                        Check(f.Locate(),"recruit return to map");
+                        var next=Snapshot(f);
+                        Check(LiveSession.ConfirmTestReceipt(b,next,a),"wrong recruit at "+pos);
+                        b=next;
+                    }
+                }
+                Check(b.Ours.Count==3 && !b.Units.ContainsKey(13025),"unexpected recruit");
+            }
+            Console.WriteLine("PASS stale recruitment rejected and two exact southern castle recruits");
+            return;
+        }
         if(mode.StartsWith("advance-")) {
             window.StockPath();
             var session=new LiveSession(window,false,false){Stock=true};

@@ -94,13 +94,22 @@ internal sealed partial class LiveSession
         } finally { ReleaseSnapshot(); }
     }
 
-    bool CheckDialog(bool recruit,bool row)
+    bool CheckDialog(bool row,int castle=0)
     {
+        bool recruit=castle!=0;
         for(int n=0;n<14;n++) {
             CheckInput();
             Thread.Sleep(n==0?95:55);
             using(var f=target.Capture()) {
-                if(f.Dialog(recruit,row)) return true;
+                if(f.Dialog(recruit,row)) {
+                    // The hover can change between checking the map and
+                    // opening Ctrl+R. The sidebar remains visible behind
+                    // the dialog. Cancel only a known recruit prompt.
+                    if(!recruit || f.PositionIs(castle)) return true;
+                    CheckInput();
+                    target.StockKey(27,1);
+                    return false;
+                }
                 if(!recruit && n==13 && f.Active && f.Locate()) return false;
             }
         }
@@ -222,16 +231,23 @@ internal sealed partial class LiveSession
                 StockBoard.Cell castle;
                 if(!board.Map.TryGetValue(order.To,out castle) || !castle.Castle ||
                     board.Units.ContainsKey(order.To)) return false;
-                PointAt(map,order.To);
-                CheckInput();
-                target.StockKey(82,19,true);
-                CheckDialog(true,false);
-                CheckInput();
-                target.StockText(order.Recruit);
-                Thread.Sleep(80);
-                CheckDialog(true,true);
-                CheckInput();
-                target.StockKey(13,28);
+                for(int attempt=0;;attempt++) {
+                    PointAt(map,order.To);
+                    CheckInput();
+                    target.StockKey(82,19,true);
+                    if(CheckDialog(false,order.To)) {
+                        CheckInput();
+                        target.StockText(order.Recruit);
+                        Thread.Sleep(80);
+                        if(CheckDialog(true,order.To)) {
+                            CheckInput();
+                            target.StockKey(13,28);
+                            break;
+                        }
+                    }
+                    WaitForMap(board,order);
+                    if(attempt>=1) return false;
+                }
                 break;
             default:
                 if(!map.Marker(order.Actor.Pos,board.Color)) throw new InvalidOperationException("stock_layout");
@@ -248,7 +264,7 @@ internal sealed partial class LiveSession
                 CheckInput();
                 target.StockPress(map.Center(destination),Cancelled,false);
                 if(attack) {
-                    if(!CheckDialog(false,true)) break;
+                    if(!CheckDialog(true)) break;
                     CheckInput();
                     if(order.Actor.Kind.Weapons.Count>1) SelectWeapon(order);
                     target.StockKey(13,28);

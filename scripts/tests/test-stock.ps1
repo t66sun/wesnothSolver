@@ -1,7 +1,7 @@
 #Requires -Version 7.2
 # Ordinary single-process offline games, with private userdata and no add-ons.
 param([string]$Game=$env:WESNOTH_EXE,[switch]$Compare,[switch]$Match,[switch]$Weapons,[switch]$Selection,
-    [ValidateRange(4,16)][int]$Turns=6,[switch]$Animations,[switch]$Advance)
+    [ValidateRange(4,16)][int]$Turns=6,[switch]$Animations,[switch]$Advance,[switch]$Recruit)
 $ErrorActionPreference='Stop'
 if(!$Game){$Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'}
 $Game=(Resolve-Path -LiteralPath $Game).Path
@@ -99,8 +99,10 @@ function Invoke-StockTest([string]$mode) {
         $opts+='--nodelay'
         $prefs+=@('turbo=yes','turbo_speed=16','show_combat=no','scroll_to_action=no')
     }
-    if($mode -like 'match*'){
-        $control=if($mode -eq 'match2'){$prefs+='locale="zh_CN"';'ai','human'}else{'human','ai'}
+    if($mode -like 'match*' -or $mode -eq 'recruit'){
+        $control=if($mode -eq 'match2'){$prefs+='locale="zh_CN"';'ai','human'}
+            elseif($mode -eq 'recruit'){$prefs+='locale="en_US"';'ai','human'}
+            else{'human','ai'}
         $opts+=@('--multiplayer','--era','era_default','--scenario','multiplayer_Hamlets',
             '--controller',('1:'+$control[0]),'--controller',('2:'+$control[1]),'--side','1:Loyalists','--side','2:Undead',
             '--rng-seed','32','--turns','24')
@@ -162,6 +164,7 @@ try {
     & "$base/StockTests.exe" $Game unit $base
     if($LASTEXITCODE){throw 'Stock unit tests failed'}
     if($Selection){Invoke-StockTest 'selection'}
+    if($Recruit){Invoke-StockTest 'recruit'}
     if($Advance){foreach($mode in 'advance-en','advance-zh'){Invoke-StockTest $mode}}
     if($Weapons){Invoke-StockTest 'weapons'}
     if($Compare){foreach($mode in 'pixels','hybrid','simulation'){Invoke-StockTest $mode}}
