@@ -4,7 +4,7 @@
 
 解压后双击 `WesnothSolver.exe`。本地对局先点 **初始化**，就绪后再点 **接管当前方**。命令行版为 `WesDuel.exe`。下载包里的两个程序可直接运行，以下开发命令以仓库根目录为基准。
 
-Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
+Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考对手 JonAi。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
 [限时突围实测](verification/MISSIONS.md) · [跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
 
@@ -12,7 +12,9 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 1. 用平时的方式打开 Wesnoth 1.18.8，进入允许 AI 的原版对局。只保留一个可见游戏窗口。
 2. 打开 [WesnothSolver.exe](release/WesnothSolver.exe)，开启 **免调试多人模式**，选择 **原版窗口**。升级后如果记住的是 **独立客户端**，先切换一次。
-3. 在自己的回合关掉弹窗和聊天框，点击 **接管当前方**。无需初始化。保持游戏在前台，接管时不要同时操作。需要手动处理弹窗、升级或结算时，处理完再接管。点击 **停止接管** 可随时收回控制。
+3. 在自己的回合关掉弹窗和聊天框，点击 **接管当前方**。无需初始化。保持游戏在前台，接管时不要同时操作。点击 **停止接管** 可随时收回控制。
+
+Solver 会在下达指令前核对游戏侧栏的坐标。途中遇敌停下后，它会按单位 ID 确认落点，清除残留选择，再决定下一步。招募框打开时和确认前，Solver 都会复核目标格。坐标不符就取消并重试一次，招募完成后再核对新兵的阵营、兵种和落点。标准升级框连续两帧识别成功时，Solver 会接受默认的第一项并继续接管。其他提示仍需手动处理，之后可重新接管。请保留默认字体和字号。
 
 <img src="docs/stock-zh.jpg" alt="免调试多人模式下的原版窗口入口" width="576">
 
@@ -24,9 +26,9 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 **独立客户端** 保留旧入口。选中后点 **启动游戏**，在新窗口加入允许 AI 的对局。在自己的回合点 **接管当前方**，必要时在地图上按 F8。它使用独立的核心、配置和存档，目录为 `%LOCALAPPDATA%\WesnothSolver\Multiplayer118`。旧的独立客户端存档请用相同入口读取。
 
-**English** — Enable **Multiplayer → Stock game** to control an already open vanilla game. On your turn, close dialogs, click **Take control** and keep the game in front. Solver uses temporary saves, screen checks and normal input. No debug, Solver Lua or second client is needed. Use a standard theme, visible side-colored minimap units and default shortcuts. Tested offline only. **Separate client → Launch game** keeps the previous isolated profile available.
+**English** — Enable **Multiplayer → Stock game** to control an already open vanilla game. On your turn, close dialogs, click **Take control** and keep the game in front. Solver uses temporary saves, screen checks and normal input. No debug, Solver Lua or second client is needed. Keep the default theme, fonts and shortcuts, with side-colored minimap units visible. Solver checks the selected unit and recruit hex and accepts the first option in a recognized unit advancement dialog. Handle other prompts manually. Tested offline only. **Separate client → Launch game** keeps the previous isolated profile available.
 
-[三条路线的实测范围和限制](verification/STOCK.md) · `./scripts/tests/test-stock.ps1 -Compare -Weapons -Match` 运行隔离的离线对照、武器选择回放和双席位接管测试。独立客户端的回归测试为 `./scripts/tests/test-multiplayer.ps1`。这些测试会打开游戏窗口并使用前台焦点。
+[原版窗口对阵 JonAi](verification/JONAI.md) · [三条路线的实测范围和限制](verification/STOCK.md) · `./scripts/tests/test-stock.ps1 -Selection -Recruit -Advance -Weapons -Match` 运行隔离的选中单位、招募错格、中英升级、武器选择回放和双席位接管测试。加 `-Compare` 可测试三种识别路线。独立客户端的回归测试为 `./scripts/tests/test-multiplayer.ps1`。这些测试会打开游戏窗口并使用前台焦点。
 
 ## 接管已打开的本地对局
 
@@ -185,7 +187,7 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 
 - 右上角的 **中文 / EN** 随时切换语言，保留本局的配置和进度。首次启动默认中文。语言和游戏路径保存在 `%LOCALAPPDATA%\WesnothSolver\settings.txt`。
 - 点击左下角的状态文字可选择游戏安装目录里的 `wesnoth.exe`。地图来自本机游戏数据，八个场景选项中，蛇怪之穴的两个版本使用同一张地形图。
-- 通过地图下方的左右箭头切换场景，选择双方阵营、参考 AI 或原版 AI、先后手。默认设置与 CLI 一致，种子为 1，回合上限为 60。可用 Tab 移动焦点，上下键切换选项，F4 展开菜单。
+- 通过地图下方的左右箭头切换场景，选择双方阵营、JonAi 或原版 AI、先后手。默认设置与 CLI 一致，种子为 1，回合上限为 60。可用 Tab 移动焦点，上下键切换选项，F4 展开菜单。
 - 点击 **开始对局** 后，蓝色代表我方，红色代表敌方，菱形标记首领。地图与部队、村庄、金币数据来自我方最近一次决策前的可见局面。敌方行动期间和终局可能仍显示上一个快照，胜负以引擎判定为准。[查看对局截图](docs/match-zh.jpg)
 - 点击 **停止对局** 或关闭窗口会终止本局启动的游戏进程并清理临时文件。结束后可以返回设置再开一局。
 
@@ -222,7 +224,7 @@ $run = "scratch/vision-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\release\WesDuel.exe play
 ```
 
-默认在自由之地先手对战参考 AI，敌方为保王党人（Loyalists）。下例将我方放在第 2 席，显示每一步。
+默认在自由之地先手对战 JonAi，敌方为保王党人（Loyalists）。下例将我方放在第 2 席，显示每一步。
 
 ```powershell
 .\release\WesDuel.exe play --map ruined --side 2 --enemy Rebels --seed 42 --trace
@@ -245,7 +247,7 @@ $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 | `--side` | 我方席位 1 或 2，默认 1 |
 | `--enemy` | 对手阵营，默认 `Loyalists` |
 | `--faction` | 我方阵营，默认 `auto`。对 `Rebels` 选 `Drakes`，其余选 `Undead` |
-| `--opponent` | `teacher` 对交付包中的 AI，`default` 对游戏自带 RCA |
+| `--opponent` | `JonAi` 对交付包中的参考 AI，`default` 对游戏自带 RCA。旧参数 `teacher` 仍可用，结果行保留 `opponent=teacher` |
 | `--vision` | `fog` 默认双方开雾，`open` 双方关雾。两种模式都按己方视野读取单位，独立对局要求双方关闭地图遮罩 |
 | `--policy` | `search` 默认进行回合搜索和 UCT，`rollout` 使用单步抽样，`baseline` 使用早期对战评分 |
 | `--weights` | `search` 的六个权重，逗号分隔，详见下方离线调参 |

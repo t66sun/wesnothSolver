@@ -17,9 +17,10 @@ https://github.com/t66sun/wesnothSolver/releases/latest
    停止时，如果你没有移动过指针，Solver 会将它放回原位。
 4. 程序用 :w 创建本地临时存档，读取后删除本次文件。它会缩小地图，核对视野
    和小地图，用窗口内键鼠操作。无需 Debug 或 Solver Lua。未恢复缩放时可按 0。
-请用默认主题和快捷键，开启小地图单位与阵营颜色，允许 gzip 或未压缩存档。
-建议 1152×768 或更大，地图要能在最小缩放下完整显示。遇到提示先手动处理，
-再在自己的回合接管。“保留最后一步”仅针对估计可能击杀首领的攻击。
+请用默认主题、字体、字号和快捷键，开启小地图单位与阵营颜色，允许 gzip 或未压缩存档。
+建议 1152×768 或更大，地图要能在最小缩放下完整显示。程序会核对所选单位和招募格。
+识别出标准升级框后会自动选择第一项。其他提示请手动处理，再在自己的回合接管。
+“保留最后一步”仅针对估计可能击杀首领的攻击。
 旧入口“独立客户端”需点“启动游戏”，在新窗口进入对局并接管。仅此入口用 F8
 唤醒，旧存档请继续用此入口。两种多人模式均禁用战役作弊，记住上次选择。
 原版窗口仅在本地离线测试，未验证官方服务器。请遵守服务器和房间规则。
@@ -72,13 +73,14 @@ Multiplayer without debug (experimental, Default era)
 1. Open Wesnoth normally and enter an AI-friendly game. Keep one game window.
 2. Start WesnothSolver.exe and choose Multiplayer > Stock game.
 3. Close dialogs and chat on your turn. Click Take control and keep the game
-   in front. Click Release control to play manually. Handle prompts yourself
+   in front. Click Release control to play manually. Solver accepts the first
+   option in a recognized advancement dialog. Handle other prompts manually
    and reconnect on your turn. No initialization, debug or Solver Lua is needed.
 4. Solver creates temporary saves with :w, deletes its own files after reading,
    zooms out and uses screen checks and window input. Keep the pointer inside
    the game. Solver moves it inside once if needed and restores it on release
    if you have left it there. Press 0 to reset zoom
-   if needed. Use default shortcuts, theme, visible side-colored minimap units,
+   if needed. Use default shortcuts, fonts and theme, visible side-colored minimap units,
    gzip or plain saves and a window large enough for the entire zoomed-out map.
    Finish manually covers estimated lethal attacks on enemy leaders only.
 Separate client > Launch game retains the old profile and saves. Use F8 only

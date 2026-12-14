@@ -1,0 +1,7 @@
+game,seed,seat,faction,opponentFaction,result,turn,through,jonAiActions,reattachments,steps,timeouts,maxOrdinaryMs,recruits,correctRecruits,attacks,correctAttacks,movePlans,missingMoves,movesAsOrdered,short,stoppedEarly,continued,otherMoves,otherActions,cliResult,cliTurn,cliJonAiActions
+1,2612151,1,Undead,Loyalists,win,27,26,159,0,287,0,616,21,21,63,63,174,2,172,9,9,0,0,0,loss,25,179
+2,2612151,2,Undead,Loyalists,loss,23,21,188,0,162,1,588,12,12,39,39,86,2,84,7,7,0,0,0,win,18,87
+3,2612152,1,Undead,Undead,win,29,28,219,0,290,0,598,19,19,61,61,174,4,170,13,13,0,0,0,win,20,123
+4,2612152,2,Undead,Undead,loss,40,38,386,0,294,0,594,20,20,73,73,158,1,157,11,11,0,0,0,win,22,131
+5,2612153,1,Loyalists,Loyalists,loss,8,7,48,0,72,0,593,9,9,11,11,36,3,33,3,3,0,0,0,win,24,117
+6,2612153,2,Loyalists,Loyalists,win,14,13,81,0,135,0,558,13,13,23,23,84,1,83,1,1,0,0,0,win,18,95
