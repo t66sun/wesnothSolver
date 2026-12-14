@@ -2,7 +2,7 @@
 
 **[下载最新版 Windows x64 ZIP](https://github.com/t66sun/wesnothSolver/releases/latest/download/WesnothSolver-win-x64.zip)** · [全部版本](https://github.com/t66sun/wesnothSolver/releases) · [中英快速说明](docs/QUICKSTART.txt)
 
-解压后双击 `WesnothSolver.exe` 接管已打开的本地游戏。命令行版为 `WesDuel.exe`。下载包里的两个程序可直接运行，以下开发命令以仓库根目录为基准。
+解压后双击 `WesnothSolver.exe`。本地对局先点 **初始化**，就绪后再点 **接管当前方**。命令行版为 `WesDuel.exe`。下载包里的两个程序可直接运行，以下开发命令以仓库根目录为基准。
 
 Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考 AI。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
 
@@ -27,23 +27,25 @@ Solver 会记住这个开关。独立配置、缓存和存档保存在 `%LOCALAP
 ## 接管已打开的本地对局
 
 1. 自己打开《韦诺之战》1.18.8，进入本地对局。等到要交给 Solver 的人类方行动，关掉目标说明、聊天框等弹窗，停留在地图上。
-2. 双击 [WesnothSolver.exe](release/WesnothSolver.exe)。如果当前只有一个可见游戏窗口，3 秒倒计时后自动接管。可点击 **取消接管**。先开 Solver 也可以，进入对局后点击 **接管当前方**。
-3. 连接时请让游戏保持在前台几秒。Solver 会自动读取地图、当前席位、阵营、金币和单位，调用游戏原生招募、移动和攻击接口，结束本方回合。之后只在该席位行动时继续决策。热座模式下，另一方仍由原玩家操作。
-4. 点击 **停止接管** 或关闭 Solver。游戏保持运行，已经交给引擎的动作可能仍会完成。若要退出调试模式，在游戏里输入 `:nodebug` 并回车。
+2. 先存档。打开 [WesnothSolver.exe](release/WesnothSolver.exe)，关闭 **免调试多人模式**，点击 **初始化**。Solver 会检查调试模式和本局的 Lua 入口，按需开启调试、载入脚本。看到“本地对局已就绪”后，你仍可以自己行动。重复初始化会复用已有连接。
+3. 想交给 Solver 时点击 **接管当前方**，让游戏保持在前台，保留默认的 F8 快捷键。Solver 会自动读取地图、当前席位、阵营、金币和单位，调用游戏原生招募、移动和攻击接口，结束本方回合。之后只在该席位行动时继续决策。热座模式下，另一方仍由原玩家操作。
+4. 点击 **停止接管** 或关闭 Solver。同一窗口、同一局可直接再点 **接管当前方**。读档、换关、关闭调试或重启 Solver 后，请重新点 **初始化**。游戏保持运行，已经交给引擎的动作可能仍会完成。若要退出调试模式，在游戏里输入 `:nodebug` 并回车。
+
+<img src="docs/initialize-zh.png" alt="本地对局初始化完成，等待玩家接管" width="576">
 
 | 简体中文 | English |
 | --- | --- |
 | ![接管当前方](docs/takeover-zh.png) | ![Playing a live turn](docs/takeover-en.png) |
 
-**English** — Start a local game in Wesnoth 1.18.8. On your human turn, dismiss any dialogs and open [WesnothSolver.exe](release/WesnothSolver.exe). With one game window visible, takeover starts after a three-second countdown. If you opened Solver first, choose **Take control**. The solver plays only the side active at attachment. **Release control** keeps the game open. Use `:nodebug` in Wesnoth to switch off debug mode.
+**English** — Save first. With **Multiplayer** off, close dialogs in a local game and click **Initialize**. This checks debug and Lua, loads the local handler if needed and leaves you in control. On your turn, click **Take control**. Keep the map focused and F8 available. After **Release control**, you can resume in the same game. Initialize again after a reload, scenario change, restarting Solver or using `:nodebug`.
 
 ### 原版单人战役
 
-按上面的方式进入战役关卡并启动 Solver。它会自动启用战役策略，无需选择战役或阵营。游戏中的剧情对话、奖励和分支仍由你确认。进入下一关或重新读档后，请点 **接管当前方**。
+按上面的方式进入战役关卡并启动 Solver。它会自动启用战役策略，无需选择战役或阵营。游戏中的剧情对话、奖励和分支仍由你确认。进入下一关或重新读档后，请先点 **初始化**，就绪后再点 **接管当前方**。
 
-**可选的「战役作弊」开关**　先另存游戏。在接管前打开开关，倒计时会取消，再点 **接管当前方**。已经接管时请先停止。开关只在本次接管期间生效，结束后自动关闭。仅限本地单人战役，普通接管不会安装投点脚本，独立陪练和 CLI 也不启用它。
+**可选的「战役作弊」开关**　先另存游戏。在接管前打开开关，再点 **接管当前方**。已经接管时请先停止。开关只在本次接管期间生效，结束后自动关闭。仅限本地单人战役，普通接管不会安装投点脚本，独立陪练和 CLI 也不启用它。
 
-**中途切换模式**　在同一个 Solver 窗口点 **停止接管**，切换开关，再点 **接管当前方**。我方回合内可以直接继续。如果停止时正在等待其他阵营行动，Solver 会等到原阵营下一回合再接管，等待时不操作单位或干预投点。可以随时取消。等待超过 5 分钟会过期。若等待期间读档或换关，请取消等待，在自己的回合重新接管。
+**中途切换模式**　在同一个 Solver 窗口点 **停止接管**，切换开关，再点 **接管当前方**。我方回合内可以直接继续。如果停止时正在等待其他阵营行动，Solver 会等到原阵营下一回合再接管，等待时不操作单位或干预投点。可以随时取消。等待超过 5 分钟会过期。若等待期间读档或换关，请取消等待，重新初始化后再接管。
 
 在 1.18.8 的默认模式下，每次[同步行动](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/synced_context.cpp#L244-L252)都可能取得新种子。可选脚本通过 [mathx.random](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/scripting/lua_mathx.cpp#L32-L38) 取得当前序列，按[原版命中规则](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/actions/attack.cpp#L969-L1001)跳过不利投点，让接管方命中、敌方落空，包括双方反击。规划器仍按普通概率评估风险。
 
@@ -65,14 +67,14 @@ Solver 会记住这个开关。独立配置、缓存和存档保存在 `%LOCALAP
 - **主堡防守**　《死水》首关会优先招募法术单位，安排有等级的部队回防。祭司可以在首领附近低风险移动施法，主力优先集火逼近主堡的敌军。
 - **限制**　脚本可能在行动过程中改变地形、敌军或胜负条件。复杂护送、隐蔽目标、物品解谜和多阶段事件仍可能需要你接手。风险估计不能保证角色存活。接管前建议先存档。
 
-**English** — Open a local campaign on your turn and use the same **Take control** button. Solver recruits and recalls available units, protects identified story characters, and handles some escape and survival objectives. Confirm story prompts yourself. Reconnect after loading or changing scenarios. Save before takeover, especially for scripted missions.
+**English** — Open a local campaign on your turn and use the same **Take control** button. Solver recruits and recalls available units, protects identified story characters, and handles some escape and survival objectives. Confirm story prompts yourself. Initialize again after loading or changing scenarios. Save before takeover, especially for scripted missions.
 
 ### 工作方式和限制
 
 - 支持允许调试命令的本地人类回合。标准对战需要己方首领，敌方首领可在雾内，单人战役可识别无首领队伍。游戏不允许调试命令、出现多个游戏窗口或缺少本场输出日志时，程序会提示并停止接管。普通联网对局不支持此模式。
-- 使用游戏默认的 [冒号命令栏](https://wiki.wesnoth.org/CommandMode) 开启调试模式并运行本地 Lua。窗口版需要默认快捷键和文件日志。如果未能打开命令栏，请先关闭游戏弹窗并检查快捷键。Solver 不会启动第二个游戏、替换任何一方的控制器、读取进程内存或修改游戏安装文件。
+- 初始化使用游戏默认的 [冒号命令栏](https://wiki.wesnoth.org/CommandMode) 检查并按需开启调试模式、载入本地 Lua。接管只通过请求文件和 F8 唤醒已有入口。窗口版需要默认快捷键和文件日志。如果未能打开命令栏，请先关闭游戏弹窗并检查快捷键。Solver 不会启动第二个游戏、替换任何一方的控制器、读取进程内存或修改游戏安装文件。
 - Solver 在当前用户数据目录的 `data/add-ons/WS…` 中临时放置脚本与数字应答文件，读取本次游戏 `logs/*.out.log` 中带有本次会话标识的消息。正常断开时清理会话文件。决策只读取本方可见单位和已探明的地形。游戏原有日志中会保留动作数据。
-- 接管会使用调试命令，可能影响撤销和回放。读档、切换场景后需重新接管。标准分支升级默认选择游戏给出的第一项。部分剧情选项和必须由玩家确认的对话框仍需自行处理。
+- 本地初始化和操作可能影响撤销和回放。读档、切换场景后需重新初始化。标准分支升级默认选择游戏给出的第一项。部分剧情选项和必须由玩家确认的对话框仍需自行处理。
 - 计时从读盘开始，包含候选动作计算、EXE 选招和回传，在提交动作给引擎前结束。移动和战斗动画不计时。第 1 回合接管首步限 10 秒，此后每回合首步限 5 秒（包括中途接管的首步），其余每步限 1 秒。决策超时会丢弃本次动作并重新读盘。一次接管内累计超时 10 次，或单次耗时达到该步时限的 10 倍，才因超时交还控制。重新接管时，超时与投点不符两个计数器均归零。
 - 程序使用 WinForms 和 GDI+ 自绘，标题与正文使用无衬线字体。右上角可切换 **中文 / EN**。
 

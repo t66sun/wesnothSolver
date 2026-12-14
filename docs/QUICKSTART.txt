@@ -18,14 +18,15 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 
 接管本地对局（关闭“免调试多人模式”）
 1. 先打开游戏，进入本地战役或对局，等到自己行动，关闭弹窗。
-2. 双击 WesnothSolver.exe。只有一个游戏窗口时，会在倒计时后接管当前方。
-3. 连接时让游戏保持前台。点击“停止接管”可随时取回控制权。
-请先存档。此方式会开启游戏调试模式，只支持允许调试命令的本地游戏。
-结束后在游戏中输入 :nodebug 并回车即可关闭调试。读档或换关后需要重新接管。
+2. 先存档。双击 WesnothSolver.exe，点“初始化”，让游戏保持前台。
+   Solver 会检查调试模式和本局 Lua 入口，按需开启调试并载入脚本。重复点击会复用连接。
+3. 初始化不会走棋。准备好后点“接管当前方”，请让游戏获得焦点并保留默认的 F8 快捷键。
+4. 点“停止接管”可以自己继续。同一对局中可直接再次接管。
+输入 :nodebug 可关闭调试。读档、换关、关闭调试或重启 Solver 后请重新初始化。
 
 战役中途可以停止接管、切换模式，再点“接管当前方”。如果停止时正在等待
 我方回合，请保留同一个 Solver 窗口。重连会等到原阵营行动，等待期间不改投点。
-等待时可点“取消接管”。如果已读档或换关，请取消等待，在自己的回合重新接管。
+等待时可点“取消接管”。如果已读档或换关，请取消等待，重新初始化后再接管。
 
 保留最后一步
 接管前打开“保留最后一步”，再点“接管当前方”。普通和作弊模式都可使用。
@@ -38,7 +39,7 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 全歼后若没有其他已识别的目标或优先行动，先等游戏结算，3 秒后仍未结束才交还。
 
 可选的单人战役作弊
-先另存一份。接管前打开“战役作弊”，再点“接管当前方”。切换会取消倒计时。
+先另存一份。接管前打开“战役作弊”，再点“接管当前方”。
 已在接管时，请先停止接管。开关默认关闭，接管结束后自动关闭。
 在默认和确定性模式下，程序会选择有利投点，让我方攻击和反击命中、敌方落空。
 固定命中率 0% 和 100% 不受影响。不支持 biased 模式。特殊剧情可能干扰投点。
@@ -71,18 +72,19 @@ Only your own side is played. Fog applies and campaign cheats are disabled.
 Tested locally only. Follow server and room rules.
 
 Local games (turn Multiplayer off)
-Save your local game. On your human turn, close dialogs, start WesnothSolver.exe
-and keep the game in the foreground while connecting. With one visible game,
-takeover starts after a countdown. Choose EN for English and Release control to stop.
-Local takeover enables debug mode and requires a game allowing debug commands.
-Use :nodebug in the game to turn debug mode off. Reconnect after loading a save
-or entering a new scenario.
+1. Save your game. On your turn, dismiss dialogs and open WesnothSolver.exe.
+2. Click Initialize. Keep Wesnoth in front. Solver checks debug and Lua, enables
+   debug if needed and reuses an existing handler. You still have control.
+3. Click Take control when ready. Keep the map focused and F8 available.
+4. Click Release control to play manually. You can resume in the same game.
+Use :nodebug to turn debug off. Initialize again after loading a save, changing
+scenarios, restarting Solver or turning off debug.
 
 To switch modes mid-campaign, release control, change the switch and click
 Take control in the same Solver window. If other sides are still playing,
 Solver waits for your original side. It leaves rolls alone until then.
 Cancel stops the wait. If you loaded a save or changed scenarios while
-waiting, cancel and reconnect on your own turn.
+waiting, cancel and initialize again on your own turn.
 
 Finish manually
 Enable this option before Take control, with or without the campaign cheat.
@@ -98,7 +100,7 @@ three seconds for the result before requesting manual play.
 
 Optional single-player campaign cheat
 Save separately first. Turn on Campaign cheat before takeover, then click Take
-control. Toggling cancels the countdown. Release an active session to change
+control. Release an active session to change
 modes. The switch starts off and resets when control ends.
 In default and deterministic modes, favorable rolls make your strikes and
 counterstrikes hit and enemy strikes miss. Fixed 0% and 100% chances still
