@@ -68,6 +68,10 @@ try {
 
 [下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)
 
+各入口共用同一套 C# 决策引擎。原版窗口用存档和屏幕信息估算路径与交战结果，接管时请把鼠标留在游戏窗口内。
+
+All modes share one C# decision engine. The stock window estimates routes and combat outcomes from visible data. Keep the pointer inside the game during takeover.
+
 双击 **WesnothSolver.exe**，选择 **免调试多人模式 → 原版窗口**。在已打开的游戏里轮到自己时关闭弹窗，再点 **接管当前方**。无需开启调试或启动第二个游戏。使用临时存档和屏幕识别，仅做过离线验证。请在允许 AI 的房间使用。单人战役仍可关闭多人模式，先存档，再点 **初始化**。
 
 Run **WesnothSolver.exe** and select **Multiplayer → Stock game** to use an open game with temporary saves and screen checks. Click **Take control** on your turn. Stock mode was tested offline only. Use AI-friendly rooms. For local campaigns turn Multiplayer off, save first and choose **Initialize**. See QUICKSTART.txt or run **WesDuel.exe --help**.
