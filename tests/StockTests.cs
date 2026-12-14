@@ -18,6 +18,7 @@ internal sealed partial class LiveSession
     internal static bool ConfirmTestReceipt(StockBoard b,StockBoard next,StockCommand a) {
         return Changed(b,next,a);
     }
+    internal void AwaitTestOrder(StockBoard b,StockCommand a) { WaitForMap(b,a); }
 }
 
 // Desktop comparisons deliberately use one-way information flow. Only the
@@ -234,6 +235,24 @@ y=3
     static void Compare(string mode)
     {
         for(int i=0;i<8;i++) {window.StockKey(189,12); Thread.Sleep(110);}
+        if(mode.StartsWith("advance-")) {
+            window.StockPath();
+            var session=new LiveSession(window,false,false){Stock=true};
+            using(var map=window.Capture()) {
+                Check(map.Locate(),"advancement map");
+                var b=Snapshot(map);
+                var a=new StockCommand{Name="attack",Actor=b.Units[3005],Target=b.Units[3006],To=3005,Weapon=1};
+                Check(a.Actor.Xp==38 && session.ExecuteTestOrder(b,a),"setup level-up");
+                session.AwaitTestOrder(b,a);
+                using(var current=window.Capture()){
+                    Check(current.Locate() && !current.Advancement(),"advancement did not return to map");
+                    var u=Snapshot(current).Units[3005];
+                    Check(u.Id==a.Actor.Id && u.Type=="Revenant","unexpected advancement "+u.Type);
+                }
+            }
+            Console.WriteLine("PASS "+mode+" first advancement and return to map");
+            return;
+        }
         if(mode=="selection") {
             window.StockPath();
             var session=new LiveSession(window,false,false){Stock=true};

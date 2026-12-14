@@ -49,6 +49,44 @@ internal sealed class StockSight : IDisposable
         }
     }
     static bool Gold(int c) { return R(c)>140 && G(c)>105 && B(c)<120 && R(c)-B(c)>75; }
+    // unit_advance.cfg places a single OK button at bottom right, a
+    // unit preview at left and a list of portraits below the prompt.
+    // Check the frame and all four edges of the selected first row.
+    // Its width varies with the translation and the available advances.
+    internal bool Advancement()
+    {
+        if(!Hud || !Modal) return false;
+        const int border=0x724f2e, highlight=0xb99e4b;
+        int cx=W/2,cy=H/2;
+        int top=-1, right=-1;
+        for(int y=Math.Max(0,cy-354);y<cy-160;y++)
+            if(Rgb(cx,y)==border && Rgb(cx-110,y)==border && Rgb(cx+110,y)==border) {top=y;break;}
+        if(top<0) return false;
+        for(int x=W-1;x>cx+155;x--)
+            if(Rgb(x,top)==border && Rgb(x,cy)==border) {right=x;break;}
+        if(right<0) return false;
+        int bottom=H-1-top;
+        while(bottom>H-4-top && Rgb(cx,bottom)!=border) bottom--;
+        if(Rgb(cx,bottom)!=border || Rgb(right,bottom)!=border ||
+            Rgb(right-17,bottom-30)!=0xa27f44 || Rgb(right-80,bottom-18)!=border ||
+            Rgb(right-80,bottom-42)!=0xa27f44) return false;
+        int x2=right-17;
+        for(int y=top+64;y<=top+105;y++) {
+            if(Rgb(x2,y)!=highlight || Rgb(x2-115,y)!=highlight) continue;
+            int x1=x2;
+            while(x1>cx-145 && Rgb(x1-1,y)==highlight) x1--;
+            if(x1<=cx-145 || x2-x1<135 || x1>=cx+145) continue;
+            for(int dy=79;dy<=84;dy++) {
+                if(Rgb(x1,y+dy)!=highlight || Rgb(x2,y+dy)!=highlight ||
+                    Rgb((x1+x2)/2,y+dy)!=highlight) continue;
+                bool edges=true;
+                for(int row=1;row<dy;row+=7)
+                    if(Rgb(x1,y+row)!=highlight || Rgb(x2,y+row)!=highlight) edges=false;
+                if(edges) return true;
+            }
+        }
+        return false;
+    }
     // Detect both edges of the highlighted row. A recruit dialog has a
     // narrow search field above it, combat has a much wider weapon row.
     internal bool Dialog(bool recruit,bool requireRow)

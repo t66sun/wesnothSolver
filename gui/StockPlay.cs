@@ -107,12 +107,14 @@ internal sealed partial class LiveSession
         throw new InvalidOperationException("stock_dialog");
     }
     // Let animations and the end of the opponent's turn pass without issuing
-    // commands. Stop at unknown dialogs instead of accepting a story choice.
+    // commands. Confirm only the highlighted default in a stable unit
+    // advancement dialog, never a story, defeat or other unknown prompt.
     void WaitForMap(StockBoard before,StockCommand order)
     {
         bool turn=order.Name=="end";
         bool move=order.Actor!=null && order.Actor.Pos!=order.To;
-        int modal=0;
+        int modal=0,advanceFrames=0;
+        bool acknowledged=false;
         var clock=Stopwatch.StartNew();
         while(!stopping) {
             if(!target.Alive()) throw new InvalidOperationException("closed");
@@ -125,7 +127,18 @@ internal sealed partial class LiveSession
                         if(!move || f.Marker(order.To,before.Color) || clock.ElapsedMilliseconds>=3200)
                             return;
                     }
-                    modal=f.Modal?modal+1:0;
+                    if(!acknowledged && (turn || order.Name=="attack") && f.Advancement()) {
+                        modal=0;
+                        if(++advanceFrames>=2) {
+                            CheckInput();
+                            target.StockKey(13,28);
+                            acknowledged=true;
+                        }
+                    } else {
+                        advanceFrames=0;
+                        if(!f.Modal) acknowledged=false;
+                        modal=f.Modal?modal+1:0;
+                    }
                     if(modal>=5) throw new InvalidOperationException("stock_dialog");
                 }
             } else if(!turn) throw new InvalidOperationException("focus");

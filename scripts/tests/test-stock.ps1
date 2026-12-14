@@ -1,14 +1,14 @@
 #Requires -Version 7.2
 # Ordinary single-process offline games, with private userdata and no add-ons.
 param([string]$Game=$env:WESNOTH_EXE,[switch]$Compare,[switch]$Match,[switch]$Weapons,[switch]$Selection,
-    [ValidateRange(4,16)][int]$Turns=6,[switch]$Animations)
+    [ValidateRange(4,16)][int]$Turns=6,[switch]$Animations,[switch]$Advance)
 $ErrorActionPreference='Stop'
 if(!$Game){$Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'}
 $Game=(Resolve-Path -LiteralPath $Game).Path
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $base=Join-Path $root ('scratch/stock-tests/'+[guid]::NewGuid().ToString('N'))
 
-function Write-Race([string]$path,[bool]$combat) {
+function Write-Race([string]$path,[bool]$combat,[bool]$level) {
     # Six parallel lanes cross two complete rows of forest. The fixtures
     # have no traits, other terrain costs or enemies in reach.
     $rows=foreach($y in 0..29) {
@@ -21,14 +21,17 @@ function Write-Race([string]$path,[bool]$combat) {
     }
     $map=$rows -join [Environment]::NewLine
     $i=0
-    $roster=if($combat){'Dark Adept','Dark Adept','Spearman','Spearman','Skeleton Archer','Skeleton Archer'}
+    $roster=if($level){'Skeleton'}
+        elseif($combat){'Dark Adept','Dark Adept','Spearman','Spearman','Skeleton Archer','Skeleton Archer'}
         else{'Heavy Infantryman','Spearman','Cavalryman','Elvish Fighter','Thief','Elvish Archer'}
     $actors=foreach($type in $roster) {
         $x=3+4*$i++
+        $xp=if($level){38}else{0}
         @"
         [unit]
             id=runner$x
             type=$type
+            experience=$xp
             random_traits=no
             x=$x
             y=5
@@ -102,7 +105,9 @@ function Invoke-StockTest([string]$mode) {
             '--controller',('1:'+$control[0]),'--controller',('2:'+$control[1]),'--side','1:Loyalists','--side','2:Undead',
             '--rng-seed','32','--turns','24')
     }else{
-        Write-Race "$dir/saves/trial" ($mode -eq 'weapons')
+        if($mode -eq 'advance-zh'){$prefs+='locale="zh_CN"'}
+        if($mode -eq 'advance-en'){$prefs+='locale="en_US"'}
+        Write-Race "$dir/saves/trial" ($mode -eq 'weapons' -or $mode -like 'advance-*') ($mode -like 'advance-*')
         $opts+=@('--load','trial')
     }
     $prefs|Set-Content "$dir/preferences"
@@ -157,6 +162,7 @@ try {
     & "$base/StockTests.exe" $Game unit $base
     if($LASTEXITCODE){throw 'Stock unit tests failed'}
     if($Selection){Invoke-StockTest 'selection'}
+    if($Advance){foreach($mode in 'advance-en','advance-zh'){Invoke-StockTest $mode}}
     if($Weapons){Invoke-StockTest 'weapons'}
     if($Compare){foreach($mode in 'pixels','hybrid','simulation'){Invoke-StockTest $mode}}
     if($Match){foreach($mode in 'match1','match2'){Invoke-StockTest $mode}}
