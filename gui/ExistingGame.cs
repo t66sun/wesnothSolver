@@ -19,12 +19,13 @@ internal sealed class ExistingGame
     internal DateTime Started;
     internal string Problem;
 
-    internal static ExistingGame Find()
+    internal static ExistingGame Find(string profile=null)
     {
         var result=new ExistingGame {Problem="missing"};
         foreach(var p in Process.GetProcessesByName("wesnoth")) using(p) {
             try {
                 if(p.MainWindowHandle==IntPtr.Zero) continue;
+                if(profile!=null && !String.Equals(CustomDirectory(p.Id),profile,StringComparison.OrdinalIgnoreCase)) continue;
                 if(result.Id!=0) return new ExistingGame {Problem="multiple"};
                 result.Id=p.Id;
                 result.Started=p.StartTime;
@@ -93,6 +94,16 @@ internal sealed class ExistingGame
     }
 
     bool Focused() { return GetForegroundWindow()==Window && Alive(); }
+
+    // Only the Solver profile registers this unsynced, hotkey-only menu item.
+    internal bool Wake()
+    {
+        if(!Focused()) return false;
+        Post(0x100,119,1+(66<<16)); // F8
+        Thread.Sleep(35);
+        if(Alive()) PostMessage(Window,0x101,(IntPtr)119,(IntPtr)(0xc0000001L+(66<<16)));
+        return true;
+    }
 
     internal bool Focus()
     {
