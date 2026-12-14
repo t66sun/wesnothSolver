@@ -1,6 +1,6 @@
 #Requires -Version 7.2
 # Ordinary single-process offline games, with private userdata and no add-ons.
-param([string]$Game=$env:WESNOTH_EXE,[switch]$Compare,[switch]$Match,[switch]$Weapons,
+param([string]$Game=$env:WESNOTH_EXE,[switch]$Compare,[switch]$Match,[switch]$Weapons,[switch]$Selection,
     [ValidateRange(4,16)][int]$Turns=6,[switch]$Animations)
 $ErrorActionPreference='Stop'
 if(!$Game){$Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'}
@@ -156,6 +156,7 @@ try {
     if($LASTEXITCODE){throw 'Stock test build failed'}
     & "$base/StockTests.exe" $Game unit $base
     if($LASTEXITCODE){throw 'Stock unit tests failed'}
+    if($Selection){Invoke-StockTest 'selection'}
     if($Weapons){Invoke-StockTest 'weapons'}
     if($Compare){foreach($mode in 'pixels','hybrid','simulation'){Invoke-StockTest $mode}}
     if($Match){foreach($mode in 'match1','match2'){Invoke-StockTest $mode}}

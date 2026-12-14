@@ -131,6 +131,48 @@ internal sealed class StockSight : IDisposable
         return new Point((Left+12*StockBoard.X(pos)+2)*Scale,
             (Top+16*StockBoard.Y(pos)+(StockBoard.X(pos)%2==0?8:0))*Scale);
     }
+    // Classic Wesnoth 1.18 draws the same fixed-pitch position field in
+    // both languages. Each column is a thresholded, 16-pixel vertical strip
+    // of a digit. Check the requested coordinates, including the separator
+    // and the gap after Y, so e.g. (1,2) cannot match (1,20).
+    static readonly int[][] digits={
+        new[]{896,8176,12312,8200,8200,12312,6192,4064,0},
+        new[]{0,0,8224,8240,16376,16376,8192,8192,0},
+        new[]{0,12336,14360,11272,9736,8968,8688,8288,0},
+        new[]{0,6192,12312,8200,8456,8584,7920,3680,0},
+        new[]{1536,1792,1408,1248,1072,16376,16376,1024,0},
+        new[]{0,12416,8440,8328,8328,12680,7944,3584,0},
+        new[]{0,7936,12736,8416,8368,8344,7040,3840,0},
+        new[]{0,8,12296,15368,3848,968,248,24,0},
+        new[]{0,7920,13304,8456,8456,8472,16368,7776,0},
+        new[]{0,240,8600,12552,7432,1800,1008,224,0},
+        new[]{0,28672,12288}
+    };
+    int PositionColumn(int x)
+    {
+        int top=H>=768?263:178,bits=0;
+        for(int i=0;i<16;i++) if(G(Rgb(x,top+i))>88) bits|=1<<i;
+        return bits;
+    }
+    internal bool PositionIs(int pos)
+    {
+        if(!Hud) return false;
+        int x=W-170;
+        if(pos==0) {
+            for(int i=0;i<9;i++) if(PositionColumn(x+i)!=0) return false;
+            return true;
+        }
+        string value=StockBoard.X(pos)+","+StockBoard.Y(pos);
+        foreach(char c in value) {
+            int errors=0;
+            foreach(int mask in digits[c==','?10:c-'0']) {
+                int diff=PositionColumn(x++)^mask;
+                for(;diff!=0;diff&=diff-1) if(++errors>4) return false;
+            }
+        }
+        return PositionColumn(x)==0 && PositionColumn(x+1)==0;
+    }
+    internal Point MarginPoint { get { return new Point(Math.Max(1,Left/2)*Scale,H/2*Scale); } }
     internal static int TeamColor(string color)
     {
         switch(color) {

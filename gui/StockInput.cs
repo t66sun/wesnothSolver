@@ -134,9 +134,14 @@ internal sealed partial class ExistingGame
         int xy=p.X+(p.Y<<16);
         Post(512,0,xy);
         Thread.Sleep(55);
+        StockPress(p,cancel,false);
+    }
+    internal void StockPress(Point p,Func<bool> cancel,bool right)
+    {
+        int xy=p.X+(p.Y<<16);
         if(cancel()) return;
-        Post(513,1,xy);
+        Post(right?516:513,right?2:1,xy);
         Thread.Sleep(35);
-        if(Alive()) PostMessage(Window,514,IntPtr.Zero,(IntPtr)xy);
+        if(Alive()) PostMessage(Window,right?517:514,IntPtr.Zero,(IntPtr)xy);
     }
 }

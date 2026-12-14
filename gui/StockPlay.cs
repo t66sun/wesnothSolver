@@ -135,39 +135,67 @@ internal sealed partial class LiveSession
         throw new OperationCanceledException();
     }
 
-    // Rendering can lag the mouse event. Wait for the same map and a
-    // selection cue without sending a second click to an unknown state.
+    // Wesnoth acts on the last highlighted hex. Mouse motion can be
+    // coalesced while the renderer scrolls, so wait for the game's position
+    // field before sending any irreversible input to the board.
+    void PointAt(StockSight map,int pos)
+    {
+        var p=map.Center(pos);
+        for(int n=0;n<6;n++) {
+            CheckInput();
+            target.StockHover(new System.Drawing.Point(p.X+(n%2)*map.Scale,p.Y));
+            using(var f=target.Capture()) {
+                if(!f.Active || f.Modal) throw new InvalidOperationException("stock_dialog");
+                if(!f.Locate() || f.Scale!=map.Scale || f.Left!=map.Left || f.Top!=map.Top)
+                    throw new InvalidOperationException("stock_layout");
+                if(f.PositionIs(pos)) return;
+            }
+        }
+        throw new InvalidOperationException("stock_selection");
+    }
+    // Hover alone paints a reach overlay. Off the board the sidebar
+    // instead reports the selected unit, or an empty position if none.
+    void ClearSelection(StockSight map)
+    {
+        CheckInput();
+        target.StockHover(map.MarginPoint);
+        for(int i=0;i<5;i++) {
+            CheckInput();
+            using(var f=target.Capture()) {
+                if(!f.Active || !f.Locate()) throw new InvalidOperationException("stock_layout");
+                if(f.PositionIs(0)) return;
+                if(i==0) target.StockPress(map.MarginPoint,Cancelled,true);
+            }
+            Thread.Sleep(70);
+        }
+        throw new InvalidOperationException("stock_selection");
+    }
     bool ConfirmSelection(StockSight map,StockBoard board,StockCommand order,bool attack)
     {
-        for(int i=0;i<7;i++) {
-            Thread.Sleep(i==0?115:75);
+        Thread.Sleep(65);
+        CheckInput();
+        target.StockHover(map.MarginPoint);
+        for(int i=0;i<4;i++) {
+            if(i>0) Thread.Sleep(65);
             CheckInput();
             using(var selected=target.Capture()) {
                 if(selected.Modal) throw new InvalidOperationException("stock_dialog");
                 if(!selected.Match(board)) continue;
                 if(selected.Scale!=map.Scale || selected.Left!=map.Left || selected.Top!=map.Top)
                     throw new InvalidOperationException("stock_layout");
-                bool reach=selected.Selected;
-                if(!reach && selected.Difference(map,order.Actor.Pos)<2) {
-                    // A source click can be lost while the game finishes
-                    // scrolling. Retry selection once on the same visible,
-                    // occupied source. Never retry a destination click.
-                    if(i==3 && !map.Selected && selected.Marker(order.Actor.Pos,board.Color))
-                        target.StockClick(selected.Center(order.Actor.Pos),Cancelled);
-                    continue;
-                }
-                // Clicking a darkened hex can queue a move for the next turn.
-                return attack || !reach || map.Selected || !selected.Darker(map,order.To);
+                if(!selected.PositionIs(order.Actor.Pos)) continue;
+                return attack || !selected.Selected || map.Selected || !selected.Darker(map,order.To);
             }
         }
-        throw new InvalidOperationException("stock_selection");
+        return false;
     }
-
+    bool resetSelection=true;
     bool Execute(StockBoard board,StockCommand order)
     {
         CheckInput();
         using(var map=target.Capture()) {
             if(!map.Match(board)) throw new InvalidOperationException("stock_layout");
+            if(resetSelection) { ClearSelection(map); resetSelection=false; }
             switch(order.Name) {
             case "end":
                 if(!board.CanEnd) throw new InvalidOperationException("stock_dialog");
@@ -190,11 +218,17 @@ internal sealed partial class LiveSession
             default:
                 if(!map.Marker(order.Actor.Pos,board.Color)) throw new InvalidOperationException("stock_layout");
                 bool attack=order.To==order.Actor.Pos && order.Target!=null;
-                // A friendly click replaces a previous selection, including
-                // an interrupted scout. Never select a second unit to reset it.
-                target.StockClick(map.Center(order.Actor.Pos),Cancelled);
-                if(!ConfirmSelection(map,board,order,attack)) return false;
-                target.StockClick(map.Center(attack?order.Target.Pos:order.To),Cancelled);
+                for(int attempt=0;;attempt++) {
+                    PointAt(map,order.Actor.Pos);
+                    target.StockPress(map.Center(order.Actor.Pos),Cancelled,false);
+                    if(ConfirmSelection(map,board,order,attack)) break;
+                    ClearSelection(map);
+                    if(attempt>=1) return false;
+                }
+                int destination=attack?order.Target.Pos:order.To;
+                PointAt(map,destination);
+                CheckInput();
+                target.StockPress(map.Center(destination),Cancelled,false);
                 if(attack) {
                     if(!CheckDialog(false,true)) break;
                     CheckInput();
@@ -235,7 +269,7 @@ internal sealed partial class LiveSession
             if(b.Ours.Any(v=>v!=a.Actor && !next.Units.ContainsKey(v.Pos)))
                 throw new InvalidOperationException("stock_selection");
             if(next.Units.ContainsKey(a.Actor.Pos)) return false;
-            var moved=next.Ours.Where(v=>v.Type==a.Actor.Type && !b.Units.ContainsKey(v.Pos)).ToArray();
+            var moved=next.Ours.Where(v=>v.Type==a.Actor.Type && v.Id==a.Actor.Id && !b.Units.ContainsKey(v.Pos)).ToArray();
             if(moved.Length!=1) return false;
             a.To=moved[0].Pos;
             return true;
@@ -333,6 +367,7 @@ internal sealed partial class LiveSession
                     if(!end && next.Turn!=b.Turn) { Set("changed"); return; }
                     if(end || Changed(b,next,order)) {
                         if(!end && order.Actor!=null) {
+                            resetSelection=order.To!=planned;
                             spent.Add(order.To);
                             pending=order.FollowThrough(next,planned);
                         }
@@ -340,6 +375,7 @@ internal sealed partial class LiveSession
                         lock(state) state.Completed++;
                     } else {
                         if(retries==0) { Thread.Sleep(420); continue; }
+                        resetSelection=true;
                         if(++errors>=2) throw new InvalidOperationException("stock_selection");
                         if(order.Name=="recruit") hire=false;
                         else skip.Add(order.Actor.Pos);

@@ -12,6 +12,9 @@ using Board=StockBoard;
 internal sealed partial class LiveSession
 {
     internal bool ExecuteTestOrder(StockBoard board, StockCommand command) { return Execute(board,command); }
+    internal bool ConfirmTestSelection(StockSight map,StockBoard b,StockCommand a) {
+        return ConfirmSelection(map,b,a,false);
+    }
 }
 
 // Desktop comparisons deliberately use one-way information flow. Only the
@@ -215,6 +218,31 @@ y=3
     static void Compare(string mode)
     {
         for(int i=0;i<8;i++) {window.StockKey(189,12); Thread.Sleep(110);}
+        if(mode=="selection") {
+            window.StockPath();
+            var session=new LiveSession(window,false,false){Stock=true};
+            using(var map=window.Capture()) {
+                Check(map.Locate(),"test map");
+                var b=Snapshot(map);
+                // An interrupted scout is still selected. Reproduce the next
+                // friendly unit's source click being dropped by the window.
+                Select(map,3005);
+                var order=new StockCommand{Name="move",Actor=b.Units[7005],To=7007};
+                using(var stale=window.Capture()){
+                    Check(stale.Match(b),"stale selection");
+                    Check(!session.ConfirmTestSelection(stale,b,order),"another unit's reach was accepted");
+                }
+                Check(session.ExecuteTestOrder(b,order),"new unit could not be selected");
+                using(var current=window.Capture()){
+                    Check(current.Locate(),"after selection");
+                    var after=Snapshot(current);
+                    Check(after.Units[3005].Id==b.Units[3005].Id && after.Units[7007].Id==order.Actor.Id,
+                        "wrong unit moved");
+                }
+            }
+            Console.WriteLine("PASS stale selection rejected and intended unit moved");
+            return;
+        }
         if(mode=="weapons") {
             window.StockPath();
             var session=new LiveSession(window,false,false){Stock=true};
