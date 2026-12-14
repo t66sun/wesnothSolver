@@ -34,12 +34,12 @@ local function prepare(fight, hit, chance)
     -- additional random numbers since the previous strike.
     if not fight.next or fight.next() ~= draw() then
         fight.next = predictor()
-        assert(fight.next() == draw(), 'unknown generator')
+        if fight.next() ~= draw() then return 'unknown generator' end
     end
     for _ = 1, 2048 do
         local raw = fight.next()
         if (raw % 100 < chance) == hit then return end -- leave this roll for the engine
-        assert(draw() == raw, 'stream changed')
+        if draw() ~= raw then return 'stream changed' end
     end
     error('no suitable roll')
 end
@@ -77,14 +77,15 @@ local function plan(f)
     if f.striker then f.leftA = f.leftA - 1 else f.leftD = f.leftD - 1 end
     local chance = (f.striker and f.atk or f.def).chance_to_hit
     f.hit = chance >= 100 or (chance > 0 and f.striker == f.ours)
-    if chance > 0 and chance < 100 then prepare(f, f.hit, chance) end
+    if chance > 0 and chance < 100 then return prepare(f, f.hit, chance) end
 end
 
 local strike = {['attacker hits']=true, ['attacker misses']=true,
     ['defender hits']=false, ['defender misses']=false}
 
-local function listener(side, enabled)
+local function listener(side, enabled, mismatch)
     local fight
+    mismatch = mismatch or error
     return function(name)
         if name == 'attack end' then fight = nil; return end
         if name ~= 'attack' and (not fight or strike[name] == nil) then return end
@@ -97,12 +98,26 @@ local function listener(side, enabled)
             if not fight then return end
             assert(wesnoth.current.synced_state == 'synced', 'unsynchronized attack')
         else
-            assert(fight.striker == strike[name] and fight.hit == (name:match('hits$') ~= nil),
-                'unexpected strike result')
+            if fight.striker ~= strike[name] then
+                -- A changed attack order invalidates the remaining blow counts.
+                fight = nil
+                mismatch('unexpected striker')
+                return
+            end
+            if fight.hit ~= (name:match('hits$') ~= nil) then
+                if not mismatch('unexpected strike result') then fight = nil; return end
+                -- The engine has already applied this blow. Rebuild from the
+                -- live stream before the next one without replaying combat.
+                fight.next = nil
+            end
             if not fight.attacker.valid or not fight.defender.valid or
                 fight.attacker.hitpoints <= 0 or fight.defender.hitpoints <= 0 then fight = nil; return end
         end
-        plan(fight)
+        local problem = plan(fight)
+        if problem then
+            fight = nil
+            mismatch(problem)
+        end
     end
 end
 

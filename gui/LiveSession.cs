@@ -8,7 +8,7 @@ using System.Threading;
 internal sealed class LiveState
 {
     internal string Phase="connecting",Faction,FactionName,Scenario,MapName,Last,Details;
-    internal int Side,Turn,Gold,Units,Enemies,Villages,Steps,Millis,Limit,Completed,Width,Height,Timeouts;
+    internal int Side,Turn,Gold,Units,Enemies,Villages,Steps,Millis,Limit,Completed,Width,Height,Timeouts,Mismatches;
     internal LiveState Copy() { return (LiveState)MemberwiseClone(); }
 }
 
@@ -106,6 +106,8 @@ internal sealed class LiveSession
                 if(seq!=requested && seq!=requested+1) throw new InvalidDataException("Unexpected timeout number");
                 requested=seq;
                 state.Timeouts=int.Parse(f[2]);
+            } else if(f[0]=="MISMATCH") {
+                state.Mismatches=int.Parse(f[1]);
             } else if(f[0]=="SETTLE") {
                 state.Phase="settling";
                 settlement.Restart();

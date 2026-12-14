@@ -102,7 +102,14 @@ local function attach()
     if not enabled() then return end
     local onCombat
     if fortune then
-        onCombat=wesnoth.require(folder..'fortune.lua').listener(side,enabled)
+        local mismatches=0
+        local function mismatch(reason)
+            mismatches=mismatches+1
+            send('MISMATCH '..mismatches..' '..text(reason))
+            if mismatches>=5 then stop('luck_rng'); return false end
+            return true
+        end
+        onCombat=wesnoth.require(folder..'fortune.lua').listener(side,enabled,mismatch)
     end
     bot=wesnoth.require(folder..'bot.lua')
     data={live={campaign=wesnoth.scenario.type=='scenario',ai=wesnoth.sides.debug_ai(side).ai,send=send,status=status,allowed=function() return enabled() and local_human() end}}
@@ -126,7 +133,7 @@ local function attach()
         end
         if onCombat then
             local ok,err=pcall(onCombat,name)
-            if not ok then stop('luck_rng '..text(err)); return end
+            if not ok then stop('lua '..text(err)); return end
             if not active then return end
         end
         if name=='pre advance' then

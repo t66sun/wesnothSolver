@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','settle','retry','ten','extreme'))
+param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme'))
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
@@ -22,6 +22,28 @@ foreach($mode in $Cases) {
     $rng=switch($mode) { 'off' {'deterministic'} 'deterministic' {'deterministic'} 'biased' {'biased'} default {''} }
     $setup=switch($mode) {
         'settle' { "wesnoth.units.get('Two').hitpoints=1" }
+        {$_ -in 'four','five'} {
+            # Invert selected event reports at the listener boundary. Keep the
+            # real combat, including correct strikes between errors, untouched.
+            @'
+                local fortune=wesnoth.require '~add-ons/SESSION_ID/fortune.lua'
+                local original=fortune.listener
+                function fortune.listener(...)
+                    local observe=original(...)
+                    local index=0
+                    return function(name)
+                        local who,result=name:match('^(%a+) (%a+)$')
+                        if (who=='attacker' or who=='defender') and (result=='hits' or result=='misses') then
+                            index=index+1
+                            if index%2==1 and index<=('CASE'=='four' and 7 or 9) then
+                                name=who..(result=='hits' and ' misses' or ' hits')
+                            end
+                        end
+                        observe(name)
+                    end
+                end
+'@.Replace('CASE',$mode)
+        }
         {$_ -in 'retry','ten','extreme'} {
             # Expire scans and replies on opposite sides of a successful attack.
             # Move the test clock instead of sleeping or changing shipped code.
@@ -101,18 +123,23 @@ end
             $proc.Dispose()
         }
         $log | Set-Content "$room/test.log"
-        $log | Where-Object {$_ -match '^(STRIKE|TRIAL)| STOP | PICK | LATE | SETTLE|error (scripting|lua)'}
+        $log | Where-Object {$_ -match '^(STRIKE|TRIAL)| STOP | PICK | LATE | MISMATCH | SETTLE|error (scripting|lua)'}
         $bad=$log -notcontains 'TRIAL RETURNED' -or ($log -match 'error (scripting|lua)')
         $late=@($log -match ' LATE ').Count
+        $mismatches=@($log -match ' MISMATCH ').Count
         $unfavorable=$log -match '^STRIKE (1 attacker misses|1 defender hits|2 attacker hits|2 defender misses)$'
         if($mode -in 'ten','extreme') {
             $expected=if($mode -eq 'ten'){10}else{1}
             $bad=$bad -or $late -ne $expected -or ($log -match ' PICK | WAIT |^STRIKE') -or $log -notcontains "$token STOP late"
         } elseif($mode -eq 'settle') {
             $bad=$bad -or $log -notcontains "$token SETTLE" -or $log -notcontains "$token STOP finished" -or ($log -match ' WAIT | STOP objective')
+        } elseif($mode -eq 'five' -or ($mode -eq 'biased' -and $mismatches -ge 5)) {
+            $bad=$bad -or $mismatches -ne 5 -or $log -notcontains "$token STOP luck_rng" -or !($log -match ' MISMATCH 5 ')
         } elseif($mode -eq 'biased') {
-            $bad=$bad -or !($log -match ' STOP luck_rng ')
+            $bad=$bad -or !$mismatches -or $log -notcontains "$token STOP finished"
         } else {
+            if($mode -eq 'four') { $bad=$bad -or $mismatches -ne 4 -or !($log -match ' MISMATCH 4 ') }
+            elseif($mismatches) { $bad=$true }
             $bad=$bad -or @($log -match ' PICK \d+ \d+ \d+ attack$').Count -ne 1
             if($mode -eq 'retry') { $bad=$bad -or $late -ne 9 -or !($log -match ' PICK 11 \d+ \d+ end$') }
             $bad=$bad -or $log -notcontains "$token STOP finished" -or $log -notcontains 'RETURN true'

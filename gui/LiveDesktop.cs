@@ -92,7 +92,8 @@ internal sealed class LiveDesktop : Form
         if(session!=null) {
             var next=session.Snapshot();
             if(next.Phase!=info.Phase || next.Turn!=info.Turn || next.Steps!=info.Steps ||
-               next.Gold!=info.Gold || next.Units!=info.Units || next.Completed!=info.Completed || next.Timeouts!=info.Timeouts) {
+               next.Gold!=info.Gold || next.Units!=info.Units || next.Completed!=info.Completed ||
+               next.Timeouts!=info.Timeouts || next.Mismatches!=info.Mismatches) {
                 info=next;
                 UpdateView();
             }
@@ -161,7 +162,7 @@ internal sealed class LiveDesktop : Form
             case "closed": return T("游戏窗口已关闭","Game closed");
             case "late": return T("决策超时，已停止","Decision timed out");
             case "luck_campaign": return T("战役作弊仅限单人战役","Single-player campaigns only");
-            case "luck_rng": return T("战斗投点异常，已停止接管","Unexpected roll, control released");
+            case "luck_rng": return T("投点不符累计 5 次，已停止接管","5 roll mismatches, control released");
             case "busy": return T("本局已接管","Already connected");
             default: return info.Side>0?T("接管已停止","Control stopped"):T("未能接管","Unable to take control");
         }
@@ -270,7 +271,8 @@ internal sealed class LiveDesktop : Form
             g.FillEllipse(b,Box(26,365,10,10));
         var status=live?T("已决策 "+info.Steps+" 步","Decisions  "+info.Steps):
             found?"Wesnoth    ·    PID "+game.Id:T("尚未连接","Disconnected");
-        if(info.Timeouts>0) status+=T(" · 超时 "," · Late ")+info.Timeouts;
+        if(info.Timeouts>0 || info.Mismatches>0)
+            status=T("超时 ","Timeouts ")+info.Timeouts+"/10  ·  "+T("投点不符 ","Roll errors ")+info.Mismatches+"/5";
         Theme.Label(g,status,small,Theme.Muted,Box(49,345,290,49));
     }
 
