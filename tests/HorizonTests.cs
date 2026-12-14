@@ -96,10 +96,15 @@ static class HorizonTests
         Check(zones.AssignZones(far)==2,"independent fronts are separate components");
         var message="1800;1200;#0,6;1,8,26,12,0,0,0,0,0,0,0,0,,;2,8,26,12,0,0,0,0,0,0,0,0,,;"+
             "@450,0,0,4,0,0;1,1,3002,4002,0,0,0;1,2,3002,2003,0,0,0;~"+Fixture();
+        // JIT compilation can consume the quiet position's 18 ms lookahead.
+        // Exercise the cold path on another turn so its plan cannot be reused.
+        int cold=Planner.Choose(message.Replace("@450,0,0,4,", "@450,0,0,3,"));
+        Check(cold==1 || cold==2,"cold search returns a supplied legal order");
         int pick=Planner.Choose(message);
-        Check((pick==1 || pick==2) && Planner.LastSearch.Contains("plies=") && !Planner.LastSearch.Contains("plies=1 "),
-            "planner evaluates a complete opponent turn");
         Console.WriteLine(Planner.LastSearch);
+        Check((pick==1 || pick==2) && Planner.LastSearch!=null &&
+            System.Text.RegularExpressions.Regex.IsMatch(Planner.LastSearch,@"\bplies=[2-9]\b"),
+            "planner evaluates a complete opponent turn");
         Check(Math.Abs(Planner.CriticalTail(new double[]{.94,.04,.02},.05)-.55)<1e-8,
             "worst five percent includes only the required fraction of the cutoff bin");
         var edge=map.Start.Copy();
