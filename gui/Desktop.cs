@@ -239,7 +239,7 @@ internal sealed partial class Desktop : Form
         factions.CopyTo(choices,1);
         ours.Populate(T("我方阵营","Your faction"),choices);
         enemy.Populate(T("敌方阵营","Enemy faction"),factions);
-        opponent.Populate(T("对手","Opponent"),new[]{T("参考 AI","Reference AI"),T("原版 AI","Wesnoth AI")});
+        opponent.Populate(T("对手","Opponent"),new[]{"JonAi",T("原版 AI","Wesnoth AI")});
         first.Text=T("先手","First");
         second.Text=T("后手","Second");
         UpdateState();

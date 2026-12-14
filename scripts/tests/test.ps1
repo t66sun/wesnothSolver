@@ -61,6 +61,11 @@ foreach ($bad in '--side 3','--turns 0','--map invalid','--enemy invalid','--opp
 }
 Write-Output 'PASS eight invalid command lines'
 if ($WithGame) {
+    $jon=& $exe play --map hamlets --turns 1 --side 2 --opponent JonAi --quiet
+    if ($LASTEXITCODE -or !($jon -match '^RESULT .*opponent=teacher .*teacher_actions=[1-9]')) {
+        throw 'JonAi must run the bundled reference opponent'
+    }
+    Write-Output 'PASS JonAi opponent alias'
     $trace=& $exe play --map hamlets --turns 1 --opponent default --trace
     if ($LASTEXITCODE -or $trace -notcontains 'vision=fog fog=true,true shroud=false,false' -or
         !($trace -match '^turn=1 units=1:0 ')) {throw 'Default play must hide the distant enemy'}

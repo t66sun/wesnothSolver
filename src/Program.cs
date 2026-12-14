@@ -59,7 +59,7 @@ WesDuel.exe play [options]
   --faction NAME     our faction, default auto (Drakes vs Rebels, otherwise
                      Undead)
   --enemy NAME       other faction, default Loyalists
-  --opponent NAME    teacher (frozen package) or default (Wesnoth RCA)
+  --opponent NAME    JonAi (bundled, alias teacher) or default (Wesnoth RCA)
   --side 1|2         our seat, default 1
   --seed N           engine seed, default 1
   --turns N          turn cap, default 60
@@ -117,7 +117,11 @@ Only side-visible units. Engine-checked actions only. No online play.");
                     policy=value;
                     baseline=value=="baseline";
                     break;
-                case "--opponent": if(value!="teacher" && value!="default") throw new ArgumentException("Unknown opponent"); opponent=value; break;
+                case "--opponent":
+                    if(value.Equals("JonAi",StringComparison.OrdinalIgnoreCase)) value="teacher";
+                    if(value!="teacher" && value!="default") throw new ArgumentException("Unknown opponent");
+                    opponent=value;
+                    break;
                 default: throw new ArgumentException("Unknown option: "+key);
             }
         }
@@ -307,7 +311,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
         try {
             Install();
             child.StartInfo=Command();
-            if(!quiet) Console.WriteLine("WesDuel {0} seed={1} side={2} {3} vs {4}/{5}",map,seed,side,faction,opponent,enemy);
+            if(!quiet) Console.WriteLine("WesDuel {0} seed={1} side={2} {3} vs {4}/{5}",map,seed,side,faction,opponent=="teacher"?"JonAi":opponent,enemy);
             elapsed.Start();
             watchdog=new Timer(CheckDeadline,null,Timeout.Infinite,Timeout.Infinite);
             child.Start();
