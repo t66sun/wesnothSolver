@@ -15,6 +15,14 @@ internal sealed partial class ExistingGame
     Point previousPointer,parkedPointer;
     bool parked;
     internal bool StockFocused { get { return Focused(); } }
+    internal bool CanRestoreStockZoom()
+    {
+        if(!StockFocused) return false;
+        // A save interrupted by scenario settlement can leave the gold
+        // command prompt open. Zoom shortcuts would type into that prompt.
+        int ink=PromptInk();
+        return ink>=0 && ink<=14;
+    }
 
     // SDL ignores window mouse messages while the real pointer is outside
     // the client. Establish mouse focus once on attach, never chase a user

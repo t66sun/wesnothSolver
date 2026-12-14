@@ -9,6 +9,19 @@ using System.Threading;
 using System.Threading.Tasks;
 using Board=StockBoard;
 
+internal sealed partial class ExistingGame
+{
+    internal void ShowTestPrompt()
+    {
+        Post(258,':',1);
+        for(int n=0;n<15;n++) {
+            Thread.Sleep(45);
+            if(PromptInk()>14) return;
+        }
+        throw new Exception("command bar did not open");
+    }
+}
+
 internal sealed partial class LiveSession
 {
     internal bool ExecuteTestOrder(StockBoard board, StockCommand command) { return Execute(board,command); }
@@ -309,6 +322,11 @@ y=3
                 }
             }
             Console.WriteLine("PASS stale selection rejected and intended unit moved");
+            Check(window.CanRestoreStockZoom(),"zoom should work on the board");
+            window.ShowTestPrompt();
+            Check(!window.CanRestoreStockZoom(),"zoom keys would enter the command bar");
+            window.StockKey(27,1);
+            Console.WriteLine("PASS no zoom input with the command bar open");
             return;
         }
         if(mode=="weapons") {

@@ -444,7 +444,7 @@ internal sealed partial class LiveSession
             Set("stock_save");
         } finally {
             target.EndStockInput();
-            if(zoomSteps>0 && target.StockFocused) {
+            if(zoomSteps>0 && target.CanRestoreStockZoom()) {
                 try {
                     using(var f=target.Capture()) if(f.Hud && !f.Modal && f.Locate())
                         for(int n=0;n<zoomSteps;n++) { target.StockKey(187,13); Thread.Sleep(55); }
