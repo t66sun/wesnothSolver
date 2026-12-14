@@ -123,6 +123,28 @@ class LiveTests
         Console.WriteLine("Observed {0} decisions, max {1} ms",last,peak);
     }
 
+    // Offline Hamlets. Stock AI controls side one, the human is side two.
+    static async Task Multiplayer()
+    {
+        await Task.Delay(300);
+        Check(((CheckBox)form.Controls["multiplayer"]).Checked && !form.Controls["fortune"].Enabled
+            && (long)Read(form,"startAt")==0,"Multiplayer starts idle without a campaign cheat");
+        Check((int)Read(Read(form,"game"),"Id")==game.Id,"Isolated profile selects the correct process");
+        form.Activate();
+        Click("primary");
+        var watch=Stopwatch.StartNew();
+        while(Read(form,"session")!=null && watch.Elapsed.TotalSeconds<110) {
+            if((int)Info("Turn")>=8 && (int)Info("Completed")>0) break;
+            await Task.Delay(100);
+        }
+        Check((int)Info("Side")==2 && (int)Info("Turn")>=8 && !(bool)Info("Fortune") &&
+            (int)Info("Timeouts")==0,"Played at least seven turns as side two without a timeout");
+        Capture("multiplayer-turn");
+        Click("primary");
+        for(int i=0;i<80 && Read(form,"session")!=null;i++) await Task.Delay(100);
+        Check((string)Info("Phase")=="released" && !game.HasExited,"Release control with game still open");
+    }
+
     [STAThread]
     static int Main(string[] args)
     {
@@ -131,16 +153,20 @@ class LiveTests
         Application.SetCompatibleTextRenderingDefault(false);
         game=Process.GetProcessById(int.Parse(args[0]));
         if(game.ProcessName.ToLowerInvariant()!="wesnoth") throw new Exception("Wrong process");
-        var settings=Path.GetFullPath("scratch/live-settings-"+Guid.NewGuid().ToString("N"));
+        bool mp=args.Length==3 && args[1]=="--multiplayer";
+        var settings=mp?Path.Combine(args[2],"settings.txt"):Path.GetFullPath("scratch/live-settings-"+Guid.NewGuid().ToString("N"));
         var type=Assembly.LoadFrom(Path.Combine("release","WesnothSolver.exe")).GetType("LiveDesktop",true);
         form=(Form)Activator.CreateInstance(type,Hidden,null,new object[]{settings},null);
         form.Shown+=async delegate {
-            try { await Exercise(args.Length>1?args[1]:null); }
+            try {
+                if(mp) await Multiplayer();
+                else await Exercise(args.Length>1?args[1]:null);
+            }
             catch(Exception e) { failure=e; }
             finally { form.Close(); }
         };
         Application.Run(form);
-        if(File.Exists(settings)) File.Delete(settings);
+        if(!mp && File.Exists(settings)) File.Delete(settings);
         if(failure!=null) { Console.Error.WriteLine(failure); return 1; }
         return 0;
     }
