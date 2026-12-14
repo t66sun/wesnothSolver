@@ -148,7 +148,14 @@ internal sealed partial class LiveSession
                 if(selected.Scale!=map.Scale || selected.Left!=map.Left || selected.Top!=map.Top)
                     throw new InvalidOperationException("stock_layout");
                 bool reach=selected.Selected;
-                if(!reach && selected.Difference(map,order.Actor.Pos)<2) continue;
+                if(!reach && selected.Difference(map,order.Actor.Pos)<2) {
+                    // A source click can be lost while the game finishes
+                    // scrolling. Retry selection once on the same visible,
+                    // occupied source. Never retry a destination click.
+                    if(i==3 && !map.Selected && selected.Marker(order.Actor.Pos,board.Color))
+                        target.StockClick(selected.Center(order.Actor.Pos),Cancelled);
+                    continue;
+                }
                 // Clicking a darkened hex can queue a move for the next turn.
                 return attack || !reach || map.Selected || !selected.Darker(map,order.To);
             }
