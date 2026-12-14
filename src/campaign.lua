@@ -76,7 +76,41 @@ local function objectives(s,wins)
     end
     if not actor or actor.h==target then return end
     s.objective,s.courier=target,actor
+    s.anyCourier=any
     actor.protected=true
+end
+
+-- Only inspect the selected action. An attack can include a move to another
+-- hex, so yield before either half if it might complete the scenario.
+function C.finisher(s,action)
+    if not action then
+        local last=wesnoth.scenario.turns
+        if s.hold and last>0 and s.turn>=last then return 'finish_turn' end
+        return
+    end
+    if s.objective and action.actor and action.to==s.objective and
+        (s.anyCourier or action.actor==s.courier) then
+        return 'finish_move',s.objective
+    end
+    local enemy=action.target
+    if not enemy or not action.kill or action.kill<=0 then return end
+    for _,line in ipairs(s.winLines or {}) do
+        local t=line:lower()
+        if mentions(line,enemy.raw) and (t:find('defeat') or t:find('kill') or t:find('slay')
+            or t:find('击败') or t:find('打败') or t:find('击杀') or t:find('杀死') or t:find('消灭')) then
+            return 'finish_attack',enemy.h
+        end
+    end
+    if s.objective or s.hold then return end
+    if enemy.leader then
+        for _,other in ipairs(s.enemies) do
+            if other~=enemy and other.leader then return end
+        end
+        return 'finish_attack',enemy.h
+    end
+    if #s.enemies==1 and not s.team.fog and not s.team.shroud then
+        return 'finish_attack',enemy.h
+    end
 end
 
 -- Follow a terrain-aware route even when the next bend increases direct distance.
@@ -203,6 +237,7 @@ function C.classify(s)
         if not s.king or (e.leader and not s.king.leader) or
             (e.leader==s.king.leader and dist(s.home,e.h)<dist(s.home,s.king.h)) then s.king=e end
     end
+    s.winLines=wins
     objectives(s,wins)
     s.siegeDefense=wesnoth.scenario.id=='01_Invasion' and s.leader.raw.id=='Kai Krellis'
     protect_keep(s)

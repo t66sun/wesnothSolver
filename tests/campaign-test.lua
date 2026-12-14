@@ -205,6 +205,17 @@ local function run()
     s=capture()
     check(s.courier and s.courier.raw.id=='Cylanna','bind a named objective to the correct character')
     local C=wesnoth.require '~add-ons/WesDuel/campaign.lua'
+    check(C.finisher(s,{actor=s.courier,to=s.objective})=='finish_move' and
+        not C.finisher(s,{actor=s.leader,to=s.objective}),'only the designated courier can finish this objective')
+    local boss={raw={id='First'},leader=true,h={x=4,y=2}}
+    local actor={raw={id='Second'},leader=true,h={x=7,y=4}}
+    local duel={enemies={boss,actor},team={}}
+    check(not C.finisher(duel,{kill=1,target=boss}),'an intermediate leader is not the last objective')
+    duel.winLines={'Defeat First'}
+    check(C.finisher(duel,{kill=.01,target=boss})=='finish_attack' and not C.finisher(duel,{kill=0,target=boss}),
+        'reserve a possible kill on a named enemy and allow nonlethal attacks')
+    duel.enemies={actor}
+    check(C.finisher(duel,{kill=.01,target=actor})=='finish_attack','reserve the final leader')
     if C.route then C.route(s,expired) end
     -- Ruined Passage cuts off (1,1) behind a wall of impassable void.
     check(not s.vanguard,'no invented escort path across impassable terrain')

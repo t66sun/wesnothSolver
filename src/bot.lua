@@ -220,6 +220,14 @@ function M:evaluation(cfg,data)
     end
     data.action=decide(data,list,s)
     if data.mode=='offline' or data.mode=='late' then return 0 end
+    if data.live and data.live.reserveFinish then
+        local reason,hex=(wesnoth.require '~add-ons/WesDuel/campaign.lua').finisher(s,data.action)
+        if reason then
+            data.mode=reason..(hex and ' '..pos(hex) or '')
+            data.action=nil
+            return 0
+        end
+    end
     data.desc=label(data.action)
     -- An interactive engine can spend seconds playing a move or attack animation.
     -- Check the full decision time before handing the action to the engine.

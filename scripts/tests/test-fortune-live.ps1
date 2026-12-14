@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme'))
+param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme','kill','fairKill','exit','hold','peril'))
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
@@ -16,12 +16,32 @@ foreach($mode in $Cases) {
     $room=Join-Path $root ('scratch/fortune-tests/'+[guid]::NewGuid().ToString('N'))
     $null=New-Item -ItemType Directory -Path "$room/saves","$room/data/add-ons/Trial" -Force
     $target.GetType().GetField('Root',$hidden).SetValue($target,$room)
-    $session=[Activator]::CreateInstance($type,$hidden,$null,@($target,($mode -ne 'off')),$null)
+    $reserve=$mode -in 'kill','fairKill','exit','hold'
+    $cheat=$mode -notin 'off','fairKill','peril'
+    $session=[Activator]::CreateInstance($type,$hidden,$null,@($target,$cheat,$reserve),$null)
     $token=$type.GetField('token',$hidden).GetValue($session)
     $receive=$type.GetMethod('Receive',$hidden)
     $rng=switch($mode) { 'off' {'deterministic'} 'deterministic' {'deterministic'} 'biased' {'biased'} default {''} }
     $setup=switch($mode) {
-        'settle' { "wesnoth.units.get('Two').hitpoints=1" }
+        {$_ -in 'settle','kill','fairKill'} { "wesnoth.units.get('Two').hitpoints=1" }
+        'exit' {
+            @'
+                wesnoth.wml_actions.item{x=1,y=2,image='scenery/signpost.png'}
+                wesnoth.sides[1].objectives='<span foreground="#00ff00">Move any unit to the signpost</span>'
+'@
+        }
+        'hold' {
+            @'
+                wesnoth.scenario.turns=1
+                wesnoth.sides[1].objectives='<span foreground="#00ff00">Survive until turns run out</span>'
+'@
+        }
+        'peril' {
+            @'
+                local campaign=wesnoth.require '~add-ons/SESSION_ID/campaign.lua'
+                campaign.danger=function(s) return s.leader end
+'@
+        }
         {$_ -in 'four','five'} {
             # Invert selected event reports at the listener boundary. Keep the
             # real combat, including correct strikes between errors, untouched.
@@ -128,7 +148,11 @@ end
         $late=@($log -match ' LATE ').Count
         $mismatches=@($log -match ' MISMATCH ').Count
         $unfavorable=$log -match '^STRIKE (1 attacker misses|1 defender hits|2 attacker hits|2 defender misses)$'
-        if($mode -in 'ten','extreme') {
+        if($reserve) {
+            $expected=switch($mode) { 'exit' {'finish_move 1,2'} 'hold' {'finish_turn'} default {'finish_attack 3,2'} }
+            $bad=$bad -or $log -notcontains "$token STOP $expected" -or ($log -match ' WAIT | PICK .* end$|^STRIKE 2')
+            if($mode -ne 'hold') { $bad=$bad -or ($log -match ' PICK |^STRIKE') }
+        } elseif($mode -in 'ten','extreme') {
             $expected=if($mode -eq 'ten'){10}else{1}
             $bad=$bad -or $late -ne $expected -or ($log -match ' PICK | WAIT |^STRIKE') -or $log -notcontains "$token STOP late"
         } elseif($mode -eq 'settle') {
@@ -143,8 +167,9 @@ end
             $bad=$bad -or @($log -match ' PICK \d+ \d+ \d+ attack$').Count -ne 1
             if($mode -eq 'retry') { $bad=$bad -or $late -ne 9 -or !($log -match ' PICK 11 \d+ \d+ end$') }
             $bad=$bad -or $log -notcontains "$token STOP finished" -or $log -notcontains 'RETURN true'
-            if($mode -eq 'off') {
-                $bad=$bad -or !$unfavorable
+            if(!$cheat) {
+                if($mode -eq 'peril') { $bad=$bad -or $log -notcontains "$token WAIT 1" }
+                else { $bad=$bad -or !$unfavorable }
             } else {
                 $bad=$bad -or $unfavorable
                 foreach($expected in '1 attacker hits','1 defender misses','2 attacker misses','2 defender hits') {

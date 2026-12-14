@@ -113,6 +113,7 @@ local function attach()
     end
     bot=wesnoth.require(folder..'bot.lua')
     data={live={campaign=wesnoth.scenario.type=='scenario',ai=wesnoth.sides.debug_ai(side).ai,send=send,status=status,allowed=function() return enabled() and local_human() end}}
+    data.live.reserveFinish='__RESERVE_FINISH__'=='yes'
     local map=wesnoth.current.map
     send(table.concat({'HELLO',side,wesnoth.current.turn,map.width,map.height,
         text(team.faction),text(team.faction_name),text(wesnoth.scenario.id),text(wesnoth.scenario.name)},'\t'))

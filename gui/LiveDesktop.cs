@@ -13,7 +13,7 @@ internal sealed class LiveDesktop : Form
     readonly float scale;
     readonly Font body,small,heading,title,action;
     readonly InkButton zh,en,mini,exit,primary;
-    readonly CampaignSwitch fortune;
+    readonly CampaignSwitch fortune,reserveFinish;
     ExistingGame game;
     LiveSession session;
     LiveState info=new LiveState {Phase="idle"};
@@ -40,8 +40,8 @@ internal sealed class LiveDesktop : Form
         DoubleBuffered=true;
         var area=Screen.PrimaryScreen.WorkingArea;
         using(var g=Graphics.FromHwnd(IntPtr.Zero))
-            scale=Math.Min(g.DpiX/96f,Math.Min(area.Width/576f,area.Height/418f));
-        ClientSize=new Size(D(576),D(418));
+            scale=Math.Min(g.DpiX/96f,Math.Min(area.Width/576f,area.Height/470f));
+        ClientSize=new Size(D(576),D(470));
         const string face="Microsoft YaHei UI";
         body=new Font(face,D(17),GraphicsUnit.Pixel);
         small=new Font(face,D(15),GraphicsUnit.Pixel);
@@ -55,7 +55,10 @@ internal sealed class LiveDesktop : Form
         fortune=new CampaignSwitch {Name="fortune",Bounds=Box(26,272,211,50),Font=body,TabIndex=Controls.Count};
         fortune.CheckedChanged+=(s,e)=>{ startAt=0; UpdateView(); };
         Controls.Add(fortune);
-        primary=Button("primary",Kind.Primary,361,345,189,49,action,ActivateSession);
+        reserveFinish=new CampaignSwitch {Name="reserveFinish",Bounds=Box(26,324,211,50),Font=body,TabIndex=Controls.Count};
+        reserveFinish.CheckedChanged+=(s,e)=>{ startAt=0; UpdateView(); };
+        Controls.Add(reserveFinish);
+        primary=Button("primary",Kind.Primary,361,397,189,49,action,ActivateSession);
         zh.Text="中文"; en.Text="EN";
         zh.AccessibleName="简体中文"; en.AccessibleName="English";
         Shown+=(s,e)=>{
@@ -122,7 +125,7 @@ internal sealed class LiveDesktop : Form
         if(session!=null) { StopSession(); return; }
         game=ExistingGame.Find();
         if(game.Problem!=null) { UpdateView(); return; }
-        session=new LiveSession(game,fortune.Checked);
+        session=new LiveSession(game,fortune.Checked,reserveFinish.Checked);
         info=session.Snapshot();
         UpdateView();
         await Task.Run(()=>session.Run());
@@ -154,6 +157,9 @@ internal sealed class LiveDesktop : Form
             case "playing": return T("我方行动中","Playing your turn");
             case "waiting": return T("等待我方回合","Waiting for your turn");
             case "settling": return T("等待游戏结算…","Waiting for scenario results…");
+            case "finish_attack": return T("最后一击留给你","Take the finishing blow");
+            case "finish_move": return T("最后一步留给你","Make the final move");
+            case "finish_turn": return T("请亲自结束最后一回合","End the final turn yourself");
             case "objective": return T("请手动推进战役目标","Continue the objective manually");
             case "released": return T("已交还控制","Control released");
             case "finished": return T("对局结束","Match finished");
@@ -186,6 +192,13 @@ internal sealed class LiveDesktop : Form
             case "lua": case "failure": return T("请检查游戏版本及用户数据目录的写入权限。","Check the game version and user data folder permissions.");
             case "offline": return T("游戏没有及时收到决策，已停止操作。","The game missed a reply. Control has been released.");
             case "settling": return T("正在等候胜负事件，当前回合保持打开。","Waiting for the result. Your turn stays open.");
+            case "finish_attack":
+            case "finish_move":
+                string hex=info.Details.Substring(("STOP "+info.Phase+" ").Length);
+                return info.Phase=="finish_attack"
+                    ? T("目标在 ("+hex+")，请手动攻击。","Attack the target at ("+hex+") yourself.")
+                    : T("请将目标单位移到 ("+hex+")。","Move the required unit to ("+hex+").");
+            case "finish_turn": return T("已交还控制，请确认阵型后结束回合。","Check your formation before ending the turn.");
             case "objective": return T("请推进剧情或移动到目标处，再重新接管。","Advance the story or reach the objective, then reconnect.");
             case "released": return T("游戏保持打开，可继续手动操作。","Your game is still open. Continue playing manually.");
             case "late": return T("累计超时 10 次或单次用时达到时限的 10 倍。","10 timeouts or one decision at 10× its budget.");
@@ -199,7 +212,10 @@ internal sealed class LiveDesktop : Form
         zh.Selected=!english; en.Selected=english;
         mini.AccessibleName=T("最小化","Minimize");
         exit.AccessibleName=T("关闭","Close");
-        fortune.Enabled=session==null;
+        reserveFinish.Enabled=fortune.Enabled=session==null;
+        reserveFinish.Text=T("保留最后一步","Finish manually");
+        reserveFinish.AccessibleName=reserveFinish.Text;
+        reserveFinish.AccessibleDescription=T("在可能斩杀目标、抵达出口或结束坚守前交还控制。","Pause before a potential finishing blow, exit move or final survival turn end.");
         fortune.Text=T("战役作弊","Campaign cheat");
         fortune.AccessibleName=fortune.Text;
         fortune.AccessibleDescription=T("仅限单人战役，调整投点使我方命中、敌方落空。请先另存。","Solo campaigns only. Favor our hits and enemy misses. Save separately first.");
@@ -235,6 +251,7 @@ internal sealed class LiveDesktop : Form
             g.DrawLine(p,0,D(56),Width,D(56));
             g.DrawLine(p,D(26),D(271),D(550),D(271));
             g.DrawLine(p,D(26),D(323),D(550),D(323));
+            g.DrawLine(p,D(26),D(375),D(550),D(375));
         }
         using(var p=new Pen(Theme.Border)) g.DrawLine(p,D(457),D(18),D(457),D(38));
         Theme.Label(g,Phase(),heading,Theme.Text,Box(26,80,520,43));
@@ -253,7 +270,7 @@ internal sealed class LiveDesktop : Form
             }
         } else {
             Theme.Label(g,Guidance(),body,Theme.Text,Box(26,133,524,38));
-            bool released=info.Phase=="released";
+            bool released=info.Phase=="released" || info.Phase.StartsWith("finish_");
             Theme.Label(g,released?T("在游戏内输入 :nodebug 可关闭调试模式。","Use :nodebug in the game to leave debug mode."):
                 T("通过游戏调试命令读取棋盘，只操作接管时的当前方。","Uses debug commands to play only the current local side."),
                 small,Theme.Muted,Box(26,192,524,33));
@@ -266,14 +283,16 @@ internal sealed class LiveDesktop : Form
                 :T("已启用 · 我方命中，敌方落空","On · Favor hits and dodges"))
             : T("仅限单人 · 我方命中，敌方落空","Solo only · Favor hits and dodges");
         Theme.Label(g,hint,small,fortune.Checked?Theme.Gold:Theme.Muted,Box(240,272,310,50),TextFormatFlags.Right);
+        Theme.Label(g,T("斩杀、抵达或坚守到期前交还","Pause before a kill, exit or final turn"),
+            small,reserveFinish.Checked?Theme.Gold:Theme.Muted,Box(240,324,310,50),TextFormatFlags.Right);
         bool found=game!=null && game.Id!=0;
         using(var b=new SolidBrush(live?Theme.Green:found?Theme.Gold:Theme.Border))
-            g.FillEllipse(b,Box(26,365,10,10));
+            g.FillEllipse(b,Box(26,417,10,10));
         var status=live?T("已决策 "+info.Steps+" 步","Decisions  "+info.Steps):
             found?"Wesnoth    ·    PID "+game.Id:T("尚未连接","Disconnected");
         if(info.Timeouts>0 || info.Mismatches>0)
             status=T("超时 ","Timeouts ")+info.Timeouts+"/10  ·  "+T("投点不符 ","Roll errors ")+info.Mismatches+"/5";
-        Theme.Label(g,status,small,Theme.Muted,Box(49,345,290,49));
+        Theme.Label(g,status,small,Theme.Muted,Box(49,397,290,49));
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)

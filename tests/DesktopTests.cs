@@ -159,24 +159,41 @@ class DesktopTests
             live.GetField("game",Hidden).SetValue(window,game);
             live.GetMethod("UpdateView",Hidden).Invoke(window,null);
             var toggle=(CheckBox)window.Controls["fortune"];
+            var finish=(CheckBox)window.Controls["reserveFinish"];
+            Check(!finish.Checked && finish.Enabled && finish.Text=="保留最后一步","Manual finish defaults off");
             Check(!toggle.Checked && toggle.Enabled && toggle.Text=="战役作弊","Campaign cheat defaults off");
             Capture("fortune-off");
+            live.GetField("startAt",Hidden).SetValue(window,10000L);
+            finish.Checked=true;
+            Check((long)Read(window,"startAt")==0 && !toggle.Checked,"Manual finish is independent and cancels countdown");
             live.GetField("startAt",Hidden).SetValue(window,10000L);
             toggle.Checked=true;
             Check((long)Read(window,"startAt")==0,"Opt-in cancels automatic takeover");
             live.GetMethod("Switch",Hidden).Invoke(window,new object[]{true});
-            Check(toggle.Checked && toggle.Text=="Campaign cheat","Language change keeps opt-in");
+            Check(toggle.Checked && toggle.Text=="Campaign cheat" && finish.Checked && finish.Text=="Finish manually","Language change keeps both choices");
             Capture("fortune-on");
+            target.GetField("Window",Hidden).SetValue(game,window.Handle);
+            target.GetField("Id",Hidden).SetValue(game,Process.GetCurrentProcess().Id);
             foreach(bool enabled in new[]{false,true}) {
                 toggle.Checked=enabled;
-                var connection=Activator.CreateInstance(session,Hidden,null,new object[]{game,enabled},null);
+                finish.Checked=!enabled;
+                var connection=Activator.CreateInstance(session,Hidden,null,new object[]{game,enabled,finish.Checked},null);
                 live.GetField("session",Hidden).SetValue(window,connection);
                 live.GetMethod("UpdateView",Hidden).Invoke(window,null);
-                Check(!toggle.Enabled,"Mode is locked during takeover");
+                Check(!toggle.Enabled && !finish.Enabled,"Modes are locked during takeover");
                 session.GetMethod("Install",Hidden).Invoke(connection,null);
                 string folder=(string)Read(connection,"folder");
                 try {
                     Check(File.Exists(Path.Combine(folder,"fortune.lua"))==enabled,"Optional module installed only on request");
+                    Check(File.ReadAllText(Path.Combine(folder,"attach.lua")).Contains("reserveFinish='"+(finish.Checked?"yes":"no")+"'"),"Manual finish flag installed independently");
+                    string token=(string)Read(connection,"token");
+                    string log=Path.Combine(folder,"test.log");
+                    File.WriteAllText(log,token+" SETTLE\n"+(enabled?token+" STOP finished\n":""));
+                    var clock=Stopwatch.StartNew();
+                    using(var stream=new FileStream(log,FileMode.Open,FileAccess.Read,FileShare.Read,4096,FileOptions.DeleteOnClose))
+                        session.GetMethod("Listen",Hidden).Invoke(connection,new object[]{stream});
+                    Check((string)Read(Read(connection,"state"),"Phase")==(enabled?"finished":"objective") &&
+                        (enabled || clock.ElapsedMilliseconds>=3000),"Settlement waits for a result or releases after grace period");
                     session.GetMethod("Cancel",Hidden).Invoke(connection,null);
                     Check(!File.Exists(Path.Combine(folder,"active.txt")),"Release removes the session flag");
                 } finally {
