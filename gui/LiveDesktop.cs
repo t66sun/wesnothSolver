@@ -12,7 +12,7 @@ internal sealed class LiveDesktop : Form
     readonly Stopwatch clock=Stopwatch.StartNew();
     readonly float scale;
     readonly Font body,small,heading,title,action;
-    readonly InkButton zh,en,mini,exit,initialize,primary;
+    readonly InkButton zh,en,mini,exit,initialize,primary,stock,isolated;
     readonly CampaignSwitch fortune,reserveFinish,multiplayer;
     readonly string profile,modeFile;
     Process launched;
@@ -21,6 +21,9 @@ internal sealed class LiveDesktop : Form
     LiveSession.PendingTurn pending;
     LiveState info=new LiveState {Phase="idle"};
     bool english,closing,stopping;
+    bool useProfile;
+    bool StockMode { get { return multiplayer.Checked && !useProfile; } }
+    bool ProfileMode { get { return multiplayer.Checked && useProfile; } }
     long nextSearch;
     bool Initialized {
         get { return initializedGame!=null && game!=null && game.Problem==null &&
@@ -37,6 +40,7 @@ internal sealed class LiveDesktop : Form
         modeFile=settings+".multiplayer";
         try {
             if(File.Exists(settings)) using(var file=File.OpenText(settings)) english=file.ReadLine()=="en";
+            if(File.Exists(modeFile)) useProfile=File.ReadAllText(modeFile).Trim()=="1";
         } catch(IOException) { } catch(UnauthorizedAccessException) { }
         Text="Wesnoth Solver";
         Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
@@ -63,6 +67,8 @@ internal sealed class LiveDesktop : Form
         multiplayer=new CampaignSwitch {Name="multiplayer",MainMode=true,Bounds=Box(26,272,228,50),Font=body,TabIndex=Controls.Count,
             Checked=File.Exists(modeFile)};
         Controls.Add(multiplayer);
+        stock=Button("stock",Kind.Segment,256,279,147,36,small,()=>SetRoute(false));
+        isolated=Button("isolated",Kind.Segment,403,279,147,36,small,()=>SetRoute(true));
         fortune=new CampaignSwitch {Name="fortune",Bounds=Box(54,324,201,50),Font=body,TabIndex=Controls.Count};
         fortune.CheckedChanged+=(s,e)=>UpdateView();
         Controls.Add(fortune);
@@ -73,13 +79,7 @@ internal sealed class LiveDesktop : Form
         primary=Button("primary",Kind.Primary,369,449,181,49,action,()=>ActivateSession(false));
         multiplayer.CheckedChanged+=(s,e)=>{
             if(multiplayer.Checked) fortune.Checked=false;
-            try {
-                Directory.CreateDirectory(Path.GetDirectoryName(settings));
-                if(multiplayer.Checked) File.WriteAllText(modeFile,"1"); else File.Delete(modeFile);
-            } catch(IOException) { } catch(UnauthorizedAccessException) { }
-            game=FindTarget();
-            info=new LiveState {Phase="idle"};
-            UpdateView();
+            SetRoute(useProfile);
         };
         zh.Text="中文"; en.Text="EN";
         zh.AccessibleName="简体中文"; en.AccessibleName="English";
@@ -134,11 +134,25 @@ internal sealed class LiveDesktop : Form
 
     ExistingGame FindTarget()
     {
-        return ExistingGame.Find(multiplayer.Checked?profile:null);
+        return ExistingGame.Find(ProfileMode?profile:null);
+    }
+
+    void SetRoute(bool separate)
+    {
+        if(session!=null) return;
+        useProfile=separate;
+        try {
+            Directory.CreateDirectory(Path.GetDirectoryName(settings));
+            if(multiplayer.Checked) File.WriteAllText(modeFile,separate?"1":"stock");
+            else File.Delete(modeFile);
+        } catch(IOException) { } catch(UnauthorizedAccessException) { }
+        game=FindTarget();
+        info=new LiveState {Phase="idle"};
+        UpdateView();
     }
 
     bool Starting { get { return launched!=null && !launched.HasExited; } }
-    bool NeedsLaunch { get { return multiplayer.Checked && game!=null && game.Problem=="missing"; } }
+    bool NeedsLaunch { get { return ProfileMode && game!=null && game.Problem=="missing"; } }
 
     void LaunchClient()
     {
@@ -176,7 +190,7 @@ internal sealed class LiveDesktop : Form
         }
         session=new LiveSession(game,!prepare && fortune.Checked,!prepare && reserveFinish.Checked) {
             InitializeOnly=prepare, Pending=prepare || multiplayer.Checked?null:pending,
-            MultiplayerRoot=multiplayer.Checked?profile:null
+            Stock=StockMode, MultiplayerRoot=ProfileMode?profile:null
         };
         info=session.Snapshot();
         if(prepare) info.Phase="initializing";
@@ -216,7 +230,7 @@ internal sealed class LiveDesktop : Form
         if(game==null || game.Problem=="missing") return T("等待游戏窗口","Waiting for Wesnoth");
         if(game.Problem=="multiple") return T("找到多个游戏窗口","Multiple game windows");
         switch(info.Phase) {
-            case "idle": return multiplayer.Checked?T("多人客户端已就绪","Multiplayer client ready"):
+            case "idle": return StockMode?T("已找到原版窗口","Stock game detected"):ProfileMode?T("多人客户端已就绪","Multiplayer client ready"):
                 Initialized?T("本地对局已就绪","Local game ready"):T("已找到游戏窗口","Game detected");
             case "initializing": return T("正在检查本地对局…","Checking your game…");
             case "initialized": return T("本地对局已就绪","Local game ready");
@@ -253,7 +267,9 @@ internal sealed class LiveDesktop : Form
     {
         if(NeedsLaunch) return info.Phase=="launch_error"?T("请检查游戏路径及配置目录的写入权限。","Check the game path and profile permissions."):
             T("从这里启动游戏，在新窗口登录并加入他人的房间。","Launch here, then sign in and join a room.");
-        if(game==null || game.Problem=="missing") return T("先打开 Wesnoth，进入本地对局。","Open a local match in Wesnoth.");
+        if(game==null || game.Problem=="missing") return StockMode?
+            T("照常打开 Wesnoth，进入对局后在自己回合接管。","Open Wesnoth and join a match. Connect on your turn."):
+            T("先打开 Wesnoth，进入本地对局。","Open a local match in Wesnoth.");
         if(game.Problem=="multiple") return T("请只保留要接管的游戏窗口。","Leave only the target Wesnoth window open.");
         switch(info.Phase) {
             case "idle":
@@ -278,6 +294,13 @@ internal sealed class LiveDesktop : Form
             case "network": case "human": return multiplayer.Checked?
                 T("请等到自己的回合，关闭弹窗后再接管。","Wait for your turn, close dialogs and try again."):
                 T("仅支持本地对局中当前可操作的人类方。","Use this on your local human turn.");
+            case "stock_layout": return T("请用默认主题，开启小地图单位和阵营颜色。","Use the default theme, minimap units and side colors.");
+            case "stock_game": return T("请选择原版游戏窗口，或切换到独立客户端。","Use a stock window or select Separate client.");
+            case "stock_size": return T("地图放不下，请放大游戏窗口或降低界面缩放。","Enlarge the window or reduce the UI scale.");
+            case "stock_dialog": return T("请处理弹窗，回到自己回合的地图上再接管。","Handle dialogs and reconnect on your turn.");
+            case "stock_save": return T("请确认能用 :w 存档，格式为 gzip 或不压缩。","Check that :w can save in gzip or plain format.");
+            case "stock_units": return T("遇到不支持的兵种，请在原版时代使用。","Unsupported unit. Use the Default era.");
+            case "stock_selection": return T("未能确认落点或选中状态，已暂停操作。","Selection or move unconfirmed. Check the map.");
             case "luck_campaign": return T("请进入单人战役，或关闭作弊后再接管。","Open a solo campaign or leave the cheat off.");
             case "luck_rng": return T("请检查随机模式。已结算的攻击无法撤回。","Check the RNG mode. Resolved strikes still count.");
             case "blocked": case "unsupported": return T("没有可执行的方案，请手动继续本回合。","No supported plan. Continue this turn manually.");
@@ -306,7 +329,12 @@ internal sealed class LiveDesktop : Form
         reserveFinish.Enabled=multiplayer.Enabled=session==null;
         multiplayer.Text=T("免调试多人模式","Multiplayer");
         multiplayer.AccessibleName=multiplayer.Text;
-        multiplayer.AccessibleDescription=T("使用独立客户端，仅操作你的多人席位。","Use an isolated client without debug for your own side.");
+        multiplayer.AccessibleDescription=T("选择原版窗口或独立客户端，只操作自己的席位。","Control your seat in a stock or separate client.");
+        stock.Visible=isolated.Visible=multiplayer.Checked;
+        stock.Enabled=isolated.Enabled=session==null;
+        stock.Selected=StockMode; isolated.Selected=ProfileMode;
+        stock.Text=T("原版窗口","Stock game");
+        isolated.Text=T("独立客户端","Separate client");
         fortune.Enabled=session==null && !multiplayer.Checked;
         reserveFinish.Text=T("保留最后一步","Finish manually");
         reserveFinish.AccessibleName=reserveFinish.Text;
@@ -317,9 +345,9 @@ internal sealed class LiveDesktop : Form
         bool found=game!=null && game.Problem==null;
         bool preparing=session!=null && session.InitializeOnly;
         initialize.Enabled=session==null && (multiplayer.Checked?NeedsLaunch && !Starting:found);
-        initialize.Text=multiplayer.Checked?(found?T("已启动","Launched"):T("启动游戏","Launch game")):
+        initialize.Text=StockMode?T("免初始化","No setup"):ProfileMode?(found?T("已启动","Launched"):T("启动游戏","Launch game")):
             preparing?T("初始化中…","Checking…"):T("初始化","Initialize");
-        initialize.AccessibleDescription=multiplayer.Checked?T("启动独立的多人客户端。","Launch the multiplayer client."):
+        initialize.AccessibleDescription=StockMode?T("原版窗口可直接接管。","Take control directly."):ProfileMode?T("启动独立的多人客户端。","Launch the multiplayer client."):
             T("检查调试模式，按需加载 Lua，不接管对局。","Check debug and load Lua if needed. Keep manual control.");
         primary.Enabled=!stopping && !preparing && (session!=null || (found && (multiplayer.Checked || Initialized)));
         primary.Text=info.Phase=="queued"?T("取消接管","Cancel"):
@@ -376,7 +404,8 @@ internal sealed class LiveDesktop : Form
         } else {
             Theme.Label(g,Guidance(),body,Theme.Text,Box(26,133,524,38));
             bool released=info.Phase=="released" || info.Phase.StartsWith("finish_");
-            Theme.Label(g,multiplayer.Checked?T("使用独立配置和存档，只操作当前本地人类方。","Separate profile and saves. Only your own side is played."):
+            Theme.Label(g,StockMode?T("读取临时存档和画面，自动缩放地图。请保持游戏在前台。","Uses temporary saves and auto-zoom. Keep the game in front."):
+                ProfileMode?T("使用独立配置和存档，只操作当前本地人类方。","Separate profile and saves. Only your own side is played."):
                 released?T("在游戏内输入 :nodebug 可关闭调试模式。","Use :nodebug in the game to leave debug mode."):
                 Initialized?T("调试模式与 Lua 已就绪，读档或换关后请重新初始化。","Debug and Lua ready. Initialize again after loading a save."):
                 T("初始化会按需开启调试模式并载入 Lua，不会走棋。","Initialize checks debug and loads Lua without playing."),
@@ -386,15 +415,16 @@ internal sealed class LiveDesktop : Form
                     T("接管只操作当前方，停止后可继续手动操作。","Release control at any time to continue manually."),
                 small,Theme.Muted,Box(26,222,524,30));
         }
-        Theme.Label(g,T("独立窗口 · 无需 Debug","Separate client · No debug"),small,
-            multiplayer.Checked?Theme.Gold:Theme.Muted,Box(256,272,294,50),TextFormatFlags.Right);
+        if(!multiplayer.Checked) Theme.Label(g,T("原版窗口或独立客户端","Stock game or separate client"),small,
+            Theme.Muted,Box(256,272,294,50),TextFormatFlags.Right);
         string hint=multiplayer.Checked?T("多人模式下不可用","Unavailable in multiplayer"):fortune.Checked
             ? (session==null || session.InitializeOnly?T("请先另存，可能影响回放","Save separately. Replays may differ.")
                 :!info.Fortune?T("接管成功后启用","Activates after connection")
                 :T("已启用 · 我方命中，敌方落空","On · Favor hits and dodges"))
             : T("仅限单人 · 我方命中，敌方落空","Solo only · Favor hits and dodges");
         Theme.Label(g,hint,small,fortune.Checked?Theme.Gold:Theme.Muted,Box(256,324,294,50),TextFormatFlags.Right);
-        Theme.Label(g,T("斩杀、抵达或坚守到期前交还","Pause before a kill, exit or final turn"),
+        Theme.Label(g,StockMode?T("可能击杀敌方首领前交还","Pause before a possible leader kill"):
+            T("斩杀、抵达或坚守到期前交还","Pause before a kill, exit or final turn"),
             small,reserveFinish.Checked?Theme.Gold:Theme.Muted,Box(256,376,294,50),TextFormatFlags.Right);
         bool found=game!=null && game.Id!=0;
         using(var b=new SolidBrush(live || (!multiplayer.Checked && Initialized)?Theme.Green:found?Theme.Gold:Theme.Border))

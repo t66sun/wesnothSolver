@@ -194,6 +194,21 @@ class DesktopTests
                   finish.Left==toggle.Left,"Localized controls and indented options");
             multiplayer.Checked=true;
             Check(!toggle.Checked && !toggle.Enabled && finish.Enabled,"Multiplayer blocks campaign cheats");
+            Check(init.Text=="No setup" && !init.Enabled && Control("stock").Text=="Stock game",
+                "Stock multiplayer connects directly without a launcher");
+            live.GetField("game",Hidden).SetValue(window,game);
+            live.GetField("initializedGame",Hidden).SetValue(window,null);
+            live.GetMethod("UpdateView",Hidden).Invoke(window,null);
+            Check(take.Enabled && !init.Enabled,"Stock takeover does not require a Lua connection");
+            using(var reopened=(Form)Activator.CreateInstance(live,Hidden,null,new object[]{settings},null))
+                Check(((CheckBox)reopened.Controls["multiplayer"]).Checked && !(bool)Read(reopened,"useProfile"),
+                      "Remember stock game without switching profiles");
+            Capture("stock-en");
+            live.GetMethod("Switch",Hidden).Invoke(window,new object[]{false});
+            Check(Control("stock").Text=="原版窗口" && init.Text=="免初始化","Stock mode in Chinese");
+            Capture("stock-zh");
+            live.GetMethod("Switch",Hidden).Invoke(window,new object[]{true});
+            live.GetMethod("SetRoute",Hidden).Invoke(window,new object[]{true});
             Check(init.Text=="Launch game" && init.Enabled && !take.Enabled,
                   "Launch an isolated client instead of attaching to a stock window");
             Capture("multiplayer-en");
@@ -202,7 +217,8 @@ class DesktopTests
                   init.Text=="启动游戏","Multiplayer launch in Chinese");
             Capture("multiplayer-zh");
             using(var reopened=(Form)Activator.CreateInstance(live,Hidden,null,new object[]{settings},null))
-                Check(((CheckBox)reopened.Controls["multiplayer"]).Checked,"Remember multiplayer mode");
+                Check(((CheckBox)reopened.Controls["multiplayer"]).Checked && (bool)Read(reopened,"useProfile"),
+                      "Retain existing separate client settings");
             var mp=Activator.CreateInstance(session,Hidden,null,new object[]{game,false,false},null);
             session.GetField("MultiplayerRoot",Hidden).SetValue(mp,root);
             session.GetMethod("Install",Hidden).Invoke(mp,null);
