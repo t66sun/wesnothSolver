@@ -11,7 +11,7 @@ using System.Threading;
 
 // A connection is bound to one already visible game and the output log created
 // when that process started. No process launch, global keystrokes or clipboard.
-internal sealed class ExistingGame
+internal sealed partial class ExistingGame
 {
     internal int Id;
     internal IntPtr Window;

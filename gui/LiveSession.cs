@@ -13,7 +13,7 @@ internal sealed class LiveState
     internal LiveState Copy() { return (LiveState)MemberwiseClone(); }
 }
 
-internal sealed class LiveSession
+internal sealed partial class LiveSession
 {
     // Only a release while waiting can leave a one-shot refresh callback.
     // Remember its log cursor in this window, never in a saved game.
@@ -27,6 +27,7 @@ internal sealed class LiveSession
     internal PendingTurn Pending;
     internal string MultiplayerRoot;
     internal bool InitializeOnly;
+    internal bool Stock;
     string ControlName { get { return "WSLocal"+target.Id; } }
     string request;
     int wakeAttempts;
@@ -307,6 +308,11 @@ internal sealed class LiveSession
     void RunExclusive()
     {
         try {
+            if(Stock) {
+                if(InitializeOnly || fortune || MultiplayerRoot!=null) { Set("stock_game"); return; }
+                PlayStock();
+                return;
+            }
             if(!target.LocateLog()) { Set("log"); return; }
             if(MultiplayerRoot!=null) {
                 Pending=null;

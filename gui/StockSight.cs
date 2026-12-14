@@ -1,0 +1,190 @@
+using System;
+using System.Collections.Generic;
+using System.Drawing;
+
+// All coordinates below are Wesnoth logical pixels. The classic 1.18 theme
+// pins the map, minimap and end-turn button to the window, not to the desktop.
+internal sealed class StockSight : IDisposable
+{
+    readonly Bitmap frame;
+    internal int W,H,Scale,Width,Height,Left,Top;
+    internal StockSight(Bitmap screenshot)
+    {
+        frame=screenshot;
+        for(int scale=1;scale<=4;scale++) {
+            Scale=scale; W=frame.Width/scale; H=frame.Height/scale;
+            if(W<800 || H<600) break;
+            if(Rgb(W-179,H/2)==0x593d29 && Rgb(W-179,H*3/4)==0x593d29) return;
+        }
+        Scale=0;
+    }
+    public void Dispose() { frame.Dispose(); }
+    internal int Rgb(int x,int y) { return frame.GetPixel(x*Scale+Scale/2,y*Scale+Scale/2).ToArgb()&0xffffff; }
+    static int R(int c) { return c>>16; }
+    static int G(int c) { return (c>>8)&255; }
+    static int B(int c) { return c&255; }
+    internal bool Hud { get { return Scale>0; } }
+    internal bool Active {
+        get {
+            if(!Hud) return false;
+            int x=H>=768?W-164:W-135,y=H>=768?H-28:H-13;
+            int blue=0;
+            for(int i=0;i<18;i+=2) {
+                int c=Rgb(x+i,y);
+                if(B(c)-R(c)>32 && G(c)>R(c)+18) blue++;
+            }
+            return blue>=5;
+        }
+    }
+    internal bool Modal {
+        get {
+            if(!Hud) return true;
+            int n=0;
+            for(int y=H/2-60;y<=H/2+60;y+=8)
+                for(int x=W/2-100;x<=W/2+100;x+=8) {
+                    int c=Rgb(x,y);
+                    if(R(c)<26 && G(c)<38 && B(c)>=25 && B(c)<=54 && B(c)>R(c)+10) n++;
+                }
+            return n>110;
+        }
+    }
+    static bool Gold(int c) { return R(c)>140 && G(c)>105 && B(c)<120 && R(c)-B(c)>75; }
+    // Detect both edges of the highlighted row. A recruit dialog has a
+    // narrow search field above it, combat has a much wider weapon row.
+    internal bool Dialog(bool recruit,bool requireRow)
+    {
+        if(!Hud || (recruit && !Modal)) return false;
+        int x=W/2+(recruit?45:0);
+        bool field=false;
+        int last=-1000;
+        for(int y=16;y<H-35;y++) {
+            int r=recruit?81:195;
+            if(!Gold(Rgb(x,y)) || !Gold(Rgb(x+r,y)) || !Gold(Rgb(x+2*r/3,y))) continue;
+            if(!recruit && (Rgb(x-r,y)!=0xb99e4b || Rgb(x,y)!=0xb99e4b || Rgb(x+r,y)!=0xb99e4b)) continue;
+            int gap=y-last;
+            if(recruit && gap>=27 && gap<=34) {
+                if(!requireRow) return true;
+                field=true;
+            }
+            if(recruit && field && gap>=67 && gap<=82) return true;
+            if(!recruit && gap>=80 && gap<=175) return true;
+            last=y;
+        }
+        return false;
+    }
+    static bool Margin(int c) { return R(c)>=25 && R(c)<=43 && R(c)>=G(c) && G(c)>=B(c) && R(c)-B(c)<=7; }
+    bool Strip(int x,int y,bool vertical)
+    {
+        int clear=0;
+        for(int i=-44;i<=44;i+=4) if(Margin(Rgb(x+(vertical?i:0),y+(vertical?0:i)))) clear++;
+        return clear>=19;
+    }
+    // At minimum zoom the map border is half a hex; the usable hex width is
+    // 3/4 of its diameter. Require centered margins on all four edges.
+    internal bool Locate()
+    {
+        if(!Hud || Modal) return false;
+        int cx=(W-182)/2,cy=(H+27)/2;
+        // Scan from the map outwards. The repeating background in a wide
+        // window can contain texture seams long before the actual board.
+        int x=cx,y=cy;
+        while(x>3 && !Strip(x-1,cy,false)) x--;
+        while(y>28 && !Strip(cx,y-1,true)) y--;
+        int w=(int)Math.Round((2.0*(cx-x)-16)/12),h=(int)Math.Round((2.0*(cy-y)-24)/16);
+        if(w<3 || h<3 || w>160 || h>160) return false;
+        Left=(W-182-w*12-16)/2; Top=27+(H-27-h*16-24)/2;
+        if(Left<3 || Top<29 || Math.Abs(Left-x)>2 || Math.Abs(Top-y)>2 ||
+           !Strip(Left-2,cy,false) || !Strip(cx,Top-2,true) ||
+           !Strip(Left+12*w+17,cy,false) || !Strip(cx,Top+16*h+25,true)) return false;
+        Width=w; Height=h;
+        return true;
+    }
+    internal Point Center(int pos)
+    {
+        return new Point((Left+12*StockBoard.X(pos)+2)*Scale,
+            (Top+16*StockBoard.Y(pos)+(StockBoard.X(pos)%2==0?8:0))*Scale);
+    }
+    internal static int TeamColor(string color)
+    {
+        switch(color) {
+            case "red": case "lightred": case "darkred": return 0xff0000;
+            case "blue": return 0x0000ff;
+            case "green": return 0x00ff00;
+            case "purple": return 0xff00ff;
+            case "black": return 0;
+            case "brown": return 0xaa4600;
+            case "orange": return 0xffaa00;
+            case "white": return 0xffffff;
+            case "teal": return 0x00ffff;
+            default: return -1;
+        }
+    }
+    internal bool Marker(int pos,string color)
+    {
+        if(Width<=0 || Height<=0) return false;
+        int key=TeamColor(color);
+        if(key<0) return false;
+        int mw=H>=768?160:130,mh=H>=768?212:158;
+        double ratio=Math.Min(mw/(.75*Width),mh/(double)Height);
+        int miniW=(int)(Width*.75*ratio+.00001),miniH=(int)(Height*ratio+.00001);
+        double sx=(double)miniW/Width,sy=(double)miniH/Height;
+        int x=StockBoard.X(pos)-1,y=StockBoard.Y(pos)-1;
+        int px=W-(H>=768?169:139)+(mw-miniW)/2+(int)Math.Round(x*sx+sx*.58);
+        int py=(H>=768?11:10)+(mh-miniH)/2+(int)Math.Round((y+(x%2==1?.75:.25))*sy);
+        int n=0;
+        for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) if(Rgb(px+i,py+j)==key) n++;
+        return n>=5;
+    }
+
+    internal bool Match(StockBoard board)
+    {
+        if(!Active || !Locate() || Width!=board.Width || Height!=board.Height) return false;
+        // Do not guess a seat from the save alone. Require a visible local
+        // marker, and reject a different map or a disabled minimap.
+        int count=0;
+        foreach(var u in board.Ours) if(Marker(u.Pos,board.Color)) count++;
+        return count>0 && count*2>=board.Ours.Count;
+    }
+
+    // The reach overlay darkens rows in an eight-pixel pattern, including
+    // after auto-interruption when a scout reveals a new enemy.
+    internal bool Selected {
+        get {
+            if(Width<3 || Height<3) return false;
+            var rows=new int[8];
+            for(int i=1;i<=14;i++) for(int j=1;j<=4;j++) {
+                int x=Left+12*Width*i/15,y=Top+16*(Height*j/5);
+                for(int n=0;n<8;n++) rows[n]+=G(Rgb(x,y+n));
+            }
+            int high=0,low=int.MaxValue;
+            for(int i=0;i<8;i++) {
+                int n=rows[i]+rows[(i+1)%8];
+                high=Math.Max(high,n); low=Math.Min(low,n);
+            }
+            return high>0 && (high-low)*100>high*12;
+        }
+    }
+
+    internal bool Darker(StockSight other,int pos)
+    {
+        var p=Center(pos);
+        int old=0,now=0;
+        for(int i=-4;i<=4;i++) for(int j=-6;j<=6;j++) {
+            int x=p.X/Scale+i,y=p.Y/Scale+j;
+            old+=G(other.Rgb(x,y)); now+=G(Rgb(x,y));
+        }
+        return old>0 && now*100<old*91;
+    }
+
+    internal int Difference(StockSight other,int pos)
+    {
+        var p=Center(pos);
+        int d=0;
+        for(int i=-5;i<=5;i++) for(int j=-6;j<=6;j++) {
+            int x=p.X/Scale+i,y=p.Y/Scale+j;
+            int a=Rgb(x,y),b=other.Rgb(x,y);
+            d+=Math.Abs(R(a)-R(b))+Math.Abs(G(a)-G(b))+Math.Abs(B(a)-B(b));
+        }
+        return d/143;
+    }
+}

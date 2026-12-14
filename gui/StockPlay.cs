@@ -1,0 +1,324 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using Order=StockSearch.Action;
+
+internal sealed partial class LiveSession
+{
+    int stockSerial,zoomSteps;
+    string stockSlot;
+    StockRules stockRules;
+    readonly HashSet<int> spent=new HashSet<int>();
+    readonly HashSet<int> skip=new HashSet<int>();
+
+    bool Cancelled() { return stopping; }
+    void CheckInput()
+    {
+        if(stopping) throw new OperationCanceledException();
+        if(!target.StockFocused) throw new InvalidOperationException("focus");
+    }
+
+    // A new random basename for every ordinary :w command. Never open an
+    // existing player save for writing or delete autosaves by pattern.
+    string SavePosition()
+    {
+        CheckInput();
+        string id=token+(++stockSerial).ToString("x");
+        string path=Path.Combine(target.Root,"saves",id);
+        string[] choices={path+".gz",path,path+".bz2"};
+        if(choices.Any(File.Exists)) throw new IOException("Save name collision");
+        target.StockSave(id,Cancelled);
+        var clock=Stopwatch.StartNew();
+        while(clock.ElapsedMilliseconds<2500) {
+            foreach(var candidate in choices) if(File.Exists(candidate)) {
+                try {
+                    using(var f=File.Open(candidate,FileMode.Open,FileAccess.Read,FileShare.Read)) {
+                        if(f.Length<40) continue;
+                        if(f.Length>32000000) throw new InvalidOperationException("stock_save");
+                    }
+                    stockSlot=candidate;
+                    if(candidate.EndsWith(".bz2")) throw new InvalidOperationException("stock_save");
+                    return candidate;
+                } catch(IOException) { }
+            }
+            Thread.Sleep(18);
+        }
+        throw new InvalidOperationException("stock_save");
+    }
+
+    void ReleaseSnapshot()
+    {
+        if(stockSlot==null) return;
+        for(int i=0;i<4;i++) {
+            try { File.Delete(stockSlot); stockSlot=null; return; }
+            catch(IOException) { Thread.Sleep(25); }
+        }
+        throw new InvalidOperationException("stock_save");
+    }
+
+    StockBoard ReadBoard(bool first)
+    {
+        try {
+            string file=SavePosition();
+            if(first) {
+                var size=StockBoard.Load(file,(p,c)=>false);
+                while(true) {
+                    CheckInput();
+                    using(var f=target.Capture()) {
+                        if(!f.Hud || !f.Active || f.Modal) throw new InvalidOperationException("stock_dialog");
+                        if(f.W-182<size.Width*12+24 || f.H-27<size.Height*16+32)
+                            throw new InvalidOperationException("stock_size");
+                        if(f.Locate() && f.Width==size.Width && f.Height==size.Height) break;
+                    }
+                    if(zoomSteps>=8) throw new InvalidOperationException("stock_layout");
+                    target.StockKey(189,12);
+                    zoomSteps++;
+                    Thread.Sleep(112);
+                }
+            }
+            for(int retry=0;retry<5;retry++) {
+                CheckInput();
+                using(var f=target.Capture()) {
+                    if(f.Modal) throw new InvalidOperationException("stock_dialog");
+                    if(f.Active && f.Locate()) {
+                        var b=StockBoard.Load(file,f.Marker);
+                        if(f.Match(b)) { stockRules.Resolve(b); return b; }
+                    }
+                }
+                Thread.Sleep(100);
+            }
+            throw new InvalidOperationException("stock_layout");
+        } finally { ReleaseSnapshot(); }
+    }
+
+    bool CheckDialog(bool recruit,bool row)
+    {
+        for(int n=0;n<14;n++) {
+            CheckInput();
+            Thread.Sleep(n==0?95:55);
+            using(var f=target.Capture()) {
+                if(f.Dialog(recruit,row)) return true;
+                if(!recruit && n==13 && f.Active && f.Locate()) return false;
+            }
+        }
+        throw new InvalidOperationException("stock_dialog");
+    }
+    // Let animations and the end of the opponent's turn pass without issuing
+    // commands. Stop at unknown dialogs instead of accepting a story choice.
+    void WaitForMap(StockBoard before,Order order)
+    {
+        bool turn=order.Name=="end";
+        bool move=order.Actor!=null && order.Actor.Pos!=order.To;
+        int modal=0;
+        var clock=Stopwatch.StartNew();
+        while(!stopping) {
+            if(!target.Alive()) throw new InvalidOperationException("closed");
+            if(target.StockFocused) {
+                using(var f=target.Capture()) {
+                    if(f.Active && f.Locate()) {
+                        // During a long animation the mover is temporarily
+                        // missing even from a freshly written save. Wait for
+                        // its actual arrival or an interrupted movement.
+                        if(!move || f.Marker(order.To,before.Color) || clock.ElapsedMilliseconds>=3200)
+                            return;
+                    }
+                    modal=f.Modal?modal+1:0;
+                    if(modal>=5) throw new InvalidOperationException("stock_dialog");
+                }
+            } else if(!turn) throw new InvalidOperationException("focus");
+            if(!turn && clock.Elapsed.TotalSeconds>20) throw new InvalidOperationException("stock_dialog");
+            Thread.Sleep(turn?350:115);
+        }
+        throw new OperationCanceledException();
+    }
+
+    // Rendering can lag the mouse event. Wait for the same map and a
+    // selection cue without sending a second click to an unknown state.
+    bool ConfirmSelection(StockSight map,StockBoard board,Order order,bool attack)
+    {
+        for(int i=0;i<7;i++) {
+            Thread.Sleep(i==0?115:75);
+            CheckInput();
+            using(var selected=target.Capture()) {
+                if(selected.Modal) throw new InvalidOperationException("stock_dialog");
+                if(!selected.Match(board)) continue;
+                if(selected.Scale!=map.Scale || selected.Left!=map.Left || selected.Top!=map.Top)
+                    throw new InvalidOperationException("stock_layout");
+                bool reach=selected.Selected;
+                if(!reach && selected.Difference(map,order.Actor.Pos)<2) continue;
+                // Clicking a darkened hex can queue a move for the next turn.
+                return attack || !reach || map.Selected || !selected.Darker(map,order.To);
+            }
+        }
+        throw new InvalidOperationException("stock_selection");
+    }
+
+    bool Execute(StockBoard board,Order order)
+    {
+        CheckInput();
+        using(var map=target.Capture()) {
+            if(!map.Match(board)) throw new InvalidOperationException("stock_layout");
+            switch(order.Name) {
+            case "end":
+                if(!board.CanEnd) throw new InvalidOperationException("stock_dialog");
+                target.StockKey(32,57,true);
+                Set("waiting");
+                Thread.Sleep(520);
+                return true;
+            case "recruit":
+                target.StockKey(82,19,true);
+                CheckDialog(true,false);
+                CheckInput();
+                target.StockText(order.Recruit);
+                Thread.Sleep(80);
+                CheckDialog(true,true);
+                CheckInput();
+                target.StockKey(13,28);
+                break;
+            default:
+                if(!map.Marker(order.Actor.Pos,board.Color)) throw new InvalidOperationException("stock_layout");
+                bool attack=order.To==order.Actor.Pos && order.Target!=null;
+                // A friendly click replaces a previous selection, including
+                // an interrupted scout. Never select a second unit to reset it.
+                target.StockClick(map.Center(order.Actor.Pos),Cancelled);
+                if(!ConfirmSelection(map,board,order,attack)) return false;
+                target.StockClick(map.Center(attack?order.Target.Pos:order.To),Cancelled);
+                if(attack) {
+                    if(!CheckDialog(false,true)) break;
+                    CheckInput();
+                    target.StockKey(13,28);
+                }
+                break;
+            }
+        }
+        Thread.Sleep(230);
+        return true;
+    }
+
+    static bool Changed(StockBoard b,StockBoard next,Order a)
+    {
+        StockBoard.Unit u;
+        if(a.Name=="recruit") return next.Ours.Count>b.Ours.Count && next.Gold<b.Gold;
+        if(a.To!=a.Actor.Pos) {
+            if(b.Ours.Any(v=>v!=a.Actor && !next.Units.ContainsKey(v.Pos)))
+                throw new InvalidOperationException("stock_selection");
+            if(next.Units.ContainsKey(a.Actor.Pos)) return false;
+            var moved=next.Ours.Where(v=>v.Type==a.Actor.Type && !b.Units.ContainsKey(v.Pos)).ToArray();
+            if(moved.Length!=1) return false;
+            a.To=moved[0].Pos;
+            return true;
+        }
+        return !next.Units.TryGetValue(a.Actor.Pos,out u) || u.Attacks<a.Actor.Attacks ||
+               !next.Units.ContainsKey(a.Target.Pos);
+    }
+
+    void ReportBoard(StockBoard b)
+    {
+        lock(state) {
+            state.Side=b.Side; state.Turn=b.Turn; state.Gold=b.Gold; state.Units=b.Ours.Count;
+            state.Width=b.Width; state.Height=b.Height; state.Villages=b.Villages;
+            state.Faction=b.Faction; state.Scenario=b.Scenario; state.MapName=b.Name;
+            state.Enemies=b.Enemy.Count; state.Campaign=b.Campaign; state.Phase="playing";
+        }
+    }
+    void PlayStock()
+    {
+        var watch=Stopwatch.StartNew();
+        try {
+            string game=target.StockPath();
+            if(!target.Focus()) throw new InvalidOperationException("focus");
+            using(var image=target.Capture()) {
+                if(!image.Hud) throw new InvalidOperationException("stock_layout");
+                if(image.Modal || !image.Active) throw new InvalidOperationException("stock_dialog");
+            }
+            stockRules=new StockRules(game,target.StockLanguage());
+            var b=ReadBoard(true);
+            ReportBoard(b);
+            int turn=0,calls=0,errors=0;
+            bool hire=true;
+            while(!stopping) {
+                if(turn!=b.Turn) {
+                    spent.Clear(); skip.Clear(); turn=b.Turn; calls=0; hire=true;
+                }
+                if(++calls>150) throw new InvalidOperationException("blocked");
+                int limit=calls==1?(b.Turn==1 && state.Steps==0?10000:5000):1000;
+                foreach(int key in skip) {
+                    StockBoard.Unit u;
+                    if(b.Units.TryGetValue(key,out u)) u.Moves=u.Attacks=0;
+                }
+                var order=new StockSearch(b,stockRules,spent).Pick(hire);
+                int ms=(int)watch.ElapsedMilliseconds;
+                if(ms>limit) {
+                    lock(state) state.Timeouts++;
+                    if(state.Timeouts>=10 || ms>limit*10) { Set("late"); return; }
+                    watch.Restart(); calls--; continue;
+                }
+                if(reserveFinish && order.Target!=null && order.Target.Leader &&
+                   order.Hits.Count*order.Hits.Damage>=order.Target.Hp) {
+                    Set("finish_attack","STOP finish_attack "+StockBoard.X(order.Target.Pos)+","+StockBoard.Y(order.Target.Pos)); return;
+                }
+                lock(state) {
+                    state.Steps++; state.Millis=ms; state.Limit=limit;
+                    state.Last=order.Name=="attack" && order.To!=order.Actor.Pos?"move":order.Name;
+                    state.Details=order.Actor==null?order.Recruit:order.Actor.Type+" "+order.Actor.Pos+
+                        " > "+order.To+(order.Target==null?"":" vs "+order.Target.Pos);
+                }
+                if(!Execute(b,order)) {
+                    skip.Add(order.Actor.Pos);
+                    watch.Restart();
+                    continue;
+                }
+                StockBoard next=null;
+                for(int retries=0;!stopping;retries++) {
+                    bool end=order.Name=="end";
+                    WaitForMap(b,order);
+                    watch.Restart();
+                    try { next=ReadBoard(false); }
+                    catch(InvalidOperationException e) {
+                        if(end && e.Message=="human" && retries<2) {Thread.Sleep(850); continue;}
+                        throw;
+                    }
+                    if(next.Side!=b.Side || next.Scenario!=b.Scenario || next.Turn<b.Turn ||
+                        next.Width!=b.Width || next.Height!=b.Height) { Set("changed"); return; }
+                    if(end && next.Turn==b.Turn) {
+                        if(retries>=2) throw new InvalidOperationException("stock_dialog");
+                        Thread.Sleep(540); continue;
+                    }
+                    if(!end && next.Turn!=b.Turn) { Set("changed"); return; }
+                    if(end || Changed(b,next,order)) {
+                        if(!end && order.Actor!=null) spent.Add(order.To);
+                        errors=0;
+                        lock(state) state.Completed++;
+                    } else {
+                        if(retries==0) { Thread.Sleep(420); continue; }
+                        if(++errors>=2) throw new InvalidOperationException("stock_selection");
+                        if(order.Name=="recruit") hire=false;
+                        else skip.Add(order.Actor.Pos);
+                    }
+                    break;
+                }
+                if(stopping) return;
+                b=next;
+                ReportBoard(b);
+            }
+        } catch(OperationCanceledException) {
+            Set("released");
+        } catch(InvalidOperationException e) {
+            Set(e.Message=="focus" || e.Message=="closed" || e.Message=="human" ||
+                e.Message=="prompt" || e.Message=="blocked" || e.Message=="leader_gone" ||
+                e.Message.StartsWith("stock_")?e.Message:"failure",e.Message);
+        } catch(InvalidDataException) {
+            Set("stock_save");
+        } finally {
+            if(zoomSteps>0 && target.StockFocused) {
+                try {
+                    using(var f=target.Capture()) if(f.Hud && !f.Modal && f.Locate())
+                        for(int n=0;n<zoomSteps;n++) { target.StockKey(187,13); Thread.Sleep(55); }
+                } catch(InvalidOperationException) { }
+            }
+        }
+    }
+}
