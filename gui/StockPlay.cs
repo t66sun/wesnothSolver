@@ -399,8 +399,12 @@ internal sealed partial class LiveSession
                     watch.Restart();
                     try { next=ReadBoard(false); }
                     catch(InvalidOperationException e) {
-                        if(end && e.Message=="human" && retries<2) {Thread.Sleep(850); continue;}
-                        throw;
+                        if(!end || retries>=2 || (e.Message!="human" && e.Message!="stock_layout")) throw;
+                        // The new turn and the minimap can settle on different
+                        // frames. Wait for the HUD and read a fresh snapshot.
+                        // Never resend the end-turn shortcut or a board order.
+                        Thread.Sleep(850);
+                        continue;
                     }
                     if(next.Side!=b.Side || next.Scenario!=b.Scenario || next.Turn<b.Turn ||
                         next.Width!=b.Width || next.Height!=b.Height) { Set("changed"); return; }
