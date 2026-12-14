@@ -123,13 +123,15 @@ internal sealed partial class Decision
                     rating=rating+Math.Min(24,exposed)-risk-anchored;
                     if(h.Threat || Dist(h,goal)<7) rating+=Support(a,h)*1.45;
                     if(h.Village) {
-                        rating+=healing*1.6+4;
+                        // Match Lua's left-to-right sums before flooring the
+                        // rating to hundredths in the turn search input.
+                        rating=rating+healing*1.6+4;
                         if(claim) rating+=h.Owner==0?22:30;
                     }
                     if(a.Guarding) {
                         int d=Dist(h,home),from=Dist(a.At,home);
                         rating+=4*(Math.Max(0,from-perimeter)-Math.Max(0,d-perimeter));
-                        if(d<=perimeter && Dist(h,intruder.At)<Dist(home,intruder.At)) rating+=6+Support(a,h);
+                        if(d<=perimeter && Dist(h,intruder.At)<Dist(home,intruder.At)) rating=rating+6+Support(a,h);
                         if(d>perimeter && d>=from) rating=-100;
                         if(from==1 && d>1 && home.Threat) rating=-100;
                         if(claim && d>perimeter) rating-=32;

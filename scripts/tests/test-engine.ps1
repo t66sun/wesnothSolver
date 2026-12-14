@@ -44,6 +44,19 @@ foreach($binary in 'WesDuel.exe','WesnothSolver.exe') {
     $hold=$head.Replace(',0,10000,',',3,10000,').Replace('1,100,','32,100,')
     $hold=$hold.TrimEnd(',')+','+(Encode-Text '<span foreground="#00ff00">Survive</span>')+','
     Assert-Order 'S,finish_turn,0' ($game.Reply($hold+$map+$idle))
+    # Lua adds the healing value, flat village bonus and capture bonus
+    # in that order. Grouping either pair turns 16.60 into 16.59 at floor.
+    $case=$head.Replace('3,3,','3,7,').Replace('1,100,','8,0,')
+    $layout=@(0)*21
+    $layout[0]=4
+    $layout[9]=$layout[13]=$layout[20]=1
+    $case+=';T,'+($layout -join '|')+';V,2003,1;V,2007,-1;V,3007,-1;'
+    $case+=$idle
+    $case+="U,2003,1,0,10,34,5,5,0,1,15,0,28,-1,$(Encode-Text 'Skeleton'),4141,,1,40|60|-20|-20|60|-20,1,60,,2007|3007;"
+    $case+=$enemy.Replace('1002,-1','3004,-1').Replace('40,,1002;','40,,2004|2006;')
+    $game=[Activator]::CreateInstance($engine)
+    $null=$game.Reply($case)
+    if($game.Payload -notmatch ',2003,2007,0,1660,0;'){throw "Wounded village score changed: $($game.Payload.Split('~')[0])"}
     if($assembly.GetManifestResourceNames() -match '^(campaign|forecast|mission|movement|recruit|tactics|turn)\.lua$'){
         throw 'A legacy Lua policy was embedded'
     }

@@ -48,7 +48,7 @@ internal sealed partial class Decision
                         double score=(deal+kill*(12+e.Cost*.65))*value-(loss*.95+death*(16+.6*a.Cost))*price;
                         score=score+.10*(cover-45)-risk*.2-Math.Min(30,danger*.82)*price;
                         if(a.At.Village && !h.Village && a.At.Threat) score-=5*(1-kill);
-                        if(h.Village) score+=4+(h.Owner!=1?10:0);
+                        if(h.Village) score=score+4+(h.Owner!=1?10:0);
                         if(e.At.Village) score=score-3+kill*7;
                         if(!e.Slow) score+=def.Slowed*8;
                         if(!e.Poison && !n.Village) score+=def.Poisoned*7;

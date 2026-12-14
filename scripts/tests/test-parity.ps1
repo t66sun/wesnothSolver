@@ -83,7 +83,7 @@ $log=& $Game @opt 2>&1 | ForEach-Object {
         [IO.File]::WriteAllText("$addon/answer.txt","$step $answer"+[char]10)
         if(!$answer.StartsWith('Q ')) {
             $count++
-            if($reference -match '^-?\d+,|;-?\d+,'){$combats++}
+            if($null -ne $reference -and $reference.Split('#')[0] -match '(^|;)-?\d+,'){$combats++}
             if($null -eq $reference -or (Normalize-Wire $reference) -cne (Normalize-Wire $engine.Payload)){
                 $different++
                 [IO.File]::WriteAllLines("$dir/diff-$count.txt",[string[]]@($reference,$engine.Payload))
