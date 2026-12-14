@@ -67,9 +67,9 @@ try {
 
 [下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)
 
-解压后运行 **WesnothSolver.exe**。加入原版多人房间请先打开 **免调试多人模式** 并点 **启动游戏**，在新窗口加入允许 AI 的对局，轮到自己时再接管。仅在本机测试。本地对局请先存档，点 **初始化** 检查调试与 Lua，准备好再点 **接管当前方**。详见 QUICKSTART.txt。
+双击 **WesnothSolver.exe**，选择 **免调试多人模式 → 原版窗口**。在已打开的游戏里轮到自己时关闭弹窗，再点 **接管当前方**。无需开启调试或启动第二个游戏。使用临时存档和屏幕识别，仅做过离线验证。请在允许 AI 的房间使用。单人战役仍可关闭多人模式，先存档，再点 **初始化**。
 
-Run **WesnothSolver.exe**. For standard multiplayer, enable **Multiplayer**, choose **Launch game**, join an AI-friendly room and take control on your turn. Tested locally only. For local games, save first, choose **Initialize** to check debug and Lua, then click **Take control** when ready. Use **WesDuel.exe --help** for the CLI.
+Run **WesnothSolver.exe** and select **Multiplayer → Stock game** to use an open game with temporary saves and screen checks. Click **Take control** on your turn. Stock mode was tested offline only. Use AI-friendly rooms. For local campaigns turn Multiplayer off, save first and choose **Initialize**. See QUICKSTART.txt or run **WesDuel.exe --help**.
 
 [源码 / Source](https://github.com/$repo/tree/$sha)
 

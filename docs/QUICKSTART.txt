@@ -6,15 +6,19 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 需要本机安装《韦诺之战》和 .NET Framework 4.8。已测试游戏版本为 1.18.8。
 解压到任意可写目录。程序已内置 AI 和脚本，不需要下载源码或安装 PowerShell。
 
-免调试多人模式（实验性，原版房间）
-1. 先开 WesnothSolver.exe，打开“免调试多人模式”，点“启动游戏”。
-2. 用新窗口登录并加入允许 AI 的房间，选好阵营。房主无需安装或启用 Solver。
-3. 等到自己的回合，关闭弹窗，点“接管当前方”，让游戏保持前台。
-4. 若停在“等待我方可操作”，关闭弹窗并在游戏地图上按 F8。点“停止接管”可手动继续。
-此模式记住开关，使用独立的设置和存档，可能需要重新登录。已从其他入口打开的
-游戏无法临时切换。只操作自己的席位，遵守战争迷雾，禁用战役作弊。
-访客存档在 %LOCALAPPDATA%\WesnothSolver\Multiplayer118\saves，读取时使用同一配置。
-仅在本机测试，未连接官方服务器。请遵守服务器和房间的规则。
+免调试多人模式（实验性，原版时代）
+1. 照常打开 Wesnoth，进入允许 AI 的对局。只留一个游戏窗口。
+2. 打开 WesnothSolver.exe，开启“免调试多人模式”，选择“原版窗口”。
+3. 在自己的回合关闭弹窗和聊天框，点“接管当前方”。无需初始化或重启游戏。
+   请让游戏保持前台，接管期间不要操作地图。点“停止接管”即可手动继续。
+4. 程序用 :w 创建本地临时存档，读取后删除本次文件。它会缩小地图，核对视野
+   和小地图，用窗口内键鼠操作。无需 Debug 或 Solver Lua。未恢复缩放时可按 0。
+请用默认主题和快捷键，开启小地图单位与阵营颜色，允许 gzip 或未压缩存档。
+建议 1152×768 或更大，地图要能在最小缩放下完整显示。遇到提示先手动处理，
+再在自己的回合接管。“保留最后一步”仅针对估计可能击杀首领的攻击。
+旧入口“独立客户端”需点“启动游戏”，在新窗口进入对局并接管。仅此入口用 F8
+唤醒，旧存档请继续用此入口。两种多人模式均禁用战役作弊，记住上次选择。
+原版窗口仅在本地离线测试，未验证官方服务器。请遵守服务器和房间规则。
 
 接管本地对局（关闭“免调试多人模式”）
 1. 先打开游戏，进入本地战役或对局，等到自己行动，关闭弹窗。
@@ -58,18 +62,20 @@ English
 Install Battle for Wesnoth (tested on 1.18.8) and .NET Framework 4.8.
 Extract this ZIP to a writable folder. The AI and scripts are embedded.
 
-Multiplayer without debug (experimental, standard rooms)
-1. Start WesnothSolver.exe, enable Multiplayer and choose Launch game.
-2. In the new window, sign in, join an AI-friendly room and select your faction.
-   The host does not need to install or select Solver.
-3. On your turn, close dialogs, click Take control and keep Wesnoth in front.
-4. If waiting for a playable turn, dismiss dialogs and press F8 on the map.
-   Click Release control to continue manually.
-Solver remembers the mode. The new window has separate settings and saves.
-You may need to sign in again. A stock window cannot switch profiles in a game.
-Open guest saves with the same profile under %LOCALAPPDATA%\WesnothSolver\Multiplayer118\saves.
-Only your own side is played. Fog applies and campaign cheats are disabled.
-Tested locally only. Follow server and room rules.
+Multiplayer without debug (experimental, Default era)
+1. Open Wesnoth normally and enter an AI-friendly game. Keep one game window.
+2. Start WesnothSolver.exe and choose Multiplayer > Stock game.
+3. Close dialogs and chat on your turn. Click Take control and keep the game
+   in front. Click Release control to play manually. Handle prompts yourself
+   and reconnect on your turn. No initialization, debug or Solver Lua is needed.
+4. Solver creates temporary saves with :w, deletes its own files after reading,
+   zooms out and uses screen checks and window input. Press 0 to reset zoom
+   if needed. Use default shortcuts, theme, visible side-colored minimap units,
+   gzip or plain saves and a window large enough for the entire zoomed-out map.
+   Finish manually covers estimated lethal attacks on enemy leaders only.
+Separate client > Launch game retains the old profile and saves. Use F8 only
+with that option. Both modes disable campaign cheats and remember your choice.
+Stock game was tested offline only. Follow server and room rules.
 
 Local games (turn Multiplayer off)
 1. Save your game. On your turn, dismiss dialogs and open WesnothSolver.exe.

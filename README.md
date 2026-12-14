@@ -8,21 +8,23 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 [限时突围实测](verification/MISSIONS.md) · [跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
 
-## 加入别人开的原版多人房间
+## 原版窗口接管（实验性）
 
-1. 打开 [WesnothSolver.exe](release/WesnothSolver.exe)，开启 **免调试多人模式**，点 **启动游戏**。需要从这个入口启动，无法给已打开的普通游戏窗口临时加上多人功能。
-2. 在新窗口里登录，加入允许 AI 的房间，选择自己的阵营。房主无需安装 Solver 或勾选模组。
-3. 轮到你时关闭弹窗，点 **接管当前方**。让游戏保持前台。若停在“等待我方可操作”，请关闭弹窗，在地图上按 **F8**。点 **停止接管** 即可自己继续。
+1. 用平时的方式打开 Wesnoth 1.18.8，进入允许 AI 的原版对局。只保留一个可见游戏窗口。
+2. 打开 [WesnothSolver.exe](release/WesnothSolver.exe)，开启 **免调试多人模式**，选择 **原版窗口**。升级后如果记住的是 **独立客户端**，先切换一次。
+3. 在自己的回合关掉弹窗和聊天框，点击 **接管当前方**。无需初始化。保持游戏在前台，接管时不要同时操作。需要手动处理弹窗、升级或结算时，处理完再接管。点击 **停止接管** 可随时收回控制。
 
-Solver 会记住这个开关。独立配置、缓存和存档保存在 `%LOCALAPPDATA%\WesnothSolver\Multiplayer118`，首次使用可能需要重新登录。访客存档中记录了独立核心，请用同一入口读取。回到单人战役前先关闭多人开关。
+<img src="docs/stock-zh.jpg" alt="免调试多人模式下的原版窗口入口" width="576">
 
-此模式用本机客户端加载 Solver，只操作接管时的本地人类席位。复用原有决策器和视野过滤，禁用战役作弊。已在 Wesnoth 1.18.8 上用本机服务器、原版房主和独立访客测试小村。未连接官方服务器，未验证需要其他扩展的房间。请遵守服务器及房间规则。
+原版窗口通过游戏的 `:w` 命令创建随机命名的本地临时存档，读取快照后删除本次文件。使用视野遮罩和小地图核对可见单位，由 Solver 搜索下一步，再用窗口内的鼠标和键盘操作。无需开启调试、加载 Solver Lua、更改游戏文件或启动第二个客户端。两种多人模式均禁用战役作弊。原版窗口的“保留最后一步”针对估计可能击杀敌方首领的攻击。
 
-**English** — Enable **Multiplayer** and click **Launch game**. Use the new window to sign in and join an AI-friendly standard room. The host needs no Solver add-on. On your turn, close dialogs and click **Take control**. Keep the game in front. If waiting for a playable turn, press **F8** on the map. This mode uses a separate profile and saves, respects fog and disables campaign cheats. Tested with a local server only.
+请使用默认主题与快捷键，显示小地图单位和阵营色，启用 gzip 或未压缩存档。地图必须能在最小缩放下完整显示。已测试 1152×768 窗口、小村 1v1、简中和英文。Solver 会缩小地图，停止时若焦点已离开游戏或弹窗阻挡，可能需手动按 `0` 恢复默认缩放。首选原版时代，特殊地形、技能、模组兵种和剧情目标可能无法准确还原。请遵守房间和服务器规则。**原版窗口仅在本地离线测试，未验证官方服务器或他人的联网房间。**
 
-<img src="docs/multiplayer-zh.png" alt="免调试多人模式在小村接管第二方" width="576">
+**独立客户端** 保留旧入口。选中后点 **启动游戏**，在新窗口加入允许 AI 的对局。在自己的回合点 **接管当前方**，必要时在地图上按 F8。它使用独立的核心、配置和存档，目录为 `%LOCALAPPDATA%\WesnothSolver\Multiplayer118`。旧的独立客户端存档请用相同入口读取。
 
-开发者可在构建后运行 `./scripts/tests/test-multiplayer.ps1` 做离线回归。它会打开一个独立游戏窗口，验证第二方连续接管、停止和存档中的回放指令。测试使用自带 AI 当对手，全程无需联网。
+**English** — Enable **Multiplayer → Stock game** to control an already open vanilla game. On your turn, close dialogs, click **Take control** and keep the game in front. Solver uses temporary saves, screen checks and normal input. No debug, Solver Lua or second client is needed. Use a standard theme, visible side-colored minimap units and default shortcuts. Tested offline only. **Separate client → Launch game** keeps the previous isolated profile available.
+
+[三条路线的实测范围和限制](verification/STOCK.md) · `./scripts/tests/test-stock.ps1 -Compare -Match` 运行隔离的离线对照和双席位接管测试。旧入口的回归测试为 `./scripts/tests/test-multiplayer.ps1`。
 
 ## 接管已打开的本地对局
 
