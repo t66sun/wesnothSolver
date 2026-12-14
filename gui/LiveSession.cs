@@ -23,6 +23,7 @@ internal sealed class LiveSession
     volatile bool stopping;
     string folder,reply,flag;
     int requested;
+    readonly Stopwatch settlement=new Stopwatch();
     internal LiveSession(ExistingGame game,bool fortune=false) { target=game; this.fortune=fortune; }
     internal LiveState Snapshot() { lock(state) return state.Copy(); }
     void Set(string phase,string details=null) { lock(state) { state.Phase=phase; state.Details=details; } }
@@ -99,6 +100,9 @@ internal sealed class LiveSession
                 state.Turn=int.Parse(f[1]); state.Gold=int.Parse(f[2]);
                 state.Villages=int.Parse(f[3]); state.Units=int.Parse(f[4]); state.Enemies=int.Parse(f[5]);
                 state.Phase="playing";
+            } else if(f[0]=="SETTLE") {
+                state.Phase="settling";
+                settlement.Restart();
             } else if(f[0]=="PICK") {
                 state.Steps=int.Parse(f[1]); state.Millis=int.Parse(f[2]); state.Limit=int.Parse(f[3]);
                 state.Last=f[4];
@@ -123,6 +127,8 @@ internal sealed class LiveSession
                 int count=reader.Read(chars,0,chars.Length);
                 if(count==0) {
                     if(!target.Alive()) { Set("closed"); return; }
+                    // Drain all available events before expiring the wait.
+                    if(settlement.IsRunning && settlement.ElapsedMilliseconds>=3000) { Set("objective"); return; }
                     if(state.Side==0 && elapsed.ElapsedMilliseconds>5500) { Set("timeout"); return; }
                     Thread.Sleep(state.Phase=="waiting"?42:5);
                     continue;

@@ -27,6 +27,7 @@ local previous=events.on_event
 local handler
 local active=true
 local busy=false
+local settling=false
 local function stop(reason)
     if not active then return end
     active=false
@@ -50,6 +51,14 @@ local function play()
     data.board=nil
     while enabled() and local_human() do
         local score=bot:evaluation({},data)
+        if data.mode=='objective' then
+            -- Victory checks run after this callback unwinds. Keep the event
+            -- listener, but submit no further actions or end-turn commands.
+            if wesnoth.scenario.end_level_data then stop('finished'); return end
+            settling=true
+            send('SETTLE')
+            return
+        end
         if data.mode~='cli' then stop(data.mode or 'offline'); return end
         if not enabled() or not local_human() then return end
         if score==0 then
@@ -99,6 +108,14 @@ local function attach()
         if previous then previous(event) end
         if not active then return end
         local name=event:gsub('_',' ')
+        if name=='victory' or name=='defeat' or name=='time over' or name=='scenario end' then
+            stop('finished')
+            return
+        end
+        if settling then
+            if enabled() and wesnoth.scenario.end_level_data then stop('finished') end
+            return
+        end
         if onCombat then
             local ok,err=pcall(onCombat,name)
             if not ok then stop('luck_rng '..text(err)); return end
@@ -107,8 +124,7 @@ local function attach()
         if name=='pre advance' then
             local ok,err=pcall(advance)
             if not ok then send('MANUAL '..text(err)) end
-        elseif name==refresh then run()
-        elseif name=='victory' or name=='defeat' or name=='time over' then stop('finished') end
+        elseif name==refresh then run() end
     end
     events.on_event=handler
     run()
