@@ -1,6 +1,6 @@
 #Requires -Version 7.2
 # Ordinary single-process offline games, with private userdata and no add-ons.
-param([string]$Game=$env:WESNOTH_EXE,[switch]$Compare,[switch]$Match,
+param([string]$Game=$env:WESNOTH_EXE,[switch]$Compare,[switch]$Match,[switch]$Weapons,
     [ValidateRange(4,16)][int]$Turns=6,[switch]$Animations)
 $ErrorActionPreference='Stop'
 if(!$Game){$Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'}
@@ -8,7 +8,7 @@ $Game=(Resolve-Path -LiteralPath $Game).Path
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $base=Join-Path $root ('scratch/stock-tests/'+[guid]::NewGuid().ToString('N'))
 
-function Write-Race([string]$path) {
+function Write-Race([string]$path,[bool]$combat) {
     # Six parallel lanes cross two complete rows of forest. The fixtures
     # have no traits, other terrain costs or enemies in reach.
     $rows=foreach($y in 0..29) {
@@ -21,7 +21,9 @@ function Write-Race([string]$path) {
     }
     $map=$rows -join [Environment]::NewLine
     $i=0
-    $actors=foreach($type in 'Heavy Infantryman','Spearman','Cavalryman','Elvish Fighter','Thief','Elvish Archer') {
+    $roster=if($combat){'Dark Adept','Dark Adept','Spearman','Spearman','Skeleton Archer','Skeleton Archer'}
+        else{'Heavy Infantryman','Spearman','Cavalryman','Elvish Fighter','Thief','Elvish Archer'}
+    $actors=foreach($type in $roster) {
         $x=3+4*$i++
         @"
         [unit]
@@ -34,6 +36,18 @@ function Write-Race([string]$path) {
 "@
     }
     $units=$actors -join [Environment]::NewLine
+    $targets=if($combat){foreach($x in 3,7,11,15,19,23){
+        @"
+        [unit]
+            id=target$x
+            type=Orcish Grunt
+            random_traits=no
+            x=$x
+            y=6
+        [/unit]
+"@
+    }}
+    $opponents=$targets -join [Environment]::NewLine
     @"
 version="1.18.8"
 campaign_type="multiplayer"
@@ -64,6 +78,7 @@ $units
         canrecruit=yes
         team_name=two
         gold=0
+$opponents
     [/side]
 [/scenario]
 "@ |Set-Content -LiteralPath $path -Encoding utf8NoBOM
@@ -87,7 +102,7 @@ function Invoke-StockTest([string]$mode) {
             '--controller',('1:'+$control[0]),'--controller',('2:'+$control[1]),'--side','1:Loyalists','--side','2:Undead',
             '--rng-seed','32','--turns','24')
     }else{
-        Write-Race "$dir/saves/trial"
+        Write-Race "$dir/saves/trial" ($mode -eq 'weapons')
         $opts+=@('--load','trial')
     }
     $prefs|Set-Content "$dir/preferences"
@@ -96,7 +111,7 @@ function Invoke-StockTest([string]$mode) {
         $clock=[Diagnostics.Stopwatch]::StartNew()
         while(!$p.HasExited -and $clock.Elapsed.TotalSeconds -lt 45) {
             $p.Refresh()
-            if($p.MainWindowHandle -and ($mode -notlike 'match*' -or (Get-ChildItem "$dir/saves/*.gz"))){break}
+            if($p.MainWindowHandle -and (Get-ChildItem "$dir/saves/*.gz")){break}
             Start-Sleep -Milliseconds 300
         }
         Start-Sleep -Seconds 2
@@ -105,6 +120,17 @@ function Invoke-StockTest([string]$mode) {
         if($LASTEXITCODE){throw "Failure in $mode"}
         if(Get-ChildItem "$dir/data/add-ons" -Force){throw 'Unexpected add-on'}
         if(Get-ChildItem "$dir/saves/WS*"){throw 'Leaked temporary save'}
+        if($mode -eq 'weapons'){
+            $save=Get-Item "$dir/saves/sample7.gz"
+            $reader=[IO.StreamReader]::new([IO.Compression.GzipStream]::new($save.OpenRead(),[IO.Compression.CompressionMode]::Decompress))
+            try { $replay=[regex]::Match($reader.ReadToEnd(),'(?s)\[replay\](.+?)\[/replay\]').Value }
+            finally { $reader.Dispose() }
+            $ids=foreach($a in [regex]::Matches($replay,'(?s)\[attack\](.*?)\[/attack\]')){
+                [regex]::Match($a.Value,'(?m)^\s*weapon=(\d+)').Groups[1].Value
+            }
+            "Weapons in replay $($ids -join ',')"
+            if(($ids -join ',') -ne '0,1,0,1,0,1'){throw 'Attack weapon does not match the requested order'}
+        }
         if($mode -like 'match*'){
             $save=Get-ChildItem "$dir/saves/*.gz"|Sort-Object LastWriteTime -Descending|Select-Object -First 1
             $reader=[IO.StreamReader]::new([IO.Compression.GzipStream]::new($save.OpenRead(),[IO.Compression.CompressionMode]::Decompress))
@@ -130,6 +156,7 @@ try {
     if($LASTEXITCODE){throw 'Stock test build failed'}
     & "$base/StockTests.exe" $Game unit $base
     if($LASTEXITCODE){throw 'Stock unit tests failed'}
+    if($Weapons){Invoke-StockTest 'weapons'}
     if($Compare){foreach($mode in 'pixels','hybrid','simulation'){Invoke-StockTest $mode}}
     if($Match){foreach($mode in 'match1','match2'){Invoke-StockTest $mode}}
 }finally{

@@ -9,6 +9,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Board=StockBoard;
 
+internal sealed partial class LiveSession
+{
+    internal bool ExecuteTestOrder(StockBoard board, StockCommand command) { return Execute(board,command); }
+}
+
 // Desktop comparisons deliberately use one-way information flow. Only the
 // hybrid player sees a save before the move. The referee reads it afterwards.
 class StockTests
@@ -210,6 +215,19 @@ y=3
     static void Compare(string mode)
     {
         for(int i=0;i<8;i++) {window.StockKey(189,12); Thread.Sleep(110);}
+        if(mode=="weapons") {
+            window.StockPath();
+            var session=new LiveSession(window,false,false){Stock=true};
+            for(int i=0;i<=6;i++) using(var view=window.Capture()) {
+                Check(view.Locate(),"weapon test map");
+                var b=Snapshot(view);
+                if(i==6) return;
+                int p=Board.Hex(3+4*i,5);
+                var order=new StockCommand{Name="attack",Actor=b.Units[p],Target=b.Units[p+1],To=p,Weapon=1+i%2};
+                Check(session.ExecuteTestOrder(b,order),"cannot execute weapon test");
+                Thread.Sleep(400);
+            }
+        }
         int exact=0,arrived=0;
         var times=new List<long>();
         using(var start=window.Capture()) {
@@ -275,6 +293,7 @@ y=3
                 if(state.Side!=0) Check(state.Side==side,"wrong seat");
                 if(state.Steps!=last) {
                     last=state.Steps;
+                    Console.WriteLine("T{0} #{1} {2} {3} {4}/{5}ms",state.Turn,last,state.Last,state.Details,state.Millis,state.Limit);
                     actions.Add(state.Last);
                     if(state.Limit==1000) times.Add(state.Millis);
                 }

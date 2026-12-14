@@ -191,13 +191,7 @@ internal sealed partial class LiveSession
                 if(attack) {
                     if(!CheckDialog(false,true)) break;
                     CheckInput();
-                    // The attack dialog opens on its own recommended weapon.
-                    // Reset the list and select the engine's one-based index.
-                    if(order.Actor.Kind.Weapons.Count>1) {
-                        target.StockKey(36,71);
-                        for(int i=1;i<order.Weapon;i++) target.StockKey(40,80);
-                        CheckInput();
-                    }
+                    if(order.Actor.Kind.Weapons.Count>1) SelectWeapon(order);
                     target.StockKey(13,28);
                 }
                 break;
@@ -205,6 +199,25 @@ internal sealed partial class LiveSession
         }
         Thread.Sleep(230);
         return true;
+    }
+
+    void SelectWeapon(StockCommand order)
+    {
+        bool clicked=false;
+        for(int i=0;i<8;i++) {
+            CheckInput();
+            using(var frame=target.Capture()) {
+                System.Drawing.Point location;
+                int selected=frame.WeaponRow(order.Actor.Kind.Weapons.Count,order.Weapon,out location);
+                if(selected==order.Weapon) return;
+                if(selected>0 && !clicked) {
+                    target.StockClick(location,Cancelled);
+                    clicked=true;
+                }
+            }
+            Thread.Sleep(70);
+        }
+        throw new InvalidOperationException("stock_dialog");
     }
 
     static bool Changed(StockBoard b,StockBoard next,StockCommand a)
@@ -285,8 +298,9 @@ internal sealed partial class LiveSession
                 lock(state) {
                     state.Steps++; state.Millis=ms; state.Limit=limit;
                     state.Last=order.Name=="attack" && order.To!=order.Actor.Pos?"move":order.Name;
-                    state.Details=order.Actor==null?order.Recruit:order.Actor.Type+" "+order.Actor.Pos+
-                        " > "+order.To+(order.Target==null?"":" vs "+order.Target.Pos);
+                    state.Details=order.Actor==null?(order.Recruit==null?null:order.Recruit+" @ "+order.To):
+                        order.Actor.Type+" "+order.Actor.Pos+" > "+order.To+
+                        (order.Target==null?"":" vs "+order.Target.Pos+" w"+order.Weapon);
                 }
                 if(!Execute(b,order)) {
                     skip.Add(order.Actor.Pos);

@@ -53,6 +53,12 @@ internal sealed class StockSight : IDisposable
     // narrow search field above it, combat has a much wider weapon row.
     internal bool Dialog(bool recruit,bool requireRow)
     {
+        int top,height;
+        return DialogBounds(recruit,requireRow,out top,out height);
+    }
+    bool DialogBounds(bool recruit,bool requireRow,out int top,out int height)
+    {
+        top=height=0;
         if(!Hud || (recruit && !Modal)) return false;
         int x=W/2+(recruit?45:0);
         bool field=false;
@@ -67,10 +73,31 @@ internal sealed class StockSight : IDisposable
                 field=true;
             }
             if(recruit && field && gap>=67 && gap<=82) return true;
-            if(!recruit && gap>=80 && gap<=175) return true;
+            if(!recruit && gap>=80 && gap<=175) {
+                top=last;
+                height=gap+1;
+                return true;
+            }
             last=y;
         }
         return false;
+    }
+    // The 1.18 attack list is centered below the two unit profiles. Measure
+    // its highlighted border for every click, including when the game
+    // initially recommends the second weapon. Reject ambiguous layouts.
+    internal int WeaponRow(int count,int wanted,out Point point)
+    {
+        point=Point.Empty;
+        int top,height;
+        if(wanted<1 || wanted>count || !DialogBounds(false,true,out top,out height)) return 0;
+        int center=top+height/2;
+        double row=(center-H/2-90)/(double)height+(count+1)*.5;
+        int selected=(int)Math.Round(row);
+        if(selected<1 || selected>count || Math.Abs(row-selected)>.36) return 0;
+        int y=center+(wanted-selected)*height;
+        if(y<50 || y>H-65) return 0;
+        point=new Point(W/2*Scale,y*Scale);
+        return selected;
     }
     static bool Margin(int c) { return R(c)>=25 && R(c)<=43 && R(c)>=G(c) && G(c)>=B(c) && R(c)-B(c)<=7; }
     bool Strip(int x,int y,bool vertical)
