@@ -9,7 +9,7 @@ import re
 import numpy as np
 import torch
 
-from dataset import WIDTH
+from dataset import SCHEMAS
 from matches import digest
 from policy import restore, export, setup
 
@@ -29,7 +29,10 @@ class Step:
 
 
 def trajectory(raw):
-    if len(raw) < 40 or struct.unpack_from("<4sI", raw) != (b"WSR1", WIDTH):
+    if len(raw) < 40:
+        raise ValueError("Invalid trajectory header")
+    magic, width = struct.unpack_from("<4sI", raw)
+    if magic != b"WSR1" or width not in SCHEMAS.values():
         raise ValueError("Invalid trajectory header")
     offset, previous = 8, 0
     while offset < len(raw):
@@ -37,11 +40,11 @@ def trajectory(raw):
             raise ValueError("Incomplete trajectory")
         turn, n, pick, villages, material, gold, hp, temp = struct.unpack_from("<IIIfffff", raw, offset)
         offset += 32
-        cells = n * (WIDTH + 2)
+        cells = n * (width + 2)
         if (turn < max(previous, 1) or n > 32 or pick >= max(n, 1) or offset+cells*4 > len(raw)
                 or not .049 <= temp <= 4 or not np.isfinite([villages, material, gold, hp]).all()):
             raise ValueError("Invalid recorded decision")
-        rows = np.frombuffer(raw, dtype="<f4", count=cells, offset=offset).reshape(n, WIDTH+2)
+        rows = np.frombuffer(raw, dtype="<f4", count=cells, offset=offset).reshape(n, width+2)
         if not np.isfinite(rows).all():
             raise ValueError("Nonfinite rollout")
         yield Step(turn, pick, villages, material, gold, hp, temp, rows[:, 0], rows[:, 1], rows[:, 2:])
@@ -180,7 +183,7 @@ def tensor_batch(rows, device):
     steps, target, context, groups = zip(*rows)
     n = len(steps)
     k = max(len(step.x) for step in steps)
-    x = np.zeros((n, k, WIDTH), "f")
+    x = np.zeros((n, k, steps[0].x.shape[1]), "f")
     scores = np.zeros((n, k), "f")
     extra = np.zeros_like(scores)
     valid = np.zeros_like(scores, dtype=bool)

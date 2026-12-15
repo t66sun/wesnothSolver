@@ -9,7 +9,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from dataset import WIDTH, load_game
+from dataset import WIDTH, SCHEMAS, load_game
 
 
 class Policy(nn.Module):
@@ -37,17 +37,21 @@ class Policy(nn.Module):
 
 def schema_from(exe):
     schema = json.loads(subprocess.check_output([exe, "--schema"], timeout=20))
-    if schema["id"] != "wesnoth.action.v3" or len(set(schema["inputs"])) != WIDTH:
-        raise ValueError("Expected a v3 provider")
+    if len(schema["inputs"]) != SCHEMAS.get(schema["id"]) or len(set(schema["inputs"])) != len(schema["inputs"]):
+        raise ValueError("Expected a v3 or v4 provider")
     return schema
 
 
 def export(net, path, schema, tuning=None):
+    if net.linear()[0].in_features != len(schema["inputs"]):
+        raise ValueError("Wrong policy input width")
     layers = []
     for layer in net.linear():
         layers.append(dict(weights=layer.weight.detach().cpu().tolist(), bias=layer.bias.detach().cpu().tolist()))
     data = dict(format="wesnoth.deep.v1", schema=schema["id"], inputs=schema["inputs"],
                 layers=layers, tuning=tuning or {})
+    if "value" in schema:
+        data["value"] = schema["value"]
     text = json.dumps(data, separators=(",", ":"), allow_nan=False)
     text = text.replace("],[", "],\n[") + "\n"
     if len(text) > 4 * 1024 * 1024:
@@ -59,19 +63,22 @@ def export(net, path, schema, tuning=None):
 
 def restore(path):
     data = json.loads(Path(path).read_text("ascii"))
-    if data["format"] != "wesnoth.deep.v1" or data["schema"] != "wesnoth.action.v3":
+    if data["format"] != "wesnoth.deep.v1" or len(data["inputs"]) != SCHEMAS.get(data["schema"]):
         raise ValueError("Expected a deep policy")
-    net = Policy([len(layer["bias"]) for layer in data["layers"][:-1]])
+    net = Policy([len(layer["bias"]) for layer in data["layers"][:-1]], inputs=len(data["inputs"]))
     with torch.no_grad():
         for layer, obj in zip(net.linear(), data["layers"], strict=True):
             layer.weight.copy_(torch.tensor(obj["weights"]))
             layer.bias.copy_(torch.tensor(obj["bias"]))
-    return net.eval(), {"id": data["schema"], "inputs": data["inputs"]}, data.get("tuning", {})
+    schema = {"id": data["schema"], "inputs": data["inputs"]}
+    if "value" in data:
+        schema["value"] = data["value"]
+    return net.eval(), schema, data.get("tuning", {})
 
 
 class BatchSet:
     """Keep the replay in signed bytes. Expand only the current bucket on the accelerator."""
-    def __init__(self, folder, device, max_seed=None):
+    def __init__(self, folder, device, max_seed=None, *, width=WIDTH):
         files = sorted(Path(folder).glob("*.npz"))
         self.seeds = [int(p.stem) for p in files if max_seed is None or int(p.stem) <= max_seed]
         if not self.seeds:
@@ -80,12 +87,12 @@ class BatchSet:
         self.weight = None
         sizes, labels, chunks = [], [], []
         for seed in self.seeds:
-            x, n, y = load_game(Path(folder) / f"{seed}.npz")
+            x, n, y = load_game(Path(folder) / f"{seed}.npz", width)
             self.lengths.append(len(n))
             chunks.append(torch.from_numpy(x))
             sizes.extend(n.tolist())
             labels.extend(y.tolist())
-        self.x = torch.empty((sum(sizes), WIDTH), dtype=torch.int8, device=device)
+        self.x = torch.empty((sum(sizes), width), dtype=torch.int8, device=device)
         i = 0
         for chunk in chunks:
             self.x[i:i+len(chunk)].copy_(chunk)

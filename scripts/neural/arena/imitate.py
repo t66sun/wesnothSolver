@@ -40,12 +40,13 @@ def train(args):
     args.output.mkdir(parents=True, exist_ok=False)
     schema = schema_from(args.exe)
     start = time.monotonic()
-    train_set = BatchSet(args.cache / "train", device, args.max_seed)
-    valid = BatchSet(args.cache / "valid", device, args.validation_limit)
+    width = len(schema["inputs"])
+    train_set = BatchSet(args.cache / "train", device, args.max_seed, width=width)
+    valid = BatchSet(args.cache / "valid", device, args.validation_limit, width=width)
     weighted = reweight(train_set, args.replays, args.credit) if args.replays else []
     if set(train_set.seeds) & set(valid.seeds):
         raise ValueError("Training/validation overlap")
-    model = Policy(args.widths, args.dropout).to(device)
+    model = Policy(args.widths, args.dropout, inputs=width).to(device)
     parameters = sum(p.numel() for p in model.parameters())
     options = dict(vars(args), parameters=parameters, train_seeds=train_set.seeds, valid_seeds=valid.seeds,
                    outcome_weighted=weighted,

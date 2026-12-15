@@ -13,6 +13,40 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "neural" / "arena")
 from critic import samples, split, train
 
 
+class MultiFactionPolicy(unittest.TestCase):
+    def test_v4_training_roundtrip(self):
+        import torch
+        from dataset import boards, cache_game, load_game
+        from policy import BatchSet, Policy, export, restore
+        from reinforce import trajectory
+        cells = np.zeros((2, 224), "f")
+        cells[0, 0] = 1
+        cells[1, 223] = 1
+        raw = struct.pack("<4sIII", b"WSN4", 224, 2, 1) + cells.tobytes()
+        with tempfile.TemporaryDirectory() as name:
+            path = Path(name)
+            cache_game(path / "81.npz", boards(raw))
+            data = BatchSet(path, torch.device("cpu"), width=224)
+            with self.assertRaises(ValueError):
+                load_game(path / "81.npz", width=160)
+            x, mask, labels = next(data.batches(1))
+            self.assertEqual(mask.sum(), 2)
+            self.assertEqual(labels.item(), 1)
+            self.assertEqual(x[0, 1, 223], 1)
+            net = Policy([12, 6], inputs=224).eval()
+            schema = {"id": "wesnoth.action.v4", "inputs": [str(i) for i in range(224)]}
+            export(net, path / "test.wsnn", schema)
+            copy, loaded, _ = restore(path / "test.wsnn")
+            self.assertEqual(loaded, schema)
+            torch.testing.assert_close(net(x), copy(x))
+            with self.assertRaises(ValueError):
+                list(boards(b"WSN3" + raw[4:]))
+        header = struct.pack("<4sIIIIfffff", b"WSR1", 224, 1, 2, 1, 1., 15., 21., 1., .75)
+        step, = trajectory(header + np.pad(cells, ((0, 0), (2, 0))).tobytes())
+        np.testing.assert_equal(step.x, cells)
+        self.assertEqual(step.pick, 1)
+
+
 class OutcomeTest(unittest.TestCase):
     def test_own_turns_get_the_correct_terminal_label(self):
         # Only seat two sampled. The recorder reports a loss from seat two.
