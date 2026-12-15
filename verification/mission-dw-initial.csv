@@ -1,0 +1,13 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+DW,missionAfter,False,False,HARD,73,handoff,7,17,98,133,31,542,562,0,0
+DW,missionAfter,False,False,HARD,101,handoff,18,26,206,283,41,1848,659,0,0
+DW,missionAfter,False,False,HARD,167,handoff,8,17,119,152,39,486,625,0,0
+DW,missionAfter,False,False,HARD,301,victory,25,62,542,628,42,383,564,0,0
+DW,missionAfter,False,False,HARD,321,handoff,10,22,152,197,32,456,694,0,0
+DW,missionAfter,False,False,HARD,607,handoff,11,20,133,202,36,422,646,0,0
+DW,missionAfter,False,False,HARD,627,handoff,17,25,174,247,42,496,646,0,0
+DW,missionAfter,False,False,HARD,911,defeat,28,65,547,638,53,390,649,0,0
+DW,missionAfter,False,False,HARD,931,handoff,12,19,138,186,30,2078,542,0,0
+DW,missionAfter,False,False,HARD,1213,handoff,16,19,160,217,32,1775,631,0,0
+DW,missionAfter,False,False,HARD,1511,victory,20,49,445,513,38,283,583,0,0
+DW,missionAfter,False,False,HARD,1811,handoff,12,24,159,220,30,524,648,0,0

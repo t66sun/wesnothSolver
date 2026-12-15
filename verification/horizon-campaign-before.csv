@@ -1,0 +1,16 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+DW,horizonPrevious,False,False,HARD,101,handoff,18,28,229,292,21,84,165,0,0
+DW,horizonPrevious,False,False,HARD,1213,handoff,15,21,167,239,27,63,179,0,0
+DW,horizonPrevious,False,False,HARD,1511,handoff,12,26,168,229,25,94,129,0,0
+DW,horizonPrevious,False,False,HARD,167,victory,19,48,383,449,24,116,150,0,0
+DW,horizonPrevious,False,False,HARD,1811,victory,18,46,377,438,20,49,102,0,0
+DW,horizonPrevious,False,False,HARD,301,handoff,13,26,182,233,20,49,114,0,0
+DW,horizonPrevious,False,False,HARD,321,handoff,14,29,222,273,19,62,132,0,0
+DW,horizonPrevious,False,False,HARD,607,handoff,10,22,133,179,22,83,134,0,0
+DW,horizonPrevious,False,False,HARD,627,handoff,11,21,150,194,19,92,198,0,0
+DW,horizonPrevious,False,False,HARD,73,defeat,28,63,422,541,20,105,188,0,0
+DW,horizonPrevious,False,False,HARD,911,handoff,13,20,161,206,23,71,118,0,0
+DW,horizonPrevious,False,False,HARD,931,defeat,28,29,270,354,21,64,130,0,0
+HTTT,horizonPrevious,False,False,NORMAL,321,victory,9,8,70,89,21,40,33,0,0
+HTTT,horizonPrevious,False,False,NORMAL,627,victory,10,8,79,100,22,39,35,0,0
+HTTT,horizonPrevious,False,False,NORMAL,931,victory,10,8,76,97,21,52,39,0,0

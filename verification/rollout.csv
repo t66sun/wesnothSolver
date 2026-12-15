@@ -1,0 +1,55 @@
+Version,Scenario,Difficulty,Seed,Side,Faction,Enemy,Result,Turn,Steps,RolloutInputs,OpeningMs,TurnMs,RegularMs,Timeouts,Skipped,Fallback,TeacherActions,CliPeakMiB
+base,DW,HARD,301,1,,scenario AI,victory,26,622,0,67,57,147,0,0,0,0,
+new,DW,HARD,301,1,,scenario AI,handoff,16,266,193,73,84,171,0,0,0,0,
+base,DW,HARD,607,1,,scenario AI,victory,24,616,0,29,100,150,0,0,0,0,
+new,DW,HARD,607,1,,scenario AI,victory,20,544,473,47,81,179,0,0,0,0,
+base,DW,HARD,911,1,,scenario AI,victory,28,722,0,46,150,166,0,0,0,0,
+new,DW,HARD,911,1,,scenario AI,victory,20,503,404,50,172,231,0,0,0,0,
+base,DW,HARD,1213,1,,scenario AI,defeat,28,388,0,95,117,206,0,0,0,0,
+new,DW,HARD,1213,1,,scenario AI,handoff,11,198,139,81,92,203,0,0,0,0,
+base,DW,HARD,1511,1,,scenario AI,handoff,6,109,0,52,65,109,0,0,0,0,
+new,DW,HARD,1511,1,,scenario AI,victory,19,441,365,55,73,138,0,0,0,0,
+base,DW,HARD,1811,1,,scenario AI,handoff,7,124,0,36,114,101,0,0,0,0,
+new,DW,HARD,1811,1,,scenario AI,handoff,14,272,210,41,154,132,0,0,0,0,
+base,DW,NIGHTMARE,301,1,,scenario AI,handoff,11,174,0,98,57,170,0,0,0,0,
+new,DW,NIGHTMARE,301,1,,scenario AI,handoff,14,261,206,52,87,200,0,0,0,0,
+base,DW,NIGHTMARE,607,1,,scenario AI,handoff,13,193,0,51,103,112,0,0,0,0,
+new,DW,NIGHTMARE,607,1,,scenario AI,handoff,11,210,161,55,78,176,0,0,0,0,
+base,DW,NIGHTMARE,911,1,,scenario AI,handoff,12,237,0,47,82,142,0,0,0,0,
+new,DW,NIGHTMARE,911,1,,scenario AI,handoff,11,188,141,48,136,229,0,0,0,0,
+base,Hamlets,,18713,1,Undead,Loyalists,win,31,292,0,37,34,37,0,0,0,160,32.4
+new,Hamlets,,18713,1,Undead,Loyalists,win,21,180,128,71,81,106,0,0,0,114,32.5
+base,Hamlets,,18713,2,Undead,Loyalists,win,19,168,0,41,26,40,0,0,0,109,31.6
+new,Hamlets,,18713,2,Undead,Loyalists,win,43,372,295,84,76,85,0,0,0,269,32.1
+base,Hamlets,,18714,1,Drakes,Rebels,win,22,169,0,33,44,44,0,0,0,152,32.1
+new,Hamlets,,18714,1,Drakes,Rebels,loss,20,112,91,60,96,97,0,0,0,176,32.2
+base,Hamlets,,18714,2,Drakes,Rebels,loss,15,91,0,21,40,45,0,0,0,109,31.1
+new,Hamlets,,18714,2,Drakes,Rebels,win,14,97,76,106,80,86,0,0,0,83,31.7
+base,Hamlets,,18715,1,Undead,Northerners,win,16,142,0,40,41,70,0,0,0,92,31.3
+new,Hamlets,,18715,1,Undead,Northerners,win,12,97,67,114,112,108,0,0,0,96,31.7
+base,Hamlets,,18715,2,Undead,Northerners,win,35,302,0,50,60,70,0,0,0,283,31.1
+new,Hamlets,,18715,2,Undead,Northerners,win,16,138,111,90,124,91,0,0,0,125,31.6
+base,Hamlets,,18716,1,Undead,Undead,loss,23,125,0,55,49,54,0,0,0,245,31.3
+new,Hamlets,,18716,1,Undead,Undead,win,23,173,123,103,66,70,0,0,0,158,31.6
+base,Hamlets,,18716,2,Undead,Undead,win,13,103,0,48,52,57,0,0,0,87,31.2
+new,Hamlets,,18716,2,Undead,Undead,win,22,200,154,59,63,93,0,0,0,132,32.1
+base,Hamlets,,18717,1,Undead,Knalgan_Alliance,win,19,169,0,79,57,87,0,0,0,99,31.2
+new,Hamlets,,18717,1,Undead,Knalgan_Alliance,win,16,140,112,85,76,127,0,0,0,93,32.1
+base,Hamlets,,18717,2,Undead,Knalgan_Alliance,win,16,152,0,85,76,78,0,0,0,92,31.1
+new,Hamlets,,18717,2,Undead,Knalgan_Alliance,win,16,136,89,89,86,123,0,0,0,81,32.2
+base,Hamlets,,18718,1,Undead,Drakes,win,13,100,0,70,67,51,0,0,0,74,31.1
+new,Hamlets,,18718,1,Undead,Drakes,win,11,80,58,123,92,107,0,0,0,64,31.7
+base,Hamlets,,18718,2,Undead,Drakes,win,12,98,0,77,49,49,0,0,0,55,31.1
+new,Hamlets,,18718,2,Undead,Drakes,win,22,211,168,105,79,86,0,0,0,117,31.8
+base,HTTT,HARD,301,1,,scenario AI,defeat,9,79,0,34,60,73,0,0,0,0,
+new,HTTT,HARD,301,1,,scenario AI,victory,12,94,70,59,108,93,0,0,0,0,
+base,HTTT,HARD,607,1,,scenario AI,victory,10,74,0,48,89,103,0,0,0,0,
+new,HTTT,HARD,607,1,,scenario AI,defeat,12,106,73,49,108,110,0,0,0,0,
+base,HTTT,HARD,911,1,,scenario AI,defeat,7,62,0,34,82,90,0,0,0,0,
+new,HTTT,HARD,911,1,,scenario AI,defeat,12,105,69,50,119,116,0,0,0,0,
+base,HTTT,NORMAL,301,1,,scenario AI,handoff,6,64,0,38,82,81,0,0,0,0,
+new,HTTT,NORMAL,301,1,,scenario AI,victory,9,88,61,89,90,100,0,0,0,0,
+base,HTTT,NORMAL,607,1,,scenario AI,victory,10,93,0,59,92,70,0,0,0,0,
+new,HTTT,NORMAL,607,1,,scenario AI,victory,10,100,69,55,108,121,0,0,0,0,
+base,HTTT,NORMAL,911,1,,scenario AI,handoff,6,64,0,57,105,75,0,0,0,0,
+new,HTTT,NORMAL,911,1,,scenario AI,victory,9,89,61,64,105,122,0,0,0,0,

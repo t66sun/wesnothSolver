@@ -1,0 +1,128 @@
+Wesnoth Solver  |  Windows x64
+https://github.com/t66sun/wesnothSolver/releases/latest
+
+简体中文
+
+需要本机安装《韦诺之战》和 .NET Framework 4.8。已测试游戏版本为 1.18.8。
+解压到任意可写目录。程序已内置 AI 和脚本，不需要下载源码或安装 PowerShell。
+所有入口共用同一个 C# 决策引擎。原版窗口根据本地数据估算路径和战斗概率，
+特殊技能、地形或未识别的单位可能影响选招。普通对局中途接管会优先识别出生主堡。
+
+免调试多人模式（实验性，原版时代）
+1. 照常打开 Wesnoth，进入允许 AI 的对局。只留一个游戏窗口。
+2. 打开 WesnothSolver.exe，开启“免调试多人模式”，选择“原版窗口”。
+3. 在自己的回合关闭弹窗和聊天框，点“接管当前方”。无需初始化或重启游戏。
+   请让游戏保持前台，接管期间不要操作地图。点“停止接管”即可手动继续。
+   如果指针在窗口外，接管时会将它移入游戏一次。请让指针留在窗口内。
+   停止时，如果你没有移动过指针，Solver 会将它放回原位。
+4. 程序用 :w 创建本地临时存档，读取后删除本次文件。它会缩小地图，核对视野
+   和小地图，用窗口内键鼠操作。无需 Debug 或 Solver Lua。未恢复缩放时可按 0。
+请用默认主题、字体、字号和快捷键，开启小地图单位与阵营颜色，允许 gzip 或未压缩存档。
+建议 1152×768 或更大，地图要能在最小缩放下完整显示。程序会核对所选单位和招募格。
+识别出标准升级框后会自动选择第一项。其他提示请手动处理，再在自己的回合接管。
+“保留最后一步”仅针对估计可能击杀首领的攻击。
+旧入口“独立客户端”需点“启动游戏”，在新窗口进入对局并接管。仅此入口用 F8
+唤醒，旧存档请继续用此入口。两种多人模式均禁用战役作弊，记住上次选择。
+原版窗口仅在本地离线测试，未验证官方服务器。请遵守服务器和房间规则。
+
+接管本地对局（关闭“免调试多人模式”）
+1. 先打开游戏，进入本地战役或对局，等到自己行动，关闭弹窗。
+2. 先存档。双击 WesnothSolver.exe，点“初始化”，让游戏保持前台。
+   Solver 会检查调试模式和本局 Lua 入口，按需开启调试并载入脚本。重复点击会复用连接。
+3. 初始化不会走棋。准备好后点“接管当前方”，请让游戏获得焦点并保留默认的 F8 快捷键。
+4. 点“停止接管”可以自己继续。同一对局中可直接再次接管。
+输入 :nodebug 可关闭调试。读档、换关、关闭调试或重启 Solver 后请重新初始化。
+
+战役中途可以停止接管、切换模式，再点“接管当前方”。如果停止时正在等待
+我方回合，请保留同一个 Solver 窗口。重连会等到原阵营行动，等待期间不改投点。
+等待时可点“取消接管”。如果已读档或换关，请取消等待，重新初始化后再接管。
+
+保留最后一步
+接管前打开“保留最后一步”，再点“接管当前方”。普通和作弊模式都可使用。
+当选中的攻击可能击杀目标时，程序会在移动和攻击前停下，显示目标坐标。
+到达已识别的出口或结束坚守的最后一回合前也会交还。特殊剧情、盟友行动和
+敌方回合的反击无法可靠预留。交还后手动攻击按游戏原有概率结算。
+
+每次接管会重新计数。超时会丢弃本次动作并重试，累计 10 次或单次耗时达到
+该步时限的 10 倍时交还。关键角色遇险仍会尝试保护，但不会因此停止接管。
+全歼后若没有其他已识别的目标或优先行动，先等游戏结算，3 秒后仍未结束才交还。
+
+可选的单人战役作弊
+先另存一份。接管前打开“战役作弊”，再点“接管当前方”。
+已在接管时，请先停止接管。开关默认关闭，接管结束后自动关闭。
+在默认和确定性模式下，程序会选择有利投点，让我方攻击和反击命中、敌方落空。
+固定命中率 0% 和 100% 不受影响。不支持 biased 模式。特殊剧情可能干扰投点。
+投点不符累计 5 次后停止接管，已经结算的攻击仍然有效。回放可能失步，
+确定性模式下后续随机事件也可能变化。普通模式、独立陪练和 CLI 不使用此功能。
+
+独立陪练和命令行
+在解压目录打开终端，按需使用以下命令。
+.\WesnothSolver.exe --duel
+.\WesDuel.exe --help
+.\WesDuel.exe play --map hamlets --opponent default --turns 2
+找不到游戏时，请通过 --wesnoth "完整的 wesnoth.exe 路径" 指定 CLI 游戏路径。
+
+English
+
+Install Battle for Wesnoth (tested on 1.18.8) and .NET Framework 4.8.
+Extract this ZIP to a writable folder. The AI and scripts are embedded.
+All modes use the same C# decision engine. Stock game estimates routes
+and combat odds locally. Terrain, abilities and visibility can affect moves.
+
+Multiplayer without debug (experimental, Default era)
+1. Open Wesnoth normally and enter an AI-friendly game. Keep one game window.
+2. Start WesnothSolver.exe and choose Multiplayer > Stock game.
+3. Close dialogs and chat on your turn. Click Take control and keep the game
+   in front. Click Release control to play manually. Solver accepts the first
+   option in a recognized advancement dialog. Handle other prompts manually
+   and reconnect on your turn. No initialization, debug or Solver Lua is needed.
+4. Solver creates temporary saves with :w, deletes its own files after reading,
+   zooms out and uses screen checks and window input. Keep the pointer inside
+   the game. Solver moves it inside once if needed and restores it on release
+   if you have left it there. Press 0 to reset zoom
+   if needed. Use default shortcuts, fonts and theme, visible side-colored minimap units,
+   gzip or plain saves and a window large enough for the entire zoomed-out map.
+   Finish manually covers estimated lethal attacks on enemy leaders only.
+Separate client > Launch game retains the old profile and saves. Use F8 only
+with that option. Both modes disable campaign cheats and remember your choice.
+Stock game was tested offline only. Follow server and room rules.
+
+Local games (turn Multiplayer off)
+1. Save your game. On your turn, dismiss dialogs and open WesnothSolver.exe.
+2. Click Initialize. Keep Wesnoth in front. Solver checks debug and Lua, enables
+   debug if needed and reuses an existing handler. You still have control.
+3. Click Take control when ready. Keep the map focused and F8 available.
+4. Click Release control to play manually. You can resume in the same game.
+Use :nodebug to turn debug off. Initialize again after loading a save, changing
+scenarios, restarting Solver or turning off debug.
+
+To switch modes mid-campaign, release control, change the switch and click
+Take control in the same Solver window. If other sides are still playing,
+Solver waits for your original side. It leaves rolls alone until then.
+Cancel stops the wait. If you loaded a save or changed scenarios while
+waiting, cancel and initialize again on your own turn.
+
+Finish manually
+Enable this option before Take control, with or without the campaign cheat.
+Solver pauses before a possible finishing blow, a recognized exit move or
+the final end-turn command in a survival mission. You take the entire action
+using normal rolls. Scripted triggers, allies and retaliation may end a mission
+without a pause.
+
+Late decisions are discarded and retried. Control returns on the tenth timeout
+or a decision taking at least ten times its budget. Heroes still get protection
+without an automatic handoff. When no objective remains, Solver waits up to
+three seconds for the result before requesting manual play.
+
+Optional single-player campaign cheat
+Save separately first. Turn on Campaign cheat before takeover, then click Take
+control. Release an active session to change
+modes. The switch starts off and resets when control ends.
+In default and deterministic modes, favorable rolls make your strikes and
+counterstrikes hit and enemy strikes miss. Fixed 0% and 100% chances still
+apply. Biased mode is unsupported. Scripted events may interfere. The fifth
+roll mismatch releases control. Both counters reset on takeover. Replays can desync and
+later deterministic events can change. Practice and CLI runs are unaffected.
+
+For standalone practice use WesnothSolver.exe --duel. Run WesDuel.exe --help
+for CLI options. Set --wesnoth "C:\path\to\wesnoth.exe" if needed.

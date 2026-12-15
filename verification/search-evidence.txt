@@ -1,0 +1,251 @@
+WesDuel.exe SHA-256 74BBBE82EE7FD37CCBD488886F72F122BBD70CABAA0F1F599EF4A4433E4DDF25
+
+WesDuel hamlets seed=261313 side=1 Loyalists vs teacher/Loyalists
+20261213 01:13:04 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261213 01:13:04 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Pikeman:- sides=2 fog=true unseen=0
+SEARCH budget=178 depth=6 expanded=435 focus=147 simulations=5312 elapsed=10 prior=9 pick=8
+WINNER: 1
+GAME_END_TURN: 21
+RESULT win map=hamlets seed=261313 side=1 faction=Loyalists enemy=Loyalists opponent=teacher turn=21 steps=163 first_ms=30 turn_ms=47 step_ms=45 over=0 fallback=0 wall_s=51.38 cli_cpu_ms=1172 cli_peak_mb=38.5 game_peak_mb=147.9 elapsed_ms=3274 teacher_actions=121 rollout_inputs=129 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261313 side=1 Loyalists vs default/Loyalists
+20261213 01:13:04 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2: ai_default_rca
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:1 villages=0:1 gold=100 leader=Red Mage:Javelineer sides=2 fog=false unseen=0
+SEARCH budget=45 depth=3 expanded=26 focus=9 simulations=2752 elapsed=6 prior=1 pick=1
+WINNER: 1
+GAME_END_TURN: 20
+RESULT win map=hamlets seed=261313 side=1 faction=Loyalists enemy=Loyalists opponent=default turn=20 steps=129 first_ms=33 turn_ms=25 step_ms=40 over=0 fallback=0 wall_s=6.19 cli_cpu_ms=469 cli_peak_mb=37.4 game_peak_mb=142.0 elapsed_ms=1854 teacher_actions=0 rollout_inputs=92 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261313 side=2 Loyalists vs teacher/Loyalists
+20261213 01:13:04 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261213 01:13:04 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Pikeman:- sides=2 fog=true unseen=0
+SEARCH budget=512 depth=5 expanded=161 focus=41 simulations=3712 elapsed=9 prior=4 pick=10
+WINNER: 2
+GAME_END_TURN: 26
+RESULT win map=hamlets seed=261313 side=2 faction=Loyalists enemy=Loyalists opponent=teacher turn=26 steps=244 first_ms=30 turn_ms=84 step_ms=97 over=0 fallback=0 wall_s=74.95 cli_cpu_ms=2859 cli_peak_mb=46.1 game_peak_mb=157.4 elapsed_ms=6669 teacher_actions=152 rollout_inputs=207 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261313 side=2 Loyalists vs default/Loyalists
+20261213 01:13:04 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: ai_default_rca
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:6 villages=1:1 gold=100 leader=White Mage:Javelineer sides=2 fog=false unseen=0
+SEARCH budget=472 depth=3 expanded=39 focus=63 simulations=3712 elapsed=11 prior=3 pick=3
+WINNER: 2
+GAME_END_TURN: 15
+RESULT win map=hamlets seed=261313 side=2 faction=Loyalists enemy=Loyalists opponent=default turn=15 steps=132 first_ms=21 turn_ms=28 step_ms=41 over=0 fallback=0 wall_s=6.07 cli_cpu_ms=594 cli_peak_mb=35.5 game_peak_mb=140.8 elapsed_ms=1999 teacher_actions=0 rollout_inputs=102 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261314 side=1 Rebels vs teacher/Rebels
+20261213 01:13:11 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261213 01:13:11 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Elvish Captain:- sides=2 fog=true unseen=0
+SEARCH budget=45 depth=5 expanded=169 focus=95 simulations=3392 elapsed=8 prior=1 pick=1
+WINNER: 1
+GAME_END_TURN: 26
+RESULT win map=hamlets seed=261314 side=1 faction=Rebels enemy=Rebels opponent=teacher turn=26 steps=200 first_ms=33 turn_ms=54 step_ms=46 over=0 fallback=0 wall_s=96.88 cli_cpu_ms=1813 cli_peak_mb=42.5 game_peak_mb=139.4 elapsed_ms=4183 teacher_actions=194 rollout_inputs=161 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261314 side=1 Rebels vs default/Rebels
+20261213 01:13:11 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2: ai_default_rca
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:1 villages=0:1 gold=100 leader=Elvish Ranger:White Mage sides=2 fog=false unseen=0
+SEARCH budget=45 depth=3 expanded=17 focus=21 simulations=2432 elapsed=8 prior=1 pick=1
+WINNER: 1
+GAME_END_TURN: 10
+RESULT win map=hamlets seed=261314 side=1 faction=Rebels enemy=Rebels opponent=default turn=10 steps=71 first_ms=22 turn_ms=34 step_ms=43 over=0 fallback=0 wall_s=7.00 cli_cpu_ms=453 cli_peak_mb=37.6 game_peak_mb=136.7 elapsed_ms=1125 teacher_actions=0 rollout_inputs=47 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261314 side=2 Rebels vs teacher/Rebels
+20261213 01:13:18 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261213 01:13:18 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Elvish Captain:- sides=2 fog=true unseen=0
+SEARCH budget=1400 depth=6 expanded=3284 focus=1011 simulations=6272 elapsed=18 prior=22 pick=38
+WINNER: 2
+GAME_END_TURN: 27
+RESULT win map=hamlets seed=261314 side=2 faction=Rebels enemy=Rebels opponent=teacher turn=27 steps=237 first_ms=31 turn_ms=45 step_ms=42 over=0 fallback=0 wall_s=80.76 cli_cpu_ms=2094 cli_peak_mb=40.3 game_peak_mb=142.4 elapsed_ms=5109 teacher_actions=164 rollout_inputs=196 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261314 side=2 Rebels vs default/Rebels
+20261213 01:13:56 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: ai_default_rca
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:6 villages=1:1 gold=100 leader=Elvish Captain:Elvish Marksman sides=2 fog=false unseen=0
+SEARCH budget=150 depth=4 expanded=134 focus=52 simulations=3712 elapsed=16 prior=7 pick=8
+WINNER: 2
+GAME_END_TURN: 21
+RESULT win map=hamlets seed=261314 side=2 faction=Rebels enemy=Rebels opponent=default turn=21 steps=158 first_ms=35 turn_ms=39 step_ms=65 over=0 fallback=0 wall_s=10.83 cli_cpu_ms=1188 cli_peak_mb=32.2 game_peak_mb=134.7 elapsed_ms=2850 teacher_actions=0 rollout_inputs=123 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261315 side=1 Northerners vs teacher/Northerners
+20261213 01:14:07 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261213 01:14:07 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Orcish Warrior:- sides=2 fog=true unseen=0
+SEARCH budget=872 depth=7 expanded=1203 focus=810 simulations=5472 elapsed=21 prior=7 pick=7
+DRAW:
+GAME_END_TURN: 61
+RESULT draw map=hamlets seed=261315 side=1 faction=Northerners enemy=Northerners opponent=teacher turn=61 steps=238 first_ms=29 turn_ms=86 step_ms=56 over=0 fallback=0 wall_s=192.55 cli_cpu_ms=3281 cli_peak_mb=40.8 game_peak_mb=184.7 elapsed_ms=6734 teacher_actions=439 rollout_inputs=215 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261315 side=1 Northerners vs default/Northerners
+20261213 01:14:19 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2: ai_default_rca
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:1 villages=0:1 gold=100 leader=Troll Rocklobber:Troll Rocklobber sides=2 fog=false unseen=0
+SEARCH budget=314 depth=7 expanded=2116 focus=839 simulations=5952 elapsed=21 prior=2 pick=2
+WINNER: 1
+GAME_END_TURN: 19
+RESULT win map=hamlets seed=261315 side=1 faction=Northerners enemy=Northerners opponent=default turn=19 steps=158 first_ms=31 turn_ms=45 step_ms=44 over=0 fallback=0 wall_s=9.34 cli_cpu_ms=875 cli_peak_mb=39.0 game_peak_mb=148.7 elapsed_ms=3042 teacher_actions=0 rollout_inputs=127 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261315 side=2 Northerners vs teacher/Northerners
+20261213 01:14:29 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261213 01:14:29 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Orcish Crossbowman:- sides=2 fog=true unseen=0
+SEARCH budget=560 depth=5 expanded=377 focus=117 simulations=4192 elapsed=11 prior=5 pick=10
+WINNER: 1
+GAME_END_TURN: 30
+RESULT loss map=hamlets seed=261315 side=2 faction=Northerners enemy=Northerners opponent=teacher turn=30 steps=174 first_ms=31 turn_ms=60 step_ms=47 over=0 fallback=0 wall_s=149.29 cli_cpu_ms=2297 cli_peak_mb=41.9 game_peak_mb=173.5 elapsed_ms=4536 teacher_actions=316 rollout_inputs=154 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261315 side=2 Northerners vs default/Northerners
+20261213 01:14:38 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: ai_default_rca
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:7 villages=1:1 gold=100 leader=Orcish Warrior:Orcish Slayer sides=2 fog=false unseen=0
+SEARCH budget=496 depth=5 expanded=211 focus=234 simulations=3872 elapsed=13 prior=3 pick=4
+WINNER: 2
+GAME_END_TURN: 17
+RESULT win map=hamlets seed=261315 side=2 faction=Northerners enemy=Northerners opponent=default turn=17 steps=138 first_ms=26 turn_ms=43 step_ms=38 over=0 fallback=0 wall_s=7.87 cli_cpu_ms=859 cli_peak_mb=39.1 game_peak_mb=156.8 elapsed_ms=2462 teacher_actions=0 rollout_inputs=107 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261316 side=1 Undead vs teacher/Undead
+20261213 01:14:46 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261213 01:14:46 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Dark Sorcerer:- sides=2 fog=true unseen=0
+SEARCH budget=45 depth=5 expanded=113 focus=81 simulations=3392 elapsed=9 prior=1 pick=1
+WINNER: 1
+GAME_END_TURN: 24
+RESULT win map=hamlets seed=261316 side=1 faction=Undead enemy=Undead opponent=teacher turn=24 steps=208 first_ms=28 turn_ms=50 step_ms=40 over=0 fallback=0 wall_s=49.21 cli_cpu_ms=1453 cli_peak_mb=39.7 game_peak_mb=141.6 elapsed_ms=3914 teacher_actions=152 rollout_inputs=168 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261316 side=1 Undead vs default/Undead
+20261213 01:14:47 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2: ai_default_rca
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:1 villages=0:1 gold=100 leader=Bone Shooter:Bone Shooter sides=2 fog=false unseen=0
+SEARCH budget=45 depth=2 expanded=8 focus=3 simulations=1792 elapsed=8 prior=1 pick=1
+WINNER: 1
+GAME_END_TURN: 17
+RESULT win map=hamlets seed=261316 side=1 faction=Undead enemy=Undead opponent=default turn=17 steps=138 first_ms=25 turn_ms=37 step_ms=39 over=0 fallback=0 wall_s=6.72 cli_cpu_ms=797 cli_peak_mb=34.4 game_peak_mb=136.9 elapsed_ms=2085 teacher_actions=0 rollout_inputs=108 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261316 side=2 Undead vs teacher/Undead
+20261213 01:14:54 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261213 01:14:54 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Deathblade:- sides=2 fog=true unseen=0
+SEARCH budget=552 depth=5 expanded=247 focus=25 simulations=3712 elapsed=10 prior=5 pick=6
+WINNER: 1
+GAME_END_TURN: 18
+RESULT loss map=hamlets seed=261316 side=2 faction=Undead enemy=Undead opponent=teacher turn=18 steps=122 first_ms=33 turn_ms=37 step_ms=40 over=0 fallback=0 wall_s=46.29 cli_cpu_ms=938 cli_peak_mb=36.6 game_peak_mb=141.4 elapsed_ms=2285 teacher_actions=145 rollout_inputs=94 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261316 side=2 Undead vs default/Undead
+20261213 01:15:35 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: ai_default_rca
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:7 villages=1:1 gold=100 leader=Deathblade:Deathblade sides=2 fog=false unseen=0
+SEARCH budget=544 depth=5 expanded=193 focus=48 simulations=3872 elapsed=11 prior=5 pick=9
+WINNER: 2
+GAME_END_TURN: 22
+RESULT win map=hamlets seed=261316 side=2 faction=Undead enemy=Undead opponent=default turn=22 steps=168 first_ms=21 turn_ms=39 step_ms=39 over=0 fallback=0 wall_s=8.09 cli_cpu_ms=563 cli_peak_mb=34.5 game_peak_mb=142.9 elapsed_ms=2781 teacher_actions=0 rollout_inputs=131 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261317 side=1 Drakes vs teacher/Drakes
+20261213 01:15:40 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+20261213 01:15:40 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Drake Arbiter:- sides=2 fog=true unseen=0
+SEARCH budget=1160 depth=6 expanded=1681 focus=516 simulations=6272 elapsed=16 prior=12 pick=12
+WINNER: 1
+GAME_END_TURN: 14
+RESULT win map=hamlets seed=261317 side=1 faction=Drakes enemy=Drakes opponent=teacher turn=14 steps=97 first_ms=31 turn_ms=41 step_ms=43 over=0 fallback=0 wall_s=27.83 cli_cpu_ms=844 cli_peak_mb=38.3 game_peak_mb=142.2 elapsed_ms=1904 teacher_actions=62 rollout_inputs=75 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261317 side=1 Drakes vs default/Drakes
+20261213 01:15:44 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2: ai_default_rca
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:1 villages=0:1 gold=100 leader=Drake Arbiter:Drake Flare sides=2 fog=false unseen=0
+SEARCH budget=45 depth=3 expanded=17 focus=23 simulations=2272 elapsed=8 prior=3 pick=1
+WINNER: 1
+GAME_END_TURN: 11
+RESULT win map=hamlets seed=261317 side=1 faction=Drakes enemy=Drakes opponent=default turn=11 steps=76 first_ms=20 turn_ms=24 step_ms=40 over=0 fallback=0 wall_s=5.28 cli_cpu_ms=391 cli_peak_mb=32.1 game_peak_mb=138.4 elapsed_ms=1152 teacher_actions=0 rollout_inputs=52 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261317 side=2 Drakes vs teacher/Drakes
+20261213 01:15:49 info ai/config: Successfully read AI configuration from file '~add-ons/selected_teacher/ai.cfg'
+20261213 01:15:49 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1:
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=fog fog=true,true shroud=false,false
+turn=1 units=1:0 villages=0:0 gold=100 leader=Fire Drake:- sides=2 fog=true unseen=0
+SEARCH budget=45 depth=3 expanded=26 focus=44 simulations=2752 elapsed=9 prior=1 pick=1
+WINNER: 2
+GAME_END_TURN: 10
+RESULT win map=hamlets seed=261317 side=2 faction=Drakes enemy=Drakes opponent=teacher turn=10 steps=64 first_ms=33 turn_ms=43 step_ms=39 over=0 fallback=0 wall_s=26.81 cli_cpu_ms=625 cli_peak_mb=34.5 game_peak_mb=145.5 elapsed_ms=1218 teacher_actions=68 rollout_inputs=47 vision=fog policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0
+
+WesDuel hamlets seed=261317 side=2 Drakes vs default/Drakes
+20261213 01:16:08 info ai/config: Successfully read AI configuration from file '~add-ons/WesDuel/ai.cfg'
+AI_IDENTIFIER 1: ai_default_rca
+AI_IDENTIFIER 2:
+VERSION: 1.18.8
+vision=open fog=false,false shroud=false,false
+turn=1 units=1:7 villages=1:1 gold=100 leader=Drake Arbiter:Fire Drake sides=2 fog=false unseen=0
+SEARCH budget=228 depth=4 expanded=322 focus=333 simulations=6272 elapsed=14 prior=9 pick=9
+WINNER: 2
+GAME_END_TURN: 12
+RESULT win map=hamlets seed=261317 side=2 faction=Drakes enemy=Drakes opponent=default turn=12 steps=75 first_ms=23 turn_ms=26 step_ms=41 over=0 fallback=0 wall_s=5.69 cli_cpu_ms=438 cli_peak_mb=32.8 game_peak_mb=138.5 elapsed_ms=1212 teacher_actions=0 rollout_inputs=53 vision=open policy=search weights=1.28314,1.07814,0.81342,0.75122,1.32457,1.14296 skipped=0

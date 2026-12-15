@@ -1,0 +1,16 @@
+Scenario,Label,Baseline,ExpectedDamageOnly,Difficulty,Seed,Result,Turn,Recruits,Rollouts,Steps,MaxOpeningMs,MaxTurnMs,MaxRegularMs,Timeouts,Skipped
+DW,horizonMore,False,False,HARD,101,victory,22,53,421,502,30,282,515,0,0
+DW,horizonMatch,False,False,HARD,1213,handoff,17,25,185,264,33,405,530,0,0
+DW,horizonMatch,False,False,HARD,1511,handoff,12,17,154,188,26,1635,503,0,0
+DW,horizonMore,False,False,HARD,167,victory,27,59,471,579,27,1590,475,0,0
+DW,horizonMatch,False,False,HARD,1811,handoff,8,17,117,153,23,261,458,0,0
+DW,horizonMore,False,False,HARD,301,handoff,24,19,213,287,37,1944,644,0,0
+DW,horizonKeep,False,False,HARD,321,handoff,14,19,153,204,27,424,572,0,0
+DW,horizonMore,False,False,HARD,607,handoff,15,13,114,172,23,1657,524,0,0
+DW,horizonKeep,False,False,HARD,627,victory,22,53,457,553,34,425,481,0,0
+DW,horizonMore,False,False,HARD,73,victory,20,50,389,455,26,206,551,0,0
+DW,horizonMore,False,False,HARD,911,handoff,18,28,211,306,39,442,580,0,0
+DW,horizonKeep,False,False,HARD,931,handoff,6,15,79,107,32,241,534,0,0
+HTTT,horizonKeep,False,False,NORMAL,321,victory,9,8,67,89,29,73,247,0,0
+HTTT,horizonKeep,False,False,NORMAL,627,victory,10,8,79,100,29,176,326,0,0
+HTTT,horizonKeep,False,False,NORMAL,931,victory,9,8,68,89,42,70,315,0,0

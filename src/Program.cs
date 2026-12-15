@@ -11,7 +11,7 @@ using System.Threading;
 
 internal sealed class Program
 {
-    static readonly string[] Factions = {"Undead","Loyalists","Rebels","Northerners","Drakes","Knalgan Alliance"};
+    internal static readonly string[] Factions = {"Undead","Loyalists","Rebels","Northerners","Drakes","Knalgan Alliance"};
     static readonly Dictionary<string,string> Maps = new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase) {
         {"freelands","multiplayer_The_Freelands"}, {"ruined","multiplayer_Ruined_Passage"},
         {"basilisk","WesDuel_Basilisk"}, {"statues","multiplayer_Basilisk"},
@@ -21,11 +21,22 @@ internal sealed class Program
     static readonly string Home = AppDomain.CurrentDomain.BaseDirectory;
     static readonly Assembly Bundle = Assembly.GetExecutingAssembly();
     string exe = Environment.GetEnvironmentVariable("WESNOTH_EXE");
+    readonly Action<string> observer;
+    volatile bool cancelled;
+    internal string Outcome { get; private set; }
+    internal string PlayerFaction { get { return faction; } }
+    internal int EndTurn { get { return endTurn; } }
+    internal bool TimedOut { get { return overruns > 0; } }
+
+    internal Program(Action<string> observer = null) { this.observer=observer; }
     string faction = "auto", enemy = "Loyalists", map = "freelands", opponent = "teacher";
-    bool trace, quiet;
+    string vision="fog", policy="search";
+    bool trace, quiet, baseline, visionChecked, capture;
+    int framesThisTurn;
     int side = 1, turns = 60, seed = 1;
     string root, reply;
-    int steps, fallbacks, overruns, winner, endTurn, requests;
+    double[] weights;
+    int steps, fallbacks, overruns, winner, endTurn, requests, rollouts;
     readonly int[] maxima = new int[3];
     bool draw, error;
     long started, resultTime;
@@ -48,14 +59,19 @@ WesDuel.exe play [options]
   --faction NAME     our faction, default auto (Drakes vs Rebels, otherwise
                      Undead)
   --enemy NAME       other faction, default Loyalists
-  --opponent NAME    teacher (frozen package) or default (Wesnoth RCA)
+  --opponent NAME    JonAi (bundled, alias teacher) or default (Wesnoth RCA)
   --side 1|2         our seat, default 1
   --seed N           engine seed, default 1
   --turns N          turn cap, default 60
+  --weights VECTOR    override CMA-ES duel weights, six values (0.4 to 2.4)
+  --policy NAME      search (default), rollout or baseline
+  --vision MODE      fog (default, both sides), open (both without fog)
+                     fog and open filter units using our side's visibility
   --trace            print individual decisions
+  --capture          emit up to two visible-side training frames per turn
   --quiet            print the RESULT line only
 Factions: Undead, Loyalists, Rebels, Northerners, Drakes, Knalgan
-Uses full board information. Engine-checked actions only. No online play.");
+Only side-visible units. Engine-checked actions only. No online play.");
     }
     static string Faction(string value)
     {
@@ -70,11 +86,12 @@ Uses full board information. Engine-checked actions only. No online play.");
         if (!int.TryParse(value,out n) || n<lo || n>hi) throw new ArgumentException("Expected "+lo+".."+hi+", got "+value);
         return n;
     }
-    void Parse(string[] args)
+    internal void Parse(string[] args)
     {
         if (args[0]!="play") throw new ArgumentException("Expected play or --help");
         for (int i=1;i<args.Length;i++) {
             string key=args[i];
+            if (key=="--capture") { capture=true; continue; }
             if (key=="--trace") { trace=true; continue; }
             if (key=="--quiet") { quiet=true; continue; }
             if (++i>=args.Length) throw new ArgumentException("Missing value for "+key);
@@ -87,19 +104,42 @@ Uses full board information. Engine-checked actions only. No online play.");
                 case "--faction": faction=value=="auto" ? "auto" : Faction(value); break;
                 case "--enemy": enemy=Faction(value); break;
                 case "--map": if(!Maps.ContainsKey(value)) throw new ArgumentException("Unknown map: "+value); map=value; break;
-                case "--opponent": if(value!="teacher" && value!="default") throw new ArgumentException("Unknown opponent"); opponent=value; break;
+                case "--vision":
+                    if(value!="fog" && value!="open") throw new ArgumentException("Unknown vision mode");
+                    vision=value;
+                    break;
+                case "--weights":
+                    weights=Array.ConvertAll(value.Split(','),x=>double.Parse(x,NumberStyles.Float,CultureInfo.InvariantCulture));
+                    if(weights.Length!=6 || weights.Any(x=>!(x>=.4 && x<=2.4))) throw new ArgumentException("Invalid weights");
+                    break;
+                case "--policy":
+                    if(value!="baseline" && value!="rollout" && value!="search") throw new ArgumentException("Unknown policy");
+                    policy=value;
+                    baseline=value=="baseline";
+                    break;
+                case "--opponent":
+                    if(value.Equals("JonAi",StringComparison.OrdinalIgnoreCase)) value="teacher";
+                    if(value!="teacher" && value!="default") throw new ArgumentException("Unknown opponent");
+                    opponent=value;
+                    break;
                 default: throw new ArgumentException("Unknown option: "+key);
             }
         }
         if (faction=="auto") faction=enemy=="Rebels" ? "Drakes" : "Undead";
-        if (String.IsNullOrEmpty(exe)) exe = new[] {
+        if (String.IsNullOrEmpty(exe)) exe=FindGame();
+        if (!File.Exists(exe)) throw new FileNotFoundException("Cannot find Wesnoth. Set --wesnoth PATH");
+        exe=Path.GetFullPath(exe);
+    }
+
+    internal static string FindGame()
+    {
+        return new[] {
+            Environment.GetEnvironmentVariable("WESNOTH_EXE"),
             Path.Combine(Home,"wesnoth.exe"),
             @"D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe",
             @"C:\Program Files (x86)\Steam\steamapps\common\wesnoth\wesnoth.exe",
             @"C:\Program Files\Battle for Wesnoth 1.18\wesnoth.exe"
         }.FirstOrDefault(File.Exists);
-        if (!File.Exists(exe)) throw new FileNotFoundException("Cannot find Wesnoth. Set --wesnoth PATH");
-        exe=Path.GetFullPath(exe);
     }
 
     void Install()
@@ -125,16 +165,22 @@ Uses full board information. Engine-checked actions only. No online play.");
                 }
             }
         }
+        File.WriteAllText(Path.Combine(ai,"vision.txt"),vision);
+        if(policy=="rollout") File.WriteAllText(Path.Combine(ai,"rollout.txt"),"1");
+        if(baseline) File.WriteAllText(Path.Combine(ai,"baseline.txt"),"1");
+        if(observer!=null) File.WriteAllText(Path.Combine(ai,"stream.txt"),"1");
         reply=Path.Combine(ai,"answer.txt");
         File.WriteAllText(reply,"0 0\n");
     }
     ProcessStartInfo Command()
     {
         int other=3-side;
+        string fog=vision=="fog" ? "yes" : "no";
         string args = "--wnoconsole --no-log-to-file --nogui --nodelay --nosound --exit-at-end --multiplayer --era era_default"
             +" --log-info=ai/testing,ai/config --userdata-dir \""+root+"\" --userconfig-dir \""+root+"\" --usercache-dir \""+root+"\\cache\""
             +" --scenario "+Maps[map]+" --rng-seed "+seed+" --turns "+turns
             +" --controller 1:ai --controller 2:ai --side \""+side+":"+faction+"\" --side \""+other+":"+enemy+"\""
+            +" --parm 1:fog:"+fog+" --parm 2:fog:"+fog
             +" --ai-config "+side+":~add-ons/WesDuel/ai.cfg"
             +(opponent=="teacher"?" --log-debug=ai/stage/rca --ai-config "+other+":~add-ons/selected_teacher/ai.cfg":"");
         var info=new ProcessStartInfo(exe,args) {
@@ -170,8 +216,13 @@ Uses full board information. Engine-checked actions only. No online play.");
         } else if(trace && !quiet && line.Length>0) Console.Error.WriteLine(line);
     }
 
+    readonly SolverSession engine=new SolverSession();
     void Receive(string line)
     {
+        if(line.StartsWith("WD@ ")) {
+            if(observer!=null) observer(line);
+            return;
+        }
         if(line.StartsWith("WD> ")) {
             started=elapsed.ElapsedMilliseconds;
             pending=int.Parse(line.Substring(4));
@@ -180,10 +231,20 @@ Uses full board information. Engine-checked actions only. No online play.");
             return;
         }
         if(line.StartsWith("WD? ")) {
-            requests++;
             int pos=line.IndexOf(' ',4);
             var id=line.Substring(4,pos-4);
-            int decision=Planner.Choose(line.Substring(pos+1));
+            if(!id.Contains(".")) requests++;
+            string decision;
+            Planner.Tuning=weights;
+            try { decision=engine.Reply(line.Substring(pos+1)); }
+            finally { Planner.Tuning=null; }
+            string payload=engine.Payload;
+            if(payload!=null && payload.Contains("#")) rollouts++;
+            if(payload!=null && capture && !quiet && framesThisTurn<2 && Planner.SearchReport!=null && payload.Contains("~")) {
+                framesThisTurn++;
+                Console.WriteLine("FRAME "+payload);
+            }
+            if(payload!=null && Planner.SearchReport!=null && trace && !quiet) Console.WriteLine("SEARCH "+Planner.SearchReport);
             // Only complete, matching lines are accepted. The Lua reader may briefly
             // hold the previous answer open, so retry within a small bounded window.
             for(int i=0;i<15;i++) {
@@ -205,8 +266,15 @@ Uses full board information. Engine-checked actions only. No online play.");
             if(f[4]=="local") fallbacks++;
             if(index!=++steps || pending!=budget) error=true;
             pending=0;
+            if(observer!=null) observer(line);
             if(trace && !quiet) Console.WriteLine(line);
         } else if(line.StartsWith("WD# ")) {
+            if(line.StartsWith("WD# turn=")) framesThisTurn=0;
+            if(line.StartsWith("WD# vision=")) {
+                var flags=vision=="fog" ? "true,true" : "false,false";
+                visionChecked=line=="WD# vision="+vision+" fog="+flags+" shroud=false,false";
+                if(!visionChecked) { error=true; Stop(); }
+            }
             try {
                 child.Refresh();
                 peakBytes=Math.Max(peakBytes,child.PeakWorkingSet64);
@@ -228,18 +296,26 @@ Uses full board information. Engine-checked actions only. No online play.");
 
     void Stop()
     {
-        try { if(!child.HasExited) child.Kill(); } catch(InvalidOperationException) {}
+        try { if(!child.HasExited) child.Kill(); }
+        catch(InvalidOperationException) { /* not started or already disposed */ }
+        catch(System.ComponentModel.Win32Exception) { if(!child.HasExited) throw; }
     }
-    int Run()
+    internal void Cancel()
+    {
+        cancelled=true;
+        Stop();
+    }
+
+    internal int Run()
     {
         try {
             Install();
             child.StartInfo=Command();
-            if(!quiet) Console.WriteLine("WesDuel {0} seed={1} side={2} {3} vs {4}/{5}",map,seed,side,faction,opponent,enemy);
+            if(!quiet) Console.WriteLine("WesDuel {0} seed={1} side={2} {3} vs {4}/{5}",map,seed,side,faction,opponent=="teacher"?"JonAi":opponent,enemy);
             elapsed.Start();
             watchdog=new Timer(CheckDeadline,null,Timeout.Infinite,Timeout.Infinite);
             child.Start();
-            Console.CancelKeyPress+=(s,e)=>{ e.Cancel=true; Stop(); };
+            if(cancelled) Stop();
             child.ErrorDataReceived+=(s,e)=>{if(e.Data!=null) Log(e.Data);};
             child.BeginErrorReadLine();
             string line;
@@ -253,17 +329,24 @@ Uses full board information. Engine-checked actions only. No online play.");
             }
             if(watchdogFired) { overruns++; error=true; }
             if(steps!=requests || pending!=0 || overruns>0) error=true;
+            if(!visionChecked) {
+                Console.Error.WriteLine("Unconfirmed side visibility. Ignoring game result.");
+                error=true;
+            }
             if(opponent=="teacher" && (!teacherLoaded || teacherActions==0)) {
                 Console.Error.WriteLine("No verified reference actions. Ignoring game result.");
                 error=true;
             }
             if(child.ExitCode!=0 || endTurn==0 || steps==0 || requests==0 || (winner==0 && !draw) || (winner!=0 && draw)) error=true;
             string result=error?"error":draw?"draw":winner==side?"win":"loss";
+            Outcome=cancelled?"cancelled":result;
+            if(observer!=null) return cancelled || error ? 2 : 0;
             var me=Process.GetCurrentProcess();
-            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} skipped={20}",
+            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} vision={22} policy={23} weights={24} skipped={20}",
                 result,map,seed,side,faction.Replace(" ","_"),enemy.Replace(" ","_"),opponent,endTurn,steps,
                 maxima[0],maxima[1],maxima[2],overruns,fallbacks,elapsed.Elapsed.TotalSeconds,
-                me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped);
+                me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped,rollouts,vision,policy,
+                policy=="search" ? String.Join(",",(weights ?? Planner.DuelWeights).Select(x=>x.ToString("G",CultureInfo.InvariantCulture))) : "none");
             return error || overruns!=0 ? 2:0;
         } finally {
             Stop();
@@ -278,7 +361,12 @@ Uses full board information. Engine-checked actions only. No online play.");
     {
         Thread.CurrentThread.CurrentCulture=CultureInfo.InvariantCulture;
         if(args.Length==0 || args[0]=="--help" || args[0]=="-h") { Help(); return 0; }
-        try { var app=new Program(); app.Parse(args); return app.Run(); }
+        try {
+            var app=new Program();
+            app.Parse(args);
+            Console.CancelKeyPress+=(s,e)=>{ e.Cancel=true; app.Cancel(); };
+            return app.Run();
+        }
         catch(Exception ex) { Console.Error.WriteLine(ex.Message); return 2; }
     }
 }
