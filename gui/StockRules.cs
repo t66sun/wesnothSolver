@@ -75,13 +75,47 @@ internal sealed class StockRules
         if(language=="zh_CN") ReadMo(Path.Combine(game,"translations","zh_CN","LC_MESSAGES","wesnoth-units.mo"));
     }
     static string Word(string s) { return s.Trim().TrimStart('_').Trim().Trim('"'); }
+    // Several mainline movement types share tables in core/macros/movetypes.cfg.
+    // Read only these data blocks, in place, so later per-type overrides win.
+    // No recursive expansion, includes, or save/add-on input.
+    static IEnumerable<string> MovementLines(string file)
+    {
+        string path=Path.Combine(Path.GetDirectoryName(file),"macros","movetypes.cfg");
+        var tables=new Dictionary<string,List<string>>();
+        if(File.Exists(path)) {
+            List<string> rows=null;
+            foreach(string line in File.ReadLines(path)) {
+                string s=line.Trim();
+                if(s.StartsWith("#define ")) {
+                    string name=s.Substring(8).TrimStart().Split(' ')[0];
+                    rows=null;
+                    if(name=="FLY_MOVE" || name=="FLY_DEFENSE" || name=="DRAKEFLY_MOVE" ||
+                        name=="MOUNTAIN_MOVE" || name=="MOUNTAIN_DEFENSE")
+                        tables[name]=rows=new List<string>();
+                } else if(s=="#enddef") rows=null;
+                else if(rows!=null) rows.Add(line);
+            }
+        }
+        foreach(string line in File.ReadLines(file)) {
+            string s=line.Trim();
+            if(s.Length>2 && s[0]=='{' && s[s.Length-1]=='}') {
+                string[] args=s.Substring(1,s.Length-2).Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);
+                List<string> rows;
+                if(args.Length>0 && tables.TryGetValue(args[0],out rows)) {
+                    foreach(string row in rows) yield return args.Length==2?row.Replace("{DEFENSE_NUMBER}",args[1]):row;
+                    continue;
+                }
+            }
+            yield return line;
+        }
+    }
     void Parse(string file,bool movement)
     {
         string start=movement?"[movetype]":"[unit_type]";
         Kind t=null;
         Weapon w=null;
         string group="";
-        foreach(string line in File.ReadLines(file)) {
+        foreach(string line in movement?MovementLines(file):File.ReadLines(file)) {
             string s=line.Trim();
             if(s==start) { t=new Kind(); w=null; group=""; continue; }
             if(t==null || s.Length<2 || s[0]=='#') continue;

@@ -234,6 +234,14 @@ y=3
         Check(elf.CostTo(Board.Terrain("Wwf^Tf",1))==3 &&
             elf.CostTo(Board.Terrain("Wwf",1))==1 && types.Find("Troll Whelp").Hit(Board.Terrain("Wwf",1))==70,
             "a grove uses the worst ford component, a bare ford uses the best");
+        var dwarf=types.Find("Dwarvish Fighter");
+        var bat=types.Find("Vampire Bat");
+        Check(dwarf.CostTo(grove)==1 && dwarf.Hit(Board.Terrain("Mm^Tf",1))==30 &&
+            types.Find("Drake Fighter").CostTo(Board.Terrain("Uu^Tf",1))==3,
+            "grove components inherit mountain and drake movement tables");
+        Check(bat.CostTo(Board.Terrain("Gg",1))==1 && bat.CostTo(grove)==2 &&
+            bat.Hit(Board.Terrain("Gg",1))==40 && types.Find("Ghost").Hit(Board.Terrain("Gg",1))==50,
+            "flying defaults retain explicit fungus costs and unit-specific defense");
         Console.WriteLine("PASS Hamlets fungus reach, overlays and unit costs");
     }
     static Board Snapshot(StockSight frame)
