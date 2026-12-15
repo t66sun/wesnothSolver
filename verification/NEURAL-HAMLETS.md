@@ -77,3 +77,10 @@ The 36,367-byte [model file](../neural/models/hamlets.wsnn) reproduced byte-for-
 | Shipped CLI host | `88008384CE4EB095365A4BEB313421943EAA856881A3C73757BD79E2245E0461` |
 
 The legacy feature tests, tactical input tests, seeded training test, signpost reservation test, stock adapter, strict CLI match, desktop selection and practice launch passed. The existing release checks passed with unchanged executable and manifest hashes. The model and provider are development artifacts and are excluded from the Windows release ZIP.
+
+
+## Manual calibration experiment
+
+We kept the published weights fixed and tested a separate candidate. For each selected input column and hidden unit we added `adjustment * output[h] / sum(output²)` to its incoming weight. Adjustments were −16 for risk, +7 for kill, −8 for death, −3 for end-turn, +2.5 for cover and +4 for capturing enemy villages. The tanh layer changes the effective shift across positions. This changed 240 weights and left the architecture intact.
+
+Using the same executable and repeating the test seeds, the candidate scored 1/5 on Dead Water (19202), 4/5 on Heir to the Throne (all except 19203) and 0/8 against Classic. There were no timeouts, skipped actions or handoffs. It did not improve direct play and the small campaign sample is inconclusive. The original trained weights remain the default.
