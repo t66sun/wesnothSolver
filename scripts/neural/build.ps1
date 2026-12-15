@@ -1,12 +1,13 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([string]$Package,[switch]$Tactics,[switch]$Plans,[switch]$Deep)
+param([string]$Package,[switch]$Tactics,[switch]$Plans,[switch]$Deep,[switch]$Rollout)
+if($Rollout -and (!$Deep -or !$Package)){throw '-Rollout requires -Deep and a separate -Package path'}
 if($Deep){$Tactics=$Plans=$true}
 $entry=if($Deep){'deep\main.cpp'}else{'main.cpp'}
 $variant=if($Deep){'neural-arena'}elseif($Tactics){'neural-hamlets'}else{'neural-demo'}
 if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/$variant"}
 if($Plans -and !$Tactics){throw '-Plans requires -Tactics'}
-$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'}; if($Deep){'/DWSNN_DEEP'})
+$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'}; if($Deep){'/DWSNN_DEEP'}; if($Rollout){'/DWSNN_LEARNING'})
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'

@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,ParameterSetName='Evaluate')][string]$Package,
+    [Parameter(ParameterSetName='Evaluate')][switch]$Prepare,
     [Parameter(Mandatory,ParameterSetName='Collect')][switch]$Collect,
     [Parameter(Mandatory)][string]$Output,
     [string]$Game=$env:WESNOTH_EXE,
@@ -47,6 +48,15 @@ $bot=$bot.Replace("local prefix=id..' '","local prefix=wesnoth.current.side..'/'
 $work=(New-Item -ItemType Directory -Path $Output).FullName
 $bin=(New-Item -ItemType Directory -Path "$work/bin").FullName
 $hostFile="$bin\NeuralArena.exe"
+$prepared=$false
+function New-ArenaDirectory([string]$Name){
+    $dir=(New-Item -ItemType Directory -Path "$work/$Name").FullName
+    $addon=(New-Item -ItemType Directory -Path "$dir/data/add-ons/WesDuel").FullName
+    Copy-Item -LiteralPath "$root/src/board.lua","$root/src/ai.cfg" -Destination $addon
+    Set-Content -LiteralPath "$addon/_main.cfg" -Value $era -Encoding utf8NoBOM
+    Set-Content -LiteralPath "$addon/bot.lua" -Value $bot -Encoding utf8NoBOM
+    return $dir
+}
 try {
     if($Collect){
         $refs=@('/define:COLLECT','/main:NeuralArena','/r:System.IO.Compression.dll',"$root\src\*.cs","$root\neural\RecordClassic.cs")
@@ -61,14 +71,17 @@ try {
     }
     & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /optimize+ /platform:x64 /codepage:65001 "/out:$hostFile" @refs "$root\tests\NeuralArena.cs"
     if($LASTEXITCODE){throw 'Arena build failed'}
+    if($Prepare){
+        $null=New-ArenaDirectory 'template'
+        @{game=$Game; faction=$Faction; leader=$Leader; roster=$roster; engine=$id} |
+            ConvertTo-Json | Set-Content -LiteralPath "$work/arena.json" -Encoding utf8NoBOM
+        $prepared=$true
+        return
+    }
     $sides=if($Collect){1}else{1,2}
     $games=foreach($seed in $Seeds){
         foreach($side in $sides){
-            $dir=(New-Item -ItemType Directory -Path "$work/$seed-$side").FullName
-            $addon=(New-Item -ItemType Directory -Path "$dir/data/add-ons/WesDuel").FullName
-            Copy-Item -LiteralPath "$root/src/board.lua","$root/src/ai.cfg" -Destination $addon
-            Set-Content -LiteralPath "$addon/_main.cfg" -Value $era -Encoding utf8NoBOM
-            Set-Content -LiteralPath "$addon/bot.lua" -Value $bot -Encoding utf8NoBOM
+            $dir=New-ArenaDirectory "$seed-$side"
             [pscustomobject]@{Dir=$dir;Seed=$seed;Side=$side}
         }
     }
@@ -83,6 +96,6 @@ try {
     }
 } finally {
     foreach($path in "$bin\WesDuel.exe","$bin/engines/$id/NeuralDemo.exe",$hostFile){
-        if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
+        if(!$prepared -and (Test-Path -LiteralPath $path)){Remove-Item -LiteralPath $path}
     }
 }

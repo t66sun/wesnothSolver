@@ -1,5 +1,8 @@
 #pragma once
 #include "observation.hpp"
+#ifdef WSNN_LEARNING
+#include "trajectory.hpp"
+#endif
 
 namespace wsnn::deep {
 // Optional residual preferences are in logit units. A model with no tuning
@@ -90,6 +93,9 @@ inline void runSession() {
     std::wstring active;
     Network net;
     int last = 0;
+#ifdef WSNN_LEARNING
+    Trajectory rollout;
+#endif
     while (std::getline(std::cin,line)) {
         const auto data = parse(line);
         int id = requestId(data);
@@ -108,9 +114,14 @@ inline void runSession() {
         const auto b = board(data);
         const Options options(b);
         Ranking ranking(b,net,options);
+#ifdef WSNN_LEARNING
+        size_t chosen = rollout.choose(data,b,ranking,id);
+#else
         ranking.legal(id,1);
+        size_t chosen = ranking.indices.front();
+#endif
         reply(id);
-        order(std::cout,options.rows[ranking.indices.front()].action);
+        order(std::cout,options.rows[chosen].action);
         std::cout << '}' << std::endl;
         last = id;
     }

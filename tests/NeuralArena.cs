@@ -99,7 +99,9 @@ internal sealed class NeuralArena
         roster = string.Join(",",args[4].Split(',').OrderBy(x => x,StringComparer.Ordinal));
         int side = int.Parse(args[6]);
         seats[side] = new SolverSession(args[7],args[8],false);
-        seats[3-side] = new SolverSession("classic","",false);
+        seats[3-side] = args.Length == 11
+            ? new SolverSession(args[7],args[10],false)
+            : new SolverSession("classic","",false);
 #if COLLECT
         RecordClassic.Install(seats[1],examples);
         RecordClassic.Install(seats[2],examples);

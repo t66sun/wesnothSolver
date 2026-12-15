@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 from pathlib import Path
 import random
 import struct
@@ -9,8 +10,8 @@ import subprocess
 import tempfile
 
 
-def run(*args, data="", ok=True, cwd=None):
-    p = subprocess.run([exe, *args], input=data, capture_output=True, cwd=cwd, text=True, timeout=20)
+def run(*args, data="", ok=True, cwd=None, env=None):
+    p = subprocess.run([exe, *args], input=data, capture_output=True, cwd=cwd, text=True, timeout=20, env=env)
     assert p.returncode == (0 if ok else 2), (args, p.stdout[:150], p.stderr)
     return p.stdout
 
@@ -94,12 +95,28 @@ def check(root):
         assert query["id"] == 1 and query["queries"] == [dict(type="legal", hire=1, to=2001)]
         assert reply["id"] == 2 and reply["type"] == kind
     run(data=line, cwd=root, ok=False)
+    if options.rollout:
+        pos.update(side=1, roster=[])
+        baseline = json.dumps(pos) + "\n"
+        env = dict(os.environ, WSNN_TRACE=str(root), WSNN_SIDE="1", WSNN_SEED="35",
+                   WSNN_RATE="1", WSNN_TEMP=".7", WSNN_TOP="4")
+        action = json.loads(run(data=baseline, cwd=root, env=env))
+        raw = (root / "policy-1.wsrt").read_bytes()
+        assert struct.unpack_from("<4sI", raw) == (b"WSR1", 160)
+        turn, n, pick, villages, value, gold, hp, temp = struct.unpack_from("<IIIfffff", raw, 8)
+        assert (turn, n, pick, action["type"]) == (5, 3, 0, "end")
+        assert abs(temp - .7) < .00001 and abs(hp - 2/3) < 1e-6
+        assert gold == 20 and villages == 0 and value == 0
+        assert len(raw) == 40+3*162*4
+        print("PASS on-policy sampling, trajectory shape and game-side observations")
     print("PASS deep schema, forward, packed examples, malformed models and legal queries")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("exe", type=Path)
-    exe = parser.parse_args().exe.resolve(strict=True)
+    parser.add_argument("--rollout", action="store_true")
+    options = parser.parse_args()
+    exe = options.exe.resolve(strict=True)
     with tempfile.TemporaryDirectory() as tmp:
         check(Path(tmp))
