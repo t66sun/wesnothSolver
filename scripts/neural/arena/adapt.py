@@ -1,5 +1,6 @@
 """Add small, auditable ReLU preferences directly to an exported policy."""
 import argparse
+from copy import deepcopy
 import json
 import math
 from pathlib import Path
@@ -61,6 +62,27 @@ def augment(data, terms):
         layers[-1]["weights"][0].extend([gain, gain*leak])
 
 
+def remove_preferences(data, terms):
+    """Recover the preceding policy only when the full recipe round-trips."""
+    count = 2 * len(terms)
+    layers = data["layers"]
+    if not count or len(layers) < 2 or any(len(layer["bias"]) <= count for layer in layers[:-1]):
+        raise ValueError("The model cannot contain this recipe")
+    base = deepcopy(data)
+    for depth, layer in enumerate(base["layers"]):
+        if depth < len(layers) - 1:
+            del layer["weights"][-count:]
+            del layer["bias"][-count:]
+        if depth:
+            for row in layer["weights"]:
+                del row[-count:]
+    check = deepcopy(base)
+    augment(check, terms)
+    if check != data:
+        raise ValueError("The recipe does not reproduce the supplied model")
+    return base
+
+
 def step_direction(fisher, gradient, budget):
     # The local KL estimate of a step d is d.T @ F @ d / 2.
     if not 0 < budget < .25:
@@ -111,18 +133,26 @@ if __name__ == "__main__":
     p.add_argument("model", type=Path)
     p.add_argument("recipe", type=Path)
     p.add_argument("output", type=Path)
-    p.add_argument("--batches", type=Path, nargs="+")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--batches", type=Path, nargs="+")
+    mode.add_argument("--remove", action="store_true", help="Recover the parent of an exact recipe")
     p.add_argument("--budget", type=float, default=.006)
     args = p.parse_args()
     policy = json.loads(args.model.read_text("ascii"))
     changes = json.loads(args.recipe.read_text("utf8"))
-    if args.batches:
-        estimate(policy["inputs"], changes, args.batches, args.model.parent, args.budget)
-    augment(policy, changes)
+    if args.remove:
+        policy = remove_preferences(policy, changes)
+    else:
+        if args.batches:
+            estimate(policy["inputs"], changes, args.batches, args.model.parent, args.budget)
+        augment(policy, changes)
     text = json.dumps(policy, separators=(",", ":"), allow_nan=False).replace("],[", "],\n[")
     if len(text)+1 > 4*1024*1024:
         p.error("Adapted model is too large")
     with args.output.open("x", encoding="ascii", newline="\n") as f:
         f.write(text + "\n")
-    for term in changes:
-        print(f'{term["name"]} {term["gain"]:+.4f}')
+    if args.remove:
+        print(f"Recovered the policy before {len(changes)} preferences")
+    else:
+        for term in changes:
+            print(f'{term["name"]} {term["gain"]:+.4f}')

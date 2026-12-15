@@ -80,6 +80,27 @@ class PolicyTest(unittest.TestCase):
         self.assertLess(direction[1], 0)
         self.assertLessEqual(float(direction @ np.diag([2., 1.]) @ direction), .01001)
 
+    def test_recover_ppo_from_deployment(self):
+        from adapt import remove_preferences
+        import hashlib
+        package = Path(__file__).resolve().parents[2]
+        source = package / "neural" / "models" / "arena.wsnn"
+        recipe = package / "scripts" / "neural" / "arena" / "lanes.json"
+        net = json.loads(source.read_text("ascii"))
+        terms = json.loads(recipe.read_text("utf8"))
+        base = remove_preferences(net, terms)
+        self.assertEqual(base["tuning"], net["tuning"])
+        text = json.dumps(base, separators=(",", ":"), allow_nan=False).replace("],[", "],\n[") + "\n"
+        self.assertEqual(hashlib.sha256(text.encode("ascii")).hexdigest(),
+                         "6b4f2dbd3e10e962d4ae6fa5af9b719e7be8c38b17de8242229eb31ceb00a0b3")
+        with self.assertRaises(ValueError):
+            remove_preferences(base, terms)
+        with self.assertRaises(ValueError):
+            remove_preferences(net, terms[::-1])
+        net["layers"][1]["weights"][0][-1] = .01
+        with self.assertRaises(ValueError):
+            remove_preferences(net, terms)
+
     def test_outcome_credit_and_blend(self):
         record = "RESULT win seed=611 side=1 turns=12 orders=2:2 maxMs=80:90"
         with tempfile.TemporaryDirectory() as tmp:

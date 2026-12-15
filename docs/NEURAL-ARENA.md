@@ -116,3 +116,15 @@ python "$tools/calibrate.py" "$pool/lanes.wsnn" "$pool/ready.wsnn" opening=1 mis
 ```
 
 The example assumes that the parent network has no hidden layer wider than 244. The `opening` preference affects only the first unopposed recruit. The `mission`, `pressure` and `screen` preferences apply only in campaigns. Evaluate each change on complete matches, including reversed seats for duels.
+
+### Reproduce the control without manual preferences
+
+The installed checkpoint contains B10 and the six fixed preferences. You can reconstruct the exact PPO control in a separate file without retraining. Use Python with NumPy and an unused output path.
+
+```powershell
+$tools = 'scripts/neural/arena'
+python "$tools/adapt.py" neural/models/arena.wsnn "$tools/lanes.json" ./scratch/ppo-control.wsnn --remove
+Get-FileHash ./scratch/ppo-control.wsnn
+```
+
+The expected SHA-256 is `6b4f2dbd3e10e962d4ae6fa5af9b719e7be8c38b17de8242229eb31ceb00a0b3`. The command checks the full network by reapplying the supplied recipe before it writes the recovered policy. It keeps the opening and campaign settings. An incorrect recipe or a change to the extra channels fails the check. The default package stays untouched.
