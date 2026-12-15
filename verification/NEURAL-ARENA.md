@@ -1,5 +1,38 @@
 # Neural Arena evaluation
 
+December 16, 2026 · Wesnoth 1.18.8 · Windows x64 · CPU inference
+
+**Neural Arena won 44, lost 55 and drew one of 100 games against Classic.** The first eight games finished 5–3. The independent extension reduced the aggregate score to 44.5%. The model won 25 of its 50 first-seat games and 19 of its 50 second-seat games. These runs show a large gain over the previous neural package and leave parity with Classic uncertain.
+
+[Try the model](../docs/NEURAL-ARENA.md#run-locally) · [Primary and replication games](neural-arena-games.csv) · [Extension](neural-arena-extension.csv) · [Matched controls](neural-arena-controls.csv)
+
+## Direct results
+
+All direct games below are Undead mirrors on Hamlets with Revenant leaders, fog on both sides, 100 starting gold and a 60-turn limit. Each seed appears once in each seat. Counts are wins / losses / draws from the neural side. A draw is worth half a point.
+
+| Panel | Seat 1 | Seat 2 | Combined | Points per game |
+| --- | --- | --- | --- | ---: |
+| Primary, 8 | 3 / 1 / 0 | 2 / 2 / 0 | 5 / 3 / 0 | 62.5% |
+| Replication, 32 | 9 / 6 / 1 | 7 / 9 / 0 | 16 / 15 / 1 | 51.6% |
+| Extension, 60 | 13 / 17 / 0 | 10 / 20 / 0 | 23 / 37 / 0 | 38.3% |
+| **All 100** | **25 / 24 / 1** | **19 / 31 / 0** | **44 / 55 / 1** | **44.5%** |
+
+The approximate 95% bootstrap interval for points per game is 34.5%–54.5%. We resampled 50 complete seed pairs with replacement 20,000 times using Python's `random.Random(2416)`, then took the 2.5th and 97.5th percentiles. The interval covers even play as well as a substantial disadvantage. It applies to this matchup and does not measure other factions or campaign performance.
+
+### First 40 paired games
+
+On seeds 51001–51020 the selected model scored 21 / 18 / 1, the supervised Beta control scored 15 / 24 / 1 and the original [v2 provider](NEURAL-HAMLETS.md) scored 1 / 39 / 0. In the opening eight these were 5 / 3 / 0, 3 / 5 / 0 and 0 / 8 / 0 respectively. The original experimental v2 package had previously scored 1 / 7 / 0 on different seeds. The earlier result and this reproduction are separate samples.
+
+### Time and memory
+
+The 100 direct games accounted for 19,048 Neural Arena orders. The 16,380 ordinary decisions with an execution callback had a median of 42 ms, a 95th percentile of 66 ms and a maximum of 105 ms. The largest turn-opening and game-opening times were 118 and 400 ms respectively. Across the 126 candidate games in the direct, default AI and campaign panels, the three maxima were 146, 157 and 400 ms. The 22,608 orders completed without a deadline violation, skipped order or engine substitution.
+
+A killing blow can end the scenario before the final execution callback. The host timed the final response in those cases. The 44 such replies in the direct games have no execution latency sample. The largest measured provider reply across all 100 games was 384 ms. The measured limits are 1 second for ordinary orders, 5 seconds for turn openings and 10 seconds for the very first order. The tests used headless play without animation delays.
+
+A Windows process sampler read the provider's peak working set every 400 ms in the first eight games. The median and largest observed per-process peaks were 30.42 and 30.43 MiB. The last observed CPU counters summed to approximately 24 ms per decision. Sampling can miss the final part of a process lifetime. These figures cover the C++ provider alone. The host, Wesnoth and the Python training tools run separately.
+
+## Scope
+
 The experimental engine uses one external CPU process per player. It ranks the actions in the v1 observation. The optional campaign and opening preferences are part of the external package. The shipped Classic engine, observation protocol and desktop settings are unchanged.
 
 ## Evaluation plan
@@ -121,3 +154,29 @@ To reproduce the export from a B10 checkpoint in the [training workflow](../docs
 python "$tools/adapt.py" "$pool/b-10.wsnn" "$tools/lanes.json" "$pool/lanes.wsnn"
 python "$tools/calibrate.py" "$pool/lanes.wsnn" "$pool/arena.wsnn" opening=1 mission=.3 pressure=5 screen=1.35
 ```
+
+## Default AI controls
+
+All games used Hamlets, both seats, the Undead roster, fog and a 60-turn limit. Counts are wins / losses / draws. [Per-game records](neural-arena-games.csv) include both panels and each controlled leader.
+
+| Conditions | Neural Arena | Classic |
+| --- | ---: | ---: |
+| Both leaders fixed to Revenant | 8 / 0 / 0 | 7 / 1 / 0 |
+| Default CLI leader selection | 7 / 1 / 0 | 6 / 2 / 0 |
+
+The fixed comparison gives each engine the same opening conditions. In the ordinary CLI games the neural side drew three Revenants and one Dark Sorcerer, while Classic drew one Revenant and three Dark Sorcerers. Both had two Bone Shooters and two Deathblades. The one-game margins do not establish superiority over Classic.
+
+## Highest-difficulty opening scenarios
+
+Each entry gives the event and final player turn. An escape required both Konrad and Delfador to survive. An invasion win required both the death of Mal-Kevek and the game's side-one victory. The harness ran the installed opening with local scenario transitions disabled. The results cover these two scenarios only.
+
+| Seed | Dead Water, Neural Arena | Dead Water, Classic | Heir to the Throne, Neural Arena | Heir to the Throne, Classic |
+| ---: | --- | --- | --- | --- |
+| 53001 | Kai Krellis died, 17 | Cylanna died, 16 | Escaped, 10 | Escaped, 12 |
+| 53002 | Cylanna died, 16 | Kai Krellis died, 16 | Escaped, 10 | Escaped, 11 |
+| 53003 | Cylanna died, 17 | Kai Krellis died, 14 | Escaped, 10 | Escaped, 12 |
+| 53004 | Cylanna died, 12 | Kai Krellis died, 16 | Escaped, 11 | Escaped, 9 |
+| 53005 | Cylanna died, 18 | Kai Krellis died, 14 | Konrad died, 10 | Escaped, 12 |
+| **Wins** | **0/5** | **0/5** | **4/5** | **5/5** |
+
+Neural Arena recruited 11–16 units in each invasion and six in every escape scenario. The invasion remains a major weakness. The two policies lost different characters in most games, and the development gain from pushing toward the enemy leader failed to repeat. The full [campaign records](neural-arena-games.csv) include recruits and action counts.

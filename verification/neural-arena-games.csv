@@ -1,0 +1,93 @@
+panel,engine,opponent,seed,seat,leader,outcome,turn,orders,first_ms,turn_ms,regular_ms,terminal_without_callback,max_reply_ms,overruns,skipped,log_sha256,recruits
+Primary,Neural Arena,Classic,51001,1,Revenant,win,14,111,235,69,67,1,219,0,0,848cb01f3eeb63b90e7e03bc93649be6da2f970187fb893abe23f567ea595148,
+Primary,Neural Arena,Classic,51001,2,Revenant,loss,23,104,197,54,45,0,185,0,0,3051ee6f51846faa016951069255942f5203632951fd43c2c1c4f9d7723ab529,
+Primary,Neural Arena,Classic,51002,1,Revenant,loss,16,97,250,53,49,0,235,0,0,e930124c66dc6a9b093e9839d5ffdb2d564e1168caa0421054892afd8595957a,
+Primary,Neural Arena,Classic,51002,2,Revenant,loss,35,200,199,69,59,0,189,0,0,8c6d7df755cce051b2210bb66db36a9429fa3e8154cb742fdbc0f23cb5aeb3ca,
+Primary,Neural Arena,Classic,51003,1,Revenant,win,17,145,289,76,70,1,275,0,0,4a791e126442f348746d86b7354b4005259a9dfd215cd2e5db6e2eafb739b213,
+Primary,Neural Arena,Classic,51003,2,Revenant,win,18,155,196,73,59,1,186,0,0,08f1158313c0dd30a3f658ebc4bf385ba75ceab52bc7e0f11a304cc1b6905c9d,
+Primary,Neural Arena,Classic,51004,1,Revenant,win,27,213,284,79,70,1,270,0,0,63c0df1418ec7fd8df0ca73eeeb112c8c5841aef10418a38036960147d14ca95,
+Primary,Neural Arena,Classic,51004,2,Revenant,win,42,353,199,81,85,1,188,0,0,42d3ad0e04c677354deb930b7209900fac90a0e92d42f136b5c9455667829bb6,
+Replication,Neural Arena,Classic,51005,1,Revenant,win,29,251,326,81,69,1,308,0,0,5b99712cd93be31c716b6aca967d58e417dcd47c0cfc2c53ee9fd6a3955f290a,
+Replication,Neural Arena,Classic,51005,2,Revenant,loss,32,166,259,60,59,0,248,0,0,b594b0774831297ceac03950961ad3df216b3a69af28fccfd425d21ff8f4797f,
+Replication,Neural Arena,Classic,51006,1,Revenant,win,30,280,262,98,86,1,246,0,0,8b4f83da848545ac28c8b1bf6f7cdcf4ceed6257d23170baf066b14d16c0c382,
+Replication,Neural Arena,Classic,51006,2,Revenant,loss,38,260,201,81,67,0,190,0,0,c84206fffded6896b26a6940ed55d2875fba72cbf71eea21140dcd6f7b287037,
+Replication,Neural Arena,Classic,51007,1,Revenant,loss,15,91,228,79,66,0,211,0,0,6549c9c752e9e1c239430545aad204f5b8aceb1f1ce01efa6233c4ddb7a22407,
+Replication,Neural Arena,Classic,51007,2,Revenant,loss,31,188,393,87,69,0,381,0,0,78569e315c4a904d55b680a7a6836ad53529a1ae1f567b1c55bc3b2429dae068,
+Replication,Neural Arena,Classic,51008,1,Revenant,loss,28,191,244,71,60,0,228,0,0,e63b93e85686ca4b81106bfc3ed04aafa2bc44cdc7e89b31b46856a1d89c2344,
+Replication,Neural Arena,Classic,51008,2,Revenant,win,22,189,198,110,90,1,188,0,0,7803910e169f8efbef52cb6bebd48ffb16de2f9fb54e879b47a1aeeacfb2df53,
+Replication,Neural Arena,Classic,51009,1,Revenant,win,23,198,251,103,94,1,236,0,0,d8c46374632ae806f606dfcd7007467a135c4513d391359fa70a9de835d92195,
+Replication,Neural Arena,Classic,51009,2,Revenant,win,21,178,269,79,86,1,258,0,0,501fb4d435dd6b99818f8267ed315d952281d81dc482a3f1fa1e3e075d3c232a,
+Replication,Neural Arena,Classic,51010,1,Revenant,loss,28,157,309,87,61,0,293,0,0,ffb57a0442fbd7cd233d007c4eb9aa7b4f49035ced8c8352b9eac4e95aa9a768,
+Replication,Neural Arena,Classic,51010,2,Revenant,loss,24,125,184,55,47,0,174,0,0,293b9890372dd83906254ef6fe8434a86e9e8c69f7059ee40231ed350424e7ae,
+Replication,Neural Arena,Classic,51011,1,Revenant,win,21,172,263,76,68,1,248,0,0,50930aebdf6f6ba7123b12883dd3878f3b4b3ca368e1bbec1e3237f3166c7572,
+Replication,Neural Arena,Classic,51011,2,Revenant,win,24,200,208,75,70,1,199,0,0,9bfc4e777149f00544267061ae93239e6dc032d7372239ab677a1d59ec473abc,
+Replication,Neural Arena,Classic,51012,1,Revenant,win,28,245,258,69,67,1,241,0,0,67d926623a1dce970f0294d3b799b16634b1005d35ed3adc5ecc941af111e56d,
+Replication,Neural Arena,Classic,51012,2,Revenant,win,39,338,210,102,92,1,200,0,0,2b7bf8a6f5e38a49705f2fdd808e3b713f3380924fec195fc50c95911e041fa7,
+Replication,Neural Arena,Classic,51013,1,Revenant,loss,15,89,262,69,58,0,245,0,0,c2fcc9946779a114ddf28dd197d47c95675afebff6340cfd3235e95cd7349e21,
+Replication,Neural Arena,Classic,51013,2,Revenant,win,21,159,246,82,85,1,235,0,0,d16eac5d0caddeda6cb0535c4ec86f9bb2e8f85e3fb9b2d4fe5d4debb73b33e1,
+Replication,Neural Arena,Classic,51014,1,Revenant,win,17,152,321,73,74,1,302,0,0,d756a6a1341b60a89adb4f756da2e8b211126b92ab1b491d9983489711000fba,
+Replication,Neural Arena,Classic,51014,2,Revenant,win,17,124,194,65,59,1,183,0,0,006d5d48f14138cafded5bc127721ad4c19bf6d3b6ee476a9a63737f3412277c,
+Replication,Neural Arena,Classic,51015,1,Revenant,draw,61,463,246,106,94,0,232,0,0,b743629962d99dc3c6a275b5daba012686fd7297a2cfb8c94ab7f805b67c11cc,
+Replication,Neural Arena,Classic,51015,2,Revenant,loss,46,351,200,110,89,0,189,0,0,f55e8c4064c79e0b4d6390b59660e30b677b6e5dcd7c209e928b20d613d2ada9,
+Replication,Neural Arena,Classic,51016,1,Revenant,win,24,205,313,82,70,1,297,0,0,3ae719a1fbe565ffb04511ce1d7f6bbb7505f6819e05fe673119c1ebbdde73f5,
+Replication,Neural Arena,Classic,51016,2,Revenant,loss,23,149,198,66,56,0,186,0,0,044e156ab1bddd8c3987530e234a5a011348b8df16d1c0659fd502269c30b6ab,
+Replication,Neural Arena,Classic,51017,1,Revenant,loss,56,395,239,87,81,0,224,0,0,5e00bdc59166e7aec54a7e862cb5fd0134c621a255cc24b6bdbc231c7c8f8163,
+Replication,Neural Arena,Classic,51017,2,Revenant,loss,23,127,222,58,57,0,212,0,0,5233930cbdf025cc94bcc4a12505912cb400330e11ff68ccc13633e203220e7c,
+Replication,Neural Arena,Classic,51018,1,Revenant,loss,36,245,249,78,73,0,232,0,0,4da932e80bf3f62103fea4d60662c0c4b98068a66029db9fbc2bc8b14b36c6a7,
+Replication,Neural Arena,Classic,51018,2,Revenant,loss,33,207,279,82,73,0,269,0,0,e5a04858c59caed59b27605878d4ee06e0c76adfe260f522d87c55b602283de8,
+Replication,Neural Arena,Classic,51019,1,Revenant,win,41,342,398,88,73,1,381,0,0,131ed5b54a7f99ca99cc3e4f9d727a2d6a526883fc87c01e20c3a4ac702f4d08,
+Replication,Neural Arena,Classic,51019,2,Revenant,loss,12,64,195,58,47,0,185,0,0,c27f4af899eae160b0a8505e7062f20f14d36fff0387bac1c5733ebf5661e4e8,
+Replication,Neural Arena,Classic,51020,1,Revenant,win,31,235,242,76,59,1,228,0,0,9caf6d18c4131a8efa1ae5116c7d6ce584f428f0249de7a873777f59fecbea7f,
+Replication,Neural Arena,Classic,51020,2,Revenant,win,24,201,185,64,56,1,173,0,0,8a905bb6e3c986907f85356c14e263d2fa429998e6fc3054e5f2740ee494ac82,
+Default CLI,Neural Arena,Default,52001,1,Dark Sorcerer,win,16,145,217,66,57,,,0,0,a43c00c6baef7ca510805412259f064b5f80e3144f8a5873a1e37f4bd00c01a7,
+Default CLI,Neural Arena,Default,52001,2,Revenant,win,14,105,199,55,48,,,0,0,5b67585b4953cd6e39ab80f56846da9be7b2dcfa90fe0f0f23773bd44dbf4a25,
+Default CLI,Neural Arena,Default,52002,1,Bone Shooter,loss,29,145,237,55,45,,,0,0,0e740a24b9b6920f2390b28cbc39325331640ca9c555be12986fc5ba8ff348ac,
+Default CLI,Neural Arena,Default,52002,2,Deathblade,win,17,125,250,67,56,,,0,0,30f02a600580fd2a889b558180f3edaf85b400644dde4dd6f8b930a8941b8cf8,
+Default CLI,Neural Arena,Default,52003,1,Revenant,win,17,139,250,80,67,,,0,0,1b381d57e899e830b1a3fffaf5944f504111081c8af40f7b018b9f0413d5b89a,
+Default CLI,Neural Arena,Default,52003,2,Bone Shooter,win,17,139,238,66,61,,,0,0,a6c502cd3152362015d7d219a6dc9b7430e0fd9a24b535db58b82462223910c7,
+Default CLI,Neural Arena,Default,52004,1,Revenant,win,24,195,278,72,57,,,0,0,dc4b0ff389eaebb7a9b79c607bc247124d346a275ac689e7514a3750a75ea8b2,
+Default CLI,Neural Arena,Default,52004,2,Deathblade,win,25,190,280,68,56,,,0,0,253386cba0e1e8d1735414a7d617b1f7eedebfe18c3e8a5e6fffbce9ad68cf7c,
+Fixed default,Neural Arena,Default,52011,1,Revenant,win,20,158,284,56,65,1,272,0,0,f77632961e9fda10f22899ea8738df31aa6688a2fe2d98d53cb3dbbdee24aede,
+Fixed default,Neural Arena,Default,52011,2,Revenant,win,18,148,281,66,56,1,271,0,0,28b9894149d3f31f7952853fc2280f47266309cfdd654d9841434d3a31128e80,
+Fixed default,Neural Arena,Default,52012,1,Revenant,win,18,160,286,76,66,1,274,0,0,b66373b7a35ce24f8c2e3cb09fd0696157ae5581fa97b40ab7140c0e2c13e15d,
+Fixed default,Neural Arena,Default,52012,2,Revenant,win,27,206,296,66,56,1,287,0,0,b1cddff5d50af80ffb34d85f6ee44b7b687e3d05efd8e84a3166dc14adc353c2,
+Fixed default,Neural Arena,Default,52013,1,Revenant,win,18,159,278,71,65,1,267,0,0,95488ae84e2cb000d52a5f9ea906b5af27b85a2adae95ed67fb95db591fa50aa,
+Fixed default,Neural Arena,Default,52013,2,Revenant,win,23,171,233,69,74,1,224,0,0,991f9d202c3bbc86df9efdc7cae760f1a568bc1ddb0ca39eb35f09d009fc68f9,
+Fixed default,Neural Arena,Default,52014,1,Revenant,win,24,193,248,81,57,1,236,0,0,3e82087b9a14f102632594f881922c135d9e0796e1aa8b5fb5baf84505f2bfc6,
+Fixed default,Neural Arena,Default,52014,2,Revenant,win,22,189,243,79,56,1,235,0,0,a4ecae9bac151869573c71587de84bdf4a69d06f385528bac513c02e1956d27d,
+DW,Neural Arena,NIGHTMARE,53001,1,Kai Krellis,defeat,17,150,304,124,130,,,0,0,4729c18ffaccfa9334bf9ff8fa73dc89a2f72b2dacfc6d22dc81d9ea58736dc2,16
+DW,Neural Arena,NIGHTMARE,53002,1,Kai Krellis,defeat,16,118,298,135,128,,,0,0,d07fc7625f430bb48426e95c5e462ea4f410bfef453b5382660b740012269d0a,12
+DW,Neural Arena,NIGHTMARE,53003,1,Kai Krellis,defeat,17,146,330,135,141,,,0,0,5cffd5dc46fe424f95839dd9b1c3d9681cdb52eb5e4cf03781faf5f6a74aab6f,16
+DW,Neural Arena,NIGHTMARE,53004,1,Kai Krellis,defeat,12,115,311,146,137,,,0,0,d11244008a6e8211f8c59b2af9eee45985f399b348ef3a5afa6893cd8e762e6c,11
+DW,Neural Arena,NIGHTMARE,53005,1,Kai Krellis,defeat,18,155,279,153,131,,,0,0,96ac81d5e5970e30ad65a673767ad9e0ba476d6871b4c6d00507476976714151,15
+HTTT,Neural Arena,HARD,53001,1,Konrad,victory,10,61,287,132,133,,,0,0,812a575c5015bcc0d2d981a43f91a679c110a6c27c69d11052fd8471d11cf7e5,6
+HTTT,Neural Arena,HARD,53002,1,Konrad,victory,10,66,301,148,137,,,0,0,5ee1241502e8a41784b8328469173a48aed60a4f871823d5369855e12fe0762a,6
+HTTT,Neural Arena,HARD,53003,1,Konrad,victory,10,61,293,157,146,,,0,0,2026ef70921ca6397cc26ab4af4d32bdd9908f9c724d6150a77d3138f537d422,6
+HTTT,Neural Arena,HARD,53004,1,Konrad,victory,11,62,290,140,133,,,0,0,940a4639cd21680a8af133e65bf6e79f1aef070313414568d1b8e24c91171344,6
+HTTT,Neural Arena,HARD,53005,1,Konrad,defeat,10,59,310,151,140,,,0,0,7aeab9af9d2ed97fec3c0bd37625f085c2194ae43e406c823da66dca3202e229,6
+Default CLI,Classic,Default,52001,1,Dark Sorcerer,loss,16,92,90,1578,354,,,0,0,f8697f46700adb16b12778ee9930be28ca3800c623f950f9ff553739727e44fa,
+Default CLI,Classic,Default,52001,2,Dark Sorcerer,win,16,132,106,1678,391,,,0,0,edece57af5c39fff58c928618cd3813d0c7dd2a1d5bf48508088e6b1a517f619,
+Default CLI,Classic,Default,52002,1,Revenant,win,12,90,106,1461,362,,,0,0,adc1505d9762bf6219d5849f9ce4d7e7542a5a16548f0ae5e29332eb3a04f07b,
+Default CLI,Classic,Default,52002,2,Bone Shooter,win,24,188,95,1500,373,,,0,0,1c03b6b5fdbada468ee28cc4f37f35069f2b8270148c8d5fe52baf7e73b66108,
+Default CLI,Classic,Default,52003,1,Deathblade,win,18,147,96,1609,403,,,0,0,5565be9b5027ef23c782268c8e6712c312f511118affd83d2dafe454194d2afb,
+Default CLI,Classic,Default,52003,2,Bone Shooter,loss,29,151,106,1569,362,,,0,0,16d620e18768e6ed9dfba3265a9b79117c4473a61ca23aac9fbbf0b78250f30e,
+Default CLI,Classic,Default,52004,1,Deathblade,win,34,245,111,1491,350,,,0,0,012432576e684adefbcc6942ed090cd639682af911c8e24c6ed9c8bb50641a90,
+Default CLI,Classic,Default,52004,2,Dark Sorcerer,win,17,141,86,1509,391,,,0,0,a1b9cabd05305a8e9ba896a18db351fbb73c4d719fdfaac7054703eee10a2ef4,
+Fixed default,Classic,Default,52011,1,Revenant,win,16,133,143,1494,387,1,1484,0,0,703496b32ee75685627b9531a59a946e7ecd7565b00a188f2cea43fd7e85e7e8,
+Fixed default,Classic,Default,52011,2,Revenant,loss,27,119,103,1677,382,0,1673,0,0,4f2bba22765577e4bce9c7d87b84883b12791c46ea2413f9c1ceef9d2046e2a0,
+Fixed default,Classic,Default,52012,1,Revenant,win,14,107,93,1455,349,1,1451,0,0,8f230c9074c5c84127670f24f5ec144273af8d28fb92f25b3dd5d23e947ffddc,
+Fixed default,Classic,Default,52012,2,Revenant,win,16,124,78,1454,362,1,1452,0,0,c3885f19e656e333510c96f60db4dedd2ebccffa434ade3dcccf1840050830c8,
+Fixed default,Classic,Default,52013,1,Revenant,win,22,174,82,1662,373,1,1651,0,0,0c847f8a2657c121eefb4fe451d850405f2492ff099b11733c11f97022f3b6bc,
+Fixed default,Classic,Default,52013,2,Revenant,win,19,162,86,1550,374,1,1547,0,0,99648868392a385d7ead466244cc54e8e0f6828501ba5a3494469c26773f43db,
+Fixed default,Classic,Default,52014,1,Revenant,win,19,148,103,1572,396,1,1560,0,0,b59c17df1d1705e228398d3e35d71f0dba5abf985e282e57fb508eb67f2a4bb0,
+Fixed default,Classic,Default,52014,2,Revenant,win,15,116,88,1289,334,1,1282,0,0,c55b5478bceee714654e936fe971cf010adf3ce28580beefcef178cf3ec36d1e,
+DW,Classic,NIGHTMARE,53001,1,Kai Krellis,defeat,16,240,81,427,590,,,0,0,7b9c156f053b573337c737755474d6a40a689884e2797dc9326178cacf80bae5,19
+DW,Classic,NIGHTMARE,53002,1,Kai Krellis,defeat,16,236,70,427,563,,,0,0,b7b3ee2b8b47d2664fc78bfbbc74db225faf406a073a352f9bf1108351f1bea1,22
+DW,Classic,NIGHTMARE,53003,1,Kai Krellis,defeat,14,194,73,466,496,,,0,0,688f15529d1682488687e75db16f27e05a5b339a5caf4070f807b0599e88042c,22
+DW,Classic,NIGHTMARE,53004,1,Kai Krellis,defeat,16,223,54,369,518,,,0,0,494ea0b9ba7d4604856fe7b93d701abc86cc996608e0952df458bdf7bc6c3be0,21
+DW,Classic,NIGHTMARE,53005,1,Kai Krellis,defeat,14,235,68,419,644,,,0,0,05541d5b9edb80f4d8bb798ee5fba2f912336c99354a7996480244f2f0fe1ab3,23
+HTTT,Classic,HARD,53001,1,Konrad,victory,12,84,70,1550,358,,,0,0,5035c191812806ec48f2fe0c34311c0203c21e5eb929b3029beb16358acca245,6
+HTTT,Classic,HARD,53002,1,Konrad,victory,11,87,71,1552,373,,,0,0,d8c198c92826fc0d1550b1bcdbb3003f9569379b7bb04f8c60c5adeb78935a6a,6
+HTTT,Classic,HARD,53003,1,Konrad,victory,12,94,102,1500,371,,,0,0,9c8074a0f2dc11133b5902476756b1163755b3fc1851f3ac822d8f8a0a34ceda,6
+HTTT,Classic,HARD,53004,1,Konrad,victory,9,72,56,1501,388,,,0,0,b1784ffc97ae108344524b66905231784e1209fd4ad30166db56e67575204c58,6
+HTTT,Classic,HARD,53005,1,Konrad,victory,12,91,73,1556,415,,,0,0,aa5ebf8e342095d5eafcd2ca77befdd372ca6d9caa3e65673e41e71c84b13682,6
