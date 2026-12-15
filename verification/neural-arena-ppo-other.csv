@@ -1,0 +1,27 @@
+panel,engine,opponent,seed,seat,leader,outcome,turn,orders,first_ms,turn_ms,regular_ms,terminal_without_callback,max_reply_ms,overruns,skipped,log_sha256,recruits
+Default CLI,B10,Default,52001,1,Dark Sorcerer,win,21,163,186,51,46,,,0,0,bd0355440c5235ec52dd9c769bd798281c4a4f6c7a505aa5a6622bc062564c9d,
+Default CLI,B10,Default,52001,2,Deathblade,win,14,109,170,53,53,,,0,0,06eeae1d9230a7421b4a29a0697d432d6b8ec3830081ac76bfdc84c8b7e473e3,
+Default CLI,B10,Default,52002,1,Deathblade,win,18,139,214,52,42,,,0,0,dc0439ad74cf7aeaaa4f8b0e0c366700951ccc75916aa9077a33ecf7a5043309,
+Default CLI,B10,Default,52002,2,Dark Sorcerer,win,19,150,179,51,52,,,0,0,b95381002368d5ebbba5fd522e6bf97f747d855744a09c7e3443a3715b26f1b5,
+Default CLI,B10,Default,52003,1,Bone Shooter,win,35,254,195,53,46,,,0,0,4f072aab4690c64a90818c01a90d6a34fc1f9a54d78c7760a7bb12c5ceff8abc,
+Default CLI,B10,Default,52003,2,Deathblade,win,15,120,168,63,62,,,0,0,a26d1456a30a0f84800dc61195f6d3b99fa57e5d38bf9a23ed9224d9e0e6d773,
+Default CLI,B10,Default,52004,1,Dark Sorcerer,win,16,140,185,52,44,,,0,0,f982fb529e0f47f92e2e0531e9820083435a095d68b4fffb587b6cb389c9944f,
+Default CLI,B10,Default,52004,2,Dark Sorcerer,win,13,89,187,40,30,,,0,0,46789b57bd6fbe1a34c7e7a83be094b00be4394cf58d85cf7cd3f0e0ac1b49d9,
+Fixed default,B10,Default,52011,1,Revenant,win,36,256,179,54,42,1,167,0,0,c8521f326c76e5cb853f1cb8494af2f6941125e59e07a1d8ed304c4f6a58a2cf,
+Fixed default,B10,Default,52011,2,Revenant,win,20,178,169,54,54,1,161,0,0,396cfbd2c6c01171a39b88129147ae0d8efe549d3c4decc0c16db45501fb204b,
+Fixed default,B10,Default,52012,1,Revenant,loss,22,113,192,51,32,0,179,0,0,98b1b6a3c6d310c542e2623fbfac9d3687a7264ebbe169304843bea9cdad5dc9,
+Fixed default,B10,Default,52012,2,Revenant,win,19,142,176,54,43,1,167,0,0,11a79fb7ef5cf6e7665918514a7d13f24223794bfbcaec7e0869aa8551513de4,
+Fixed default,B10,Default,52013,1,Revenant,win,17,146,222,68,43,1,211,0,0,f21dab93a57f2ff51fa8203c489e71053d2ca4709a7cc402ae7cf23888617e6d,
+Fixed default,B10,Default,52013,2,Revenant,win,21,165,197,53,51,1,189,0,0,48e24fcd53a4b50d6275c61da37734cb791ecc7aace4a09bffb6406f769ef1ad,
+Fixed default,B10,Default,52014,1,Revenant,win,24,168,244,43,52,1,234,0,0,5fe8b8db92349123abdcf1611ea8bf79bb57c78c7bba3ae72eea721c30e467df,
+Fixed default,B10,Default,52014,2,Revenant,win,16,136,157,40,38,1,148,0,0,5caa1554ef8837ae0cfe8e08b067d7f6dbaf63b970b5e7f0f61eda5ca4f47e67,
+DW,B10,NIGHTMARE,53001,1,Kai Krellis,defeat,13,117,211,108,91,,,0,0,4a4795532dd348056be4ef71167219a4a765d1a4741a5a409fe53befe1e02a56,10
+DW,B10,NIGHTMARE,53002,1,Kai Krellis,defeat,11,91,208,123,117,,,0,0,9a0094b6a4f9fc542671bde05eaacb09ba8a0d5a79dc7c84e0cbe6202ab0dd81,11
+DW,B10,NIGHTMARE,53003,1,Kai Krellis,defeat,16,152,214,99,94,,,0,0,f5d9e1268950c3c3f231347fb6975a3a5ffb80b82b6d016724e8d875de2c1c67,14
+DW,B10,NIGHTMARE,53004,1,Kai Krellis,defeat,15,103,223,89,90,,,0,0,9912937371f815537a0a87a51d4202d9a034957e188d20a4ad0074ffb1c88cc0,12
+DW,B10,NIGHTMARE,53005,1,Kai Krellis,victory,11,140,192,65,75,,,0,0,3601f8ec243126bd0d641972b0e7d52e391bfb3f7090e98caa4b8cbba351e560,13
+HTTT,B10,HARD,53001,1,Konrad,victory,10,72,213,98,119,,,0,0,9a5b97674d18d066d01547ca5cdd7f08782e9bf3ab425e5a139925f3851289e4,6
+HTTT,B10,HARD,53002,1,Konrad,victory,10,61,214,94,88,,,0,0,75c6c02c6703b4f672972b0b71b1253ca7f1f45bd6c055b63e9654e5d5d3f7cc,6
+HTTT,B10,HARD,53003,1,Konrad,victory,10,66,247,118,108,,,0,0,4290493b994d8453e24fa84b5a8bb3a024ba33b0d05bccd8e1a24afe1dbb7124,6
+HTTT,B10,HARD,53004,1,Konrad,victory,11,60,211,90,80,,,0,0,058ccad1e3b2bedd6c4c3a4a938ddc1b77bd44efec093a438bf130a61d9a786e,6
+HTTT,B10,HARD,53005,1,Konrad,victory,10,67,186,74,78,,,0,0,9c40a12cdf4b60ed43cc5119c35ff5783b533681804537e5c97b1054dfb98968,6

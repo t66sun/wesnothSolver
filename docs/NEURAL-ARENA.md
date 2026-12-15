@@ -128,3 +128,12 @@ Get-FileHash ./scratch/ppo-control.wsnn
 ```
 
 The expected SHA-256 is `6b4f2dbd3e10e962d4ae6fa5af9b719e7be8c38b17de8242229eb31ceb00a0b3`. The command checks the full network by reapplying the supplied recipe before it writes the recovered policy. It keeps the opening and campaign settings. An incorrect recipe or a change to the extra channels fails the check. The default package stays untouched.
+
+To try both models in the same practice window after building the package, copy the recovered control into the provider's `models` directory. Keep the filename `arena.wsnn` for the frozen candidate.
+
+```powershell
+Copy-Item -LiteralPath ./scratch/ppo-control.wsnn -Destination ./scratch/neural-arena/engines/neural-arena/models/ppo.wsnn
+./scratch/neural-arena/NeuralPractice.exe
+```
+
+Choose **Neural Arena (C++)** in Settings and select `ppo.wsnn` for the PPO control or `arena.wsnn` for the manually adjusted policy. Refresh the list if the window was already open. Both checkpoints use the same executable. This extra control is optional and is excluded from the Windows release.

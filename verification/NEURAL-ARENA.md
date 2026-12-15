@@ -4,11 +4,13 @@ December 16, 2026 · Wesnoth 1.18.8 · Windows x64 · CPU inference
 
 **Neural Arena won 44, lost 55 and drew one of 100 games against Classic.** The first eight games finished 5–3. The independent extension reduced the aggregate score to 44.5%. The model won 25 of its 50 first-seat games and 19 of its 50 second-seat games. These runs show a large gain over the previous neural package and leave parity with Classic uncertain.
 
+**The same PPO model without six duel preferences won 49, lost 50 and drew one.** This [later comparison](#what-did-ppo-and-manual-tuning-change) used the same 50 seed pairs. The [practice window](../docs/NEURAL-ARENA.md#reproduce-the-control-without-manual-preferences) supports both versions. The original choice remains `arena.wsnn` and the alternative is `ppo.wsnn`.
+
 [Try the model](../docs/NEURAL-ARENA.md#run-locally) · [Primary and replication games](neural-arena-games.csv) · [Extension](neural-arena-extension.csv) · [Matched controls](neural-arena-controls.csv)
 
 ## Direct results
 
-All direct games below are Undead mirrors on Hamlets with Revenant leaders, fog on both sides, 100 starting gold and a 60-turn limit. Each seed appears once in each seat. Counts are wins / losses / draws from the neural side. A draw is worth half a point.
+All direct games in this section are Undead mirrors on Hamlets with Revenant leaders, fog on both sides, 100 starting gold and a 60-turn limit. Each seed appears once in each seat. Counts are wins / losses / draws from the neural side. A draw is worth half a point.
 
 | Panel | Seat 1 | Seat 2 | Combined | Points per game |
 | --- | --- | --- | --- | ---: |
@@ -102,6 +104,7 @@ The 37 PPO updates used 1,008 completed games with 166,200 sampled decisions. Al
 Each suffix denotes the number of completed updates in that run. All 1,008 games contributed to the experiment. The selected model uses only the stages in its own lineage. We also tested two offline advantage-weighted regression passes starting from B10. The first reused 94,701 samples from the warm-up and runs A–C for four epochs with temperature 0.75, learning rate 0.000023 and KL penalty 1.25. The second used all 166,200 samples for five epochs with temperature 0.67, learning rate 0.000027 and penalty 0.85. Neither pass collected additional games.
 
 Hand tuning covered village capture, marching, attack combinations, recruitment mix, leader safety and campaign priorities. Some variants used fixed gains, while others fitted the 16 preferences in [undead.json](../scripts/neural/arena/undead.json) using the logged advantages with a local KL budget of 0.003. These variants stayed outside the Classic engine.
+
 ### Development selection
 
 We evaluated six candidates on the same three sets of 12, 20 and 40 games against Classic. The two shortlisted policies use [six manual preferences](../scripts/neural/arena/lanes.json) for villages, reserves and ghosts. One starts at B10 and the other starts at B10 followed by the five-epoch offline update. Both use twelve extra channels per hidden layer. We extended their development series with another 24 games apiece at 33001–33012 before selecting the checkpoint.
@@ -141,6 +144,7 @@ We froze the weights at commit `516addf32f161ecb41032162a8297e406e94d6c5` on Dec
 | Artifact | SHA-256 |
 | --- | --- |
 | Selected checkpoint | `19b3df4c71cca525ecef75305dafa5897d9786daf3fd912adcc79a3175060d6c` |
+| B10 without the six manual preferences | `6b4f2dbd3e10e962d4ae6fa5af9b719e7be8c38b17de8242229eb31ceb00a0b3` |
 | Supervised checkpoint with the same opening and campaign settings | `71823bf11807e2081949a3796b17627be18ad12d389dbf298484b4114e692a66` |
 | Tested v3 executable | `221a99fea67c9b97e24356e437c1cb21c9d87a5cee302585b9aadc0e1bdec65b` |
 | Tested v2 executable | `ddb4ed80451177e1c1fce0ebefbeb227c3aaf111991e7f6c04921a0388047bbf` |
@@ -180,3 +184,51 @@ Each entry gives the event and final player turn. An escape required both Konrad
 | **Wins** | **0/5** | **0/5** | **4/5** | **5/5** |
 
 Neural Arena recruited 11–16 units in each invasion and six in every escape scenario. The invasion remains a major weakness. The two policies lost different characters in most games, and the development gain from pushing toward the enemy leader failed to repeat. The full [campaign records](neural-arena-games.csv) include recruits and action counts.
+
+## What did PPO and manual tuning change?
+
+After the original 232 games we added a control that removes exactly the six adjustments in `lanes.json`. The recovered model matches the SHA-256 of the B10 control used in these matches. All three v3 models keep the same opening rule and campaign settings. The comparison reuses the same opponents, seeds and seats across the three models. We extended the supervised control and added the PPO control after seeing the initial results. This analysis is exploratory. It leaves the original model choice and its 100-game estimate intact.
+
+| Policy versus Classic | First 8 | First 40 | Additional 60 | All 100 | Points per game |
+| --- | --- | --- | --- | --- | ---: |
+| Supervised Beta | 3 / 5 / 0 | 15 / 24 / 1 | 20 / 37 / 3 | 35 / 61 / 4 | 37.0% |
+| B10 after PPO | 2 / 6 / 0 | 20 / 19 / 1 | 29 / 31 / 0 | 49 / 50 / 1 | 49.5% |
+| B10 after PPO and six manual adjustments | 5 / 3 / 0 | 21 / 18 / 1 | 23 / 37 / 0 | 44 / 55 / 1 | 44.5% |
+
+The first eight games are a subset of the first 40. The 100-game B10 series gave 27 / 23 / 0 from seat one and 22 / 27 / 1 from seat two. Its 95% bootstrap interval for points per game was 40.0%–59.5%. Resampling matched seed pairs for the difference gave a 12.5 percentage point gain from PPO (interval −1.5 to +26.0) and a 5.0 point drop after adding the six adjustments (interval −19.0 to +9.5). Both intervals include zero. The development gain from manual adjustments did not repeat on this set.
+
+The first 40 games of each policy also show how the openings changed. At turn ten, average village counts relative to Classic were −3.225 for v2, −0.100 for supervised Beta, −0.075 for B10 and −0.025 for the adjusted policy. These differences use each player's own start-of-turn count, so the snapshots are separated by one player's actions. This is a diagnostic of early expansion. It does not isolate the cause of each win.
+
+B10 returned 19,658 orders in the 100 games. Its 16,913 ordinary decisions with execution callbacks took 42 ms at the median, 63 ms at the 95th percentile and 108 ms at most. The largest turn and game openings took 120 and 453 ms. All 49 missing execution callbacks were terminal replies. The largest measured reply was 437 ms. [The first 40 PPO games](neural-arena-ppo.csv) and [the 60 extra games per control](neural-arena-extra-controls.csv) supplement the [first 40 supervised games](neural-arena-controls.csv).
+
+### Additional stock and campaign checks
+
+On the same stock controls B10 won 7/8 with fixed Revenant leaders and 8/8 with the CLI's varying leaders. B10 and the manually adjusted policy each won 15 of those 16 games. In the [26 additional games](neural-arena-ppo-other.csv) we used the B10 model throughout, including on the highest-difficulty opening scenarios.
+
+| Seed | Dead Water, NIGHTMARE | Recruits | Heir to the Throne, HARD | Recruits |
+| ---: | --- | ---: | --- | ---: |
+| 53001 | Kai Krellis died on turn 13 | 10 | Escaped on turn 10 | 6 |
+| 53002 | Cylanna died on turn 11 | 11 | Escaped on turn 10 | 6 |
+| 53003 | Cylanna died on turn 16 | 14 | Escaped on turn 10 | 6 |
+| 53004 | Cylanna died on turn 15 | 12 | Escaped on turn 11 | 6 |
+| 53005 | Mal-Kevek died on turn 11 | 13 | Escaped on turn 10 | 6 |
+| **Wins** | **1/5** | | **5/5** | |
+
+In the winning invasion, the engine recorded side one as the winner on turn 11 after Mal-Kevek died. The headless match also fired a local defeat event after recording the winner. As in the other invasion checks, [the harness](../scripts/benchmarks/bench-campaign.ps1) requires the enemy leader's death and the engine's side-one result. The three deaths of Cylanna make protecting her the clearest remaining issue in this sample.
+
+## Other factions on Hamlets
+
+We ran [48 extra direct games](neural-arena-transfer.csv) on seeds 54001–54004 and [96 default AI controls](neural-arena-mixed.csv) on 54101–54104. Each entry gives wins out of eight games with both seats, identical rosters and the listed leader on both sides. Fog, starting gold and the turn cap match the Undead tests. The neural player in this table uses the original frozen `arena.wsnn`.
+
+| Faction | Leader | Neural Arena vs Classic | Neural Arena vs default | Classic vs default |
+| --- | --- | ---: | ---: | ---: |
+| Drakes | Drake Flare | 3 | 7 | 8 |
+| Dunefolk | Dune Explorer | 8 | 8 | 0 |
+| Knalgan Alliance | Dwarvish Steelclad | 2 | 8 | 7 |
+| Loyalists | Lieutenant | 2 | 8 | 8 |
+| Northerners | Orcish Warrior | 5 | 7 | 8 |
+| Rebels | Elvish Captain | 4 | 8 | 8 |
+| **All six factions** | | **24/48** | **46/48** | **39/48** |
+| **Excluding Dunefolk** | | **16/40** | **38/40** | **39/40** |
+
+Classic recruited zero units in all 16 Dunefolk games. Its [multiplayer recruitment weights](../src/Recruitment.cs) give unlisted types an initial score of `0.05 / (count + 0.65)`. At zero units the initial value is about 0.077, below the 0.24 threshold. No opening scout bonus applied to this roster. The Classic code was left unchanged throughout. Including that matchup obscures the weakness against the other factions. The alternate-roster CSVs include recruit counts from successful execution callbacks.
