@@ -1,32 +1,32 @@
-# 引擎封装与实测
+# Decision engine integration tests
 
-2026 年 12 月 15 日在本机使用 Wesnoth 1.18.8 离线验证。比较对象是合并后的 C# 发布版 `5e197a3` 与本次构建。比较的是默认 Classic，测试不包含第三方引擎的棋力或神经网络推理速度。
+On December 15, 2026, we tested this build offline against the merged C# release `5e197a3` using Wesnoth 1.18.8. These tests cover the default Classic engine. They do not measure third-party engine strength or neural network inference speed.
 
-## 决策一致性
+## Decision parity
 
-用小村、亡灵对保王党人、双向战争迷雾、种子 32 录制棋盘输入及规则回答。两份测试用源码分别以每四次读时钟增加 1 毫秒的方式固定搜索进度。这只用于比对逻辑，发行程序保留真实时钟。
+We recorded board observations and rule responses on Hamlets with Undead against Loyalists, fog on both sides and seed 32. In both test builds, the clock advanced by 1 ms every four reads to keep search progress repeatable. The shipping binaries use the real clock.
 
-| 录制方式 | 决策数 | 含规则查询的请求总数 | 两版固定进度下的差异 |
+| Recording | Decisions | Total requests including rule queries | Differences at fixed search progress |
 | --- | ---: | ---: | ---: |
-| 连续 8 回合 | 67 | 125 | 0 |
-| 6 回合，每步按中途接管重新建会话 | 44 | 84 | 0 |
+| 8 consecutive turns | 67 | 125 | 0 |
+| 6 turns with a fresh mid-game takeover at each step | 44 | 84 | 0 |
 
-连续会话和逐步重建会话使用了不同录制。每次检查搜索输入、规则查询和最终动作。真实时钟下的连续回放曾在第 49 和 51 次请求中出现不同的规则查询。搜索截断会影响选招，先前的选招又可能改变会话记忆和村庄预留。尚未逐一归因。严格回放遇到不同查询会中止，避免拿旧回答计算另一个问题。
+The continuous and fresh sessions used separate recordings. We compared the search inputs, rule queries and final action at each step. In a continuous replay with the real clock, the rule queries diverged at requests 49 and 51. Search cutoffs can change the selected move, and earlier moves can affect session memory and village reservations. The individual causes remain unresolved. Strict replay stops on a query mismatch to avoid feeding a recorded answer to a different question.
 
-## 真实时钟下的开销
+## Runtime overhead
 
-在 PowerShell 中载入两代真实 EXE 进行预热和交替计时。相同搜索输入计入 Planner 调用，每个程序测两轮。每步独立接管计入新建会话、解析、规则请求、供给已录制的规则回答和决策，每个程序测一轮。两项都不含游戏动画或画面采集。
+We loaded both versions of the actual executables in PowerShell, warmed them up and timed them in alternation. The identical-input test measured Planner calls over two runs per executable. The fresh-takeover test ran once per executable and included session creation, parsing, rule requests, playback of recorded replies and the decision itself. Both measurements exclude game animations and screen capture.
 
-| 测试 | 次数 | 旧版均值 | 新版均值 | 旧版 P95 | 新版 P95 | 旧版 / 新版相对首次旧版的选招变化 |
+| Test | Samples | Old mean | New mean | Old P95 | New P95 | Move changes vs. first old run (old / new) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| CLI 相同搜索输入 | 134 | 98.11 ms | 98.16 ms | 275.76 ms | 274.19 ms | 8 / 8 |
-| GUI 相同搜索输入 | 134 | 99.38 ms | 97.02 ms | 279.29 ms | 274.43 ms | 0 / 0 |
-| CLI 每步独立接管 | 44 | 55.44 ms | 54.16 ms | 259.47 ms | 254.02 ms | 0 / 0 |
-| GUI 每步独立接管 | 44 | 56.60 ms | 52.45 ms | 274.69 ms | 261.46 ms | 1 / 1 |
+| CLI, identical inputs | 134 | 98.11 ms | 98.16 ms | 275.76 ms | 274.19 ms | 8 / 8 |
+| GUI, identical inputs | 134 | 99.38 ms | 97.02 ms | 279.29 ms | 274.43 ms | 0 / 0 |
+| CLI, fresh takeover per step | 44 | 55.44 ms | 54.16 ms | 259.47 ms | 254.02 ms | 0 / 0 |
+| GUI, fresh takeover per step | 44 | 56.60 ms | 52.45 ms | 274.69 ms | 261.46 ms | 1 / 1 |
 
-这组样本未显示明显的性能回退。变化次数相同并不保证具体变化的步数或动作相同。首次运行、机器负载和搜索时间上限都可能影响结果。
+We observed no clear performance regression in this sample. Equal counts can reflect changes at different steps or to different actions. Cold starts, machine load and search deadlines can all affect results.
 
-## 复测
+## Reproducing the tests
 
 ```powershell
 ./scripts/tests/test-engine-replay.ps1
@@ -36,6 +36,6 @@
 ./scripts/tests/test-gui.ps1
 ```
 
-复用同一次录制时，传入第一条输出的路径作为 `-Replay`，保留相同的 `-FreshTakeovers` 选项。严格计时连续会话可增加 `-TimeSession`。测试需要仓库保留旧版提交。原始观察仅存放在本地 scratch 下。
+To reuse a recording, pass the path printed by the first run to `-Replay` and keep the same `-FreshTakeovers` setting. Add `-TimeSession` for strict timing of a continuous session. The earlier commit must be available in the repository. Raw observations stay in the local `scratch/` folder.
 
-插件测试使用独立测试程序，验证了原版窗口招募指令映射、原生规则批量查询、保留最后一步、命令行离线对局中的移动与回退。设置测试使用独立目录，在两个窗口间切换语言、引擎和模型。没有连接官方多人服务器。
+The plugin tests used a standalone program to check recruitment mapping in Stock game, batched native rule queries, manual finishes, moves in an offline CLI game and fallback. The settings tests used an isolated directory to switch languages, engines and models across both windows. All tests ran without connecting to the official multiplayer server.

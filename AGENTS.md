@@ -1,5 +1,7 @@
 # Repository instructions
 
+- Use English for all project documentation, code comments, commit messages, pull request titles and descriptions, and GitHub release titles and notes. Preserve localized UI strings and language-specific test data.
+
 ## Git workflow
 
 - For every major change, create a dedicated branch, push it to GitHub, and open a pull request against `main`.

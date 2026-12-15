@@ -1,27 +1,27 @@
-# 小村 1v1 · 原版窗口对阵 JonAi
+# Hamlets 1v1 · Stock game against JonAi
 
-2026 年 12 月 14 日至 15 日，Wesnoth 1.18.8，离线。原版窗口 3 胜 3 负，样本胜率 **50%**。先手 2/3，后手 1/3。6 局都从第一次接管持续到结算。另跑的命令行对照胜 5/6。每组只交换了一次先后手，结果不代表长期胜率。
+December 14–15, 2026, Wesnoth 1.18.8, offline. Stock game recorded 3 wins and 3 losses for a sample win rate of **50%**, winning 2/3 from the first seat and 1/3 from the second. All 6 sessions ran from the initial takeover through the result. A separate CLI comparison won 5/6. Each matchup swapped seats only once, so these results cannot establish a long-term win rate.
 
-## 逐局结果
+## Game results
 
-原版窗口和 CLI 两列依次记录结果和结算回合。JonAi 行动数来自窗口局对手实际执行的 arena_bot 记录。重接只统计游戏结束前重新连接的次数。
+The Stock game and CLI columns show the outcome and final turn. JonAi action counts come from actual `arena_bot` executions in the windowed games. Reconnects count only connections restored before the game ended.
 
-| 局 | 种子 | 我方对 JonAi | 我方 | 原版窗口 | CLI | JonAi 行动 | 重接 |
+| Game | Seed | Solver vs. JonAi | Solver moves | Stock game | CLI | JonAi actions | Reconnects |
 |---:|---:|---|---|---|---|---:|---:|
-| 1 | 2612151 | 亡灵对保王党 | 先 | 胜 · 27 | 负 · 25 | 159 | 0 |
-| 2 | 2612151 | 亡灵对保王党 | 后 | 负 · 23 | 胜 · 18 | 188 | 0 |
-| 3 | 2612152 | 亡灵对亡灵 | 先 | 胜 · 29 | 胜 · 20 | 219 | 0 |
-| 4 | 2612152 | 亡灵对亡灵 | 后 | 负 · 40 | 胜 · 22 | 386 | 0 |
-| 5 | 2612153 | 保王党对保王党 | 先 | 负 · 8 | 胜 · 24 | 48 | 0 |
-| 6 | 2612153 | 保王党对保王党 | 后 | 胜 · 14 | 胜 · 18 | 81 | 0 |
+| 1 | 2612151 | Undead vs. Loyalists | First | Win · 27 | Loss · 25 | 159 | 0 |
+| 2 | 2612151 | Undead vs. Loyalists | Second | Loss · 23 | Win · 18 | 188 | 0 |
+| 3 | 2612152 | Undead vs. Undead | First | Win · 29 | Win · 20 | 219 | 0 |
+| 4 | 2612152 | Undead vs. Undead | Second | Loss · 40 | Win · 22 | 386 | 0 |
+| 5 | 2612153 | Loyalists vs. Loyalists | First | Loss · 8 | Win · 24 | 48 | 0 |
+| 6 | 2612153 | Loyalists vs. Loyalists | Second | Win · 14 | Win · 18 | 81 | 0 |
 
-第 4 局的截图已进入场景结束界面。游戏日志记录第 40 回合结束，结算地图上我方首领从最后所在的 (16,28) 消失，剩余 4 个单位均非首领。对手首领仍在 (14,4)，本局记负。对局结束时读盘失败，缩放快捷键写入了命令栏。六场之后只改了退出时的缩放保护，另用打开命令栏的窗口测试复核。
+Game 4's screenshot showed the scenario end screen. The log recorded the end of turn 40. Our leader had disappeared from the last known hex (16,28), none of our 4 surviving units was a leader, and the enemy leader remained at (14,4). We recorded a loss. A board read failed at game end and the zoom shortcut went into the command bar. The only change after these six games was a safeguard for zoom restoration on exit. We checked it separately in a window with the command bar open.
 
-## 回放核对
+## Replay checks
 
-仅统计各局最后一个自动存档内已经结束的己方回合，合计 133 回合。最后一次存档之后的动作不参与比对。所有记录按己方回合、起点、目标格和先后顺序对齐。详见[逐局数据](jonai-stock.csv)。
+We included only completed friendly turns in each game's last autosave, for 133 turns in total. Actions after the last save were excluded. We aligned records by friendly turn, origin, target hex and order. See the [per-game data](jonai-stock.csv).
 
-| 局 | 核对至 | 招募匹配 | 攻击匹配 | 回放移动 / 计划 | 提前停下 | 自动续走 | 未解释的回放指令 | 整局超时 |
+| Game | Through turn | Recruits matched | Attacks matched | Moves replayed / planned | Early stops | Auto-resumes | Unexplained replay commands | Timeouts in full game |
 |---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 1 | 26 | 21/21 | 63/63 | 172/174 | 9 | 0 | 0 | 0 |
 | 2 | 21 | 12/12 | 39/39 | 84/86 | 7 | 0 | 0 | 1 |
@@ -30,21 +30,21 @@
 | 5 | 7 | 9/9 | 11/11 | 33/36 | 3 | 0 | 0 | 0 |
 | 6 | 13 | 13/13 | 23/23 | 83/84 | 1 | 0 | 0 | 0 |
 
-- 招募按阵营、兵种和落点核对，共 94/94。攻击按出手位置、目标和武器编号核对，共 270/270。
-- 712 条移动计划中有 13 条没有对应移动记录。已匹配的 699 条移动中有 44 条未到达指定终点，这 44 条均带有游戏的提前停止标记。续走仅包括在回合开始时，从上一回合停留格继续前往原目标的指令。未解释的移动共 0 条。
-- 六局共记录 1 次决策超时。已发出的普通决策耗时最高 616 毫秒。首步、每回合第一步、普通步骤各有 10 秒、5 秒、1 秒预算，界面等待与动画另计。
+- All 94/94 recruits matched by side, type and destination. All 270/270 attacks matched by attack hex, target and weapon number.
+- Of 712 planned moves, 13 lacked a corresponding move record. Of the 699 matches, 44 stopped short of the requested destination. All 44 carried the game's early-stop flag. Auto-resumes count only turn-opening commands that continue from the previous turn's stopping hex toward the original destination. There were 0 unexplained moves.
+- We recorded 1 decision timeout across six games. The slowest ordinary decision sent to the game took 616 ms. The budgets were 10 seconds for the game opener, 5 seconds for later turn openers and 1 second for ordinary steps. UI waits and animations were timed separately.
 
-## 设置与复查
+## Setup and reproduction
 
-- 地图 multiplayer_Hamlets，默认时代，双方开启战争迷雾，60 回合上限。每局使用独立本地配置。窗口为英文默认主题，1152×768，关闭战斗动画。游戏将 Solver 一方设为人类，测试驱动调用 f4557f2 构建的 WesnothSolver.exe 的原版窗口接管入口，只通过临时存档和界面读取与执行。未开启 Debug、战役作弊或保留最后一步。结果以游戏结算画面为准。
-- JonAi 来自原交付压缩包 selected_teacher.zip，SHA-256 为 6b461de4e99303321b0119a7b88babd575c2d786500b28da4cb45d3c2bdabdb3。每局都核验了 AI 配置加载、候选行动执行和回放。原版窗口测试仅为对手加载这个扩展。
-- CLI 使用同一地图、席位、种子参数和阵营，独立运行。启动参数相同无法保证首领、随机投点和每步局面相同。两组战绩分开统计。
+- We used `multiplayer_Hamlets`, the Default era, fog for both sides and a 60-turn limit. Each game used an isolated local profile. The English window used the default theme at 1152×768 with combat animations off. Wesnoth assigned Solver's side to a human. The test driver invoked Stock game takeover in `WesnothSolver.exe` built from `f4557f2`. It read and acted through temporary saves and the UI only. Debug, Campaign cheat and Finish manually were off. The result screen determined each outcome.
+- JonAi came from the original `selected_teacher.zip` archive with SHA-256 `6b461de4e99303321b0119a7b88babd575c2d786500b28da4cb45d3c2bdabdb3`. We verified AI configuration loading, candidate action execution and the replay for every game. In Stock game, only the opponent loaded this extension.
+- The CLI ran independently with the same map, seats, seed arguments and factions. Matching launch arguments cannot guarantee identical leaders, rolls or positions at every decision. The two sets of results remain separate.
 
-下列第一条命令跑定向窗口测试，第二条复查第 1 局的 CLI 配置。定向测试覆盖残留选中、招募格改变、战后重新定位、中英文升级和不同武器。升级测试要求同一个 38/39 经验的骷髅选择第一项，升级为 Revenant，然后能继续读取棋盘。
+The first command runs targeted window tests. The second checks the CLI setup for game 1. The targeted tests cover stale unit selection, changed recruit hexes, repositioning after combat, advancement dialogs in English and Simplified Chinese, and different weapons. The advancement test requires the same Skeleton with 38/39 XP to select the first option, advance to Revenant and allow another board read.
 
 ~~~powershell
 ./scripts/tests/test-stock.ps1 -Selection -Recruit -Advance -Weapons -Match -Turns 5
 ./release/WesDuel.exe play --map hamlets --vision fog --side 1 --faction Undead --enemy Loyalists --opponent JonAi --seed 2612151 --turns 60 --trace
 ~~~
 
-排查期间另有三局使用较早的构建，未合并到正式统计。前两局都在第 17 回合获胜，第二局复现一次招募错格。第三局达到 60 回合上限，计和局。该局在第 30 和第 34 回合后重新接管，触发了战后同格坐标刷新和换回合读盘重试两项改动。
+Three diagnostic games on earlier builds are excluded from the reported results. The first two were wins on turn 17. The second reproduced one misplaced recruit. The third drew at the 60-turn limit. Reconnecting after turns 30 and 34 in that game led to two changes, refreshing coordinates on the same hex after combat and retrying board reads when turns change.

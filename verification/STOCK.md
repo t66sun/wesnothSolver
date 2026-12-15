@@ -1,22 +1,22 @@
-# 原版窗口接管验证
+# Stock game takeover tests
 
-2026-12-14，Windows x64，Steam 版 Wesnoth 1.18.8。测试只启动本机离线游戏，使用单独的用户数据、设置和缓存。未进入官方服务器或他人的联网房间。
+2026-12-14, Windows x64, Steam edition of Wesnoth 1.18.8. All games ran locally offline with isolated user data, settings and caches. We did not join the official server or another player's online room.
 
-## 三种方法如何选落点
+## How three approaches chose destinations
 
-每种方法在一份相同的初始场景中操作六个兵种。棋盘为 27×28，六个单位从第 5 行沿各自的列向下走，第 8 和 9 行为连续森林。单位无随机特质，路线上没有村庄或敌方控制区。目标是本回合在同列走到最远格。每次移动后，测试程序独立读取游戏存档，按已知的两排森林和兵种开销核对终点与剩余移动力。
+Each approach controlled six unit types from the same initial scenario on a 27×28 board. The six units started on row 5 and moved down their respective columns through continuous forest on rows 8 and 9. Units had no random traits, and the routes contained no villages or enemy zones of control. The goal was to reach the farthest hex in the same column this turn. After each move, the test program independently read the save and checked the destination and remaining movement against the two known forest rows and each unit's costs.
 
-| 方法 | 到达自己选择的格子 | 最远格与剩余移动力均正确 | 首轮选点中位数 | 复测中位数 |
+| Approach | Reached chosen hex | Correct farthest hex and remaining movement | Initial median selection time | Retest median |
 |---|---:|---:|---:|---:|
-| 纯视觉与鼠标 | 6/6 | 6/6 | 278 ms | 277 ms |
-| 存档与视觉 | 6/6 | 6/6 | 290 ms | 291 ms |
-| 纯视觉与独立模拟 | 6/6 | 3/6 | 282 ms | 282 ms |
+| Vision and mouse | 6/6 | 6/6 | 278 ms | 277 ms |
+| Saves and vision | 6/6 | 6/6 | 290 ms | 291 ms |
+| Vision and independent simulation | 6/6 | 3/6 | 282 ms | 282 ms |
 
-两种纯视觉方法在作决定之前看不到存档。计时从取得初始画面后开始，到选出目标为止。纯视觉包含选择单位和等待可达范围显示，混合方法包含一次存档与解析。三者均不计入执行剩余点击、移动动画和裁判复核的时间。这是小样本的移动测试，无法从这些数字推断三种方法的整局胜率。
+Neither vision-only approach could see saves before deciding. Timing started after the initial screen capture and stopped when a destination was chosen. Vision-only timing included selecting the unit and waiting for reachable hexes to appear. The hybrid timing included creating and parsing one save. All three excluded the remaining clicks, movement animation and independent verification. These small movement samples cannot predict full-game win rates.
 
-下表每格为实际到达行号和剩余移动力。
+Each cell below shows the actual destination row and remaining movement points.
 
-| 兵种 | 纯视觉 | 存档与视觉 | 视觉与模拟 |
+| Unit type | Vision | Saves and vision | Vision and simulation |
 |---|---|---|---|
 | Heavy Infantryman | 8 / 0 | 8 / 0 | 8 / 0 |
 | Spearman | 8 / 1 | 8 / 1 | 8 / 1 |
@@ -25,28 +25,28 @@
 | Thief | 9 / 0 | 9 / 0 | 8 / 2 |
 | Elvish Archer | 11 / 0 | 11 / 0 | 9 / 2 |
 
-- 纯视觉利用选择前后六角格的亮度差识别可达范围。单个单位表现好，全队决策需要逐个点选，还需要额外识别兵种、血量、攻击次数和招募菜单。
-- 存档与视觉用一次临时存档读取全队状态。它按迷雾与黑幕遮罩过滤棋盘，并要求小地图上有对应颜色的单位标记。根据本机原版单位数据生成候选，调用现有回合搜索和集火评分，执行一步后重读。出手前还会检查画面和选中状态。这是交付版本的默认多人入口。
-- 视觉与模拟原型通过横向可达范围推测速度，用颜色估计地形、按速度估计步兵或骑兵，再独立执行寻路。这个简化模型低估了部分单位的机动能力。实验结果只适用于当前原型。
+- **Vision** identifies reachable hexes from brightness changes before and after selecting a unit. It worked well for one unit. A full side requires selecting every unit and separately recognizing type, HP, attacks remaining and recruitment menus.
+- **Saves and vision** reads the whole side from one temporary save. It filters the board through fog and shroud and requires matching unit colors on the minimap. It generates candidates from installed mainline unit data, runs the existing turn search and concentrated attack scoring, checks the screen and selected unit before acting, then reads the position again after one action. This is the default multiplayer method in the tested release.
+- **Vision and simulation** estimated speed from horizontal reach, inferred terrain from color and classified infantry or cavalry by speed before running independent pathfinding. This simplified model underestimated some units' mobility. The results apply only to the tested prototype.
 
-## 小村接管
+## Hamlets takeover
 
-对手为游戏自带 AI。先手使用英语界面和保王党，后手使用简中界面和亡灵。双方开启战争迷雾。测试脚本检查自动招募、移动、攻击、结束回合、换手后的席位、临时文件清理和正常回放指令。每次试验的领导单位、战斗结果和动作总数可能不同。
+The opponent was the built-in AI. The first-seat run used Loyalists with the English UI. The second-seat run used Undead with the Simplified Chinese UI. Both sides had fog on. The script checked automatic recruitment, movement, attacks, ending turns, seat identity after turn changes, temporary file cleanup and ordinary replay commands. Leaders, combat outcomes and action counts can vary across runs.
 
-最终复测使用 1152×768 窗口和加速动画。两局均在第 7 回合开始时主动停止，自动存档的回放中均包含移动、招募、攻击和结束回合指令，没有发现调试 Lua 或自定义指令。两次退出均未遗留 Solver 临时存档或附加组件。
+The final retest used a 1152×768 window and accelerated animations. We stopped both games at the start of turn 7. Both autosave replays contained movement, recruitment, attack and end-turn commands. We found no debug Lua or custom commands. Neither exit left behind Solver temporary saves or add-ons.
 
-| 席位 | 完成己方回合 | 已确认的操作 | 普通步决策中位数 | 普通步决策最大值 | 超时 |
+| Seat | Friendly turns completed | Confirmed actions | Median ordinary decision | Longest ordinary decision | Timeouts |
 |---|---:|---:|---:|---:|---:|
-| 先手 | 6 | 46 | 283 ms | 297 ms | 0 |
-| 后手 | 6 | 77 | 285 ms | 315 ms | 0 |
+| First | 6 | 46 | 283 ms | 297 ms | 0 |
+| Second | 6 | 77 | 285 ms | 315 ms | 0 |
 
-早期测试中，取消选中时多点一次友军曾使首领离开城堡，该局第 11 回合战败。已去掉这一步，并在发出目标点击前检查选中画面。测试还发现侦察被打断时可能停在半途，正常动画播放中存档也可能短暂缺少移动中的单位。现在会等小地图上的落点、读取新快照并根据实际位置重新计算。
+In an early test, an extra click on a friendly unit while clearing the selection moved the leader out of the castle. Solver lost on turn 11. We removed the click and added a screen check for the selected unit before clicking the destination. Tests also showed that interrupted scouting could stop short and that a save taken during normal animation could briefly omit a moving unit. Solver now waits for the minimap to show the landing hex, reads a fresh snapshot and recalculates from the actual position.
 
-在 1920×1080 保留普通动画的独立测试中，使用发布版 GUI 程序集进入第 5 回合，前四个回合发出 30 次决策，确认 28 次。两个候选未确认执行。测试进程峰值工作集约 83 MiB，包含测试驱动，不含游戏本身。决策计时包含正常读档和搜索，动画、等待对手和执行键鼠操作另计。普通步排除每回合第一步。跳过候选后直接重算的步骤可以复用上一次的棋盘。
+A separate 1920×1080 test with normal animations used the release GUI assembly and reached turn 5. The first four turns produced 30 decisions, 28 confirmed. Two candidates lacked execution confirmation. The test process peaked at about 83 MiB including the driver and excluding the game. Decision timing includes normal save reads and search. Animation, opponent wait time and mouse and keyboard execution are separate. Ordinary steps exclude turn openers. Recalculation after a skipped candidate can reuse the previous board.
 
-## 复现
+## Reproduction
 
-在仓库根目录用 PowerShell 7.2 或更高版本运行。桌面用例需要真实可见的游戏窗口，测试期间保持游戏在前台。
+Run from the repository root in PowerShell 7.2 or later. Desktop cases require a visible game window. Keep the game in the foreground during testing.
 
 ```powershell
 ./scripts/build.ps1 -IfNeeded
@@ -56,4 +56,4 @@
 ./scripts/tests/test-gui.ps1 -SwitchOnly
 ```
 
-`-Compare` 与 `-Match` 可分开运行。只传游戏路径或不传开关时，会测试存档过滤、席位、移动和攻击。游戏路径可用 `-Game` 指定。自定义地图的特殊机制、非标准皮肤、重映射的快捷键和联机服务器行为仍需另行验证。
+Run `-Compare` and `-Match` separately if desired. With only a game path or no switches, the script tests save filtering, seats, movement and attacks. Use `-Game` to set the game path. Custom map mechanics, nonstandard themes, remapped shortcuts and online server behavior still require separate testing.

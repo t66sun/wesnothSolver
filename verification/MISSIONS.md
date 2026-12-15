@@ -1,67 +1,67 @@
-# 限时突围与其他场景回归
+# Timed escapes and regression tests in other scenarios
 
-2026-12-13 · Windows x64 · Wesnoth 1.18.8 · 无界面运行
+2026-12-13 · Windows x64 · Wesnoth 1.18.8 · Headless
 
-## 《王位继承人》首关
+## Heir to the Throne opening scenario
 
-| 组别 | 种子 | 胜利 | 失败 | 遇险交还 | 胜率 |
+| Group | Seeds | Wins | Losses | Danger handoffs | Win rate |
 | --- | --- | ---: | ---: | ---: | ---: |
-| 旧版挑战 | 1701–1720 | 8 | 11 | 1 | 40% |
-| 新版挑战 | 1701–1720 | 13 | 5 | 2 | 65% |
-| 新版独立复测 | 1801–1820 | 18 | 1 | 1 | 90% |
-| 守城改动后的挑战复测 | 2001–2010 | 8 | 1 | 1 | 80% |
-| 新版挑战合计 | 三组共 50 局 | 39 | 7 | 4 | **78%** |
-| 普通难度，新旧版各测一次 | 321、627、931 | 各 3 | 0 | 0 | 各 100% |
+| Previous, Challenging | 1701–1720 | 8 | 11 | 1 | 40% |
+| Revised, Challenging | 1701–1720 | 13 | 5 | 2 | 65% |
+| Revised, independent retest | 1801–1820 | 18 | 1 | 1 | 90% |
+| Challenging retest after keep defense changes | 2001–2010 | 8 | 1 | 1 | 80% |
+| Revised, Challenging total | 50 games in three groups | 39 | 7 | 4 | **78%** |
+| Normal, one run per version | 321, 627, 931 | 3 each | 0 | 0 | 100% each |
 
-在预先固定的 20 对挑战局中，旧版未胜、新版胜有 9 对，旧版胜、新版未胜有 4 对。第二、三组只测了新版，未以这些结果调整突围策略。开发时的 8 局另计。不同批次差异较大，结果仅描述这次首关测试。相同种子无法固定所有单位特性、引擎行为和限时搜索分支。
+In 20 predefined Challenging pairs, the revised version won where the previous version failed to win in 9 pairs. The reverse happened in 4 pairs. The second and third groups tested only the revised version and were excluded from escape tuning. We counted 8 development games separately. Results varied considerably across batches and describe only this opening scenario. A shared seed cannot fix every unit trait, engine behavior or branch of a time-limited search.
 
-每局用本地原版关卡副本启动六方对局，沿用原始地图、势力、敌军追击目标和事件。挑战难度开局我方 100 金，第二方 325 金，限 12 回合。普通难度分别为 120、250 和 14。按原始胜利事件检查科纳德抵达 `(1,1)`、德法多仍在场且游戏在该回合结束。交还控制一律计入总局数，交还之后的事件不算 Solver 的胜利。测试未操作用户存档或桌面窗口。
+Each game used a local copy of the original six-side scenario with its map, factions, enemy pursuit objectives and events intact. On Challenging, our side started with 100 gold and side 2 with 325, with a limit of 12 turns. The corresponding Normal settings were 120, 250 and 14. Following the original victory event, we required Konrad at `(1,1)`, Delfador still on the map and the game ending that turn. Handoffs counted in the denominator. Events after handoff never counted as Solver victories. The tests left user saves and desktop windows untouched.
 
-新版挑战组 4,299 次决策中，开局首步最长 51 毫秒，后续回合首步最长 1,630 毫秒，普通步最长 403 毫秒。按引擎日志的 `PICK` 计时，包含读盘和通信，排除动画。未发现超时或跳步。
+Across 4,299 decisions on Challenging, the revised version took at most 51 ms on game openers, 1,630 ms on later turn openers and 403 ms on ordinary steps. The engine log's `PICK` times include board reads and communication and exclude animations. No timeouts or skips occurred.
 
-- [旧版逐局数据](mission-before.csv)和[新版逐局数据](mission-after.csv)包含相同的首关种子。另有[独立复测](mission-check.csv)和[科纳德逐回合路线](mission-routes.txt)。路线以 `回合=x,y` 记录移动，未移动的回合略去，最后一步由胜利事件确认。
-- [第三组逐局数据](mission-release-check.csv)及[路线](mission-routes-check.txt)还包括三局普通难度的重复检查，均在第 9 回合抵达。
-- 种子 1705 的第 7 回合，科纳德绕到 `(5,15)`，德法多移动到 `(3,14)` 击杀前方的刺客。科纳德经 `(6,13)`、`(5,11)`、`(3,8)`、`(3,2)` 在最后一回合抵达。
-- 种子 1710 的第 11 回合，科纳德还在 `(1,8)`，第 12 回合只能到 `(1,2)`。当前时间余量使用已知地形的最小移动消耗，堵路、控制区和回合间浪费的移动力仍会使预计抵达时间偏早。
+- The [previous results](mission-before.csv) and [revised results](mission-after.csv) use the same opening seeds. See also the [independent retest](mission-check.csv) and [Konrad's routes by turn](mission-routes.txt). Routes use `turn=x,y` and omit turns without movement. The victory event confirms the final step.
+- The [third group](mission-release-check.csv) and its [routes](mission-routes-check.txt) include three more checks on Normal. All reached the exit on turn 9.
+- On turn 7 of seed 1705, Konrad detoured to `(5,15)` and Delfador moved to `(3,14)` to kill the assassin ahead. Konrad followed `(6,13)`, `(5,11)`, `(3,8)` and `(3,2)` and arrived on the last turn.
+- On turn 11 of seed 1710, Konrad was still at `(1,8)` and reached only `(1,2)` on turn 12. The time estimate uses the minimum movement cost over known terrain. Blocked routes, zones of control and unused movement between turns can still make the predicted arrival too early.
 
-### 决策变化
+### Decision changes in the tested build
 
-1. [战役识别](../src/campaign.lua)绑定指定角色和目标格。[任务规划](../src/mission.lua)从终点反向计算地形消耗，在当前和剩余回合可用的移动力中扣除这一消耗。只使用可见单位和已知地形。
-2. 时间余量在一回合以内时提高推进权重，允许承担更多风险。可以直接抵达时优先结束任务。否则给搜索提供最多三个主角落脚点，护卫优先让出落脚格和攻击挡路单位。保护角色的回合末遇险交还仍然有效。
-3. [模拟器](../src/Escape.cs)按单位索引跟踪移动后的角色，用抵达、关键角色阵亡和期限耗尽判定胜负。跨回合地图因大小或限时不可用时，仍保留 Lua 的任务评分。多阶段事件、任意单位目标中途换人、隐藏出口和物品解谜仍有局限。
+1. [Campaign detection](https://github.com/t66sun/wesnothSolver/blob/af4debecf11cab6b9381915f0fd55e8af72330bb/src/campaign.lua) associated the designated character with the target hex. [Mission planning](https://github.com/t66sun/wesnothSolver/blob/af4debecf11cab6b9381915f0fd55e8af72330bb/src/mission.lua) calculated terrain costs backwards from the destination and subtracted them from the movement available this turn and in later turns. It used only visible units and known terrain.
+2. With one turn or less to spare, Solver increased the weight on progress and accepted more risk. It prioritized reaching the exit immediately when possible. Otherwise it supplied up to three destination hexes for the main character. Escorts prioritized clearing those hexes and attacking blockers. This build still returned control at turn end if a protected character was in danger.
+3. The [simulator](https://github.com/t66sun/wesnothSolver/blob/af4debecf11cab6b9381915f0fd55e8af72330bb/src/Escape.cs) tracked the character by unit index after movement and evaluated arrival, key character deaths and the deadline. Lua mission scoring remained available when board size or time prevented multi-turn simulation. Limitations included multi-stage events, switching characters during goals open to any unit, hidden exits and item puzzles.
 
-## 小村同等视野
+## Hamlets under equal visibility
 
-| 对手 | 视野 | 旧版 | 新版 |
+| Opponent | Visibility | Previous | Revised |
 | --- | --- | ---: | ---: |
-| 交付的参考 AI | 双方开雾 | 7/10 | 9/10 |
-| 原版 RCA | 双方关雾 | 10/10 | 10/10 |
+| Bundled reference AI | Fog on for both | 7/10 | 9/10 |
+| Stock RCA | Fog off for both | 10/10 | 10/10 |
 
-种子 262501–262505 分别对应保王党人、精灵、北方民族、亡灵和龙族。每组同阵营镜像，分别先后手，60 回合上限，均关闭地图遮罩。两版采用相同对战权重，突围逻辑在小村关闭。此次样本成绩有波动，不能据此推断常规对战棋力提升。[旧版记录](mission-duels-before.csv)与[新版记录](mission-duels-after.csv)均已核验对手、视野、决策时限和终局。两批合计 5,820 次决策，超时、回退、跳步均为零。
+Seeds 262501–262505 corresponded to Loyalists, Rebels, Northerners, Undead and Drakes. Each faction played mirror matches from both seats with a 60-turn limit and shroud off. Both versions used identical duel weights. Escape planning was off on Hamlets. Variation in these samples cannot establish an improvement in ordinary duels. We verified opponents, visibility, deadlines and outcomes in the [previous](mission-duels-before.csv) and [revised](mission-duels-after.csv) logs. Across 5,820 decisions, neither batch recorded a timeout, fallback or skip.
 
-## 《死水》首关
+## Dead Water opening scenario
 
-原版 HARD 难度，28 回合。胜利需要 Mal-Kevek 死亡且引擎判定第一方获胜。测试包含因 Kai Krellis 或 Cylanna 遇险而提前交还的局。先用与上次跨回合测试相同的 12 个种子，再用 1901–1906 补测。以下为前 12 局。
+We used the original HARD settings and 28 turns. A victory required Mal-Kevek's death and a reported win for side 1. Games that handed control back early because Kai Krellis or Cylanna was in danger are included. We used the same 12 seeds as the previous multi-turn tests, then added 1901–1906. The table covers the first 12 games.
 
-| 方案 | 胜利 | 失败 | 交还 |
+| Variant | Wins | Losses | Handoffs |
 | --- | ---: | ---: | ---: |
-| 旧版 | 4 | 1 | 7 |
-| [仅加入突围规划](mission-dw-initial.csv) | 2 | 1 | 9 |
-| [由市民占村，主力集中在前方村庄](mission-dw-relief.csv) | 3 | 1 | 8 |
-| [优先招募法术单位，加强主堡防守](mission-dw-shore.csv) | 4 | 0 | 8 |
-| [加上祭司支援和主堡周围的集火](mission-after.csv) | 5 | 1 | 6 |
+| Previous | 4 | 1 | 7 |
+| [Escape planning only](mission-dw-initial.csv) | 2 | 1 | 9 |
+| [Citizens capture villages while the main force holds forward villages](mission-dw-relief.csv) | 3 | 1 | 8 |
+| [Prioritize magic users and reinforce keep defense](mission-dw-shore.csv) | 4 | 0 | 8 |
+| [Add priestess support and concentrated attacks near the keep](mission-after.csv) | 5 | 1 | 6 |
 
-初版在此关的实测下降，尽管该关未启用突围。补测中，[旧版](mission-dw-control.csv)赢 1/6，[仅加强主堡防守](mission-dw-shore-check.csv)赢 0/6，加入祭司支援后赢 1/6。最终在相同 18 个种子上，旧版 5 胜、1 负、12 局交还，新版 **6 胜、1 负、11 局交还**。有 5 局转胜、4 局从胜利转为未胜。方案选择用到了这些样本，因此不能由一胜的差距断定总体胜率提升。新版 6,303 次决策，普通步最长 642 毫秒。
+The first revision performed worse here even with escape planning inactive. On the extra seeds, the [previous version](mission-dw-control.csv) won 1/6, [stronger keep defense alone](mission-dw-shore-check.csv) won 0/6, and adding priestess support won 1/6. Across the same 18 seeds, the previous version recorded 5 wins, 1 loss and 12 handoffs. The revised version recorded **6 wins, 1 loss and 11 handoffs**. There were 5 changes to a win and 4 changes from a win to a non-win. These samples informed the choice of strategy, so the one-win difference cannot establish a higher overall win rate. The revised version made 6,303 decisions. The longest ordinary step took 642 ms.
 
-守城规则仅在 `01_Invasion` 且首领为 Kai Krellis 时生效。提高 Mermaid Initiate 的招募优先级，让有等级的部队优先回防，防守人数上限从 10 增至 14。首领面对低致死风险的袭击时留在主堡继续招募。祭司可以在主堡周围移动后施法。要求健康且未中毒、不会死于反击、预估下一轮集火的致死概率低于 1%。例如种子 1213 第 9 回合，祭司从 `(21,9)` 前往 `(24,11)` 击杀行尸，行动后仍有 41 点生命。
+The defense rule applies only in `01_Invasion` with Kai Krellis as leader. It raises recruitment priority for Mermaid Initiates, sends leveled troops back first and raises the defender cap from 10 to 14. The leader stays on the keep to recruit when the risk of death is low. A priestess may move and cast near the keep if she is healthy, free of poison, safe from lethal retaliation and faces less than a 1% estimated chance of death from concentrated attacks next turn. On turn 9 of seed 1213, the priestess moved from `(21,9)` to `(24,11)`, killed a Walking Corpse and had 41 HP left.
 
-还测试了[限制防守部队离开主堡和关键角色的方案](mission-dw-garrison.csv)，同样的 18 局仅 3 胜，4 负，11 局交还，未采用。
+We also tested [keeping defenders close to the keep and key characters](mission-dw-garrison.csv). That variant recorded just 3 wins, 4 losses and 11 handoffs in the same 18 games, so we dropped it.
 
-## 版本与复测
+## Versions and reproduction
 
-旧版基于 `b22f144`。首轮挑战、独立复测、普通难度和小村使用 `d7bb334` 的策略。第三组挑战和普通难度复测使用 `d9a5b4e`。两次后续策略调整只影响《死水》首关，最终加入祭司支援的提交为 `af4debe`。表中选定的守城方案与最终构建内嵌 Lua 已逐文件核对。战役测试使用 `bench-campaign.ps1` 将关卡副本装入本地无界面对战引擎，并加载 Solver 的规划器。测试覆盖策略和胜负事件，未覆盖桌面接管、剧情选择或整个战役。
+The earlier version was based on `b22f144`. The first Challenging run, independent retest, Normal tests and Hamlets used the strategy from `d7bb334`. The third Challenging group and the Normal retest used `d9a5b4e`. Two subsequent changes affected only the Dead Water opening. Commit `af4debe` added priestess support. We compared the chosen defense strategy file by file with the Lua embedded in the final build. The `bench-campaign.ps1` script loaded scenario copies and Solver's planner into the local headless multiplayer engine. Coverage included strategy and outcome events. Desktop takeover, story choices and full campaigns were outside the scope of these tests.
 
-以下命令在仓库根目录运行。第一条核对现有逐局表，后续各条会启动新的无界面对局。复测旧版时应使用旧提交对应的脚本和程序。`-Baseline` 会关闭部分搜索能力，不能代替上一个发布版。
+Run the following commands from the repository root. The first verifies existing game tables. The rest start new headless games. To retest a previous version, use the scripts and executables from its commit. The `-Baseline` option disables parts of the search and cannot reproduce the previous release.
 
 ```powershell
 ./scripts/benchmarks/verify-missions.ps1

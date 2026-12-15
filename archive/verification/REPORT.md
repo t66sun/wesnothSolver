@@ -1,56 +1,56 @@
-# WesDuel 实测报告
+# WesDuel test report
 
-2026-12-12 在 Windows x64、Steam 版 Wesnoth 1.18.8 无窗口模式下完成。交付版对压缩包中的参考算法 **23 胜 1 负，胜率 95.8%**，4,958 次决策均在限时内。
+On 2026-12-12 we ran the Steam edition of Wesnoth 1.18.8 headless on Windows x64. The release build recorded **23 wins and 1 loss (95.8%)** against the reference algorithm in the supplied archive. All 4,958 decisions met their deadlines.
 
-## 24 场复测
+## 24-game retest
 
-| 地图 | 先手 | 后手 | 合计 |
+| Map | First seat | Second seat | Total |
 | --- | --- | --- | --- |
-| 蛇怪洞穴双阵营版 | 6 胜 | 6 胜 | 12 胜 |
-| Ruined Passage 原版 | 5 胜 1 负 | 6 胜 | 11 胜 1 负 |
-| 合计 | 11 胜 1 负 | 12 胜 | 23 胜 1 负 |
+| Caves of the Basilisk, two sides | 6 wins | 6 wins | 12 wins |
+| Stock Ruined Passage | 5 wins, 1 loss | 6 wins | 11 wins, 1 loss |
+| Total | 11 wins, 1 loss | 12 wins | 23 wins, 1 loss |
 
-每张地图分别迎战忠诚派、精灵、北方民族、亡灵、矮人联盟和龙族，每个对手先后手各一局。每对使用同一引擎种子，共 12 个种子，90531 至 90542。每局上限 60 回合，胜负全部取自原生引擎。逐局[测试计划](final/panel.csv)、[成绩表](final/results.csv)、[复核输出](final/audit.txt)及[原始日志](final/)均已保留。
+On each map, Solver played both seats against Loyalists, Rebels, Northerners, Undead, the Knalgan Alliance and Drakes. Each pair shared an engine seed. We used 12 seeds from 90531 to 90542 and a 60-turn limit. The native engine determined every outcome. The [test plan](final/panel.csv), [results](final/results.csv), [audit output](final/audit.txt) and [raw logs](final/) are preserved.
 
-**适用范围**　我方读取雾区内信息，并在已知敌人阵营时自动选阵营，对精灵出龙族，其余出亡灵。参考 AI 保持原来的视野和选兵逻辑。蛇怪洞穴沿用原图地形和第二席初始村庄，去除了隐藏的石像阵营，以保证对手运行单挑分支。上述成绩只覆盖这些设置，每种地图、对手、席位组合测了一场。
+**Scope.** This version read information under fog and selected its faction after learning the enemy faction. It chose Drakes against Rebels and Undead otherwise. The reference AI kept its own visibility and recruitment logic. Caves of the Basilisk retained the original terrain and starting villages for the second seat. Removing the hidden statue side made the opponent use its duel branch. These results cover only those settings, with one game per map, opponent and seat combination.
 
-唯一败局是 [90542-1](final/90542-1.log)。Ruined Passage 先手对龙族，第 9 回合村庄数为 5 比 11，第 11 至 12 回合首领 Revenant 向地图边缘退却，敌方 Drake Burner 仍在近处。第 12 回合引擎判第 2 席获胜。复跑相同设置可用下面的命令。引擎种子无法保证每次生成相同首领和战斗过程。
+The only loss was [90542-1](final/90542-1.log), going first against Drakes on Ruined Passage. Village counts stood at 5 to 11 on turn 9. On turns 11 to 12, the Revenant leader retreated toward the edge of the map while an enemy Drake Burner remained nearby. Wesnoth declared a victory for seat 2 on turn 12. The following command repeats those settings. An engine seed cannot guarantee identical leaders or combat sequences.
 
 ```powershell
 .\release\WesDuel.exe play --map ruined --enemy Drakes --side 1 --seed 90542 --trace
 ```
 
-## 计时和资源
+## Timing and resources
 
-| 决策类别 | 次数 | 限时 | 实测最大值 |
+| Decision | Count | Limit | Observed maximum |
 | --- | ---: | ---: | ---: |
-| 全局第一步 | 24 | 10,000 ms | 189 ms |
-| 后续回合第一步 | 495 | 5,000 ms | 213 ms |
-| 普通步 | 4,439 | 1,000 ms | 312 ms |
+| Game opener | 24 | 10,000 ms | 189 ms |
+| Later turn opener | 495 | 5,000 ms | 213 ms |
+| Ordinary step | 4,439 | 1,000 ms | 312 ms |
 
-所有步平均 35.85 ms，95% 的步在 70 ms 内完成。0 次超时，0 次通信回退，0 次无状态变化的执行。计时包含我方评估、往返通信和执行，结束回合也计一次。引擎加载和对方用时不计入。引擎在制胜攻击中提前退出 Lua 时，EXE 以收到决策开始与胜者消息的间隔计时。
+The mean was 35.85 ms per step, with 95% finishing within 70 ms. The logs recorded 0 timeouts, 0 communication fallbacks and 0 executions without a state change. Timing included evaluation, round-trip communication and execution. Ending a turn counted as one step. Engine loading and opponent time were excluded. When a winning attack ended the Lua callback early, the executable measured the interval between the decision-start and winner messages.
 
-- EXE 为 105,984 字节。峰值工作集最大 32.5 MiB。按 24 局 EXE 的 CPU 时间之和除以对应的游戏进程运行秒数之和，平均占用约 0.017 个逻辑核心。
-- 游戏进程单局峰值工作集的采样最大值为 161.6 MiB，其中包含引擎、两个 AI 的 Lua 代码和游戏数据。此值按回合采样。EXE 的 CPU 时间不包含引擎内的 Lua 计算。
-- 复测使用 3 个并发对局，部分时间还在运行其他开发验证。上述内存为单进程数据。常规运行只开一场。
+- The executable was 105,984 bytes and its peak working set reached 32.5 MiB. Dividing total executable CPU time across 24 games by the summed game process durations gave an average of about 0.017 logical cores.
+- The highest per-turn sample of the game process's peak working set was 161.6 MiB. This included the engine, Lua code for both AIs and game data. The executable CPU measurement excludes Lua calculations in Wesnoth.
+- The retest ran 3 games concurrently, sometimes alongside other development checks. Memory figures are per process. Normal operation runs one match at a time.
 
-## 身份核验
+## Build and opponent verification
 
-交付 EXE 的 SHA-256 是 `1B0A1967ECB20CC2E97A08EC052C94ABDC0C86538986C4ADFAEDEB5E60845CE6`。
+The release executable had SHA-256 `1B0A1967ECB20CC2E97A08EC052C94ABDC0C86538986C4ADFAEDEB5E60845CE6`.
 
-内嵌 `selected_teacher.zip` 的 SHA-256 是 `6B461DE4E99303321B0119A7B88BABD575C2D786500B28DA4CB45D3C2BDABDB3`，与[原交付说明](../../delivery/search_teacher_20261107/README.md)一致。程序检查引擎加载了对应配置并实际执行了 `arena_bot`。复测合计记录到对手执行 3,426 个候选动作。
+The embedded `selected_teacher.zip` had SHA-256 `6B461DE4E99303321B0119A7B88BABD575C2D786500B28DA4CB45D3C2BDABDB3`, matching the [original delivery notes](../../delivery/search_teacher_20261107/README.md). The program checked that the engine loaded the intended configuration and executed `arena_bot`. The retest recorded 3,426 opponent candidate actions.
 
-## 其他验证
+## Additional checks
 
-以下数据均未计入 24 场复测。
+The following results are separate from the 24-game retest.
 
-- [早期两轮](early-runs.txt)分别为 5 胜 1 负和 10 胜 1 负 1 和。[上一个完整版本](duels/audit.txt)为 18 胜 5 负 1 和。调整了守村、招募及受掩护时的风险评估，交付候选版在[守村试验](defense_trial/results.csv)中 8 胜。不同轮次的种子和设置有差别。
-- [默认命令](default-play.log)在自由之地先手对忠诚派，第 15 回合获胜。原版石像场景对忠诚派[先后手两场](maps-extra/README.md)均胜。额外队列中另两场启动后被中止，无胜负结果。
-- [功能测试](final/smoke.txt)覆盖 9 个决策用例、内嵌包哈希、5 个无效参数和 8 个地图入口。两回合短局用于验证能启动并执行动作。
+- [Two early rounds](early-runs.txt) yielded 5 wins and 1 loss, then 10 wins, 1 loss and 1 draw. The [previous complete version](duels/audit.txt) recorded 18 wins, 5 losses and 1 draw. After changes to village defense, recruitment and risk assessment under cover, the release candidate recorded 8 wins in the [village defense trial](defense_trial/results.csv). Seeds and settings varied between rounds.
+- The [default command](default-play.log) won on turn 15 going first against Loyalists on The Freelands. Both [games from opposite seats](maps-extra/README.md) against Loyalists on the original statue scenario were wins. Two other games in the extra queue were interrupted after launch and produced no results.
+- [Functional tests](final/smoke.txt) covered 9 decision cases, the embedded archive hash, 5 invalid arguments and 8 map entry points. Two-turn games checked startup and action execution.
 
-## 本地复核
+## Local verification
 
-在项目根目录用 PowerShell 7 执行。前两条命令检查已有程序和实测记录。后两条命令重新运行相同组合，耗时取决于本机，输出目录需为新目录。
+Run these commands in PowerShell 7 at the repository root. The first two check the existing program and test records. The last two rerun the same matchups. Use a new output directory. Runtime depends on the machine.
 
 ```powershell
 .\scripts\tests\test.ps1

@@ -66,17 +66,15 @@ try {
         $notes = @"
 **Windows x64** · Wesnoth 1.18.8 · .NET Framework 4.8
 
-[下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)
+[Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)
 
-点击右上角齿轮，在 Classic、Rollout、Baseline 和可信的外部引擎间切换。可为外部引擎选择模型及故障回退选项。[引擎协议](https://github.com/$repo/blob/$sha/docs/ENGINES.md)
+Use the gear in the upper right to choose Classic, Rollout, Baseline or a trusted external engine. For external engines, you can select a model and configure automatic fallback. [Engine protocol](https://github.com/$repo/blob/$sha/docs/ENGINES.md)
 
-Use the gear to choose Classic, Rollout, Baseline or a trusted external engine. Model selection and automatic fallback are available for external engines.
+Run **WesnothSolver.exe** and select **Multiplayer → Stock game**. On your turn, close any dialogs in the open game and click **Take control**. Solver uses temporary saves and screen checks. You can leave debug off and keep your existing game window. This mode has only been tested offline. Use it in rooms that allow AI.
 
-双击 **WesnothSolver.exe**，选择 **免调试多人模式 → 原版窗口**。在已打开的游戏里轮到自己时关闭弹窗，再点 **接管当前方**。无需开启调试或启动第二个游戏。使用临时存档和屏幕识别，仅做过离线验证。请在允许 AI 的房间使用。单人战役仍可关闭多人模式，先存档，再点 **初始化**。
+For local campaigns, turn off **Multiplayer**, save your game and click **Initialize**. See QUICKSTART.txt for instructions or run **WesDuel.exe --help** for CLI options.
 
-Run **WesnothSolver.exe** and select **Multiplayer → Stock game** to use an open game with temporary saves and screen checks. Click **Take control** on your turn. Stock mode was tested offline only. Use AI-friendly rooms. For local campaigns turn Multiplayer off, save first and choose **Initialize**. See QUICKSTART.txt or run **WesDuel.exe --help**.
-
-[源码 / Source](https://github.com/$repo/tree/$sha)
+[Source](https://github.com/$repo/tree/$sha)
 
 SHA-256 $hash
 "@
