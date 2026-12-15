@@ -1,0 +1,6 @@
+{
+  "protocol": 1,
+  "name": "Neural Demo (C++)",
+  "version": "1.0",
+  "command": "NeuralDemo.exe"
+}

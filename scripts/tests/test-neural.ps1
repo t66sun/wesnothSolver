@@ -79,3 +79,40 @@ $null=& $exe --train "$run/reject.wsnn" 1 7 $examples 2>&1
 if($LASTEXITCODE -ne 2 -or (Test-Path "$run/reject.wsnn")){throw 'Impossible training label accepted'}
 $board.Remove('choice')
 'PASS learning, independent evaluation, seeded reproducibility and impossible label rejection'
+
+$null=New-Item -ItemType Directory -Path "$run/models"
+function Set-TestModel([string]$name,[string]$feature){
+    $v=[double[]]::new(32)
+    $v[[array]::IndexOf($schema.inputs,$feature)]=1
+    $model.weights=@(,$v)
+    Convert-Frame $model | Set-Content -LiteralPath "$run/models/$name.wsnn" -Encoding utf8NoBOM
+}
+Set-TestModel 'demo' 'move'
+Set-TestModel 'offense' 'attack'
+Set-TestModel 'hiring' 'recruit'
+Push-Location $run
+try {
+    $order=Convert-Frame $board | & $exe | ConvertFrom-Json
+    if($LASTEXITCODE -or $order.type -ne 'move' -or $order.to -ne 1002 -or $order.id -ne 7 -or
+       $order.protocol -ne 1){throw 'Default model did not select the reachable hex'}
+    $board.model='offense.wsnn'
+    $order=Convert-Frame $board | & $exe | ConvertFrom-Json
+    if($LASTEXITCODE -or $order.type -ne 'attack' -or $order.target -ne 2001 -or
+       $order.weapon -ne 1){throw 'New model did not change the selected action'}
+    $board.model='hiring.wsnn'
+    $board.tiles[1][3]=2
+    $board.tiles[3][3]=0
+    foreach($legal in $true,$false){
+        $lines=@((Convert-Frame $board),(Convert-Frame @{type='results';protocol=1;id=8;budgetMs=410;results=@($legal)}))
+        $answers=@($lines | & $exe | ForEach-Object {$_|ConvertFrom-Json})
+        if($LASTEXITCODE -or $answers.Count -ne 2 -or $answers[0].queries[0].type -ne 'legal' -or
+           $answers[0].queries[0].to -ne 1002 -or $answers[1].id -ne 8 -or
+           ($answers[1].type -eq 'recruit') -ne $legal){throw 'Rule query result was ignored'}
+    }
+    foreach($name in '../capture.wsnn','invalid.wsnn','missing.wsnn'){
+        $board.model=$name
+        $null=Convert-Frame $board | & $exe 2>&1
+        if($LASTEXITCODE -ne 2){throw "Unsafe or missing model accepted $name"}
+    }
+    'PASS two models change the order, legal query IDs, rejected placements and missing model handling'
+} finally { Pop-Location }

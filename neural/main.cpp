@@ -1,4 +1,5 @@
 #include "training.hpp"
+#include "engine.hpp"
 #include <iomanip>
 
 using namespace wsnn;
@@ -9,7 +10,9 @@ int wmain(int argc, wchar_t** argv) {
         std::ios::sync_with_stdio(false);
         std::cout << std::setprecision(9);
         std::wstring mode = argc > 1 ? argv[1] : L"";
-        if (mode == L"--schema" && argc == 2) {
+        if (argc == 1) {
+            serve();
+        } else if (mode == L"--schema" && argc == 2) {
             std::cout << "{\"id\":\"" << schema << "\",\"inputs\":";
             inputs(std::cout);
             std::cout << "}\n";
