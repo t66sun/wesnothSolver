@@ -12,6 +12,9 @@ internal sealed class NeuralArena
     readonly SolverSession[] seats = new SolverSession[3];
     readonly int[] steps = new int[3], pending = new int[3], requests = new int[3], maxMs = new int[3];
     readonly bool[] opened = new bool[3];
+    readonly Stopwatch clock = Stopwatch.StartNew();
+    readonly long[] start = new long[3], peak = new long[3];
+    readonly int[] answers = new int[3];
     string reply, leader, roster;
     int winner, endTurn;
     bool draw, invalid;
@@ -62,6 +65,7 @@ internal sealed class NeuralArena
         if (line.StartsWith("WD> ")) {
             Check(pending[side] == 0, "Missing step");
             pending[side] = int.Parse(line.Substring(4));
+            start[side] = clock.ElapsedMilliseconds;
         } else if (line.StartsWith("WD? ")) {
             int split = line.IndexOf(' ',4);
             string id = line.Substring(4,split-4), message = line.Substring(split+1);
@@ -72,6 +76,12 @@ internal sealed class NeuralArena
             for (int retry = 0; ; ++retry) {
                 try { File.WriteAllText(reply,side + "/" + id + " " + order + "\n"); break; }
                 catch (IOException) { if (retry == 15) throw; Thread.Sleep(1); }
+            }
+            if (!order.StartsWith("Q ")) {
+                long ms = clock.ElapsedMilliseconds - start[side];
+                peak[side] = Math.Max(peak[side],ms);
+                ++answers[side];
+                Check(ms <= pending[side], "Late final answer");
             }
         } else if (line.StartsWith("WD! ")) {
             var f = line.Split(' ');
@@ -126,7 +136,10 @@ internal sealed class NeuralArena
         for (int i=1; i<=2; ++i) {
             // Killing the last leader can end the game before the Lua callback returns.
             int missing = pending[i] == 0 ? 0 : 1;
-            Check(opened[i] && steps[i] + missing == requests[i] && (missing == 0 || !draw), "Unmatched decisions");
+            Check(opened[i] && answers[i] == requests[i] && steps[i] + missing == requests[i] &&
+                  (missing == 0 || !draw), "Unmatched decisions");
+            Console.WriteLine("CHECK side={0} engine={1} replies={2} maxReplyMs={3} terminal={4}",
+                i,seats[i].EngineId,answers[i],peak[i],missing);
         }
         Console.WriteLine("RESULT {0} seed={1} side={2} turns={3} orders={4}:{5} maxMs={6}:{7}",
             draw ? "draw" : winner == side ? "win" : "loss",args[5],side,endTurn,
