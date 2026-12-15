@@ -136,6 +136,29 @@ class PolicyTest(unittest.TestCase):
 
 
 class ReinforcementTest(unittest.TestCase):
+    def test_advantage_weighted_policy(self):
+        from awr import weighted_loss
+        # Mirrored examples with collateral padding and opposite advantages.
+        valid = torch.tensor([[1, 1, 0], [1, 1, 0]], dtype=torch.bool)
+        logits = torch.tensor([[0., 0., 1e4], [0., 0., 1e4]], requires_grad=True)
+        start = masked_log_probs(logits.detach(), valid, 1.)
+        selected = torch.tensor([0, 1])
+        adv = torch.tensor([1., -1.])
+        loss, divergence = weighted_loss(start, masked_log_probs(logits, valid, 1.), selected, adv, 1., 2.)
+        self.assertEqual(float(divergence.detach()), 0.)
+        self.assertTrue(torch.isfinite(loss))
+        loss.backward()
+        self.assertEqual(float(logits.grad[:, 2].abs().max()), 0.)
+        self.assertGreater(float(logits.grad[:, 1].sum()), 0.)
+        self.assertAlmostEqual(float(-logits.grad[0, 0]/logits.grad[1, 0]), float(np.exp(2)), places=4)
+        shifted = masked_log_probs(logits + torch.tensor([.2, 1., 0.]), valid, 1.)
+        unguarded, kl = weighted_loss(start, shifted, selected, adv, 1., 0.)
+        protected, _ = weighted_loss(start, shifted, selected, adv, 1., 1.)
+        self.assertGreater(float(kl.detach()), 0.)
+        torch.testing.assert_close(protected, unguarded+kl)
+        with self.assertRaises(ValueError):
+            weighted_loss(start, shifted, selected, adv, 0., 1.)
+
     def test_reader_and_probabilities(self):
         x = np.zeros((2, 162), "f")
         x[:, 1] = [2, 1]
