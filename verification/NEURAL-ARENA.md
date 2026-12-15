@@ -22,3 +22,40 @@ The head-to-head arena uses Hamlets with 60 turns, fog for both players, 100 sta
 - Validation holds out whole games from 11325–11326, 11365–11372, 13111–13112, 21170–21172, 21210 and 21230 whenever the corresponding corpus is included. Both players of a game stay in the same split. Validation includes every candidate, even distant moves.
 - Development games use separate seeds below 51000. Decisions on model width, checkpoint, preference weights and training settings may use these results. They do not count toward the final estimate.
 - Both policies receive their own side-visible observations throughout. Opposing army values in a self-play trace are used only for training rewards after the match. The deployment build excludes sampling and trace collection.
+
+## Training record
+
+The previous Hamlets scorer had 72 inputs and one hidden layer of width 40. The new scorer uses 160 inputs and up to five hidden layers. Its output is a single logit. We trained the four starting networks below with PyTorch 2.9.1 in FP32 on an RTX 2050. The training cap is 144 options per duel decision and 160 per campaign decision. Mandatory options can exceed it. Validation always retains all alternatives.
+
+| Network | Hidden widths | Parameters | Training games | Decisions | Validation decisions | Selected epoch | Exact action agreement |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Alpha | 128 / 96 / 48 | 37,697 | 99 | 22,258 | 1,677 | 10 | 57.96% |
+| Beta | 192 / 128 / 64 / 32 | 65,985 | 141 | 39,032 | 2,769 | 15 | 60.09% |
+| Gamma | 224 / 160 / 96 / 48 / 24 | 93,377 | 159 | 41,820 | 3,027 | 14 | 57.28% |
+| Delta | 128 / 96 / 48 | 37,697 | 141 | 39,032 | 2,769 | 13 | 57.82% |
+
+These agreement rates measure imitation on entire withheld games. Alpha trained through seed 21127. Beta and Delta used the full duel corpus. Delta reweighted 79 mirror demonstrations with discounted outcome credit of 1.35. Gamma also saw 18 campaign games in training. Only Beta and Delta share exactly the same training and validation games. Network width, data, random initialization and training hyperparameters all vary in these experiments.
+
+| Network | Seed | Epoch limit | Batch | Learning rate | Dropout | Loss weights for end / move / attack / hire |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Alpha | 733 | 28 | 96 | 0.002 | 0.015 | 1 / 1 / 1 / 1 |
+| Beta | 921 | 34 | 96 | 0.00155 | 0.025 | 1 / 1 / 1.25 / 1.06 |
+| Gamma | 3481 | 32 | 112 | 0.00125 | 0.035 | 1.05 / 1 / 1.35 / 1.15 |
+| Delta | 117 | 32 | 96 | 0.00185 | 0.018 | 1 / 1 / 1.05 / 1 |
+
+### Reinforcement learning
+
+The 37 PPO updates used 1,008 completed games with 166,200 sampled decisions. All games rotated seats. In alternating runs, odd rounds sampled both sides in self-play. Even rounds sampled only the learner against the fixed opponent. C used Classic in every round. All runs used up to 16 actions per sampled position, a batch size of 512 and a clipping range of 0.16. The largest absolute difference between recorded C++ scores and training scores before an update was 0.0000153.
+
+| Run | Learner | Opponent | First seed | Rounds × games | Turn cap | Samples | Rate / temperature | Learning rate | Epochs / KL limit / anchor weight |
+| --- | --- | --- | ---: | ---: | ---: | ---: | --- | ---: | --- |
+| Warm-up | Alpha | Self | 23101 | 1 × 48 | 34 | 8,625 | 0.60 / 0.78 | 0.000023 | 5 / 0.012 / 0.05 |
+| A | Warm-up | Alternate with Alpha | 23201 | 4 × 24 | 34 | 13,793 | 0.60 / 0.78 | 0.000024 | 5 / 0.012 / 0.05 |
+| B | Beta | Alternate with Beta | 24001 | 10 × 32 | 38 | 62,464 | 0.72 / 0.78 | 0.000055 | 6 / 0.016 / 0.045 |
+| C | A04 | Classic | 25001 | 6 × 16 | 40 | 9,819 | 0.62 / 0.83 | 0.000078 | 7 / 0.012 / 0.08 |
+| D | B10 | Alternate with Delta | 26001 | 8 × 32 | 36 | 39,081 | 0.55 / 0.66 | 0.000064 | 6 / 0.012 / 0.08 |
+| E | Delta | Alternate with B10 | 27001 | 8 × 24 | 36 | 32,418 | 0.65 / 0.75 | 0.000045 | 6 / 0.010 / 0.09 |
+
+Each suffix denotes the number of completed updates in that run. All 1,008 games contributed to the experiment. The selected model uses only the stages in its own lineage. We also tested two offline advantage-weighted regression passes starting from B10. The first reused 94,701 samples from the warm-up and runs A–C for four epochs with temperature 0.75, learning rate 0.000023 and KL penalty 1.25. The second used all 166,200 samples for five epochs with temperature 0.67, learning rate 0.000027 and penalty 0.85. Neither pass collected additional games.
+
+Hand tuning covered village capture, marching, attack combinations, recruitment mix, leader safety and campaign priorities. Some variants used fixed gains, while others fitted the 16 preferences in [undead.json](../scripts/neural/arena/undead.json) using the logged advantages with a local KL budget of 0.003. These variants stayed outside the Classic engine.

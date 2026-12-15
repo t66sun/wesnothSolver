@@ -92,3 +92,16 @@ To compare the same leaders against the default AI, use the fixed stock panel be
 ./scripts/benchmarks/bench-neural.ps1 -Game $game -DefaultAI -Package $pkg -Model arena.wsnn -Output "$work/fixed-neural" -Seeds (901..904)
 ./scripts/benchmarks/bench-neural.ps1 -Game $game -DefaultAI -Classic -Output "$work/fixed-classic" -Seeds (901..904)
 ```
+
+## Offline updates
+
+The optional `awr.py` pass reuses completed PPO rounds. It checks each round's original checkpoint, episode count and native logits. All behavior models must be present next to the starting model. Use raw networks with no calibration for this pass. Per-round advantage estimates weight the logged actions exponentially. An additional KL penalty limits drift from the starting policy on the same recorded action sets. This is an offline training objective. The loss cannot establish which version plays better.
+
+```powershell
+$rounds = (Get-ChildItem "$work/league/round-*" -Directory | Sort-Object Name).FullName
+python "$tools/awr.py" "$pool/run-04.wsnn" "$work/offline" @rounds --epochs 4 --lr .000023 --beta .75 --penalty 1.25
+Copy-Item "$work/offline/epoch-04.wsnn" "$pool/offline.wsnn"
+python "$tools/matches.py" "$work/arena" "$work/offline-test" offline.wsnn --opponent classic --seed 811 --pairs 4 --turns 60 --jobs 2
+```
+
+Use disjoint seeds for the games that choose a checkpoint and those that estimate its strength. The [training record](../verification/NEURAL-ARENA.md#training-record) gives the sizes, opponent schedule, step sizes and observed sample counts from this experiment.
