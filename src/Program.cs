@@ -31,6 +31,9 @@ internal sealed class Program
     internal Program(Action<string> observer = null) { this.observer=observer; }
     string faction = "auto", enemy = "Loyalists", map = "freelands", opponent = "teacher";
     string vision="fog", policy="search";
+    string engineId,model;
+    bool strictEngine,policySpecified;
+    internal string EngineFailure { get { return engine==null?null:engine.Failure; } }
     bool trace, quiet, baseline, visionChecked, capture;
     int framesThisTurn;
     int side = 1, turns = 60, seed = 1;
@@ -53,6 +56,10 @@ internal sealed class Program
     {
         Console.WriteLine(@"WesDuel  |  local, headless Wesnoth 1.18 duels
 WesDuel.exe play [options]
+WesDuel.exe engines   list available engines without starting plugins
+  --engine ID        classic (default), rollout, baseline, or a trusted package
+  --model FILE       optional model filename inside the engine's models folder
+  --strict-engine    stop on plugin error instead of switching to Classic
   --wesnoth PATH     wesnoth.exe (also WESNOTH_EXE)
   --map NAME         freelands, ruined, basilisk (2 seats), statues (original
                      Basilisk), weldyn, hamlets, sullas, den
@@ -91,12 +98,15 @@ Only side-visible units. Engine-checked actions only. No online play.");
         if (args[0]!="play") throw new ArgumentException("Expected play or --help");
         for (int i=1;i<args.Length;i++) {
             string key=args[i];
+            if (key=="--strict-engine") { strictEngine=true; continue; }
             if (key=="--capture") { capture=true; continue; }
             if (key=="--trace") { trace=true; continue; }
             if (key=="--quiet") { quiet=true; continue; }
             if (++i>=args.Length) throw new ArgumentException("Missing value for "+key);
             var value=args[i];
             switch(key) {
+                case "--engine": engineId=value; break;
+                case "--model": model=value; break;
                 case "--wesnoth": exe=value; break;
                 case "--side": side=Number(value,1,2); break;
                 case "--turns": turns=Number(value,1,500); break;
@@ -113,6 +123,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
                     if(weights.Length!=6 || weights.Any(x=>!(x>=.4 && x<=2.4))) throw new ArgumentException("Invalid weights");
                     break;
                 case "--policy":
+                    policySpecified=true;
                     if(value!="baseline" && value!="rollout" && value!="search") throw new ArgumentException("Unknown policy");
                     policy=value;
                     baseline=value=="baseline";
@@ -125,6 +136,12 @@ Only side-visible units. Engine-checked actions only. No online play.");
                 default: throw new ArgumentException("Unknown option: "+key);
             }
         }
+        if(engineId!=null && policySpecified) throw new ArgumentException("Choose --engine or --policy");
+        if(engineId==null) engineId=policy=="search"?"classic":policy;
+        if(engineId!="classic" && weights!=null) throw new ArgumentException("--weights requires Classic");
+        if(engineId=="baseline" || engineId=="rollout") { policy=engineId; baseline=policy=="baseline"; }
+        else if(engineId!="classic") policy="external";
+        engine=new SolverSession(engineId,model,!strictEngine);
         if (faction=="auto") faction=enemy=="Rebels" ? "Drakes" : "Undead";
         if (String.IsNullOrEmpty(exe)) exe=FindGame();
         if (!File.Exists(exe)) throw new FileNotFoundException("Cannot find Wesnoth. Set --wesnoth PATH");
@@ -216,7 +233,8 @@ Only side-visible units. Engine-checked actions only. No online play.");
         } else if(trace && !quiet && line.Length>0) Console.Error.WriteLine(line);
     }
 
-    readonly SolverSession engine=new SolverSession();
+    SolverSession engine;
+    bool failureReported;
     void Receive(string line)
     {
         if(line.StartsWith("WD@ ")) {
@@ -238,6 +256,12 @@ Only side-visible units. Engine-checked actions only. No online play.");
             Planner.Tuning=weights;
             try { decision=engine.Reply(line.Substring(pos+1)); }
             finally { Planner.Tuning=null; }
+            if(engine.Failure!=null && !failureReported) {
+                failureReported=true;
+                Console.Error.WriteLine("Engine failed: "+engine.Failure+(strictEngine?". Stopping.":". Using Classic."));
+                if(strictEngine) throw new InvalidOperationException("External engine stopped");
+            }
+            if(decision=="S,engine_stop,0") throw new InvalidOperationException("Engine requested handoff");
             string payload=engine.Payload;
             if(payload!=null && payload.Contains("#")) rollouts++;
             if(payload!=null && capture && !quiet && framesThisTurn<2 && Planner.SearchReport!=null && payload.Contains("~")) {
@@ -303,6 +327,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
     internal void Cancel()
     {
         cancelled=true;
+        if(engine!=null) engine.Dispose();
         Stop();
     }
 
@@ -342,13 +367,16 @@ Only side-visible units. Engine-checked actions only. No online play.");
             Outcome=cancelled?"cancelled":result;
             if(observer!=null) return cancelled || error ? 2 : 0;
             var me=Process.GetCurrentProcess();
-            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} vision={22} policy={23} weights={24} skipped={20}",
+            string external=policy=="external"?" engine="+engineId+" active="+engine.EngineId+" engine_fallback="+(engine.Failure==null?0:1):"";
+            Console.WriteLine("RESULT {0} map={1} seed={2} side={3} faction={4} enemy={5} opponent={6} turn={7} steps={8} first_ms={9} turn_ms={10} step_ms={11} over={12} fallback={13} wall_s={14:F2} cli_cpu_ms={15:F0} cli_peak_mb={16:F1} game_peak_mb={17:F1} elapsed_ms={18} teacher_actions={19} rollout_inputs={21} vision={22} policy={23} weights={24}{25} skipped={20}",
                 result,map,seed,side,faction.Replace(" ","_"),enemy.Replace(" ","_"),opponent,endTurn,steps,
                 maxima[0],maxima[1],maxima[2],overruns,fallbacks,elapsed.Elapsed.TotalSeconds,
                 me.TotalProcessorTime.TotalMilliseconds,me.PeakWorkingSet64/1048576.0,peakBytes/1048576.0,totalMs,teacherActions,skipped,rollouts,vision,policy,
-                policy=="search" ? String.Join(",",(weights ?? Planner.DuelWeights).Select(x=>x.ToString("G",CultureInfo.InvariantCulture))) : "none");
+                policy=="search" ? String.Join(",",(weights ?? Planner.DuelWeights).Select(x=>x.ToString("G",CultureInfo.InvariantCulture))) : "none",
+                external);
             return error || overruns!=0 ? 2:0;
         } finally {
+            if(engine!=null) engine.Dispose();
             Stop();
             if(watchdog!=null) watchdog.Dispose();
             child.Dispose();
@@ -362,6 +390,7 @@ Only side-visible units. Engine-checked actions only. No online play.");
         Thread.CurrentThread.CurrentCulture=CultureInfo.InvariantCulture;
         if(args.Length==0 || args[0]=="--help" || args[0]=="-h") { Help(); return 0; }
         try {
+            if(args.Length==1 && args[0]=="engines") { EngineCatalog.List(); return 0; }
             var app=new Program();
             app.Parse(args);
             Console.CancelKeyPress+=(s,e)=>{ e.Cancel=true; app.Cancel(); };

@@ -4,9 +4,23 @@ using System.Collections.Generic;
 
 public sealed class SolverSession : IDisposable
 {
-    readonly IDecisionEngine engine;
+    IDecisionEngine engine;
+    readonly bool fallback;
     public SolverSession():this("classic") { }
-    public SolverSession(string engineId) { engine=new ClassicEngine(engineId); }
+    public SolverSession(string engineId):this(engineId,"",true) { }
+    public SolverSession(string engineId,string model,bool fallback) {
+        this.fallback=fallback;
+        if(engineId=="classic" || engineId=="rollout" || engineId=="baseline") {
+            if(!string.IsNullOrEmpty(model)) throw new ArgumentException("Built-in engines do not take a model");
+            engine=new ClassicEngine(engineId);
+        } else {
+            var item=new EngineCatalog().Find(engineId);
+            if(item==null || item.BuiltIn) throw new ArgumentException("Unknown engine: "+engineId);
+            if(!string.IsNullOrEmpty(model) && !item.Models.Contains(model)) throw new ArgumentException("Unknown model");
+            engine=new ExternalEngine(item,model??"");
+        }
+    }
+    public string Failure { get; private set; }
     public string EngineId { get { return engine.Id; } }
     public void Dispose() { engine.Dispose(); }
     internal int Home,EnemyHome,Turn,Sequence;
@@ -61,7 +75,17 @@ public sealed class SolverSession : IDisposable
         Unseen=current.Unseen;
     }
     Order Select() {
-        var order=engine.Choose(current);
+        Order order;
+        try { order=engine.Choose(current); }
+        catch(Exception e) {
+            if(!(engine is ExternalEngine)) throw;
+            Failure=engine.Id+" ("+e.GetBaseException().GetType().Name+")";
+            engine.Dispose();
+            if(!fallback) { current.Stop="engine_error"; return null; }
+            engine=new ClassicEngine("classic");
+            current.RestartScan();
+            order=current.Rules.Pending?null:engine.Choose(current);
+        }
         Payload=current.Payload;
         return current.Rules.Pending?null:current.Complete(order);
     }
@@ -74,7 +98,8 @@ internal sealed partial class Decision
     readonly IGameRules rules;
     internal Position Board { get { return b; } }
     internal IGameRules Rules { get { return rules; } }
-    readonly int cutoff;
+    int cutoff;
+    internal void RestartScan() { cutoff=Math.Min(b.Limit-370,b.Used+(b.Campaign?3100:1150)); }
     Piece leader,king,courier,intruder;
     Cell home,enemyHome,objective,via,vanguard;
     bool siege,hold,siegeDefense,anyCourier;
