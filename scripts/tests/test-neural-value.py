@@ -28,6 +28,24 @@ class MultiFactionPolicy(unittest.TestCase):
         with self.assertRaises(ValueError):
             compose(actor, target, strength=1.)
 
+    def test_fine_tuning_preserves_the_starting_policy_before_updates(self):
+        import torch
+        from policy import Policy, export
+        from imitate import initial_policy
+        fields = {"id": "wesnoth.action.v4", "inputs": [str(i) for i in range(224)]}
+        with tempfile.TemporaryDirectory() as name:
+            checkpoint = Path(name) / "start.wsnn"
+            source = Policy([12, 6], inputs=224)
+            export(source, checkpoint, fields)
+            new = initial_policy(fields, [12, 6], .1, checkpoint)
+            x = torch.randn(6, 224)
+            torch.testing.assert_close(source.eval()(x), new.eval()(x))
+            with self.assertRaises(ValueError):
+                initial_policy(fields, [12, 7], .1, checkpoint)
+            export(source, checkpoint, fields, {"opening": 1})
+            with self.assertRaises(ValueError):
+                initial_policy(fields, [12, 6], .1, checkpoint)
+
     def test_v4_training_roundtrip(self):
         import torch
         from dataset import boards, cache_game, load_game

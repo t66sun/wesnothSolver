@@ -8,7 +8,8 @@ import time
 import torch
 from torch.nn import functional as F
 
-from policy import Policy, export, schema_from, BatchSet, setup
+from policy import Policy, export, schema_from, BatchSet, setup, restore
+from matches import digest
 from replay import reweight
 
 
@@ -35,6 +36,16 @@ def evaluate(model, data):
     return result
 
 
+def initial_policy(schema, widths, dropout, start=None):
+    model = Policy(widths, dropout, inputs=len(schema["inputs"]))
+    if start is not None:
+        old, original, tuning = restore(start)
+        if original != schema or tuning or list(widths) != [layer.out_features for layer in old.linear()[:-1]]:
+            raise ValueError("Fine tuning needs a raw actor with matching inputs and hidden widths")
+        model.load_state_dict(old.state_dict())
+    return model
+
+
 def train(args):
     device = setup(args.device, args.seed)
     args.output.mkdir(parents=True, exist_ok=False)
@@ -46,9 +57,10 @@ def train(args):
     weighted = reweight(train_set, args.replays, args.credit) if args.replays else []
     if set(train_set.seeds) & set(valid.seeds):
         raise ValueError("Training/validation overlap")
-    model = Policy(args.widths, args.dropout, inputs=width).to(device)
+    model = initial_policy(schema, args.widths, args.dropout, args.start).to(device)
     parameters = sum(p.numel() for p in model.parameters())
     options = dict(vars(args), parameters=parameters, train_seeds=train_set.seeds, valid_seeds=valid.seeds,
+                   start_sha256=digest(args.start) if args.start else None,
                    outcome_weighted=weighted,
                    positions=len(train_set.n), rows=len(train_set.x), torch=torch.__version__, hardware=str(device))
     (args.output / "config.json").write_text(json.dumps(options, default=str, indent=2), encoding="utf8")
@@ -97,6 +109,7 @@ if __name__ == "__main__":
     p.add_argument("cache", type=Path)
     p.add_argument("output", type=Path)
     p.add_argument("--widths", type=int, nargs="+", default=[128, 96, 48])
+    p.add_argument("--start", type=Path, help="Continue a compatible raw actor at a new learning rate")
     p.add_argument("--epochs", type=int, default=32)
     p.add_argument("--patience", type=int, default=8)
     p.add_argument("--batch", type=int, default=96)
