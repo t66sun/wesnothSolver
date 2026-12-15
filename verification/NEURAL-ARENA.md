@@ -4,7 +4,7 @@ December 16, 2026 · Wesnoth 1.18.8 · Windows x64 · CPU inference
 
 **Neural Arena won 44, lost 55 and drew one of 100 games against Classic.** The first eight games finished 5–3. The independent extension reduced the aggregate score to 44.5%. The model won 25 of its 50 first-seat games and 19 of its 50 second-seat games. These runs show a large gain over the previous neural package and leave parity with Classic uncertain.
 
-**The same PPO model without six duel preferences won 49, lost 50 and drew one.** This [later comparison](#what-did-ppo-and-manual-tuning-change) used the same 50 seed pairs. The [practice window](../docs/NEURAL-ARENA.md#reproduce-the-control-without-manual-preferences) supports both versions. The original choice remains `arena.wsnn` and the alternative is `ppo.wsnn`.
+**The same PPO model without six duel preferences won 49, lost 50 and drew one.** This [later comparison](#what-did-ppo-and-manual-tuning-change) used the same 50 seed pairs. The [practice window](../docs/NEURAL-ARENA.md#reproduce-the-control-without-manual-preferences) supports both versions. The original choice remains `arena.wsnn` and the alternative is `ppo.wsnn`. B10 scored 6 / 9 / 1 on [16 fresh games](#fresh-check-of-the-ppo-alternative), taking its combined result to 55 / 59 / 2.
 
 [Try the model](../docs/NEURAL-ARENA.md#run-locally) · [Primary and replication games](neural-arena-games.csv) · [Extension](neural-arena-extension.csv) · [Matched controls](neural-arena-controls.csv)
 
@@ -232,3 +232,23 @@ We ran [48 extra direct games](neural-arena-transfer.csv) on seeds 54001–54004
 | **Excluding Dunefolk** | | **16/40** | **38/40** | **39/40** |
 
 Classic recruited zero units in all 16 Dunefolk games. Its [multiplayer recruitment weights](../src/Recruitment.cs) give unlisted types an initial score of `0.05 / (count + 0.65)`. At zero units the initial value is about 0.077, below the 0.24 threshold. No opening scout bonus applied to this roster. The Classic code was left unchanged throughout. Including that matchup obscures the weakness against the other factions. The alternate-roster CSVs include recruit counts from successful execution callbacks.
+
+We then ran [40 B10 games](neural-arena-transfer-ppo.csv) on the same seed and seat pairs in the five factions where Classic recruited. B10 won 3/8 with Drakes, 3/8 with Knalgans, 2/8 with Loyalists, 3/8 with Northerners and 2/8 with Rebels. Its total was 13 wins and 27 losses. Neither policy reproduced its Undead score across these factions.
+
+## Fresh check of the PPO alternative
+
+The 49 wins in the exploratory comparison made B10 a candidate for Undead mirrors. Before launching another game, we locked the model hash, retained the same opponent and conditions, and reserved eight new seeds, 55001–55008, for [16 games](neural-arena-confirmation.csv). The model received no further training or adjustments.
+
+| B10 vs Classic | Seat 1 | Seat 2 | Total | Points per game |
+| --- | --- | --- | --- | ---: |
+| Exploratory 100 | 27 / 23 / 0 | 22 / 27 / 1 | 49 / 50 / 1 | 49.5% |
+| Fresh 16 | 2 / 5 / 1 | 4 / 4 / 0 | 6 / 9 / 1 | 40.6% |
+| **Combined 116** | **29 / 28 / 1** | **26 / 31 / 1** | **55 / 59 / 2** | **48.3%** |
+
+The fresh panel alone scored 6.5 points from 16 games. The combined 56 points from 116 include the games used to identify B10 as promising. The corresponding descriptive 95% seed-pair bootstrap intervals are 18.8%–65.6% and 39.2%–57.3%. They leave a wide range of possible strength differences. The 116 games included 22,804 B10 orders. Ordinary decisions in the fresh panel had a median of 33 ms and a 95th percentile of 55 ms.
+
+## Check the records
+
+The original 232 matches and 386 supplemental matches account for 618 evaluation records and 104,029 controlled orders. They include neural, supervised, v2 and Classic controls and exclude the 480 recorded development matches. All evaluation records have distinct log hashes, no recorded skips and no deadline violations. Runs against Classic count orders for the tested side only.
+
+From the repository root, run `python scripts/tests/test-neural-evidence.py` with Python 3.12. The six checks use the standard library. They verify the committed model digest, record counts, unique log identifiers, seat and seed coverage, reported outcomes, timing limits and paired intervals. The raw game logs and training caches remain local. Checking summary records cannot substitute for replaying the games.
