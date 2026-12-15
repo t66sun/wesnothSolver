@@ -123,6 +123,12 @@ def check(root):
     w[2] = 0
     w[0] = 80
     write(path, net)
+    net["tuning"]["opening"] = 1
+    write(path, net)
+    solo = dict(pos, turn=1, units=[dict(pos["units"][0], attacks=0)])
+    response = run(data=json.dumps(solo)+"\n"+json.dumps(allowed)+"\n", cwd=root)
+    assert json.loads(response.splitlines()[-1])["type"] == "recruit"
+    print("PASS isolated opening with no visible enemies")
     print("PASS campaign mustering, escape priority, protected heroes and isolation from duels")
     if options.rollout:
         pos.update(side=1, roster=[])

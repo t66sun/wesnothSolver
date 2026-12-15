@@ -25,7 +25,11 @@ class StockPeer
         using(var engine=new SolverSession(probe?"probe":args[0],probe?"test.bin":args[1],false)){
             var a=new StockAdapter(b,types,new HashSet<int>(),true,false,10000,0,new Dictionary<string,int>()).ReadOrder(engine);
             if(engine.Failure!=null || a.Name!="recruit" || a.To!=1002 ||
-                (a.RecruitType!="Skeleton" && (probe || a.RecruitType!="Ghost"))) return 1;
+                (a.RecruitType!="Skeleton" && (probe || a.RecruitType!="Ghost"))) {
+                Console.Error.WriteLine("Unexpected stock decision {0} {1} at {2}. {3}",
+                    a.Name,a.RecruitType,a.To,engine.Failure ?? "No failure reported");
+                return 1;
+            }
             Console.WriteLine("PASS "+engine.EngineId+" selected "+a.RecruitType+" on "+a.To);
         }
         Console.WriteLine("PASS stock adapter external recruitment");

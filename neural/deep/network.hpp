@@ -12,13 +12,14 @@ struct Layer {
 struct Tuning {
     float plan = 0, march = 0, village = 0, attack = 0, safety = 0, leader = 0;
     float recruit = 0, adept = 0, ghost = 0, scout = 0, finish = 0, campaign = 0;
-    float mission = 0, pressure = 0, muster = 0, screen = 0;
+    float mission = 0, pressure = 0, muster = 0, screen = 0, opening = 0;
     void read(const JsonObject& tuning) {
         std::map<std::wstring,float*> keys{
             {L"plan",&plan}, {L"march",&march}, {L"village",&village}, {L"attack",&attack},
             {L"safety",&safety}, {L"leader",&leader}, {L"recruit",&recruit}, {L"adept",&adept},
             {L"ghost",&ghost}, {L"scout",&scout}, {L"finish",&finish}, {L"campaign",&campaign},
-            {L"mission",&mission}, {L"pressure",&pressure}, {L"muster",&muster}, {L"screen",&screen}
+            {L"mission",&mission}, {L"pressure",&pressure}, {L"muster",&muster}, {L"screen",&screen},
+            {L"opening",&opening}
         };
         for (const auto& kv : tuning) {
             auto it = keys.find(std::wstring(kv.Key()));

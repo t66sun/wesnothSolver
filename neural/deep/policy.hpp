@@ -1,5 +1,6 @@
 #pragma once
 #include "mission.hpp"
+#include <limits>
 #ifdef WSNN_LEARNING
 #include "trajectory.hpp"
 #endif
@@ -49,6 +50,19 @@ struct Ranking {
             }
             scores.push_back(score+bias);
             extra.push_back(bias);
+        }
+        // A lone opening leader can otherwise pass forever on unfamiliar
+        // maps. Preserve the learned order of hires, including the placement.
+        if (net.tuning.opening > 0 && !b.campaign && b.turn == 1 &&
+                rows.front().x[9] == 1.f/32 && !rows.front().x[10] && rows.front().x[68]) {
+            float best = -std::numeric_limits<float>::infinity();
+            for (size_t i=0; i<rows.size(); ++i)
+                if (rows[i].action.hire) best = std::max(best,scores[i]);
+            const float boost = *std::max_element(scores.begin(),scores.end()) - best + net.tuning.opening;
+            for (size_t i=0; i<rows.size(); ++i) if (rows[i].action.hire) {
+                scores[i] += boost;
+                extra[i] += boost;
+            }
         }
         indices.resize(rows.size());
         std::iota(indices.begin(),indices.end(),size_t(0));
