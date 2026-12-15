@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "neural" / "arena")
 from dataset import boards, subset, cache_game, load_game
 from calibrate import calibrate
 from policy import Policy, export, restore, BatchSet
-from reinforce import trajectory, advantages, returns, masked_log_probs
+from reinforce import trajectory, advantages, returns, masked_log_probs, scoreboard
 
 
 class DataTest(unittest.TestCase):
@@ -97,6 +97,27 @@ class ReinforcementTest(unittest.TestCase):
         lp = masked_log_probs(logits, torch.tensor([[True, True, False]]), torch.tensor([[.5]]))
         torch.testing.assert_close(lp.exp(), torch.tensor([[.8807971, .11920292, 0.]]))
         self.assertTrue(torch.isfinite(lp).all())
+
+    def test_post_game_scoreboard(self):
+        # Both seats see zero opponent units at spawn. Only each seat's own
+        # report should count when we compute a training reward after play.
+        log = """WD1 WD> 10000
+WD# turn=1 units=1:0 villages=0:0 gold=100 leader=Revenant:- sides=2 fog=true
+WD2 WD> 10000
+WD# turn=1 units=1:0 villages=0:0 gold=100 leader=Revenant:- sides=2 fog=true
+WD1 WD> 5000
+WD# turn=2 units=7:0 villages=3:0 gold=4 leader=Revenant:- sides=2 fog=true
+WD2 WD> 5000
+WD# turn=2 units=6:0 villages=2:0 gold=2 leader=Revenant:- sides=2 fog=true
+WD1 WD> 5000
+WD# turn=3 units=8:1 villages=4:0 gold=8 leader=Revenant:- sides=2 fog=true"""
+        a = scoreboard(log, 1, 3)
+        self.assertEqual(a[0], 0)
+        self.assertGreater(a[1], 0)
+        self.assertEqual(a[1], a[2])
+        np.testing.assert_allclose(a, -scoreboard(log, 2, 3))
+        with self.assertRaises(ValueError):
+            scoreboard("no frames", 1, 4)
 
     def test_credit_and_baseline(self):
         flat = np.zeros(5)

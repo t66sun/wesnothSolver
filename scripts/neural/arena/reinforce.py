@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import json
 from pathlib import Path
 import struct
+import re
 
 import numpy as np
 import torch
@@ -105,6 +106,33 @@ def orientation(states, enemies):
     return np.asarray(potential)
 
 
+def scoreboard(log, seat, count):
+    """Construct a post-game economy differential when Classic provided no trace."""
+    rows = {}
+    side = None
+    for line in log.splitlines():
+        opening = re.match(r"WD([12]) WD> (?:10000|5000)$", line)
+        if opening:
+            side = int(opening[1])
+        report = re.match(r"WD# turn=(\d+) units=(\d+):\d+ villages=(\d+):\d+ gold=(-?\d+)", line)
+        if report and side:
+            turn, troops, villages, gold = map(int, report.groups())
+            rows[turn, side] = (troops, villages, gold)
+            side = None
+    potential = np.zeros(count)
+    for turn in range(1, count+1):
+        if (turn, 1) not in rows or (turn, 2) not in rows:
+            # The last leader can die before the second turn report.
+            if turn != count or turn == 1:
+                raise ValueError(f"Missing scoreboard on turn {turn}")
+            potential[turn-1] = potential[turn-2]
+            continue
+        us, them = rows[turn, seat], rows[turn, 3-seat]
+        value = 15 * (us[0]-them[0]) + .6 * (us[2]-them[2])
+        potential[turn-1] = .58 * np.tanh(value/60.) + .32 * np.tanh((us[1]-them[1])/4.)
+    return potential
+
+
 def training_rows(directory, sha):
     schedule = json.loads((directory / "schedule.json").read_text("utf8"))
     results = [json.loads(line) for line in (directory / "results.jsonl").read_text("utf8").splitlines()]
@@ -132,7 +160,12 @@ def training_rows(directory, sha):
             outcome = dict(win=1, loss=-1, draw=0)[game["result"]] * (1 if side == seat else -1)
             own = turn_states(trace)
             rival = turn_states(traces.get(3-side, []))
-            targets = returns(orientation(own, rival), outcome)
+            if rival:
+                potential = orientation(own, rival)
+            else:
+                log = (game_dir / "game.log").read_text(encoding="utf8", errors="replace")
+                potential = scoreboard(log, side, len(own))
+            targets = returns(potential, outcome)
             for step in trace:
                 if not len(step.x):
                     continue
