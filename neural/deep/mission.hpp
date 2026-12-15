@@ -26,6 +26,20 @@ struct Mission {
     }
     bool enabled() const { return b.campaign && t.mission > 0; }
 
+    // Look one more enemy turn beyond the immediate reach map. A single
+    // apparently safe hex inside a closing ring is a poor escape destination.
+    float pressureAt(int at) const {
+        float sum = 0;
+        for (const auto& [k,e] : b.units) {
+            if (!e.enemy() || !e.speed) continue;
+            int d = distance(at,k);
+            if (d > e.speed+4) continue;
+            float proximity = ratio(e.speed+5-d,e.speed+1);
+            sum += proximity * (e.leader ? .45f : 1.f);
+        }
+        return std::min(10.f,sum);
+    }
+
     float progress(const Unit& u, int to) {
         int goal = b.signpost ? b.signpost : enemy;
         if (!goal || !u.speed) return 0;
@@ -44,6 +58,11 @@ struct Mission {
         if (b.signpost) {
             if (b.turn > 1 || troops >= 7) return -100;
             bonus = 4*x[46] - 5*x[64] + 2*x[18];
+            if (t.screen > 0) {
+                if (h.type == "Elvish Fighter") bonus += 3.5f;
+                if (h.type == "Elvish Shaman" && !x[64]) bonus += 4;
+                if (x[46] && x[64]) bonus -= 6;
+            }
         } else {
             if (h.type == "Mermaid Initiate") bonus += 4;
             if (h.type == "Merman Fighter") bonus += 1.5f;
@@ -69,23 +88,32 @@ struct Mission {
         if (b.signpost && a.to == b.signpost) return u.leader ? 1000.f : -1000.f;
         if (b.signpost && u.leader) {
             if (a.target || (b.turn == 1 && x[68] && b.gold >= 14)) return -300.f;
-            return plan + .25f*neural + 1.5f*support + 4*x[19];
+            float margin = pressureAt(a.from)-pressureAt(a.to);
+            return plan + .25f*neural + 1.5f*support + 4*x[19] + t.screen*(5*margin-1.4f*risk);
         }
         if (u.leader || u.essential) {
+            const float near = pressureAt(a.to);
+            const float margin = pressureAt(a.from)-near;
             if (a.target) {
+                if (t.screen > 0 && (x[25] > .125f || after > .22f*u.hp || (near > 2 && a.to != a.from)))
+                    return -300.f;
                 if (after > .46f*u.hp || x[35] > .01f) return -200.f;
                 return .6f*neural + 10*x[32] + 18*x[33] - after + win;
             }
             if (u.leader) {
                 if (x[59] && danger < 2 && nearest > 1) return -100.f;
                 const int home = b.spawn ? b.spawn : chief;
+                if (t.screen > 0 && danger) {
+                    return 70 + .2f*neural + 7*t.screen*margin + 1.5f*support + defense + heal -
+                           4*risk - 1.4f*distance(a.to,home) + 3*x[58];
+                }
                 float relief = danger ? 28.f : -3.f;
                 return relief + .25f*neural + 11*x[58] + 12*x[21] + 2*support + defense + heal -
                        3.5f*risk - .55f*distance(a.to,home);
             }
-            if (b.signpost) return plan + .2f*neural;
+            if (b.signpost) return plan + .2f*neural + t.screen*(margin-1.4f*risk);
             int gap = distance(a.to,chief);
-            float care = 3*support;
+            float care = 3*support + t.screen*(4*margin - 1.8f*std::abs(gap-2) - 2*risk);
             return .35f*neural + 5*progress(u,a.to) + care + defense + heal + 12*x[98] -
                    2.5f*risk - 1.5f*std::max(0,gap-6) - 2;
         }

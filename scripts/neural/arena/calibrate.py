@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 KEYS = {"plan", "march", "village", "attack", "safety", "leader", "recruit", "adept",
-        "ghost", "scout", "finish", "campaign", "mission", "pressure", "muster"}
+        "ghost", "scout", "finish", "campaign", "mission", "pressure", "muster", "screen"}
 
 
 def calibrate(source, output, tuning):

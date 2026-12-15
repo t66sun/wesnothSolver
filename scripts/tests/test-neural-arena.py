@@ -110,7 +110,20 @@ def check(root):
         else:
             assert answers[-1]["type"] == "recruit"
     assert json.loads(run(data=line, cwd=root))["type"] == "end"
-    print("PASS campaign mustering, escape priority and isolation from duels")
+    # A protected hero must not leave cover to attack through a cluster.
+    net["tuning"]["screen"] = 1
+    w[0] = 0
+    w[2] = 99
+    write(path, net)
+    hero = dict(pos["units"][0], hero=True, leader=False)
+    pursuer = dict(pos["units"][1], at=4003, reach=[4003, 3003])
+    camp = dict(campaign, signpost=0, turn=5, roster=[], units=[hero, pos["units"][1], pursuer],
+                tiles=campaign["tiles"] + [[4003, 0, 0, 0], [3003, 0, 0, 0]])
+    assert json.loads(run(data=json.dumps(camp)+"\n", cwd=root))["type"] != "attack"
+    w[2] = 0
+    w[0] = 80
+    write(path, net)
+    print("PASS campaign mustering, escape priority, protected heroes and isolation from duels")
     if options.rollout:
         pos.update(side=1, roster=[])
         baseline = json.dumps(pos) + "\n"
