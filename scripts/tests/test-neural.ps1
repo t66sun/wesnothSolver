@@ -35,3 +35,28 @@ Assert-Feature $attack 'target_health' (1/3)
 Assert-Feature $attack 'power' 0.21
 if('recruit' -in $view.rows.action.type){throw 'Unconnected castle was offered'}
 'PASS v1 feature order, normalization, occupied hex, melee adjacency and isolated castle'
+
+$run=(New-Item -ItemType Directory -Path "$PSScriptRoot/../../scratch/neural-tests/$([guid]::NewGuid().ToString('N'))").FullName
+$weights=[double[]]::new(32)
+$weights[[array]::IndexOf($schema.inputs,'capture')]=1
+$model=@{format='wesnoth.mlp.v1';schema=$schema.id;inputs=$schema.inputs;
+    weights= @(,$weights);bias=@(0.0);output=@(2.0)}
+$file=Join-Path $run 'capture.wsnn'
+Convert-Frame $model | Set-Content -LiteralPath $file -Encoding utf8NoBOM
+$scored=Convert-Frame $board | & $exe --score $file | ConvertFrom-Json
+$moveScore=($scored.rows|Where-Object {$_.action.type -eq 'move'}).score
+if($LASTEXITCODE -or [math]::Abs($moveScore-1.52318831) -gt 0.00001 -or $scored.rows[0].score -ne 0){
+    throw 'Expected 2 * tanh(1) for capturing a village and zero for ending the turn'
+}
+function Assert-InvalidModel([string]$json) {
+    $bad=Join-Path $run 'invalid.wsnn'
+    $json | Set-Content -LiteralPath $bad -Encoding utf8NoBOM
+    $null=Convert-Frame $board | & $exe --score $bad 2>&1
+    if($LASTEXITCODE -ne 2){throw 'Invalid model accepted'}
+}
+$data=Convert-Frame $model
+Assert-InvalidModel ($data.Replace('wesnoth.action.v1','wesnoth.action.v2'))
+Assert-InvalidModel ($data.Replace('"capture"','"unknown"'))
+Assert-InvalidModel ($data.Replace('"output":[2.0]','"output":[]'))
+Assert-InvalidModel ($data.Substring(0,50))
+'PASS analytical score, feature names, schema version, tensor dimensions and truncated model'

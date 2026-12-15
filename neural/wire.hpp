@@ -90,13 +90,14 @@ void numbers(std::ostream& out, const Sequence& values) {
     for (size_t i=0; i<values.size(); ++i) out << (i ? "," : "") << values[i];
     out << ']';
 }
-inline void printFeatures(std::ostream& out, const std::vector<Candidate>& rows) {
+inline void printFeatures(std::ostream& out, const std::vector<Candidate>& rows, const Scorer* model=nullptr) {
     out << "{\"schema\":\"" << schema << "\",\"rows\":[";
     for (size_t i=0; i<rows.size(); ++i) {
         out << (i ? "," : "") << "{\"action\":{";
         order(out,rows[i].action);
         out << "},\"x\":";
         numbers(out,rows[i].x);
+        if (model) out << ",\"score\":" << model->score(rows[i].x);
         out << '}';
     }
     out << "]}\n";
