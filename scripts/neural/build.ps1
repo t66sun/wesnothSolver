@@ -19,10 +19,13 @@ $inc=@("$vc/include") + @('ucrt','um','shared','winrt','cppwinrt' | ForEach-Obje
 $includes=$inc | ForEach-Object { "/external:I$_" }
 $lib="$kits/Lib/$($sdk.Name)"
 $dir=(New-Item -ItemType Directory -Force -Path $Package).FullName
-$build=(New-Item -ItemType Directory -Force -Path "$root/scratch/neural-build").FullName
-$obj=Join-Path $build 'main.obj'
-& "$vc/bin/Hostx64/x64/cl.exe" /nologo /std:c++17 /permissive- /utf-8 /MT /O2 /EHsc /W4 /WX /external:W0 /DNOMINMAX @includes "/Fo$obj" "/Fe$dir\NeuralDemo.exe" "$root\neural\main.cpp" /link "/LIBPATH:$vc/lib/x64" "/LIBPATH:$lib/ucrt/x64" "/LIBPATH:$lib/um/x64" windowsapp.lib
-if($LASTEXITCODE){throw 'C++ build failed'}
+$obj=Join-Path $dir ([guid]::NewGuid().ToString('N')+'.obj')
+try {
+    & "$vc/bin/Hostx64/x64/cl.exe" /nologo /std:c++17 /permissive- /utf-8 /MT /O2 /EHsc /W4 /WX /external:W0 /DNOMINMAX @includes "/Fo$obj" "/Fe$dir\NeuralDemo.exe" "$root\neural\main.cpp" /link "/LIBPATH:$vc/lib/x64" "/LIBPATH:$lib/ucrt/x64" "/LIBPATH:$lib/um/x64" windowsapp.lib
+    if($LASTEXITCODE){throw 'C++ build failed'}
+} finally {
+    if(Test-Path -LiteralPath $obj){Remove-Item -LiteralPath $obj}
+}
 Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"
 $null=New-Item -ItemType Directory -Force -Path "$dir/models"
 Get-Item -LiteralPath "$dir/NeuralDemo.exe" | Select-Object FullName,Length
