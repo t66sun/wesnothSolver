@@ -16,6 +16,12 @@ Choose one checkpoint and its calibration before the final games. Record both SH
 
 The head-to-head arena uses Hamlets with 60 turns, fog for both players, 100 starting gold, identical Undead rosters and Revenant leaders. The host checks both openings and rejects a visible opponent at spawn. The stock control uses the ordinary CLI with the default Undead faction on each side and lets the game pick leaders. The ordinary CLI can select different leaders for the same seed. We added the fixed stock panel after observing this on development games, before any held-out matches. The fixed panel applies the Solver configuration only to the controlled seat and verifies both leaders and vision flags at prestart. Campaign benchmarks load the installed opening scenarios into the local test harness and check scripted victory events. They do not measure completion of an entire campaign or exercise desktop clicks.
 
+### Matched baselines
+
+Before running any of the reserved seeds we added two diagnostic controls. Replay all 40 direct matchups against Classic with the previous Neural Hamlets v2 provider and with the supervised starting checkpoint of the selected network. Use the same seed and seat pairs as the candidate and report each control separately. Keep the v2 executable and weights from the [original evaluation](NEURAL-HAMLETS.md). For the supervised control retain the same opening guard and campaign settings as the final model and omit all updates from game trajectories. If the candidate includes duel adjustments, their effects are part of the difference from the supervised control.
+
+These additional 80 games are outside the 92-game evaluation. Their outcomes cannot change the selected model. Seeds and seats pair the trials, although different decisions can consume randomness differently. The v2 comparison includes changes to inputs, training data, architecture and strategy.
+
 ## Data separation
 
 - Classic demonstrations were recorded in headless games. The older corpus contains 72 games against the default AI and 12 mirror games. The new mirror corpus uses 21101–21172 with Revenant, Dark Sorcerer and Bone Shooter leaders. Campaign examples use 21201–21210 and 21221–21230.
