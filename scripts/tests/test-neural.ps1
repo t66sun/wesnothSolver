@@ -2,6 +2,7 @@
 [CmdletBinding()]
 param([string]$Package="$PSScriptRoot/../../scratch/neural-demo/engines/neural-demo")
 $ErrorActionPreference='Stop'
+$Package=(Resolve-Path -LiteralPath $Package).Path
 $exe=Join-Path $Package 'NeuralDemo.exe'
 $schema=& $exe --schema | ConvertFrom-Json
 if($LASTEXITCODE -or $schema.id -ne 'wesnoth.action.v1' -or $schema.inputs.Count -ne 32 -or

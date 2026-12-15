@@ -3,6 +3,7 @@
 param([string]$Package="$PSScriptRoot/../../scratch/neural-demo/engines/neural-demo",
       [switch]$WithDesktop)
 $ErrorActionPreference='Stop'
+$Package=(Resolve-Path -LiteralPath $Package).Path
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $run=Join-Path $root ('scratch/neural-host/'+[guid]::NewGuid().ToString('N'))
 $pkg=(New-Item -ItemType Directory -Path "$run/engines/neural-demo").FullName
