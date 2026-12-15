@@ -3,6 +3,7 @@
 param(
     [Parameter(Mandatory,ParameterSetName='Evaluate')][string]$Package,
     [Parameter(ParameterSetName='Evaluate')][switch]$Prepare,
+    [Parameter(ParameterSetName='Evaluate')][switch]$TemplateOnly,
     [Parameter(ParameterSetName='Evaluate')][Parameter(Mandatory,ParameterSetName='Control')][switch]$DefaultAI,
     [Parameter(Mandatory,ParameterSetName='Control')][switch]$Classic,
     [Parameter(Mandatory,ParameterSetName='Collect')][switch]$Collect,
@@ -18,6 +19,7 @@ $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $Game=(Get-Item -LiteralPath $Game).FullName
 if($Prepare -and $DefaultAI){throw 'The reusable learning arena requires two managed seats'}
+if($TemplateOnly -and !$Prepare){throw 'Use -TemplateOnly with -Prepare to build an alternate roster'}
 if($Collect -or $Classic){
     $id='classic'
     $Model=''
@@ -35,7 +37,7 @@ if($Leader -cnotin $choices){throw 'Expected a leader of the selected faction'}
 $roster=[regex]::Match($source,'(?m)^    recruit=(.+)$').Groups[1].Value.Trim()
 $fixed=$source -replace '(?m)^    (type|leader|random_leader)=.*$',('    $1='+$Leader)
 $opening=''
-if($DefaultAI){
+if($DefaultAI -or $Prepare){
     $opening=@"
     [event]
         name=prestart
@@ -68,8 +70,6 @@ $bot=Get-Content -LiteralPath "$root/src/bot.lua" -Raw
 $bot=$bot.Replace("else std_print(line) end","else std_print('WD'..wesnoth.current.side..' '..line) end")
 $bot=$bot.Replace("local prefix=id..' '","local prefix=wesnoth.current.side..'/'..id..' '")
 $work=(New-Item -ItemType Directory -Path $Output).FullName
-$bin=(New-Item -ItemType Directory -Path "$work/bin").FullName
-$hostFile="$bin\NeuralArena.exe"
 $prepared=$false
 function New-ArenaDirectory([string]$Name){
     $dir=(New-Item -ItemType Directory -Path "$work/$Name").FullName
@@ -79,6 +79,14 @@ function New-ArenaDirectory([string]$Name){
     Set-Content -LiteralPath "$addon/bot.lua" -Value $bot -Encoding utf8NoBOM
     return $dir
 }
+if($Prepare){
+    $null=New-ArenaDirectory 'template'
+    @{game=$Game; faction=$Faction; leader=$Leader; roster=$roster; engine=$id} |
+        ConvertTo-Json | Set-Content -LiteralPath "$work/arena.json" -Encoding utf8NoBOM
+    if($TemplateOnly){return}
+}
+$bin=(New-Item -ItemType Directory -Path "$work/bin").FullName
+$hostFile="$bin\NeuralArena.exe"
 try {
     if($Collect){
         $refs=@('/define:COLLECT','/main:NeuralArena','/r:System.IO.Compression.dll',"$root\src\*.cs","$root\neural\RecordClassic.cs")
@@ -98,9 +106,6 @@ try {
     & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /optimize+ /platform:x64 /codepage:65001 "/out:$hostFile" @refs "$root\tests\NeuralArena.cs"
     if($LASTEXITCODE){throw 'Arena build failed'}
     if($Prepare){
-        $null=New-ArenaDirectory 'template'
-        @{game=$Game; faction=$Faction; leader=$Leader; roster=$roster; engine=$id} |
-            ConvertTo-Json | Set-Content -LiteralPath "$work/arena.json" -Encoding utf8NoBOM
         $prepared=$true
         return
     }

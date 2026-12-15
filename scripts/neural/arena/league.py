@@ -8,7 +8,7 @@ from reinforce import update
 
 
 def run(args):
-    arena = Arena(args.arena)
+    arena = Arena(args.arena, mix=args.mix)
     args.output.mkdir(parents=True, exist_ok=False)
     if not re.fullmatch(r"[\w-]+", args.prefix):
         raise ValueError("Invalid checkpoint prefix")
