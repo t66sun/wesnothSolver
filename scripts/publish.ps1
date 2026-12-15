@@ -68,9 +68,9 @@ try {
 
 [下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)
 
-原版窗口会在遇敌中断后重新核对所选单位，检查招募格和兵种，并在识别出标准升级框后自动选择第一项。请使用默认主题和字体。内置参考对手现名 JonAi，旧参数 teacher 仍可用。
+点击右上角齿轮，在 Classic、Rollout、Baseline 和可信的外部引擎间切换。可为外部引擎选择模型及故障回退选项。[引擎协议](https://github.com/$repo/blob/$sha/docs/ENGINES.md)
 
-Stock game rechecks the selected unit after interrupted moves, verifies recruit location and type, and accepts the first option in recognized advancement dialogs. Use the default theme and fonts. The bundled opponent is now called JonAi. The teacher alias still works.
+Use the gear to choose Classic, Rollout, Baseline or a trusted external engine. Model selection and automatic fallback are available for external engines.
 
 双击 **WesnothSolver.exe**，选择 **免调试多人模式 → 原版窗口**。在已打开的游戏里轮到自己时关闭弹窗，再点 **接管当前方**。无需开启调试或启动第二个游戏。使用临时存档和屏幕识别，仅做过离线验证。请在允许 AI 的房间使用。单人战役仍可关闭多人模式，先存档，再点 **初始化**。
 

@@ -29,6 +29,9 @@ internal sealed partial class Desktop : Form
     readonly float scale;
     readonly Font body,small,title,headline,action;
     readonly InkButton zh,en,minimize,exit,prev,next,first,second,primary,status;
+    readonly InkButton engines;
+    EnginePreferences prefs;
+    bool fellBack,engineMissing;
     readonly Choice ours,enemy,opponent;
     readonly ToolTip hint=new ToolTip();
     readonly Timer timer=new Timer {Interval=100};
@@ -48,6 +51,7 @@ internal sealed partial class Desktop : Form
     internal Desktop(string settings,int turnLimit=60)
     {
         this.settings=settings;
+        prefs=EnginePreferences.Read(settings);
         this.turnLimit=turnLimit;
         ReadSettings();
         Text="Wesnoth Solver";
@@ -69,6 +73,11 @@ internal sealed partial class Desktop : Form
         action=new Font("Microsoft YaHei UI",D(20),FontStyle.Bold,GraphicsUnit.Pixel);
 
         SuspendLayout();
+        engines=Add("settings",Kind.Settings,683,6,48,46,()=>{
+            EngineSettings.Edit(this,settings,english,scale);
+            prefs=EnginePreferences.Read(settings);
+            UpdateState();
+        });
         zh=Add("zh",Kind.Language,743,6,57,46,()=>Language(false),small);
         en=Add("en",Kind.Language,801,6,51,46,()=>Language(true),small);
         minimize=Add("minimize",Kind.Minimize,884,6,48,46,()=>WindowState=FormWindowState.Minimized);
@@ -248,6 +257,10 @@ internal sealed partial class Desktop : Form
     void UpdateState()
     {
         bool idle=match==null, running=game!=null;
+        engines.Enabled=idle;
+        engines.Selected=prefs.Id!="classic";
+        engines.AccessibleName=T("算法设置","Engine settings")+" · "+prefs.Label;
+        hint.SetToolTip(engines,engines.AccessibleName);
         foreach(var c in setup) c.Visible=idle;
         prev.Enabled=next.Enabled=!loading && exe!=null;
         status.Enabled=idle && !loading;
@@ -264,7 +277,9 @@ internal sealed partial class Desktop : Form
             status.AccessibleName=status.Text+"  "+pick;
         } else {
             status.Indicator=running?Theme.Green:match.Result=="error"?Theme.Error:Theme.Gold;
-            status.Text=match.Result=="error"?
+            status.Text=engineMissing?T("请在算法设置中检查引擎和模型","Check the engine and model in settings"):
+                (fellBack || (running && game.EngineFailure!=null && prefs.Fallback))?T("引擎异常，已切换至 Classic","Engine failed. Using Classic"):
+                match.Result=="error"?
                 (match.TimedOut?T("决策超时，对局已停止","Decision timed out. Match stopped."):
                 T("对局失败，请检查游戏版本和地图","Match failed. Check the game version and map.")):
                 opponent.Text+"   ·   "+(goSecond?second.Text:first.Text)+"   ·   "+
@@ -285,19 +300,25 @@ internal sealed partial class Desktop : Form
         }
         if(image==null) return;
         match=new MatchView();
+        fellBack=engineMissing=false;
         game=new Program(match.Receive);
         UpdateState();
         timer.Start();
         try {
-            game.Parse(new[]{"play","--quiet","--wesnoth",exe,"--map",Atlas.Maps[mapIndex].Id,
+            var options=new System.Collections.Generic.List<string>{"play","--quiet","--wesnoth",exe,"--map",Atlas.Maps[mapIndex].Id,
                 "--faction",ours.Index==0?"auto":Program.Factions[ours.Index-1],
                 "--enemy",Program.Factions[enemy.Index],"--opponent",opponent.Index==0?"teacher":"default",
-                "--side",goSecond?"2":"1","--turns",turnLimit.ToString()});
+                "--side",goSecond?"2":"1","--turns",turnLimit.ToString(),"--engine",prefs.Id};
+            if(prefs.Model!="") options.AddRange(new[]{"--model",prefs.Model});
+            if(!prefs.Fallback) options.Add("--strict-engine");
+            game.Parse(options.ToArray());
             match.Faction=Array.IndexOf(Program.Factions,game.PlayerFaction);
             await Task.Run(()=>game.Run());
             match.Result=game.Outcome;
+            fellBack=game.EngineFailure!=null;
             match.TimedOut=game.TimedOut;
         } catch(Exception ex) {
+            engineMissing=ex is ArgumentException || game.EngineFailure!=null;
             Debug.WriteLine(ex);
             match.Result=stopping?"cancelled":"error";
         }

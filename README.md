@@ -8,6 +8,18 @@ Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试
 
 [限时突围实测](verification/MISSIONS.md) · [跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
 
+## 算法设置
+
+点击接管窗口或练习窗口右上角的齿轮。默认 **Wesnoth Classic** 使用原有全回合搜索和 UCT。**Rollout** 使用单步抽样，**Baseline** 使用基础评分。点“完成”保存。接管或练习期间设置锁定，下一次启动决策时应用选择。
+
+[一致性与性能实测](verification/ENGINES.md) · [英文设置界面](docs/engine-settings-en.png)
+
+![中文算法设置](docs/engine-settings-zh.png)
+
+第三方引擎按[标准引擎协议 v1](docs/ENGINES.md)读取本方可见局面，可自行决定招募、移动和攻击，也可以批量查询寻路、招募合法性和战斗概率。点“打开引擎目录”，放入包含 `engine.json` 和引擎程序的子目录后刷新。模型文件由相应引擎处理。只安装可信的外部程序。外部引擎失效时默认切回 Classic，也可以关闭回退以交还控制。
+
+命令行通过 `./release/WesDuel.exe engines` 列出引擎，`play --engine rollout` 选择算法。命令行默认值独立于桌面偏好。开发验证可运行 `./scripts/tests/test-plugins.ps1 -WithGame` 和 `./scripts/tests/test-engine-settings.ps1`。用 `./scripts/tests/test-engine-replay.ps1` 与发布版 `5e197a3` 对照相同局面，先校验固定搜索进度下的指令，再计时真实 EXE 的同一批搜索输入。
+
 ## 原版窗口接管（实验性）
 
 1. 用平时的方式打开 Wesnoth 1.18.8，进入允许 AI 的原版对局。只保留一个可见游戏窗口。

@@ -8,7 +8,7 @@ using System.Threading;
 internal sealed class LiveState
 {
     internal string Phase="connecting",Faction,FactionName,Scenario,MapName,Last,Details;
-    internal bool Fortune,Campaign;
+    internal bool Fortune,Campaign,FellBack;
     internal int Side,Turn,Gold,Units,Enemies,Villages,Steps,Millis,Limit,Completed,Width,Height,Timeouts,Mismatches;
     internal LiveState Copy() { return (LiveState)MemberwiseClone(); }
 }
@@ -43,7 +43,8 @@ internal sealed partial class LiveSession
     string folder,reply,flag,resume;
     long waitPosition;
     int requested,round;
-    readonly SolverSession engine=new SolverSession();
+    SolverSession engine=new SolverSession();
+    internal EnginePreferences Preferences;
     readonly Stopwatch settlement=new Stopwatch();
     internal LiveSession(ExistingGame game,bool fortune=false):this(game,fortune,false) { }
     internal LiveSession(ExistingGame game,bool fortune,bool reserveFinish)
@@ -52,7 +53,13 @@ internal sealed partial class LiveSession
         this.fortune=fortune;
         this.reserveFinish=reserveFinish;
     }
-    internal LiveState Snapshot() { lock(state) return state.Copy(); }
+    internal LiveState Snapshot() {
+        lock(state) {
+            var copy=state.Copy();
+            copy.FellBack=engine.Failure!=null && engine.EngineId=="classic";
+            return copy;
+        }
+    }
     void Set(string phase,string details=null) { lock(state) { state.Phase=phase; state.Details=details; } }
 
     void Install()
@@ -80,6 +87,7 @@ internal sealed partial class LiveSession
     internal void Cancel()
     {
         stopping=true;
+        engine.Dispose();
         lock(gate) if(flag!=null) TryDelete(flag);
     }
 
@@ -314,6 +322,11 @@ internal sealed partial class LiveSession
     void RunExclusive()
     {
         try {
+            if(!InitializeOnly && Preferences!=null) {
+                try { engine=new SolverSession(Preferences.Id,Preferences.Model,Preferences.Fallback); }
+                catch(ArgumentException) { Set("engine_missing"); return; }
+            }
+            if(stopping) return;
             if(Stock) {
                 if(InitializeOnly || fortune || MultiplayerRoot!=null) { Set("stock_game"); return; }
                 PlayStock();
@@ -343,6 +356,7 @@ internal sealed partial class LiveSession
         } catch(Exception e) {
             Set(e.Message=="focus"?"focus":"failure",e.Message);
         } finally {
+            engine.Dispose();
             // Cancelling a queued resume also forgets the old kernel. A save
             // loaded in the same game process can then attach from scratch.
             if(stopping && state.Phase=="queued") Pending=null;
