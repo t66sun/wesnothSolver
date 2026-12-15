@@ -1,4 +1,4 @@
-#include "model.hpp"
+#include "training.hpp"
 #include <iomanip>
 
 using namespace wsnn;
@@ -19,7 +19,11 @@ int wmain(int argc, wchar_t** argv) {
             std::string line;
             while (std::getline(std::cin,line))
                 printFeatures(std::cout,candidates(board(parse(line))),argc == 3 ? &model : nullptr);
-        } else throw std::runtime_error("Expected --schema, --features or --score FILE");
+        } else if (mode == L"--train" && argc >= 6) {
+            trainOrEvaluate(true,argc,argv);
+        } else if (mode == L"--evaluate" && argc >= 4) {
+            trainOrEvaluate(false,argc,argv);
+        } else throw std::runtime_error("Expected --schema, --features, --score FILE, --train OUT EPOCHS SEED DATA... or --evaluate MODEL DATA...");
         return 0;
     } catch (const winrt::hresult_error& e) {
         std::cerr << "JSON error: " << winrt::to_string(e.message()) << '\n';

@@ -60,3 +60,22 @@ Assert-InvalidModel ($data.Replace('"capture"','"unknown"'))
 Assert-InvalidModel ($data.Replace('"output":[2.0]','"output":[]'))
 Assert-InvalidModel ($data.Substring(0,50))
 'PASS analytical score, feature names, schema version, tensor dimensions and truncated model'
+
+$board.choice=@{type='move';from=1001;to=1002}
+$examples=Join-Path $run 'learn.jsonl'
+@(1..4 | ForEach-Object {Convert-Frame $board}) | Set-Content -LiteralPath $examples -Encoding utf8NoBOM
+$learned=Join-Path $run 'learned.wsnn'
+$metrics=& $exe --train $learned 16 123 $examples | ConvertFrom-Json
+if($LASTEXITCODE -or $metrics.examples -ne 4 -or $metrics.loss -ge $metrics.initialLoss -or
+    $metrics.accuracy -ne 1){throw 'Training failed to learn a separable choice'}
+$stats=& $exe --evaluate $learned $examples | ConvertFrom-Json
+if($LASTEXITCODE -or [math]::Abs($stats.loss-$metrics.loss) -gt 0.000001){throw 'Model changed after reload'}
+$duplicate=Join-Path $run 'repeat.wsnn'
+$null=& $exe --train $duplicate 16 123 $examples
+if($LASTEXITCODE -or (Get-FileHash $learned).Hash -ne (Get-FileHash $duplicate).Hash){throw 'Non-repeatable training'}
+$board.choice.to=3001
+Convert-Frame $board | Set-Content -LiteralPath $examples -Encoding utf8NoBOM
+$null=& $exe --train "$run/reject.wsnn" 1 7 $examples 2>&1
+if($LASTEXITCODE -ne 2 -or (Test-Path "$run/reject.wsnn")){throw 'Impossible training label accepted'}
+$board.Remove('choice')
+'PASS learning, independent evaluation, seeded reproducibility and impossible label rejection'
