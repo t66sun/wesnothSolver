@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)][string]$Package,
     [Parameter(Mandatory)][string]$Output,
     [string]$Game=$env:WESNOTH_EXE,
-    [string]$Model='demo.wsnn',
+    [string]$Model='hamlets.wsnn',
     [string]$Faction='Undead', [string]$Leader='Revenant',
     [int[]]$Seeds=@(17011,17012,17013,17014),
     [ValidateRange(1,100)][int]$Turns=60,

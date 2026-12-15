@@ -1,8 +1,8 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param([string]$Package,[switch]$Tactics)
-$variant=if($Tactics){'neural-strength'}else{'neural-demo'}
-if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/neural-demo"}
+$variant=if($Tactics){'neural-hamlets'}else{'neural-demo'}
+if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/$variant"}
 $defines=@(if($Tactics){'/DWSNN_TACTICS'})
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
@@ -29,6 +29,13 @@ try {
 } finally {
     if(Test-Path -LiteralPath $obj){Remove-Item -LiteralPath $obj}
 }
-Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"
+if($Tactics){
+    $manifest=Get-Content -LiteralPath "$root/neural/engine.json" -Raw | ConvertFrom-Json
+    $manifest.name='Neural Hamlets (C++)'
+    $manifest.version='2.0'
+    $manifest | ConvertTo-Json | Set-Content -LiteralPath "$dir/engine.json" -Encoding utf8NoBOM
+}else{
+    Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"
+}
 $null=New-Item -ItemType Directory -Force -Path "$dir/models"
 Get-Item -LiteralPath "$dir/NeuralDemo.exe" | Select-Object FullName,Length

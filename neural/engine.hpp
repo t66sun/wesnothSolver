@@ -60,7 +60,11 @@ inline void serve() {
         int id = requestId(data);
         require(id > last,"Stale decision");
         std::wstring name(data.GetNamedString(L"model"));
+#ifdef WSNN_TACTICS
+        if (name.empty()) name = L"hamlets.wsnn";
+#else
         if (name.empty()) name = L"demo.wsnn";
+#endif
         if (active.empty()) {
             const std::filesystem::path file(name);
             require(name.find_first_of(L"/\\:") == std::wstring::npos &&
