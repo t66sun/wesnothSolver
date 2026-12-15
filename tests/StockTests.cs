@@ -126,6 +126,7 @@ y=3
         Check(!cells.Contains(2001) && cells.Contains(1002),"movement");
         Check(types.Find("Cavalryman").CostTo(Board.Terrain("Gg^Fp",1))==3 &&
               types.Find("Elvish Fighter").CostTo(Board.Terrain("Gg^Fp",1))==1,"forest cost");
+        FungusReach();
         b.Ours[0].Leader=true;
         var adapter=new StockAdapter(b,types,new HashSet<int>(),false,false,5000,0,new Dictionary<string,int>());
         var engine=new SolverSession();
@@ -194,6 +195,46 @@ y=3
         a=new StockAdapter(b,types,spent,true,false,1000,0,terrain).ReadOrder(game);
         Check(a.Name=="recruit" && a.To==1002,"recruit after returning to the keep");
         Console.WriteLine("PASS stock opening, keep recovery and immediate recruitment");
+    }
+    static void FungusReach()
+    {
+        // Hamlets (17,13) to (17,17): two fords, a hill and a mushroom grove.
+        var b=new Board{Side=1};
+        int y=13;
+        foreach(string terrain in new[]{"Gg","Wwf","Wwf","Hh","Tb^Tf"}) {
+            int key=Board.Hex(17,y++);
+            b.Map[key]=Board.Terrain(terrain,key);
+        }
+        b.Connect();
+        var skeleton=new Board.Unit{Side=1,Pos=17013,Type="Skeleton",Kind=types.Find("Skeleton")};
+        var reach=StockAdapter.Reach(b,skeleton,5,b.Enemy);
+        Check(reach.Contains(17016) && !reach.Contains(17017) &&
+            StockAdapter.Reach(b,skeleton,6,b.Enemy).Contains(17017),
+            "Hamlets skeleton needs six movement points to enter (17,17)");
+        var grove=Board.Terrain("Gg^Tf",1);
+        var lit=Board.Terrain("Gg^Tfi",1);
+        var elf=types.Find("Elvish Fighter");
+        var rider=types.Find("Cavalryman");
+        Check(skeleton.Kind.CostTo(grove)==2 && skeleton.Kind.Hit(grove)==40 &&
+            types.Find("Ghost").CostTo(Board.Terrain("Tb^Tfi",1))==1,
+            "grove costs depend on movement type");
+        Check(rider.CostTo(lit)==4 && rider.Hit(lit)==80 &&
+            rider.CostTo(Board.Terrain("Mm^Tf",1))==99,
+            "groves preserve defense caps and impassable bases");
+        Check(skeleton.Kind.CostTo(Board.Terrain("Mm^Tf",1))==3 &&
+            elf.CostTo(Board.Terrain("Uu^Tfi",1))==3 &&
+            elf.CostTo(Board.Terrain("Uu^Uf",1))==2 &&
+            elf.CostTo(Board.Terrain("Uu^Ufi",1))==2,
+            "modern groves use the slower terrain, legacy groves replace it");
+        Check(skeleton.Kind.CostTo(Board.Terrain("Gg^Em",1))==1 &&
+            skeleton.Kind.CostTo(Board.Terrain("Gg^Emf",1))==1,
+            "decorative mushrooms leave the base unchanged");
+        Check(types.Find("Mermaid Initiate").Hit(Board.Terrain("Mm^Tf",1))==80,
+            "missing mountain defense cannot improve grove defense");
+        Check(elf.CostTo(Board.Terrain("Wwf^Tf",1))==3 &&
+            elf.CostTo(Board.Terrain("Wwf",1))==1 && types.Find("Troll Whelp").Hit(Board.Terrain("Wwf",1))==70,
+            "a grove uses the worst ford component, a bare ford uses the best");
+        Console.WriteLine("PASS Hamlets fungus reach, overlays and unit costs");
     }
     static Board Snapshot(StockSight frame)
     {

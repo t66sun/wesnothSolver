@@ -137,13 +137,20 @@ internal sealed class StockBoard
         else if(t.StartsWith("H")) g="hills";
         else if(t.StartsWith("D")) g="sand";
         else if(t.StartsWith("A")) g="frozen";
+        else if(t=="Tb" || t=="Tt") g="fungus";
         else if(t.StartsWith("U")) g="cave";
         else if(t.StartsWith("Q")) g="unwalkable";
         else if(t.StartsWith("X") || o.StartsWith("X")) g="impassable";
         if(o.StartsWith("B")) g="flat";
-        c.Base=g;
-        c.Ground=c.Castle?"castle":c.Village?"village":o.StartsWith("F")?"forest":
-            o.StartsWith("Ufi")?"fungus":t=="Wwf"?"ford":g;
+        // Legacy groves replace the base. Modern ones combine it with Tt.
+        if(o=="Uf" || o=="Ufi") c.Base=c.Ground="fungus";
+        else if(o=="Tf" || o=="Tfi") {
+            c.Base=c.Castle?"castle":t=="Wwf"?"ford":g;
+            c.Ground="fungus";
+        } else {
+            c.Base=g;
+            c.Ground=c.Castle?"castle":c.Village?"village":o.StartsWith("F")?"forest":t=="Wwf"?"ford":g;
+        }
         return c;
     }
 

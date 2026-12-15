@@ -28,18 +28,33 @@ internal sealed class StockRules
             if(Stats.TryGetValue(group+"/"+key,out n)) return n;
             return Parent==null?fallback:Parent.Get(group,key,fallback);
         }
+        int FordCost(bool worst)
+        {
+            int land=Get("movement_costs","flat",1),water=Get("movement_costs","shallow_water",99);
+            return worst?Math.Max(land,water):Math.Min(land,water);
+        }
         internal int CostTo(StockBoard.Cell c)
         {
             if(c.Ground=="impassable") return 99;
-            if(c.Ground=="ford") return Math.Min(Get("movement_costs","shallow_water",99),Get("movement_costs","flat",1));
+            if(c.Ground=="ford") return FordCost(false);
             int n=Get("movement_costs",c.Ground,99);
             if(c.Ground=="forest" && c.Base!="flat") n=Math.Min(n,Get("movement_costs",c.Base,99));
+            // ^Tf and ^Tfi use mvt_alias=-,_bas,Tt (worst component).
+            if(c.Ground=="fungus" && c.Base!="fungus")
+                n=Math.Max(n,c.Base=="ford"?FordCost(true):Get("movement_costs",c.Base,99));
             return n<=0?99:n;
+        }
+        int Defense(string terrain,int fallback=60)
+        {
+            if(terrain=="ford") return Math.Min(Get("defense","flat",60),Get("defense","shallow_water",60));
+            return Get("defense",terrain,fallback);
         }
         internal int Hit(StockBoard.Cell c)
         {
-            int p=Get("defense",c.Ground,60);
-            if(c.Ground=="forest" || c.Ground=="ford") p=Math.Min(Math.Abs(p),Math.Abs(Get("defense",c.Base,60)));
+            int p=Defense(c.Ground);
+            if(c.Ground=="forest") p=Math.Min(Math.Abs(p),Math.Abs(Defense(c.Base)));
+            // Compare signed values first so a negative defense cap wins.
+            if(c.Ground=="fungus" && c.Base!="fungus") p=Math.Min(p,Defense(c.Base,100));
             return Math.Min(100,Math.Max(10,Math.Abs(p)));
         }
     }
