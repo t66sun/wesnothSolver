@@ -5,17 +5,32 @@
 #include <map>
 #include <set>
 #include <stdexcept>
+#include <string>
 #include <vector>
 
 namespace wsnn {
+#ifdef WSNN_TACTICS
+inline constexpr char schema[] = "wesnoth.action.v2";
+inline constexpr size_t inputCount = 72;
+#else
 inline constexpr char schema[] = "wesnoth.action.v1";
-inline constexpr std::array<const char*, 32> names = {
+inline constexpr size_t inputCount = 32;
+#endif
+inline constexpr std::array<const char*,inputCount> names = {
     "end", "move", "attack", "recruit", "recall",
     "gold", "time_of_day", "turn_fraction", "fog", "own_units", "visible_enemies",
     "actor_health", "leader", "level", "cost", "max_hp", "moves_left",
     "travel", "progress", "village", "capture", "keep", "defense",
     "support", "adjacent_enemies", "exposure",
     "power", "ranged", "target_health", "target_leader", "target_cost", "hit_chance"
+#ifdef WSNN_TACTICS
+    ,
+    "kill", "damage", "counter", "death", "trade", "focus", "force", "free_hit",
+    "alignment_now", "alignment_next", "level_up", "poison", "regenerates", "wound", "scout", "speed",
+    "take_enemy", "heal", "leave_village", "zoc", "village_progress", "village_eta", "within_turn", "competition",
+    "pursuit", "enemy_distance", "return_home", "on_keep", "risk", "cover", "front", "hidden",
+    "same_type", "composition", "recruit_lane", "need_scout", "can_hire", "leader_risk", "surplus", "objective"
+#endif
 };
 using Features = std::array<float, names.size()>;
 
@@ -37,21 +52,25 @@ struct Action {
 };
 struct Candidate { Action action; Features x; };
 struct Tile { int terrain, owner, flags; };
-struct Weapon { int damage, count; bool ranged; };
+struct Weapon { int damage, count; bool ranged; int kind = 0, accuracy = 0; };
 struct Unit {
     int at, side, hp, maxHp, moves, speed, attacks, level, cost;
     bool leader, statue;
     std::vector<int> reach, defense;
     std::vector<Weapon> weapons;
+    std::string type;
+    int alignment = 0, needed = 0;
+    bool poisoned = false, regenerates = false, slow = false;
+    std::vector<int> resistance, movement;
     bool friendly() const { return side == 1 && !statue; }
     bool enemy() const { return side == -1 && !statue; }
     int evade(const Tile& tile) const {
         return size_t(tile.terrain) < defense.size() ? defense[tile.terrain] : 0;
     }
 };
-struct Hire { int index, cost, hp, level, recall; };
+struct Hire { int index, cost, hp, level, recall; std::string type; };
 struct Board {
-    int gold, tod, turn, lastTurn, spawn, signpost;
+    int gold, tod, turn, lastTurn, spawn, signpost, nextTod;
     bool fog;
     std::map<int,Tile> tiles;
     std::map<int,Unit> units;
@@ -71,6 +90,13 @@ inline float ratio(double value, double scale) {
     return scale > 0 ? static_cast<float>(std::clamp(value / scale, -1., 1.)) : 0.f;
 }
 
+} // namespace wsnn
+
+#ifdef WSNN_TACTICS
+#include "tactics.hpp"
+#endif
+
+namespace wsnn {
 // Enumerate from the side-visible observation only. The host still checks
 // every order. In particular, affordable castle placements need a legal query.
 inline std::vector<Candidate> candidates(const Board& b) {
@@ -170,6 +196,9 @@ inline std::vector<Candidate> candidates(const Board& b) {
             }
         }
     }
+#ifdef WSNN_TACTICS
+    enrich(b,rows,home,goal);
+#endif
     return rows;
 }
 } // namespace wsnn

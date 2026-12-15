@@ -30,6 +30,7 @@ inline Board board(const JsonObject& j) {
     require(field(j,L"protocol") == 1 && j.GetNamedString(L"type") == L"decide", "Expected protocol v1 board");
     Board b{};
     b.tod = field(j,L"tod");
+    b.nextTod = integer(j.GetNamedNumber(L"nextTod", b.tod));
     b.turn = field(j,L"turn");
     b.lastTurn = field(j,L"lastTurn");
     b.gold = field(j,L"gold");
@@ -59,15 +60,27 @@ inline Board board(const JsonObject& j) {
         u.statue = p.GetNamedBoolean(L"statue");
         for (const auto& n : p.GetNamedArray(L"reach")) u.reach.push_back(index(n));
         for (const auto& n : p.GetNamedArray(L"defense")) u.defense.push_back(integer(n.GetNumber()));
+#ifdef WSNN_TACTICS
+        u.type = winrt::to_string(p.GetNamedString(L"type"));
+        u.alignment = field(p,L"alignment");
+        u.needed = integer(p.GetNamedNumber(L"needed",0));
+        u.poisoned = p.GetNamedBoolean(L"poison",false);
+        u.regenerates = p.GetNamedBoolean(L"regenerates",false);
+        u.slow = p.GetNamedBoolean(L"slow",false);
+        for (const auto& n : p.GetNamedArray(L"resistance")) u.resistance.push_back(integer(n.GetNumber()));
+        for (const auto& n : p.GetNamedArray(L"moveCost")) u.movement.push_back(integer(n.GetNumber()));
+#endif
         for (const auto& item : p.GetNamedArray(L"weapons")) {
             auto w = item.GetObject();
-            u.weapons.push_back({field(w,L"damage"),field(w,L"count"),w.GetNamedBoolean(L"ranged")});
+            u.weapons.push_back({field(w,L"damage"),field(w,L"count"),w.GetNamedBoolean(L"ranged"),
+                                 integer(w.GetNamedNumber(L"kind",0)),integer(w.GetNamedNumber(L"accuracy",0))});
         }
         require(b.tiles.count(u.at) && b.units.emplace(u.at,std::move(u)).second, "Invalid unit position");
     }
     for (const auto& v : j.GetNamedArray(L"roster")) {
         auto h = v.GetObject();
-        b.roster.push_back({field(h,L"index"),field(h,L"cost"),field(h,L"hp"),field(h,L"level"),field(h,L"recall")});
+        b.roster.push_back({field(h,L"index"),field(h,L"cost"),field(h,L"hp"),field(h,L"level"),field(h,L"recall"),
+                            winrt::to_string(h.GetNamedString(L"type",L""))});
     }
     return b;
 }
