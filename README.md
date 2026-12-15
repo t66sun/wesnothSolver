@@ -20,6 +20,10 @@ Third-party engines use [engine protocol v1](docs/ENGINES.md) to read the positi
 
 Run `./release/WesDuel.exe engines` to list engines and use `play --engine rollout` to select one. CLI defaults are independent of desktop preferences. Developers can run `./scripts/tests/test-plugins.ps1 -WithGame` and `./scripts/tests/test-engine-settings.ps1`. To compare identical positions against release `5e197a3`, run `./scripts/tests/test-engine-replay.ps1`. It checks actions at fixed search progress, then times the actual executables on the same search inputs.
 
+### Neural engine example for developers
+
+Run `./scripts/neural/demo.ps1` to build a C++ engine, collect offline Classic decisions, train a small neural model and verify it in a headless game. Open `scratch/neural-demo/NeuralPractice.exe` to try it in the practice window with separate settings. The demo stays under `scratch/` and is excluded from the Windows ZIP. See the [feature and model contracts](docs/NEURAL.md) and [integration results](verification/NEURAL.md).
+
 ## Stock game takeover (experimental)
 
 1. Open Wesnoth 1.18.8 as usual and enter a standard game that allows AI. Keep only one game window visible.
