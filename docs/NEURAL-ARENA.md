@@ -105,3 +105,14 @@ python "$tools/matches.py" "$work/arena" "$work/offline-test" offline.wsnn --opp
 ```
 
 Use disjoint seeds for the games that choose a checkpoint and those that estimate its strength. The [training record](../verification/NEURAL-ARENA.md#training-record) gives the sizes, opponent schedule, step sizes and observed sample counts from this experiment.
+
+## Manual preferences
+
+[lanes.json](../scripts/neural/arena/lanes.json) encodes six small changes to the learned ranking. The first three reward captures with limited danger, short routes to villages and holding contested villages. The other three move fresh reserves forward, let ghosts attack isolated targets and send them to exposed flanks. For each entry the provider adds `gain × max(0, weights · features + bias)` through a pair of channels in every hidden layer. The original hidden units remain intact. A dense export includes the zero cross-connections, so six preferences increase the width of each hidden layer by 12.
+
+```powershell
+python "$tools/adapt.py" "$pool/offline.wsnn" "$tools/lanes.json" "$pool/lanes.wsnn"
+python "$tools/calibrate.py" "$pool/lanes.wsnn" "$pool/ready.wsnn" opening=1 mission=1 pressure=1 screen=1
+```
+
+The example assumes that the parent network has no hidden layer wider than 244. The `opening` preference affects only the first unopposed recruit. The `mission`, `pressure` and `screen` preferences apply only in campaigns. Evaluate each change on complete matches, including reversed seats for duels.
