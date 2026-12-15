@@ -8,7 +8,6 @@ import torch
 from torch.nn import functional as F
 
 from policy import Policy, setup
-from reinforce import trajectory
 
 # The actor, destination and hidden units must not influence the current state.
 COLUMNS = (5, 6, 7, 9, 10, 69, 74, 80, 82, 83, 84, 85, 86, 87, 88, 89)
@@ -19,6 +18,7 @@ FIELDS = ("gold", "time_of_day", "turn_fraction", "own_units", "visible_enemies"
 
 def samples(directories):
     """Retain at most one sampled decision per player turn, with that player's result."""
+    from reinforce import trajectory
     states, targets, seeds = [], [], []
     seen = set()
     for folder in directories:
@@ -64,6 +64,32 @@ def split(ids):
     # All seats of a seed stay together, even with multiple factions or sessions.
     bucket = np.asarray(ids, dtype=np.int64) % 10
     return bucket < 8, bucket == 8, bucket == 9
+
+
+class FrozenValue:
+    """Convert the separate critic's final score to the signed reward scale used by PPO."""
+    def __init__(self, path):
+        obj = json.loads(path.read_text("ascii"))
+        if obj["format"] != "wesnoth.value.v1" or tuple(obj["inputs"]) != FIELDS:
+            raise ValueError("Incompatible value inputs")
+        self.layers = []
+        width = len(FIELDS)
+        for layer in obj["layers"]:
+            w, b = (np.asarray(layer[key], dtype="f") for key in ("weights", "bias"))
+            if (b.ndim != 1 or not 1 <= b.size <= 256 or w.shape != (b.size, width)
+                    or not np.isfinite(w).all() or not np.isfinite(b).all()):
+                raise ValueError("Invalid value layer")
+            self.layers.append((w.T.copy(), b))
+            width = b.size
+        if not 2 <= len(self.layers) <= 6 or width != 1:
+            raise ValueError("Expected a scalar value network")
+
+    def __call__(self, x):
+        for index, (w, b) in enumerate(self.layers):
+            x = x @ w + b
+            if index + 1 < len(self.layers):
+                x = np.maximum(x, .05*x)
+        return np.tanh(.5*x[:, 0])
 
 
 def save(path, arrays):

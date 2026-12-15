@@ -61,6 +61,23 @@ class MultiFactionPolicy(unittest.TestCase):
         self.assertEqual(step.pick, 1)
 
 
+class TemporalCredit(unittest.TestCase):
+    def test_outcomes_and_visible_estimates_use_the_players_clock(self):
+        from reinforce import temporal_credit
+        # Two actions on turn 2, one on turn 4. Changes within a turn are
+        # undiscounted. Unit lambda recovers the terminal Monte Carlo return.
+        turns = [2, 2, 4]
+        values = [.2, -.1, .3]
+        a = temporal_credit(turns, values, end=5, outcome=1, gamma=.9, decay=1.)
+        np.testing.assert_allclose(a, [.9**3-.2, .9**3+.1, .9-.3], atol=1e-6)
+        b = temporal_credit(turns, values, end=5, outcome=-1, gamma=.9, decay=0.)
+        np.testing.assert_allclose(b, [-.3, .9**2*.3+.1, -.9-.3], atol=1e-6)
+        with self.assertRaises(ValueError):
+            temporal_credit([3, 2], [0, 0], end=5, outcome=1)
+        with self.assertRaises(ValueError):
+            temporal_credit([3], [0], end=2, outcome=1)
+
+
 class OutcomeTest(unittest.TestCase):
     def test_own_turns_get_the_correct_terminal_label(self):
         # Only seat two sampled. The recorder reports a loss from seat two.
