@@ -1,0 +1,175 @@
+#pragma once
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <map>
+#include <set>
+#include <stdexcept>
+#include <vector>
+
+namespace wsnn {
+inline constexpr char schema[] = "wesnoth.action.v1";
+inline constexpr std::array<const char*, 32> names = {
+    "end", "move", "attack", "recruit", "recall",
+    "gold", "time_of_day", "turn_fraction", "fog", "own_units", "visible_enemies",
+    "actor_health", "leader", "level", "cost", "max_hp", "moves_left",
+    "travel", "progress", "village", "capture", "keep", "defense",
+    "support", "adjacent_enemies", "exposure",
+    "power", "ranged", "target_health", "target_leader", "target_cost", "hit_chance"
+};
+using Features = std::array<float, names.size()>;
+
+// A model has no game objects or protocol state. Larger scores rank first.
+struct Scorer {
+    virtual float score(const Features& x) const = 0;
+    virtual ~Scorer() = default;
+};
+
+enum class Kind { end, move, attack, recruit, recall };
+inline constexpr const char* types[] = {"end", "move", "attack", "recruit", "recall"};
+struct Action {
+    Kind kind = Kind::end;
+    int from = 0, to = 0, target = 0, weapon = 0, hire = 0;
+    bool operator==(const Action& a) const {
+        return kind == a.kind && from == a.from && to == a.to && target == a.target &&
+               weapon == a.weapon && hire == a.hire;
+    }
+};
+struct Candidate { Action action; Features x; };
+struct Tile { int terrain, owner, flags; };
+struct Weapon { int damage, count; bool ranged; };
+struct Unit {
+    int at, side, hp, maxHp, moves, speed, attacks, level, cost;
+    bool leader, statue;
+    std::vector<int> reach, defense;
+    std::vector<Weapon> weapons;
+    bool friendly() const { return side == 1 && !statue; }
+    bool enemy() const { return side == -1 && !statue; }
+    int evade(const Tile& tile) const {
+        return size_t(tile.terrain) < defense.size() ? defense[tile.terrain] : 0;
+    }
+};
+struct Hire { int index, cost, hp, level, recall; };
+struct Board {
+    int gold, tod, turn, lastTurn, spawn, signpost;
+    bool fog;
+    std::map<int,Tile> tiles;
+    std::map<int,Unit> units;
+    std::vector<Hire> roster;
+};
+
+inline int distance(int a, int b) {
+    int x = a / 1000, y = b / 1000;
+    int q = x - y, r = a % 1000 - (x - 1) / 2 - b % 1000 + (y - 1) / 2;
+    return std::max({std::abs(q), std::abs(r), std::abs(q + r)});
+}
+inline std::array<int,6> neighbors(int at) {
+    int d = (at / 1000) % 2 ? -1 : 1;
+    return {at-1, at+1, at-1000, at+1000, at-1000+d, at+1000+d};
+}
+inline float ratio(double value, double scale) {
+    return scale > 0 ? static_cast<float>(std::clamp(value / scale, -1., 1.)) : 0.f;
+}
+
+// Enumerate from the side-visible observation only. The host still checks
+// every order. In particular, affordable castle placements need a legal query.
+inline std::vector<Candidate> candidates(const Board& b) {
+    int ours = 0, enemies = 0, home = b.spawn, goal = b.signpost;
+    std::map<int,int> exposure;
+    std::vector<int> castles;
+    for (const auto& [at,u] : b.units) {
+        if (u.friendly()) {
+            ++ours;
+            if (u.leader) {
+                if (!home) home = at;
+                if (b.tiles.at(at).flags & 4) castles.push_back(at);
+            }
+        }
+        if (u.enemy()) {
+            ++enemies;
+            if (u.leader && !goal) goal = at;
+            std::set<int> threatened;
+            for (int h : u.reach)
+                for (int n : neighbors(h)) threatened.insert(n);
+            for (int n : neighbors(at)) threatened.insert(n);
+            for (int n : threatened) ++exposure[n];
+        }
+    }
+    if (!goal && home) {
+        goal = home;
+        for (const auto& [at,t] : b.tiles)
+            if ((t.flags & 4) && distance(home,at) > distance(home,goal)) goal = at;
+    }
+    std::vector<Candidate> rows;
+    auto append = [&](Action a, const Unit* actor, const Hire* hire, const Unit* enemy) {
+        // Bound memory even on nonstandard maps with huge reach lists.
+        if (rows.size() >= 32768) throw std::length_error("Too many candidates");
+        int allies = 0, foes = 0;
+        if (a.to) for (int n : neighbors(a.to)) {
+            auto it = b.units.find(n);
+            if (it == b.units.end() || n == a.from) continue;
+            allies += it->second.friendly();
+            foes += it->second.enemy();
+        }
+        const Tile dest = a.to ? b.tiles.at(a.to) : Tile{};
+        const auto* w = enemy ? &actor->weapons.at(a.weapon-1) : nullptr;
+        int start = actor ? a.from : home;
+        int cost = actor ? actor->cost : hire ? (hire->recall < 0 ? hire->cost : hire->recall) : 0;
+        const auto kind = a.kind;
+        Features x = {
+            float(kind == Kind::end), float(kind == Kind::move), float(kind == Kind::attack),
+            float(kind == Kind::recruit), float(kind == Kind::recall),
+            ratio(b.gold,200), ratio(b.tod,50), ratio(b.turn,b.lastTurn), float(b.fog),
+            ratio(ours,32), ratio(enemies,32),
+            actor ? ratio(actor->hp,actor->maxHp) : float(hire != nullptr),
+            float(actor && actor->leader), ratio(actor ? actor->level : hire ? hire->level : 0,5),
+            ratio(cost,100), ratio(actor ? actor->maxHp : hire ? hire->hp : 0,100),
+            actor ? ratio(actor->moves,actor->speed) : 0.f,
+            actor ? ratio(distance(a.from,a.to),actor->speed) : 0.f,
+            start && goal && a.to ? ratio(distance(start,goal)-distance(a.to,goal),10) : 0.f,
+            float(dest.flags & 1), float((dest.flags & 1) && !(dest.flags & 8) &&
+                                         dest.owner != 1 && dest.owner != 2 && a.to != a.from),
+            float((dest.flags & 4) != 0), actor ? ratio(actor->evade(dest),100) : 0.f,
+            ratio(allies,6), ratio(foes,6), ratio(exposure[a.to],8),
+            w ? ratio(double(w->damage)*w->count,100) : 0.f, float(w && w->ranged),
+            enemy ? ratio(enemy->hp,enemy->maxHp) : 0.f, float(enemy && enemy->leader),
+            enemy ? ratio(enemy->cost,100) : 0.f,
+            enemy ? ratio(100.-enemy->evade(b.tiles.at(enemy->at)),100) : 0.f
+        };
+        rows.push_back({a,x});
+    };
+
+    append({},nullptr,nullptr,nullptr);
+    std::set<int> visited(castles.begin(),castles.end());
+    for (size_t i=0; i<castles.size(); ++i) {
+        const int at = castles[i];
+        for (int n : neighbors(at)) {
+            auto it = b.tiles.find(n);
+            if (it != b.tiles.end() && (it->second.flags & 2) && visited.insert(n).second)
+                castles.push_back(n);
+        }
+        if (b.units.count(at) || (b.tiles.at(at).flags & 8)) continue;
+        for (const auto& h : b.roster) {
+            if ((h.recall < 0 ? h.cost : h.recall) > b.gold) continue;
+            append({h.recall < 0 ? Kind::recruit : Kind::recall,0,at,0,0,h.index},nullptr,&h,nullptr);
+        }
+    }
+    for (const auto& [at,u] : b.units) {
+        if (!u.friendly() || (u.moves <= 0 && u.attacks <= 0)) continue;
+        std::set<int> landings{at};
+        if (u.moves > 0) for (int h : u.reach)
+            if (b.tiles.count(h) && !b.units.count(h)) landings.insert(h);
+        for (int h : landings) {
+            if (h != at) append({Kind::move,at,h},&u,nullptr,nullptr);
+            if (u.attacks <= 0) continue;
+            for (int n : neighbors(h)) {
+                auto it = b.units.find(n);
+                if (it == b.units.end() || !it->second.enemy()) continue;
+                for (size_t i=0; i<u.weapons.size(); ++i)
+                    append({Kind::attack,at,h,n,int(i+1)},&u,nullptr,&it->second);
+            }
+        }
+    }
+    return rows;
+}
+} // namespace wsnn
