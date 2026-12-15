@@ -14,6 +14,20 @@ from critic import samples, split, train
 
 
 class MultiFactionPolicy(unittest.TestCase):
+    def test_legacy_policy_can_use_the_same_value_model(self):
+        from compose import compose
+        actor = dict(format="wesnoth.deep.v1", schema="wesnoth.action.v3", inputs=list(range(160)),
+                     layers=[dict(weights=[[.5]*160], bias=[2.]), dict(weights=[[1]], bias=[0.])])
+        target = dict(id="wesnoth.action.v4", inputs=list(range(224)))
+        model = compose(actor, target)
+        self.assertEqual(model["schema"], "wesnoth.action.v4")
+        self.assertEqual(model["layers"][0]["weights"][0], [.5]*160 + [0.]*64)
+        self.assertEqual(len(actor["layers"][0]["weights"][0]), 160)
+        with self.assertRaises(ValueError):
+            compose(actor, dict(target, inputs=target["inputs"][::-1]))
+        with self.assertRaises(ValueError):
+            compose(actor, target, strength=1.)
+
     def test_v4_training_roundtrip(self):
         import torch
         from dataset import boards, cache_game, load_game
