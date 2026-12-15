@@ -13,6 +13,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "neural" / "arena"))
 from dataset import boards, subset, cache_game, load_game
 from calibrate import calibrate
+from adapt import augment, gates, step_direction
 from policy import Policy, export, restore, BatchSet
 from reinforce import trajectory, advantages, returns, masked_log_probs, scoreboard
 
@@ -51,6 +52,33 @@ class DataTest(unittest.TestCase):
 
 
 class PolicyTest(unittest.TestCase):
+    def test_residual_channels(self):
+        torch.manual_seed(11)
+        x = torch.randn(64, 160)
+        keys = [f"x{i}" for i in range(160)]
+        schema = dict(id="wesnoth.action.v3", inputs=keys)
+        terms = [dict(name="offense", bias=-.5, weights={"x3": 1., "x4": -.25}, gain=.7),
+                 dict(name="retreat", bias=.1, weights={"x1": .4}, gain=-2.25)]
+        expected = (.7 * (x[:, 3] - .25*x[:, 4] - .5).relu()
+                    - 2.25 * (.4*x[:, 1] + .1).relu())
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "model.wsnn"
+            for widths in ([8], [16, 8, 4], [32, 8, 4, 4, 2]):
+                base = Policy(widths).eval()
+                export(base, path, schema)
+                data = json.loads(path.read_text())
+                g = gates(data["inputs"], terms, x.numpy())
+                np.testing.assert_allclose(g @ [.7, -2.25], expected.numpy(), atol=5e-6)
+                augment(data, terms)
+                path.write_text(json.dumps(data), encoding="ascii")
+                changed, _, _ = restore(path)
+                torch.testing.assert_close(changed(x) - base(x), expected, atol=1e-5, rtol=1e-5)
+        # A positive advantage with an informative feature should increase its weight.
+        direction = step_direction(np.array([[2., 0.], [0., 1.]]), np.array([1., -1.]), .005)
+        self.assertGreater(direction[0], 0)
+        self.assertLess(direction[1], 0)
+        self.assertLessEqual(float(direction @ np.diag([2., 1.]) @ direction), .01001)
+
     def test_checkpoint_and_masks(self):
         torch.manual_seed(45)
         net = Policy([11, 12, 9])

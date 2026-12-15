@@ -1,0 +1,179 @@
+[
+  {
+    "name": "Retain safe captures",
+    "gain": 1.4,
+    "bias": 0,
+    "weights": {
+      "capture": 1,
+      "take_enemy": 0.4,
+      "risk": -1.15
+    }
+  },
+  {
+    "name": "Defend threatened villages",
+    "gain": -1.15,
+    "bias": -0.95,
+    "weights": {
+      "leave_village": 1,
+      "origin_exposure": 0.9,
+      "attack": -1,
+      "wound": 0.24
+    }
+  },
+  {
+    "name": "Advance in formation",
+    "gain": 0.65,
+    "bias": -1,
+    "weights": {
+      "move": 1,
+      "leader": -1,
+      "cover": 0.42,
+      "lane_gain": 0.55,
+      "village_progress": 0.25,
+      "wound": -0.55,
+      "risk": -1.4
+    }
+  },
+  {
+    "name": "Avoid lethal exposure",
+    "gain": -1.1,
+    "bias": -0.38,
+    "weights": {
+      "risk": 0.8,
+      "exposure": 0.35,
+      "retaliate_loss": 1,
+      "kill": -0.5,
+      "cover": -0.3,
+      "leader": 0.15
+    }
+  },
+  {
+    "name": "Guard the commander",
+    "gain": -1.5,
+    "bias": -1,
+    "weights": {
+      "leader": 1,
+      "risk": 1,
+      "retaliate_loss": 0.9,
+      "death": 1,
+      "leader_kill": -1
+    }
+  },
+  {
+    "name": "Preserve the firing line",
+    "gain": -0.65,
+    "bias": -1.26,
+    "weights": {
+      "adept": 1,
+      "exposure": 1,
+      "risk": 1,
+      "kill": -0.4,
+      "cover": -0.4,
+      "recruit": -1
+    }
+  },
+  {
+    "name": "Combine follow-up attacks",
+    "gain": 0.65,
+    "bias": -0.68,
+    "weights": {
+      "attack": 0.55,
+      "follow_damage": 0.7,
+      "damage_fraction": 0.65,
+      "death": -0.9,
+      "retaliate_loss": -0.45
+    }
+  },
+  {
+    "name": "Finish exposed leaders",
+    "gain": 6,
+    "bias": 0,
+    "weights": {
+      "leader_kill": 1
+    }
+  },
+  {
+    "name": "Hunt exposed adepts",
+    "gain": 0.82,
+    "bias": -1,
+    "weights": {
+      "attack": 0.69,
+      "vs_adept": 1,
+      "damage_fraction": 0.5,
+      "kill": 0.3,
+      "risk": -0.8
+    }
+  },
+  {
+    "name": "Engage on favorable ground",
+    "gain": 0.5,
+    "bias": -1.33,
+    "weights": {
+      "attack": 1,
+      "defense": 1,
+      "free_hit": 0.23,
+      "risk": -0.54
+    }
+  },
+  {
+    "name": "Exploit retaliation gaps",
+    "gain": 0.74,
+    "bias": -2,
+    "weights": {
+      "attack": 1,
+      "free_hit": 1,
+      "damage_fraction": 0.75,
+      "target_cost": 1,
+      "risk": -0.62
+    }
+  },
+  {
+    "name": "Recruit adepts",
+    "gain": 3.2,
+    "bias": -1,
+    "weights": {
+      "recruit": 1,
+      "adept": 1,
+      "same_type": -0.58
+    }
+  },
+  {
+    "name": "Field a second ghost",
+    "gain": 1.85,
+    "bias": -1,
+    "weights": {
+      "recruit": 1,
+      "ghost": 1,
+      "same_type": -1.8
+    }
+  },
+  {
+    "name": "Limit archers",
+    "gain": -0.75,
+    "bias": -1,
+    "weights": {
+      "recruit": 1,
+      "archer": 1
+    }
+  },
+  {
+    "name": "Maintain melee cover",
+    "gain": 0.35,
+    "bias": -1,
+    "weights": {
+      "recruit": 1,
+      "skeleton": 1,
+      "same_type": -0.6
+    }
+  },
+  {
+    "name": "Avoid late scouts",
+    "gain": -0.6,
+    "bias": -1,
+    "weights": {
+      "recruit": 1,
+      "bat": 1,
+      "need_scout": -1
+    }
+  }
+]
