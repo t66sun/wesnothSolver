@@ -1,10 +1,12 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([string]$Package,[switch]$Tactics,[switch]$Plans)
-$variant=if($Tactics){'neural-hamlets'}else{'neural-demo'}
+param([string]$Package,[switch]$Tactics,[switch]$Plans,[switch]$Deep)
+if($Deep){$Tactics=$Plans=$true}
+$entry=if($Deep){'deep\main.cpp'}else{'main.cpp'}
+$variant=if($Deep){'neural-arena'}elseif($Tactics){'neural-hamlets'}else{'neural-demo'}
 if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/$variant"}
 if($Plans -and !$Tactics){throw '-Plans requires -Tactics'}
-$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'})
+$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'}; if($Deep){'/DWSNN_DEEP'})
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -25,15 +27,15 @@ $lib="$kits/Lib/$($sdk.Name)"
 $dir=(New-Item -ItemType Directory -Force -Path $Package).FullName
 $obj=Join-Path $dir ([guid]::NewGuid().ToString('N')+'.obj')
 try {
-    & "$vc/bin/Hostx64/x64/cl.exe" /nologo /std:c++17 /permissive- /utf-8 /MT /O2 /EHsc /W4 /WX /external:W0 /DNOMINMAX @defines @includes "/Fo$obj" "/Fe$dir\NeuralDemo.exe" "$root\neural\main.cpp" /link "/LIBPATH:$vc/lib/x64" "/LIBPATH:$lib/ucrt/x64" "/LIBPATH:$lib/um/x64" windowsapp.lib
+    & "$vc/bin/Hostx64/x64/cl.exe" /nologo /std:c++17 /permissive- /utf-8 /MT /O2 /EHsc /W4 /WX /external:W0 /DNOMINMAX @defines @includes "/Fo$obj" "/Fe$dir\NeuralDemo.exe" "$root\neural\$entry" /link "/LIBPATH:$vc/lib/x64" "/LIBPATH:$lib/ucrt/x64" "/LIBPATH:$lib/um/x64" windowsapp.lib
     if($LASTEXITCODE){throw 'C++ build failed'}
 } finally {
     if(Test-Path -LiteralPath $obj){Remove-Item -LiteralPath $obj}
 }
 if($Tactics){
     $manifest=Get-Content -LiteralPath "$root/neural/engine.json" -Raw | ConvertFrom-Json
-    $manifest.name='Neural Hamlets (C++)'
-    $manifest.version='2.0'
+    $manifest.name=if($Deep){'Neural Arena (C++)'}else{'Neural Hamlets (C++)'}
+    $manifest.version=if($Deep){'3.0'}else{'2.0'}
     $manifest | ConvertTo-Json | Set-Content -LiteralPath "$dir/engine.json" -Encoding utf8NoBOM
 }else{
     Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"

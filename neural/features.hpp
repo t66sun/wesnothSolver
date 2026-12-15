@@ -9,7 +9,10 @@
 #include <vector>
 
 namespace wsnn {
-#ifdef WSNN_TACTICS
+#ifdef WSNN_DEEP
+inline constexpr char schema[] = "wesnoth.action.v3";
+inline constexpr size_t inputCount = 160;
+#elif defined(WSNN_TACTICS)
 inline constexpr char schema[] = "wesnoth.action.v2";
 inline constexpr size_t inputCount = 72;
 #else
@@ -30,6 +33,20 @@ inline constexpr std::array<const char*,inputCount> names = {
     "take_enemy", "heal", "leave_village", "zoc", "village_progress", "village_eta", "within_turn", "competition",
     "pursuit", "enemy_distance", "return_home", "on_keep", "risk", "cover", "front", "hidden",
     "same_type", "composition", "recruit_lane", "need_scout", "can_hire", "leader_risk", "surplus", "objective"
+#ifdef WSNN_DEEP
+    ,
+    "opening", "early", "dusk_next", "units_ready", "can_attack", "richest_capture", "best_kill", "best_trade",
+    "threatened_units", "gold_after_hire", "controlled_villages", "enemy_villages", "free_villages", "leader_health", "close_enemies", "home_pressure",
+    "own_army", "visible_army", "hero", "at_home", "distance_home", "distance_chief", "distance_rival", "chief_in_reach",
+    "origin_defense", "escape_gain", "origin_exposure", "lethal_pressure", "nearby_foes", "local_balance", "tile_cost", "terrain_gain",
+    "actor_attack", "actor_claim", "actor_kill", "actor_trade", "best_advance", "movement_gap", "capture_cost", "town_defended",
+    "lane_gain", "lane_eta", "lane_next", "lane_target", "lane_value", "plan_score", "block_near_chief", "beside_enemy_chief",
+    "exposed_cost", "actor_wounded", "fierce", "defense_gain", "attack_approach", "can_finish", "target_wound", "target_village",
+    "target_danger", "target_level", "target_melee", "target_ranged", "target_magical", "enemy_strike", "allies_follow", "follow_damage",
+    "kill_gain", "leader_kill", "retaliate_loss", "high_value_target", "expected_xp", "fight_advantage", "damage_fraction", "safe_hit",
+    "skeleton", "archer", "adept", "ghost", "bat", "ghoul", "corpse", "other",
+    "vs_skeleton", "vs_archer", "vs_adept", "vs_ghost", "vs_bat", "vs_ghoul", "vs_corpse", "vs_other"
+#endif
 #endif
 };
 using Features = std::array<float, names.size()>;
