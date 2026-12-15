@@ -13,12 +13,12 @@ from dataset import WIDTH, load_game
 
 
 class Policy(nn.Module):
-    def __init__(self, widths, dropout=0.):
+    def __init__(self, widths, dropout=0., *, inputs=WIDTH):
         super().__init__()
         if not 1 <= len(widths) <= 5 or not all(0 < w <= 256 for w in widths):
             raise ValueError("Width must be 1..256 for each of 1..5 hidden layers")
         layers = []
-        prev = WIDTH
+        prev = inputs
         for n in widths:
             layer = nn.Linear(prev, n)
             nn.init.kaiming_normal_(layer.weight, a=.05)
