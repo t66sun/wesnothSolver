@@ -4,7 +4,7 @@ param([string]$Game=$env:WESNOTH_EXE, [ValidateRange(1,2147483647)][int]$Seed=41
       [ValidateRange(1,32)][int]$Turns, [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Label='run',
       [ValidateSet('EASY','NORMAL','HARD','NIGHTMARE')][string]$Difficulty,
       [ValidateSet('DW','HTTT')][string]$Scenario='DW',
-      [string]$NeuralPackage, [ValidatePattern('^[a-zA-Z0-9_-]+\.wsnn$')][string]$Model='hamlets.wsnn',
+      [string]$Examples, [string]$NeuralPackage, [ValidatePattern('^[a-zA-Z0-9_-]+\.wsnn$')][string]$Model='hamlets.wsnn',
       [string]$Solver=(Join-Path $PSScriptRoot '../../release/WesnothSolver.exe'),
       [string]$Source=(Join-Path $PSScriptRoot '../../src'), [switch]$Baseline, [switch]$ExpectedDamageOnly, [switch]$Trace)
 $ErrorActionPreference='Stop'
@@ -140,13 +140,20 @@ $opt=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--ex
 for ($i=1;$i -le $rosters.Count;$i++) { $opt+=@('--controller',"${i}:ai",'--side',"${i}:Trial$i") }
 $peer=$null
 $engineName='classic'
-if($NeuralPackage){
-    if($Baseline -or $ExpectedDamageOnly -or $Trace){throw 'Planner diagnostics require a built-in engine'}
-    $engineName=Split-Path -Leaf (Get-Item -LiteralPath $NeuralPackage).FullName
-    if($engineName -in 'classic','baseline','rollout'){throw 'Expected an external engine'}
+if($Examples -and $NeuralPackage){throw 'Only a Classic session can record examples'}
+if($NeuralPackage -or $Examples){
+    if($Baseline -or $ExpectedDamageOnly -or $Trace){throw 'Planner diagnostics require the internal test host'}
     $bin=(New-Item -ItemType Directory -Path "$root/host-$([guid]::NewGuid().ToString('N'))").FullName
-    $pkg=(New-Item -ItemType Directory -Path "$bin/engines/$engineName").FullName
-    $null=New-Item -ItemType Directory -Path "$pkg/models"
+    if($NeuralPackage){
+        $engineName=Split-Path -Leaf (Get-Item -LiteralPath $NeuralPackage).FullName
+        if($engineName -in 'classic','baseline','rollout'){throw 'Expected an external engine'}
+        $pkg=(New-Item -ItemType Directory -Path "$bin/engines/$engineName").FullName
+        $null=New-Item -ItemType Directory -Path "$pkg/models"
+    }else{
+        $Examples=[IO.Path]::GetFullPath($Examples)
+        if((Test-Path -LiteralPath $Examples) -or (Test-Path -LiteralPath "$Examples.partial")){throw 'Expected a fresh example file'}
+        $null=New-Item -ItemType Directory -Force -Path (Split-Path -Parent $Examples)
+    }
 }else{
     $asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $Solver)))
     $choose=$asm.GetType('Planner').GetMethod('Choose')
@@ -160,18 +167,24 @@ $distribution=',\d+:\d+(?:\|\d+:\d+)*(?=;)'
 $probes=[Collections.Generic.List[string]]::new()
 $rollouts=0
 try {
-    if($NeuralPackage){
-        Copy-Item -LiteralPath "$NeuralPackage/engine.json","$NeuralPackage/NeuralDemo.exe" -Destination $pkg
-        Copy-Item -LiteralPath "$NeuralPackage/models/$Model" -Destination "$pkg/models"
-        Copy-Item -LiteralPath $Solver -Destination "$bin\WesnothSolver.exe"
-        & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /platform:x64 /optimize+ "/r:$bin\WesnothSolver.exe" "/out:$bin\CampaignPeer.exe" "$repoRoot\tests\CampaignPeer.cs"
+    if($NeuralPackage -or $Examples){
+        if($Examples){
+            $refs=@('/define:COLLECT','/main:CampaignPeer','/r:System.IO.Compression.dll',"$repoRoot\src\*.cs","$repoRoot\neural\RecordClassic.cs")
+        }else{
+            Copy-Item -LiteralPath "$NeuralPackage/engine.json","$NeuralPackage/NeuralDemo.exe" -Destination $pkg
+            Copy-Item -LiteralPath "$NeuralPackage/models/$Model" -Destination "$pkg/models"
+            Copy-Item -LiteralPath $Solver -Destination "$bin\WesnothSolver.exe"
+            $refs=@("/r:$bin\WesnothSolver.exe")
+        }
+        & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /platform:x64 /optimize+ /codepage:65001 "/out:$bin\CampaignPeer.exe" @refs "$repoRoot\tests\CampaignPeer.cs"
         if($LASTEXITCODE){throw 'Campaign host build failed'}
         $info=[Diagnostics.ProcessStartInfo]::new("$bin\CampaignPeer.exe")
         $info.UseShellExecute=$false
         $info.CreateNoWindow=$true
         $info.RedirectStandardInput=$info.RedirectStandardOutput=$true
         $info.ArgumentList.Add($engineName)
-        $info.ArgumentList.Add($Model)
+        $info.ArgumentList.Add($(if($Examples){''}else{$Model}))
+        if($Examples){$info.ArgumentList.Add("$Examples.partial")}
         $peer=[Diagnostics.Process]::Start($info)
         if($peer.StandardOutput.ReadLine() -cne "READY $engineName"){throw 'Unexpected campaign engine'}
     }
@@ -201,13 +214,15 @@ try {
         $peerExit=$peer.ExitCode
         $peer.Dispose()
     }
-    if($NeuralPackage){
-        foreach($item in "$bin/WesnothSolver.exe","$bin/CampaignPeer.exe","$pkg/NeuralDemo.exe"){
+    if($NeuralPackage -or $Examples){
+        $files=@("$bin/CampaignPeer.exe")
+        if($NeuralPackage){$files+="$bin/WesnothSolver.exe","$pkg/NeuralDemo.exe"}
+        foreach($item in $files){
             if(Test-Path -LiteralPath $item){Remove-Item -LiteralPath $item}
         }
     }
 }
-if($NeuralPackage -and $peerExit){throw 'Strict neural campaign session failed'}
+if(($NeuralPackage -or $Examples) -and $peerExit){throw 'Strict campaign session failed'}
 $log | Set-Content "$root/game.log"
 if ($Trace) {
     $changed=0
@@ -264,6 +279,10 @@ $result=if ($stop -like 'peril *') { 'handoff' }
                 ($log -cmatch 'ai/testing: WINNER: 2\s*$') -or
                 ($turn -eq $limit -and $log -contains 'TRIAL DEFEAT')) { 'defeat' }
         else { 'unresolved' }
+if($Examples){
+    if($skipped -or $timeouts -or !$steps -or $result -notin 'defeat','victory'){throw 'Incomplete campaign examples'}
+    [IO.File]::Move("$Examples.partial",$Examples)
+}
 [pscustomobject]@{
     Scenario=$Scenario; Engine=$engineName; Label=$Label; Baseline=$Baseline.IsPresent; ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent; Difficulty=$Difficulty; Seed=$Seed; Result=$result; Turn=$turn; Recruits=$recruits
     Rollouts=$rollouts; Steps=$steps; MaxOpeningMs=$maxOpening; MaxTurnMs=$maxTurn; MaxRegularMs=$maxMs; Timeouts=$timeouts; Skipped=$skipped
