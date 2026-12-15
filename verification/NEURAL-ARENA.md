@@ -22,6 +22,10 @@ Before running any of the reserved seeds we added two diagnostic controls. Repla
 
 These additional 80 games are outside the 92-game evaluation. Their outcomes cannot change the selected model. Seeds and seats pair the trials, although different decisions can consume randomness differently. The v2 comparison includes changes to inputs, training data, architecture and strategy.
 
+### Additional precision
+
+The available time also permits a separate 60-game extension on 51021–51050. Use the same frozen candidate, both seats and the same settings against Classic. This extends the candidate estimate to 100 games. Keep the first eight, the next 32 and the additional 60 visible separately. Restrict direct comparisons with the two control models to the first 40 matched games. The extension is fixed before seeing any of the reserved results.
+
 ## Data separation
 
 - Classic demonstrations were recorded in headless games. The older corpus contains 72 games against the default AI and 12 mirror games. The new mirror corpus uses 21101–21172 with Revenant, Dark Sorcerer and Bone Shooter leaders. Campaign examples use 21201–21210 and 21221–21230.
