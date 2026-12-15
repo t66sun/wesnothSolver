@@ -35,3 +35,25 @@ Assert-Input $attacks[1] 'alignment_next' -0.25
 Assert-Input ($rows | Where-Object {$_.action.type -eq 'move'}) 'take_enemy' 1
 Assert-Input ($rows | Where-Object {$_.action.type -eq 'recruit'}) 'same_type' 0.125
 'PASS tactical features, resistance, magic, retaliation, economy and recruitment'
+
+
+# Ordinary moves are sampled only during fitting. Include duplicates of
+# the same position to exercise the sampler and guarantee reproducibility.
+$work=(New-Item -ItemType Directory -Path "$PSScriptRoot/../../scratch/neural-tests/$([guid]::NewGuid().ToString('N'))").FullName
+$board.tiles=@(1..170 | ForEach-Object { ,@((1000+$_),0,0,0) })
+$actor.reach=@(1001..1170)
+$board.units=@($actor)
+$board.roster=@()
+$board.choice=@{type='move';from=1001;to=1170}
+$example=$board|ConvertTo-Json -Depth 12 -Compress
+@($example,$example) | Set-Content -LiteralPath "$work/input.jsonl" -Encoding utf8NoBOM
+foreach($trial in 'a','b'){
+    $stats=& $exe --train "$work/$trial.wsnn" 2 15 "$work/input.jsonl"|ConvertFrom-Json
+    if($LASTEXITCODE -or $stats.candidates -ne 196){throw 'Check sampled actions and the teacher label'}
+}
+if((Get-FileHash "$work/a.wsnn").Hash -ne (Get-FileHash "$work/b.wsnn").Hash){throw 'Training is not reproducible'}
+$weights=Get-Content "$work/a.wsnn" -Raw | ConvertFrom-Json
+if($weights.weights.Count -ne 40){throw 'Unexpected hidden width'}
+$stats=& $exe --evaluate "$work/a.wsnn" "$work/input.jsonl" | ConvertFrom-Json
+if($LASTEXITCODE -or $stats.candidates -ne 340){throw 'Evaluation did not consider every legal alternative'}
+'PASS deterministic 40-unit training and exhaustive validation'
