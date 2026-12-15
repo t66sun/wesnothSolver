@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import struct
+import json
 import sys
 import tempfile
 import unittest
@@ -11,6 +12,7 @@ import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "neural" / "arena"))
 from dataset import boards, subset, cache_game, load_game
+from calibrate import calibrate
 from policy import Policy, export, restore, BatchSet
 from reinforce import trajectory, advantages, returns, masked_log_probs
 
@@ -57,6 +59,15 @@ class PolicyTest(unittest.TestCase):
             path = Path(tmp) / "model.wsnn"
             schema = {"id": "wesnoth.action.v3", "inputs": [str(i) for i in range(160)]}
             export(net, path, schema, {"village": 1.25})
+            tuned = Path(tmp) / "tuned.wsnn"
+            calibrate(path, tuned, {"attack": 1., "village": 1.3})
+            for file in (path, tuned):
+                self.assertEqual(json.loads(file.read_text())["layers"], json.loads(path.read_text())["layers"])
+            self.assertEqual(restore(tuned)[2], {"attack": 1., "village": 1.3})
+            with self.assertRaises(FileExistsError):
+                calibrate(path, tuned, {"attack": 2.})
+            with self.assertRaises(ValueError):
+                calibrate(path, tuned, {"leader": float("nan")})
             copy, actual, tuning = restore(path)
             self.assertEqual(actual, schema)
             self.assertEqual(tuning["village"], 1.25)
