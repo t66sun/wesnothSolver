@@ -1,0 +1,76 @@
+#Requires -Version 7.2
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory)][string]$Package,
+    [Parameter(Mandatory)][string]$Output,
+    [string]$Game=$env:WESNOTH_EXE,
+    [string]$Model='demo.wsnn',
+    [string]$Faction='Undead', [string]$Leader='Revenant',
+    [int[]]$Seeds=@(17011,17012,17013,17014),
+    [ValidateRange(1,100)][int]$Turns=60,
+    [ValidateRange(1,6)][int]$Parallel=2
+)
+$ErrorActionPreference='Stop'
+$root=(Resolve-Path "$PSScriptRoot/../..").Path
+$Game=(Get-Item -LiteralPath $Game).FullName
+$Package=(Get-Item -LiteralPath $Package).FullName
+$id=Split-Path -Leaf $Package
+if($id -in 'classic','baseline','rollout' -or $Model -notmatch '^[\w.-]+\.wsnn$'){throw 'Expected a neural package and model'}
+$cfgs=Get-ChildItem "$(Split-Path -Parent $Game)/data/multiplayer/factions/*-default.cfg"
+$cfg=$cfgs | Where-Object { Select-String -LiteralPath $_.FullName -Quiet -Pattern ('^\s*id='+[regex]::Escape($Faction)+'\s*$') } | Select-Object -First 1
+if(!$cfg){throw 'Unknown default faction'}
+$source=Get-Content -LiteralPath $cfg.FullName -Raw
+$choices=[regex]::Match($source,'(?m)^    leader=(.+)$').Groups[1].Value.Trim().Split(',')
+if($Leader -cnotin $choices){throw 'Expected a leader of the selected faction'}
+$roster=[regex]::Match($source,'(?m)^    recruit=(.+)$').Groups[1].Value.Trim()
+$fixed=$source -replace '(?m)^    (type|leader|random_leader)=.*$',('    $1='+$Leader)
+$era=@"
+#ifdef MULTIPLAYER
+[era]
+    id=neural_mirror
+    name="Neural mirror"
+    type=hybrid
+$fixed
+    {QUICK_4MP_LEADERS}
+[/era]
+#endif
+"@
+$bot=Get-Content -LiteralPath "$root/src/bot.lua" -Raw
+$bot=$bot.Replace("else std_print(line) end","else std_print('WD'..wesnoth.current.side..' '..line) end")
+$bot=$bot.Replace("local prefix=id..' '","local prefix=wesnoth.current.side..'/'..id..' '")
+$work=(New-Item -ItemType Directory -Path $Output).FullName
+$bin=(New-Item -ItemType Directory -Path "$work/bin").FullName
+$engine=(New-Item -ItemType Directory -Path "$bin/engines/$id/models").FullName
+$hostFile="$bin\NeuralArena.exe"
+try {
+    Copy-Item -LiteralPath "$Package/NeuralDemo.exe","$Package/engine.json" -Destination (Split-Path -Parent $engine)
+    Copy-Item -LiteralPath "$Package/models/$Model" -Destination $engine
+    Copy-Item -LiteralPath "$root/release/WesDuel.exe" -Destination $bin
+    Get-FileHash -LiteralPath "$engine/$Model","$bin/engines/$id/NeuralDemo.exe","$bin\WesDuel.exe" |
+        ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } | Set-Content -LiteralPath "$work/hashes.txt"
+    & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /optimize+ /platform:x64 /codepage:65001 "/r:$bin\WesDuel.exe" "/out:$hostFile" "$root\tests\NeuralArena.cs"
+    if($LASTEXITCODE){throw 'Arena build failed'}
+    $games=foreach($seed in $Seeds){
+        foreach($side in 1,2){
+            $dir=(New-Item -ItemType Directory -Path "$work/$seed-$side").FullName
+            $addon=(New-Item -ItemType Directory -Path "$dir/data/add-ons/WesDuel").FullName
+            Copy-Item -LiteralPath "$root/src/board.lua","$root/src/ai.cfg" -Destination $addon
+            Set-Content -LiteralPath "$addon/_main.cfg" -Value $era -Encoding utf8NoBOM
+            Set-Content -LiteralPath "$addon/bot.lua" -Value $bot -Encoding utf8NoBOM
+            [pscustomobject]@{Dir=$dir;Seed=$seed;Side=$side}
+        }
+    }
+    $games | ForEach-Object -Parallel {
+        $log="$($_.Dir)/game.log"
+        & $using:hostFile $using:Game $_.Dir $using:Faction $using:Leader $using:roster $_.Seed $_.Side $using:id $using:Model $using:Turns *> $log
+        if($LASTEXITCODE){throw "Invalid game. See $log"}
+        Get-Content -LiteralPath $log -Tail 1
+    } -ThrottleLimit $Parallel | Tee-Object -FilePath "$work/results.txt"
+    if(@(Select-String -LiteralPath "$work/results.txt" -Pattern '^RESULT (win|loss|draw) ').Count -ne $games.Count){
+        throw 'Incomplete match suite'
+    }
+} finally {
+    foreach($path in "$bin\WesDuel.exe","$bin/engines/$id/NeuralDemo.exe",$hostFile){
+        if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
+    }
+}
