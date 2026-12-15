@@ -9,7 +9,10 @@
 #include <vector>
 
 namespace wsnn {
-#ifdef WSNN_DEEP
+#ifdef WSNN_VALUE
+inline constexpr char schema[] = "wesnoth.action.v4";
+inline constexpr size_t inputCount = 224;
+#elif defined(WSNN_DEEP)
 inline constexpr char schema[] = "wesnoth.action.v3";
 inline constexpr size_t inputCount = 160;
 #elif defined(WSNN_TACTICS)
@@ -46,6 +49,17 @@ inline constexpr std::array<const char*,inputCount> names = {
     "kill_gain", "leader_kill", "retaliate_loss", "high_value_target", "expected_xp", "fight_advantage", "damage_fraction", "safe_hit",
     "skeleton", "archer", "adept", "ghost", "bat", "ghoul", "corpse", "other",
     "vs_skeleton", "vs_archer", "vs_adept", "vs_ghost", "vs_bat", "vs_ghoul", "vs_corpse", "vs_other"
+#ifdef WSNN_VALUE
+    ,
+    "loyalists", "drakes", "rebels", "northerners", "knalgans", "undead", "dunefolk", "line_unit",
+    "heavy", "archer_role", "caster", "outrider", "support_unit", "flanker", "aquatic", "vs_line",
+    "vs_heavy", "vs_archer_role", "vs_caster", "vs_outrider", "vs_support", "vs_flanker", "vs_aquatic", "missing_scout",
+    "recruit_share", "role_density", "recruit_route", "can_buy_again", "village_start", "healer", "skirmisher", "slowed",
+    "blows", "strike_power", "special_accuracy", "defend_after", "enemy_poisoned", "slows", "poisons", "drains",
+    "exchange_damage", "exchange_reply", "exchange_kill", "exchange_death", "exchange_trade", "promotion_on_kill", "open_attack", "follow_kill",
+    "threat_count", "nearest_support", "safe_escape", "contest", "local_force", "crossing", "advance_to_fight", "advance_to_village",
+    "stand_guard", "protected_by_healer", "hold_front", "wound_at_risk", "flank", "guard_leader", "battle_line", "target_isolated"
+#endif
 #endif
 #endif
 };
@@ -81,6 +95,9 @@ struct Unit {
     std::vector<int> resistance, movement;
 #ifdef WSNN_DEEP
     bool essential = false;
+#ifdef WSNN_VALUE
+    bool healer = false, skirmisher = false;
+#endif
 #endif
     bool friendly() const { return side == 1 && !statue; }
     bool enemy() const { return side == -1 && !statue; }

@@ -1,6 +1,9 @@
 #pragma once
 #include "../engine.hpp"
 #include "network.hpp"
+#ifdef WSNN_VALUE
+#include "factions.hpp"
+#endif
 
 namespace wsnn::deep {
 inline int unitType(const std::string& name) {
@@ -177,6 +180,9 @@ struct Options {
             x[142] = ratio(x[33]*30,t.hp);
             x[143] = x[39]*x[33];
         }
+#ifdef WSNN_VALUE
+        factions(b,p,rows);
+#endif
     }
 };
 } // namespace wsnn::deep

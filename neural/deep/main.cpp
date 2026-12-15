@@ -11,7 +11,11 @@ void pack(const wchar_t* src, const wchar_t* dst) {
     std::ifstream input{std::filesystem::path(src)};
     std::ofstream output(std::filesystem::path(dst),std::ios::binary);
     require(input.good() && output.good(),"Cannot open examples");
+#ifdef WSNN_VALUE
+    output.write("WSN4",4);
+#else
     output.write("WSN3",4);
+#endif
     auto emit = [&](uint32_t value) { output.write(reinterpret_cast<const char*>(&value),4); };
     emit(uint32_t(inputCount));
     std::string line;
