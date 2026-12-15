@@ -11,9 +11,10 @@ Choose one checkpoint and its calibration before the final games. Record both SH
 | Primary | 51001–51004 | 8 | Candidate versus Classic, both seats |
 | Replication | 51005–51020 | 32 | Same frozen candidate and settings, new seeds |
 | Stock control | 52001–52004 | 8 per engine | Candidate and Classic versus the default AI, both seats |
+| Fixed stock control | 52011–52014 | 8 per engine | Additional default AI panel with both leaders fixed to Revenant and fog checked at prestart |
 | Campaigns | 53001–53005 | 5 per scenario per engine | Dead Water on NIGHTMARE and Heir to the Throne on HARD, opening scenarios |
 
-The head-to-head arena uses Hamlets with 60 turns, fog for both players, 100 starting gold, identical Undead rosters and Revenant leaders. The host checks both openings and rejects a visible opponent at spawn. The stock control uses the ordinary CLI with the default Undead faction on each side and lets the game pick leaders. It does not use the fixed-leader arena. Campaign benchmarks load the installed opening scenarios into the local test harness and check scripted victory events. They do not measure completion of an entire campaign or exercise desktop clicks.
+The head-to-head arena uses Hamlets with 60 turns, fog for both players, 100 starting gold, identical Undead rosters and Revenant leaders. The host checks both openings and rejects a visible opponent at spawn. The stock control uses the ordinary CLI with the default Undead faction on each side and lets the game pick leaders. The ordinary CLI can select different leaders for the same seed. We added the fixed stock panel after observing this on development games, before any held-out matches. The fixed panel applies the Solver configuration only to the controlled seat and verifies both leaders and vision flags at prestart. Campaign benchmarks load the installed opening scenarios into the local test harness and check scripted victory events. They do not measure completion of an entire campaign or exercise desktop clicks.
 
 ## Data separation
 

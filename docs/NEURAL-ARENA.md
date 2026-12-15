@@ -81,3 +81,14 @@ python "$tools/matches.py" "$work/arena" "$work/evaluate" run-04.wsnn --opponent
 - `calibrate.py` copies a checkpoint with named score preferences, for example `python "$tools/calibrate.py" "$pool/run-04.wsnn" "$pool/variant.wsnn" village=1.2 opening=1`. `adapt.py` can instead embed paired channels for specific feature combinations. Each pair implements a rectified linear adjustment through the existing hidden layers. `undead.json` is an example recipe. `--batches` fits a bounded natural-gradient adjustment using complete rollout directories and their original checkpoints.
 
 The training settings are reproducible inputs. Multithreaded games, GPU kernels and time-bounded search can vary across runs. Keep per-game logs, seeds, split manifests and checkpoint hashes when comparing variants.
+
+## Additional controls
+
+Use `--replays DIR... --credit 1.35` with `imitate.py` to weight training decisions by the discounted win or loss of the seat that took the action. Each replay directory must contain complete mirror game folders, including `game.log` and `choices.jsonl`. The trainer checks seed and frame counts. This option leaves the validation loss unweighted. `replay.py A.wsnn B.wsnn combined.wsnn --ratio 0.5` embeds two compatible networks in one set of block-diagonal layers. The chosen widths must fit the provider limit.
+
+To compare the same leaders against the default AI, use the fixed stock panel below. Omitting `-DefaultAI` from the first command gives a direct match against Classic. Both commands run each seed twice with seats reversed. The default AI has no Solver session, so its managed-order and latency fields are zero.
+
+```powershell
+./scripts/benchmarks/bench-neural.ps1 -Game $game -DefaultAI -Package $pkg -Model arena.wsnn -Output "$work/fixed-neural" -Seeds (901..904)
+./scripts/benchmarks/bench-neural.ps1 -Game $game -DefaultAI -Classic -Output "$work/fixed-classic" -Seeds (901..904)
+```
