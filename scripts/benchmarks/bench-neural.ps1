@@ -1,7 +1,8 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][string]$Package,
+    [Parameter(Mandatory,ParameterSetName='Evaluate')][string]$Package,
+    [Parameter(Mandatory,ParameterSetName='Collect')][switch]$Collect,
     [Parameter(Mandatory)][string]$Output,
     [string]$Game=$env:WESNOTH_EXE,
     [string]$Model='hamlets.wsnn',
@@ -13,9 +14,14 @@ param(
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $Game=(Get-Item -LiteralPath $Game).FullName
-$Package=(Get-Item -LiteralPath $Package).FullName
-$id=Split-Path -Leaf $Package
-if($id -in 'classic','baseline','rollout' -or $Model -notmatch '^[\w.-]+\.wsnn$'){throw 'Expected a neural package and model'}
+if($Collect){
+    $id='classic'
+    $Model=''
+}else{
+    $Package=(Get-Item -LiteralPath $Package).FullName
+    $id=Split-Path -Leaf $Package
+    if($id -in 'classic','baseline','rollout' -or $Model -notmatch '^[\w.-]+\.wsnn$'){throw 'Expected a neural package and model'}
+}
 $cfgs=Get-ChildItem "$(Split-Path -Parent $Game)/data/multiplayer/factions/*-default.cfg"
 $cfg=$cfgs | Where-Object { Select-String -LiteralPath $_.FullName -Quiet -Pattern ('^\s*id='+[regex]::Escape($Faction)+'\s*$') } | Select-Object -First 1
 if(!$cfg){throw 'Unknown default faction'}
@@ -40,18 +46,24 @@ $bot=$bot.Replace("else std_print(line) end","else std_print('WD'..wesnoth.curre
 $bot=$bot.Replace("local prefix=id..' '","local prefix=wesnoth.current.side..'/'..id..' '")
 $work=(New-Item -ItemType Directory -Path $Output).FullName
 $bin=(New-Item -ItemType Directory -Path "$work/bin").FullName
-$engine=(New-Item -ItemType Directory -Path "$bin/engines/$id/models").FullName
 $hostFile="$bin\NeuralArena.exe"
 try {
-    Copy-Item -LiteralPath "$Package/NeuralDemo.exe","$Package/engine.json" -Destination (Split-Path -Parent $engine)
-    Copy-Item -LiteralPath "$Package/models/$Model" -Destination $engine
-    Copy-Item -LiteralPath "$root/release/WesDuel.exe" -Destination $bin
-    Get-FileHash -LiteralPath "$engine/$Model","$bin/engines/$id/NeuralDemo.exe","$bin\WesDuel.exe" |
-        ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } | Set-Content -LiteralPath "$work/hashes.txt"
-    & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /optimize+ /platform:x64 /codepage:65001 "/r:$bin\WesDuel.exe" "/out:$hostFile" "$root\tests\NeuralArena.cs"
+    if($Collect){
+        $refs=@('/define:COLLECT','/main:NeuralArena','/r:System.IO.Compression.dll',"$root\src\*.cs","$root\neural\RecordClassic.cs")
+    }else{
+        $engine=(New-Item -ItemType Directory -Path "$bin/engines/$id/models").FullName
+        Copy-Item -LiteralPath "$Package/NeuralDemo.exe","$Package/engine.json" -Destination (Split-Path -Parent $engine)
+        Copy-Item -LiteralPath "$Package/models/$Model" -Destination $engine
+        Copy-Item -LiteralPath "$root/release/WesDuel.exe" -Destination $bin
+        Get-FileHash -LiteralPath "$engine/$Model","$bin/engines/$id/NeuralDemo.exe","$bin\WesDuel.exe" |
+            ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } | Set-Content -LiteralPath "$work/hashes.txt"
+        $refs=@("/r:$bin\WesDuel.exe")
+    }
+    & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /optimize+ /platform:x64 /codepage:65001 "/out:$hostFile" @refs "$root\tests\NeuralArena.cs"
     if($LASTEXITCODE){throw 'Arena build failed'}
+    $sides=if($Collect){1}else{1,2}
     $games=foreach($seed in $Seeds){
-        foreach($side in 1,2){
+        foreach($side in $sides){
             $dir=(New-Item -ItemType Directory -Path "$work/$seed-$side").FullName
             $addon=(New-Item -ItemType Directory -Path "$dir/data/add-ons/WesDuel").FullName
             Copy-Item -LiteralPath "$root/src/board.lua","$root/src/ai.cfg" -Destination $addon

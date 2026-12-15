@@ -90,6 +90,10 @@ internal sealed class NeuralArena
         int side = int.Parse(args[6]);
         seats[side] = new SolverSession(args[7],args[8],false);
         seats[3-side] = new SolverSession("classic","",false);
+#if COLLECT
+        RecordClassic.Install(seats[1],examples);
+        RecordClassic.Install(seats[2],examples);
+#endif
         reply = Path.Combine(root,@"data\add-ons\WesDuel\answer.txt");
         File.WriteAllText(reply,"0 0\n");
         string command = "--wnoconsole --no-log-to-file --nogui --nodelay --nosound --exit-at-end --multiplayer"
@@ -129,9 +133,22 @@ internal sealed class NeuralArena
             requests[side],requests[3-side],maxMs[side],maxMs[3-side]);
     }
 
+#if COLLECT
+    TextWriter examples;
+#endif
     static int Main(string[] args) {
         var match = new NeuralArena();
-        try { match.Run(args); return 0; }
+        try {
+#if COLLECT
+            string path = Path.Combine(args[1],"choices");
+            using (match.examples = new StreamWriter(path + ".partial",false,new UTF8Encoding(false)))
+                match.Run(args);
+            File.Move(path + ".partial", path + ".jsonl");
+#else
+            match.Run(args);
+#endif
+            return 0;
+        }
         catch (Exception ex) { Console.Error.WriteLine(ex); return 1; }
         finally { foreach (var s in match.seats) if (s != null) s.Dispose(); }
     }
