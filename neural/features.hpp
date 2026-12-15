@@ -79,6 +79,9 @@ struct Unit {
     int alignment = 0, needed = 0;
     bool poisoned = false, regenerates = false, slow = false, hero = false;
     std::vector<int> resistance, movement;
+#ifdef WSNN_DEEP
+    bool essential = false;
+#endif
     bool friendly() const { return side == 1 && !statue; }
     bool enemy() const { return side == -1 && !statue; }
     int evade(const Tile& tile) const {

@@ -95,6 +95,22 @@ def check(root):
         assert query["id"] == 1 and query["queries"] == [dict(type="legal", hire=1, to=2001)]
         assert reply["id"] == 2 and reply["type"] == kind
     run(data=line, cwd=root, ok=False)
+    # A campaign objective must still work with a badly calibrated end logit.
+    campaign = dict(pos, campaign=True, turn=1, gold=100)
+    net["tuning"] = {"mission": 1, "pressure": 1, "muster": 1}
+    w[3] = 0
+    write(path, net)
+    allowed = dict(protocol=1, id=2, budgetMs=1000, type="results", results=[True])
+    for goal in [0, 3002]:
+        campaign["signpost"] = goal
+        raw = json.dumps(campaign) + "\n" + (json.dumps(allowed) + "\n" if not goal else "")
+        answers = list(map(json.loads, run(data=raw, cwd=root).splitlines()))
+        if goal:
+            assert answers[-1]["type"] == "move" and answers[-1]["to"] == goal
+        else:
+            assert answers[-1]["type"] == "recruit"
+    assert json.loads(run(data=line, cwd=root))["type"] == "end"
+    print("PASS campaign mustering, escape priority and isolation from duels")
     if options.rollout:
         pos.update(side=1, roster=[])
         baseline = json.dumps(pos) + "\n"

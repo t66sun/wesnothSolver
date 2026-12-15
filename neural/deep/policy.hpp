@@ -1,5 +1,5 @@
 #pragma once
-#include "observation.hpp"
+#include "mission.hpp"
 #ifdef WSNN_LEARNING
 #include "trajectory.hpp"
 #endif
@@ -31,13 +31,16 @@ struct Ranking {
     std::vector<float> scores, extra;
     Ranking(const Board& b, const Network& net, const Options& candidates) : options(candidates) {
         const auto& rows = options.rows;
+        Mission mission(b,net.tuning);
         scores.reserve(rows.size());
         extra.reserve(rows.size());
         for (size_t i=0; i<rows.size(); ++i) {
             const auto& c = rows[i];
             float score = net.score(c.x);
             float bias = adjustment(net.tuning,c,options.plans[i]);
-            if (b.campaign && net.tuning.campaign && c.action.from) {
+            if (mission.enabled() && i) {
+                bias = scores.front()-score + mission.rank(c,score-scores.front(),options.plans[i]);
+            } else if (b.campaign && net.tuning.campaign && c.action.from) {
                 const auto& u = b.units.at(c.action.from);
                 if (u.hero || u.leader || (b.signpost && c.action.to == b.signpost)) {
                     float logit = std::clamp(score-scores.front(),-8.f,8.f);
