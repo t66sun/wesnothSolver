@@ -74,3 +74,50 @@ Hand tuning covered village capture, marching, attack combinations, recruitment 
 We evaluated six candidates on the same three sets of 12, 20 and 40 games against Classic. The two shortlisted policies use [six manual preferences](../scripts/neural/arena/lanes.json) for villages, reserves and ghosts. One starts at B10 and the other starts at B10 followed by the five-epoch offline update. Both use twelve extra channels per hidden layer. We extended their development series with another 24 games apiece at 33001–33012 before selecting the checkpoint.
 
 Selection uses total game points against Classic across the four sets, one point per win and half a point per draw. If the two totals are within one point, prefer the higher combined result against the fixed default AI at 32001–32006 and on the two campaign openings at 22401–22405. Choose campaign weights by total wins over those ten opening trials, then prefer the standard settings on a tie. The settings were tested on development games and cannot change the duel scores. The development series guided model choice and is separate from the final estimate.
+
+## Development results
+
+The [480 development games](neural-arena-development.csv) in the comparison below use the same fog, gold, rosters, leaders, clock and 60-turn cap as the direct evaluation. The entries are wins / losses / draws against Classic. The first three panels were shared by all six policies. Only the two finalists were run on the fourth. The table excludes earlier screening experiments and all games used to update weights.
+
+| Candidate | 22701–22706 | 30001–30010 | 31001–31020 | First 72 | 33001–33012 | Final 96 |
+| --- | --- | --- | --- | --- | --- | --- |
+| E08 | 5 / 7 / 0 | 11 / 9 / 0 | 12 / 28 / 0 | 28 / 44 / 0 | — | — |
+| B10 plus four offline epochs | 5 / 7 / 0 | 10 / 10 / 0 | 11 / 29 / 0 | 26 / 46 / 0 | — | — |
+| B10 | 7 / 5 / 0 | 9 / 11 / 0 | 16 / 23 / 1 | 32 / 39 / 1 | — | — |
+| B10 plus five offline epochs | 7 / 5 / 0 | 8 / 12 / 0 | 16 / 24 / 0 | 31 / 41 / 0 | — | — |
+| B10 plus manual preferences | 7 / 5 / 0 | 7 / 12 / 1 | 23 / 17 / 0 | 37 / 34 / 1 | 10 / 14 / 0 | 47 / 48 / 1 |
+| B10 plus five offline epochs and manual preferences | 7 / 5 / 0 | 12 / 8 / 0 | 16 / 22 / 2 | 35 / 35 / 2 | 7 / 17 / 0 | 42 / 52 / 2 |
+
+The six preferences improved the B10 score from 32.5 to 37.5 points on the first 72 games. All the net gain came from the third panel. The difference is too variable across panels to assign a precise causal effect. On the full 96 games the two finalists scored 47.5 and 43 points. The higher score selected **B10 plus manual preferences** without a tie break. The two finalists respectively won 10 and 11 of their 12 development games against the fixed default AI.
+
+The campaign table gives wins out of five on seeds 22401–22405 for each opening. The three numbers in each row set the mission, pressure and screen preferences in that order. The extra offline pass below is the five-epoch run.
+
+| Settings | B10 with preferences, DW | B10 with preferences, HttT | With offline pass, DW | With offline pass, HttT |
+| --- | ---: | ---: | ---: | ---: |
+| 1 / 1 / 1 | 0 | 4 | 0 | 1 |
+| 0.55 / 3.6 / 1.1 | 0 | 3 | 0 | 3 |
+| 0.85 / 2.3 / 1.8 | 0 | 5 | 1 | 5 |
+| 0.3 / 5 / 1.35 | 1 | 5 | 0 | 4 |
+
+Experiments that kept the king near his keep and others that emphasized low-cost recruits failed to win any of their three-seed Dead Water trials. We discarded the keep rule. The selected campaign settings push units toward the objective and penalize exposing critical characters. The campaign code uses hand-written scoring with a bounded neural contribution. A single successful invasion in development gives little evidence of reliability.
+
+## Frozen artifacts
+
+We froze the weights at commit `516addf32f161ecb41032162a8297e406e94d6c5` on December 16, 2026 at 04:10:30 UTC+8. A [local practice build](../docs/NEURAL-ARENA.md#run-locally) loads the [checkpoint](../neural/models/arena.wsnn) without an inference framework. The initial Beta network has 65,985 trainable parameters. Its ten PPO rounds used 320 games and 62,464 sampled decisions. Adding [the six preferences](../scripts/neural/arena/lanes.json) changed the hidden widths to 204 / 140 / 76 / 44. The exported dense storage contains 75,693 scalars, including zero connections and fixed parameters. The model is 1,397,006 bytes. The deployed C++ executable is 450,048 bytes.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| Selected checkpoint | `19b3df4c71cca525ecef75305dafa5897d9786daf3fd912adcc79a3175060d6c` |
+| Supervised checkpoint with the same opening and campaign settings | `71823bf11807e2081949a3796b17627be18ad12d389dbf298484b4114e692a66` |
+| Tested v3 executable | `221a99fea67c9b97e24356e437c1cb21c9d87a5cee302585b9aadc0e1bdec65b` |
+| Tested v2 executable | `ddb4ed80451177e1c1fce0ebefbeb227c3aaf111991e7f6c04921a0388047bbf` |
+| Tested v2 checkpoint | `c882e024eec3add0edb50e33861a79ca6dcad95f35a13671398aa8eee74eae06` |
+| CLI host | `88008384ce4eb095365a4beb313421943eaa856881a3c73757bd79e2245e0461` |
+| Desktop host | `5c5d436c56b762aec616cb60db0708b1dddfff90cfd69566d615629db6d07d96` |
+
+To reproduce the export from a B10 checkpoint in the [training workflow](../docs/NEURAL-ARENA.md), run the commands below in a fresh output directory. Keep an untuned copy for comparison.
+
+```powershell
+python "$tools/adapt.py" "$pool/b-10.wsnn" "$tools/lanes.json" "$pool/lanes.wsnn"
+python "$tools/calibrate.py" "$pool/lanes.wsnn" "$pool/arena.wsnn" opening=1 mission=.3 pressure=5 screen=1.35
+```
