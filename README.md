@@ -22,6 +22,8 @@ Run `./release/WesDuel.exe engines` to list engines and use `play --engine rollo
 
 ### Neural engine example for developers
 
+For the trained Hamlets model, run `./scripts/neural/hamlets.ps1` and open `scratch/neural-hamlets/NeuralPractice.exe`. This CPU-only test package combines a learned policy with movement and combat planning. The `-NetworkOnly` switch builds the pure neural variant. Both use the same weights. See [training and usage](docs/NEURAL.md#neural-hamlets) and the [held-out results](verification/NEURAL-HAMLETS.md).
+
 Run `./scripts/neural/demo.ps1` to build a C++ engine, collect offline Classic decisions, train a small neural model and verify it in a headless game. Open `scratch/neural-demo/NeuralPractice.exe` to try it in the practice window with separate settings. The demo stays under `scratch/` and is excluded from the Windows ZIP. See the [feature and model contracts](docs/NEURAL.md) and [integration results](verification/NEURAL.md).
 
 ## Stock game takeover (experimental)
