@@ -76,9 +76,12 @@ class BatchSet:
         self.seeds = [int(p.stem) for p in files if max_seed is None or int(p.stem) <= max_seed]
         if not self.seeds:
             raise ValueError(f"No games in {folder}")
+        self.lengths = []
+        self.weight = None
         sizes, labels, chunks = [], [], []
         for seed in self.seeds:
             x, n, y = load_game(Path(folder) / f"{seed}.npz")
+            self.lengths.append(len(n))
             chunks.append(torch.from_numpy(x))
             sizes.extend(n.tolist())
             labels.extend(y.tolist())
@@ -111,7 +114,8 @@ class BatchSet:
             cols = torch.arange(cap, device=device).unsqueeze(0)
             mask = cols < self.n[idx, None]
             rows = torch.where(mask, self.start[idx, None] + cols, 0)
-            yield self.x[rows].float() / 127., mask, self.y[idx]
+            batch = self.x[rows].float() / 127., mask, self.y[idx]
+            yield batch if self.weight is None else (*batch, self.weight[idx])
 
 
 def setup(device, seed):

@@ -9,6 +9,7 @@ import torch
 from torch.nn import functional as F
 
 from policy import Policy, export, schema_from, BatchSet, setup
+from replay import reweight
 
 
 @torch.no_grad()
@@ -40,12 +41,14 @@ def train(args):
     schema = schema_from(args.exe)
     start = time.monotonic()
     train_set = BatchSet(args.cache / "train", device, args.max_seed)
-    valid = BatchSet(args.cache / "valid", device)
+    valid = BatchSet(args.cache / "valid", device, args.validation_limit)
+    weighted = reweight(train_set, args.replays, args.credit) if args.replays else []
     if set(train_set.seeds) & set(valid.seeds):
         raise ValueError("Training/validation overlap")
     model = Policy(args.widths, args.dropout).to(device)
     parameters = sum(p.numel() for p in model.parameters())
     options = dict(vars(args), parameters=parameters, train_seeds=train_set.seeds, valid_seeds=valid.seeds,
+                   outcome_weighted=weighted,
                    positions=len(train_set.n), rows=len(train_set.x), torch=torch.__version__, hardware=str(device))
     (args.output / "config.json").write_text(json.dumps(options, default=str, indent=2), encoding="utf8")
     print(f"{device} {parameters} parameters, {len(train_set.n)} decisions, {len(train_set.x)} options, "
@@ -58,14 +61,14 @@ def train(args):
     for epoch in range(1, args.epochs+1):
         model.train()
         total = torch.zeros((), device=device)
-        for x, mask, y in train_set.batches(args.batch):
+        for x, mask, y, *credit in train_set.batches(args.batch):
             opt.zero_grad(set_to_none=True)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=amp):
                 logits = model(x)
             score = logits.float().masked_fill(~mask, -torch.inf)
             label = x[torch.arange(len(y), device=device), y, :5].argmax(-1).clamp(max=3)
             loss = F.cross_entropy(score, y, reduction="none")
-            objective = (loss * weights[label]).mean()
+            objective = (loss * weights[label] * (credit[0] if credit else 1.)).mean()
             objective.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 3., error_if_nonfinite=True)
             opt.step()
@@ -98,6 +101,9 @@ if __name__ == "__main__":
     p.add_argument("--batch", type=int, default=96)
     p.add_argument("--seed", type=int, default=733)
     p.add_argument("--max-seed", type=int)
+    p.add_argument("--validation-limit", type=int)
+    p.add_argument("--replays", type=Path, nargs="+")
+    p.add_argument("--credit", type=float, default=1.)
     p.add_argument("--kind-weight", type=float, nargs=4, default=[1., 1., 1., 1.])
     p.add_argument("--lr", type=float, default=.002)
     p.add_argument("--decay", type=float, default=.012)

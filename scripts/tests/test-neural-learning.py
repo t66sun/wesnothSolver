@@ -15,6 +15,7 @@ from dataset import boards, subset, cache_game, load_game
 from calibrate import calibrate
 from adapt import augment, gates, step_direction
 from policy import Policy, export, restore, BatchSet
+from replay import credit, blend
 from reinforce import trajectory, advantages, returns, masked_log_probs, scoreboard
 
 
@@ -78,6 +79,30 @@ class PolicyTest(unittest.TestCase):
         self.assertGreater(direction[0], 0)
         self.assertLess(direction[1], 0)
         self.assertLessEqual(float(direction @ np.diag([2., 1.]) @ direction), .01001)
+
+    def test_outcome_credit_and_blend(self):
+        record = "RESULT win seed=611 side=1 turns=12 orders=2:2 maxMs=80:90"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)
+            (path / "game.log").write_text(record+"\n")
+            (path / "choices.jsonl").write_text("\n".join(
+                json.dumps(dict(side=s, turn=t)) for t in (1, 12) for s in (1, 2)))
+            weights = credit(path, 611, 4, 1.2)
+            np.testing.assert_allclose(weights[[0, 2]] * weights[[1, 3]], 1., rtol=1e-6)
+            self.assertGreater(weights[2], weights[0])
+            self.assertGreater(weights[0], 1)
+            with self.assertRaises(ValueError):
+                credit(path, 612, 4, .5)
+            with self.assertRaises(ValueError):
+                credit(path, 611, 5, .5)
+            (path / "game.log").write_text(record.replace("win", "draw"))
+            np.testing.assert_equal(credit(path, 611, 4, 1.2), np.ones(4))
+            a, b = Policy([12, 7, 5]), Policy([8, 6, 4])
+            x = torch.randn(40, 160)
+            joined = blend(a, b, .35)
+            torch.testing.assert_close(joined(x), a(x)*.65 + b(x)*.35, rtol=1e-5, atol=1e-6)
+            with self.assertRaises(ValueError):
+                blend(a, Policy([8, 4]), .1)
 
     def test_checkpoint_and_masks(self):
         torch.manual_seed(45)
