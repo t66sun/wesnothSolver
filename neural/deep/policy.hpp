@@ -1,5 +1,8 @@
 #pragma once
 #include "mission.hpp"
+#ifdef WSNN_VALUE
+#include "value.hpp"
+#endif
 #include <limits>
 #ifdef WSNN_LEARNING
 #include "trajectory.hpp"
@@ -33,12 +36,18 @@ struct Ranking {
     Ranking(const Board& b, const Network& net, const Options& candidates) : options(candidates) {
         const auto& rows = options.rows;
         Mission mission(b,net.tuning);
+#ifdef WSNN_VALUE
+        PositionValue value(b,net,rows.front().x);
+#endif
         scores.reserve(rows.size());
         extra.reserve(rows.size());
         for (size_t i=0; i<rows.size(); ++i) {
             const auto& c = rows[i];
             float score = net.score(c.x);
             float bias = adjustment(net.tuning,c,options.plans[i]);
+#ifdef WSNN_VALUE
+            bias += value.adjustment(c);
+#endif
             if (mission.enabled() && i) {
                 bias = scores.front()-score + mission.rank(c,score-scores.front(),options.plans[i]);
             } else if (b.campaign && net.tuning.campaign && c.action.from) {
@@ -118,7 +127,11 @@ inline void runSession() {
         int id = requestId(data);
         require(id > last,"Stale decision");
         std::wstring name(data.GetNamedString(L"model"));
+#ifdef WSNN_VALUE
+        if (name.empty()) name = L"value.wsnn";
+#else
         if (name.empty()) name = L"arena.wsnn";
+#endif
         if (active.empty()) {
             const std::filesystem::path file(name);
             require(name.find_first_of(L"/\\:") == std::wstring::npos &&

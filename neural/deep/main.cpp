@@ -52,6 +52,27 @@ int wmain(int argc, wchar_t** argv) {
             std::cout << "{\"id\":\"" << schema << "\",\"inputs\":";
             inputs(std::cout);
             std::cout << "}\n";
+#ifdef WSNN_VALUE
+        } else if (mode == L"--evaluate" && argc == 3) {
+            auto net = readNetwork(argv[2]);
+            std::string line;
+            while (std::getline(std::cin,line)) {
+                auto b = board(parse(line));
+                Options options(b);
+                Ranking ranking(b,net,options);
+                PositionValue value(b,net,options.rows.front().x);
+                std::cout << "{\"value\":" << value.before << ",\"state\":";
+                numbers(std::cout,value.state);
+                std::cout << ",\"rows\":[";
+                for (size_t i=0; i<options.rows.size(); ++i) {
+                    const auto& c = options.rows[i];
+                    std::cout << (i ? "," : "") << "{\"action\":{";
+                    order(std::cout,c.action);
+                    std::cout << "},\"value\":" << value.after(c) << ",\"score\":" << ranking.scores[i] << '}';
+                }
+                std::cout << "]}\n";
+            }
+#endif
         } else if ((mode == L"--features" && argc == 2) || (mode == L"--score" && argc == 3)) {
             Network net;
             if (argc == 3) net = readNetwork(argv[2]);

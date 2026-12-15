@@ -29,6 +29,44 @@ def position():
                 choice=dict(type="attack", **{"from": 2002}, to=3002, target=4002, weapon=1))
 
 
+def constant_policy():
+    schema = json.loads(invoke("--schema"))
+    return dict(format="wesnoth.deep.v1", schema=schema["id"], inputs=schema["inputs"], layers=[
+        dict(weights=[[0.] * len(schema["inputs"])], bias=[0.]), dict(weights=[[1.]], bias=[0.])])
+
+
+class Value(unittest.TestCase):
+    def test_capture_changes_value_and_choice(self):
+        # A critic whose log odds equal the number of owned villages.
+        net = constant_policy()
+        fields = ["gold", "time_of_day", "turn_fraction", "own_units", "visible_enemies", "leader_risk",
+                  "dusk_next", "threatened_units", "controlled_villages", "enemy_villages", "free_villages",
+                  "leader_health", "close_enemies", "home_pressure", "own_army", "visible_army"]
+        weight = [0.] * len(fields)
+        weight[8] = 16.
+        value = dict(format="wesnoth.value.v1", inputs=fields, strength=4., layers=[
+            dict(weights=[weight], bias=[0.]), dict(weights=[[1.]], bias=[0.])])
+        p = position()
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "models").mkdir()
+            path = root / "models" / "test.wsnn"
+            path.write_text(json.dumps(net))
+            self.assertEqual(json.loads(invoke(board=p, cwd=root))["type"], "end")
+            net["value"] = value
+            path.write_text(json.dumps(net))
+            diag = json.loads(invoke("--evaluate", path, board=p))
+            self.assertAlmostEqual(diag["value"], .5)
+            self.assertAlmostEqual(diag["rows"][1]["value"], .73105858, places=6)
+            self.assertAlmostEqual(diag["rows"][1]["score"], .9242343, places=5)
+            self.assertEqual(json.loads(invoke(board=p, cwd=root))["to"], 3002)
+            self.assertEqual(json.loads(invoke(board=dict(p, campaign=True), cwd=root))["type"], "end")
+            for invalid in (dict(value, inputs=fields[::-1]), dict(value, strength=200),
+                            dict(value, format="future"), dict(value, layers=value["layers"][1:])):
+                path.write_text(json.dumps(dict(net, value=invalid)))
+                invoke(board=p, cwd=root, valid=False)
+
+
 class Native(unittest.TestCase):
     def test_combat_stops_at_the_first_casualty(self):
         schema = json.loads(invoke("--schema"))
