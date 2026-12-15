@@ -12,6 +12,7 @@ import torch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "neural" / "arena"))
 from dataset import boards, subset, cache_game, load_game
 from policy import Policy, export, restore, BatchSet
+from reinforce import trajectory, advantages, returns, masked_log_probs
 
 
 class DataTest(unittest.TestCase):
@@ -68,6 +69,38 @@ class PolicyTest(unittest.TestCase):
             self.assertEqual(labels, [(2, 1), (7, 4)])
             self.assertEqual(int(mask.sum()), 9)
             self.assertEqual(features.shape[-1], 160)
+
+
+class ReinforcementTest(unittest.TestCase):
+    def test_reader_and_probabilities(self):
+        x = np.zeros((2, 162), "f")
+        x[:, 1] = [2, 1]
+        raw = struct.pack("<4sIIIIfffff", b"WSR1", 160, 4, 2, 1, 5., 87., 9., .8, .7) + x.tobytes()
+        (step,) = trajectory(raw)
+        self.assertEqual((step.turn, step.pick, step.x.shape), (4, 1, (2, 160)))
+        np.testing.assert_equal(step.logits, [2, 1])
+        for bad in (raw[:-1], b"BAD!" + raw[4:], raw[:23]):
+            with self.assertRaises(ValueError):
+                list(trajectory(bad))
+        logits = torch.tensor([[1., 0., 1000.]])
+        lp = masked_log_probs(logits, torch.tensor([[True, True, False]]), torch.tensor([[.5]]))
+        torch.testing.assert_close(lp.exp(), torch.tensor([[.8807971, .11920292, 0.]]))
+        self.assertTrue(torch.isfinite(lp).all())
+
+    def test_credit_and_baseline(self):
+        flat = np.zeros(5)
+        win = returns(flat, 1)
+        loss = returns(flat, -1)
+        np.testing.assert_allclose(win, -loss)
+        self.assertGreater(win[-1], win[0])
+        self.assertGreater(win[0], 0)
+        self.assertEqual(returns(flat, 0).sum(), 0)
+        self.assertGreater(returns(np.arange(5) * .07, 0)[0], 0)
+        x = np.zeros((20, 12))
+        adv = advantages(x, np.tile([1., -1.], 10), np.arange(20) // 2)
+        self.assertGreater(adv[0], 0)
+        self.assertLess(adv[1], 0)
+        self.assertAlmostEqual(float(adv.mean()), 0, places=5)
 
 
 if __name__ == "__main__":
