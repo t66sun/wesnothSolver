@@ -1,9 +1,10 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([string]$Package,[switch]$Tactics)
+param([string]$Package,[switch]$Tactics,[switch]$Plans)
 $variant=if($Tactics){'neural-hamlets'}else{'neural-demo'}
 if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/$variant"}
-$defines=@(if($Tactics){'/DWSNN_TACTICS'})
+if($Plans -and !$Tactics){throw '-Plans requires -Tactics'}
+$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'})
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'

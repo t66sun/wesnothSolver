@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([Parameter(Mandatory)][string]$Package)
+param([Parameter(Mandatory)][string]$Package,[switch]$Plans)
 $ErrorActionPreference='Stop'
 $exe=Join-Path $Package 'NeuralDemo.exe'
 $schema=& $exe --schema | ConvertFrom-Json
@@ -57,3 +57,33 @@ if($weights.weights.Count -ne 40){throw 'Unexpected hidden width'}
 $stats=& $exe --evaluate "$work/a.wsnn" "$work/input.jsonl" | ConvertFrom-Json
 if($LASTEXITCODE -or $stats.candidates -ne 340){throw 'Evaluation did not consider every legal alternative'}
 'PASS deterministic 40-unit training and exhaustive validation'
+
+
+if($Plans){
+    # Even a policy that always wants to move must leave a marked exit
+    # free for the leader. Test both roles on the same two-hex corridor.
+    $null=New-Item -ItemType Directory -Path "$work/models"
+    $motion=[double[]]::new(72)
+    $motion[1]=1
+    $policy=@{format='wesnoth.mlp.v1';schema=$schema.id;inputs=$schema.inputs;
+        weights=@(,$motion);bias=@(0.0);output=@(2.0)}
+    $policy | ConvertTo-Json -Depth 8 -Compress | Set-Content -LiteralPath "$work/models/hamlets.wsnn" -Encoding utf8NoBOM
+    $board.Remove('choice')
+    $board.campaign=$true
+    $board.signpost=1002
+    $board.id=1
+    $board.model=''
+    $board.budgetMs=500
+    $board.spawn=1001
+    $actor.reach=@(1001,1002)
+    Push-Location $work
+    try{
+        foreach($isLeader in $false,$true){
+            $actor.leader=$isLeader
+            $order=$board | ConvertTo-Json -Depth 12 -Compress | & $exe | ConvertFrom-Json
+            if($LASTEXITCODE -or ($isLeader -and ($order.type -ne 'move' -or $order.to -ne 1002)) -or
+               (!$isLeader -and $order.type -ne 'end')){throw 'Wrong campaign exit handling'}
+        }
+    }finally{Pop-Location}
+    'PASS escort leaves the signpost clear and leader escapes'
+}

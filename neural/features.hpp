@@ -60,7 +60,7 @@ struct Unit {
     std::vector<Weapon> weapons;
     std::string type;
     int alignment = 0, needed = 0;
-    bool poisoned = false, regenerates = false, slow = false;
+    bool poisoned = false, regenerates = false, slow = false, hero = false;
     std::vector<int> resistance, movement;
     bool friendly() const { return side == 1 && !statue; }
     bool enemy() const { return side == -1 && !statue; }
@@ -71,7 +71,7 @@ struct Unit {
 struct Hire { int index, cost, hp, level, recall; std::string type; };
 struct Board {
     int gold, tod, turn, lastTurn, spawn, signpost, nextTod;
-    bool fog;
+    bool fog, campaign;
     std::map<int,Tile> tiles;
     std::map<int,Unit> units;
     std::vector<Hire> roster;

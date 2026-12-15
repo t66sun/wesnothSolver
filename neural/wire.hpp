@@ -35,6 +35,7 @@ inline Board board(const JsonObject& j) {
     b.lastTurn = field(j,L"lastTurn");
     b.gold = field(j,L"gold");
     b.fog = j.GetNamedBoolean(L"fog");
+    b.campaign = j.GetNamedBoolean(L"campaign",false);
     b.spawn = field(j,L"spawn");
     b.signpost = field(j,L"signpost");
     require(b.spawn >= 0 && b.spawn < 1000000 && b.signpost >= 0 && b.signpost < 1000000, "Invalid goal");
@@ -62,6 +63,7 @@ inline Board board(const JsonObject& j) {
         for (const auto& n : p.GetNamedArray(L"defense")) u.defense.push_back(integer(n.GetNumber()));
 #ifdef WSNN_TACTICS
         u.type = winrt::to_string(p.GetNamedString(L"type"));
+        u.hero = p.GetNamedBoolean(L"hero",false) || p.GetNamedBoolean(L"fixedName",false);
         u.alignment = field(p,L"alignment");
         u.needed = integer(p.GetNamedNumber(L"needed",0));
         u.poisoned = p.GetNamedBoolean(L"poison",false);
