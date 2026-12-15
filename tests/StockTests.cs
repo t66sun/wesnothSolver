@@ -242,6 +242,12 @@ y=3
         Check(bat.CostTo(Board.Terrain("Gg",1))==1 && bat.CostTo(grove)==2 &&
             bat.Hit(Board.Terrain("Gg",1))==40 && types.Find("Ghost").Hit(Board.Terrain("Gg",1))==50,
             "flying defaults retain explicit fungus costs and unit-specific defense");
+        var corpse=types.Find("Walking Corpse");
+        var soulless=types.Find("Soulless");
+        Check(corpse.CostTo(grove)==2 && corpse.CostTo(Board.Terrain("Hh",1))==2 &&
+            corpse.Speed==4 && corpse.Hp==18 && soulless.Speed==4 && soulless.Hp==28 &&
+            soulless.CostTo(grove)==2,
+            "ordinary corpses must not inherit bat or swimmer variation costs");
         Console.WriteLine("PASS Hamlets fungus reach, overlays and unit costs");
     }
     static Board Snapshot(StockSight frame)

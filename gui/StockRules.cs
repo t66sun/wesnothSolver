@@ -115,10 +115,23 @@ internal sealed class StockRules
         Kind t=null;
         Weapon w=null;
         string group="";
+        bool variation=false;
         foreach(string line in movement?MovementLines(file):File.ReadLines(file)) {
             string s=line.Trim();
-            if(s==start) { t=new Kind(); w=null; group=""; continue; }
+            if(s==start) { t=new Kind(); w=null; group=""; variation=false; continue; }
             if(t==null || s.Length<2 || s[0]=='#') continue;
+            // A variant can override terrain costs without changing the base type.
+            if(s=="[variation]") { variation=true; continue; }
+            if(s=="[/variation]") { variation=false; continue; }
+            if(variation) continue;
+            if(s.StartsWith("{UNIT_BODY_WALKING_CORPSE_STATS ") || s.StartsWith("{UNIT_BODY_SOULLESS_STATS ")) {
+                string[] args=s.TrimEnd('}').Split(new[]{' ','\t'},StringSplitOptions.RemoveEmptyEntries);
+                int speed,hp;
+                if(args.Length==4 && int.TryParse(args[2],out speed) && int.TryParse(args[3],out hp)) {
+                    t.MoveType=args[1]; t.Speed=speed; t.Hp=hp;
+                }
+                continue;
+            }
             if(s=="[/unit_type]" || s=="[/movetype]") {
                 if(movement && !String.IsNullOrEmpty(t.Name)) moves[t.Name]=t;
                 if(!movement && !String.IsNullOrEmpty(t.Id)) types[t.Id]=t;
