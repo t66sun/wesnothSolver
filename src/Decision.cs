@@ -185,6 +185,8 @@ internal sealed partial class Decision
     internal Order ChooseClassic() {
         var list=new List<Order>();
         if(leader==null) { Stop="leader_gone"; return null; }
+        Order opening;
+        if(SouthGuardOrders(out opening)) return opening;
         if(courier!=null && courier.Moves>0 && courier.Reach.Contains(objective))
             list.Add(new Order{Actor=courier,To=objective,Goal=objective,Score=500});
         if(list.Count==0 && !Expired) {
