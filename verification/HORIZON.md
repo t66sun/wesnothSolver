@@ -1,82 +1,82 @@
-# 跨回合搜索与同视野对照
+# Multi-turn search under equal visibility
 
-2026-12-13，Windows x64，Wesnoth 1.18.8。下列比赛均用本地无界面引擎运行。胜负由引擎判定。训练、选参数、战役和短局回归各自统计。
+2026-12-13, Windows x64, Wesnoth 1.18.8. All games ran in the local headless engine, which determined the outcomes. Training, parameter selection, campaigns and short regression games are reported separately.
 
-## 小村 1v1
+## Hamlets 1v1
 
-两个版本在每批都打 20 局。每个种子对应一个镜像阵营，依次为保王党人、精灵、北方民族、亡灵、龙族。对两个对手各交换一次先后手，60 回合封顶。旧版用提交 `80b7a23` 的 `search`，新版用跨回合 `search`，均使用同一份[对战权重](duel-weights.txt)。
+Both versions played 20 games per batch. Each seed corresponded to a mirror matchup, in order, with Loyalists, Rebels, Northerners, Undead and Drakes. Each version played both seats against both opponents with a 60-turn limit. We compared `search` from commit `80b7a23` against multi-turn `search` with the same [duel weights](duel-weights.txt).
 
-| 批次与种子 | 对手 | 旧版 | 新版 |
+| Batch and seeds | Opponent | Previous | Multi-turn |
 | --- | --- | --- | --- |
-| A · 262401–262405 | 参考 AI，双方开雾 | 6 胜 4 负 | 9 胜 1 负 |
-| A · 262401–262405 | 原版 RCA，双方关雾 | 9 胜 1 负 | 10 胜 |
-| B · 262501–262505 | 参考 AI，双方开雾 | 8 胜 2 负 | 9 胜 1 负 |
-| B · 262501–262505 | 原版 RCA，双方关雾 | 10 胜 | 10 胜 |
-| 合计 | 参考 AI | 14/20 | **18/20** |
-| 合计 | 原版 RCA | 19/20 | **20/20** |
+| A · 262401–262405 | Reference AI, fog on for both | 6 wins, 4 losses | 9 wins, 1 loss |
+| A · 262401–262405 | Stock RCA, fog off for both | 9 wins, 1 loss | 10 wins |
+| B · 262501–262505 | Reference AI, fog on for both | 8 wins, 2 losses | 9 wins, 1 loss |
+| B · 262501–262505 | Stock RCA, fog off for both | 10 wins | 10 wins |
+| Total | Reference AI | 14/20 | **18/20** |
+| Total | Stock RCA | 19/20 | **20/20** |
 
-40 对同设置对局中，旧版负、新版胜有 6 对，旧版胜、新版负有 1 对。新版两局落败均对参考 AI，分别为精灵先手第 34 回合和北方民族先手第 39 回合。后者最后一次招募发生在第 23 回合，终局持有 79 金，撤出主堡后仍有无法恢复招募的问题。
+Across 40 matched pairs, the previous version lost and the new one won in 6 pairs. The reverse happened in 1 pair. The new version lost twice to the reference AI, going first as Rebels on turn 34 and as Northerners on turn 39. In the latter game, Solver last recruited on turn 23 and finished with 79 gold. It still struggled to resume recruitment after leaving the keep.
 
-参考 AI 使用交付包中的 `selected_teacher`，校验配置和实际执行记录。按 [Wesnoth SideWML](https://wiki.wesnoth.org/SideWML) 对内置 AI 视野的说明，原版 RCA 组双方均关闭迷雾。所有对局关闭地图遮罩，Solver 只从本方可见单位和曾经观察到的信息推理。每局核验双方迷雾标志、开局可见敌军数、对手、胜负和各步时限。没有把参考 AI 组与原版 AI 组的差距归因于单个因素。相同种子仍可能出现不同首领和战斗过程，样本有限，结果不能外推到全部地图和战役。
+We used the bundled `selected_teacher` as the reference AI and verified its configuration and recorded actions. Following the explanation of built-in AI visibility in [Wesnoth SideWML](https://wiki.wesnoth.org/SideWML), we disabled fog for both sides against stock RCA. Shroud was off in every game. Solver relied only on units visible to its side and past observations. For each match we checked both fog flags, the initial visible enemy count, opponent, outcome and step deadlines. The difference between opponent groups cannot be attributed to any one factor. Even identical seeds can produce different leaders and combat sequences. This limited sample cannot predict performance across all maps and campaigns.
 
-- A 组有[旧版逐局数据](horizon-before.csv)、[新版逐局数据](horizon-first.csv)和[引擎日志摘录](horizon-first-evidence.txt)。
-- B 组有[旧版逐局数据](horizon-control.csv)、[新版逐局数据](horizon-final.csv)和[引擎日志摘录](horizon-evidence.txt)。
+- Batch A · [Previous version](horizon-before.csv) · [New version](horizon-first.csv) · [Engine log excerpts](horizon-first-evidence.txt)
+- Batch B · [Previous version](horizon-control.csv) · [New version](horizon-final.csv) · [Engine log excerpts](horizon-evidence.txt)
 
-## 深度和代价
+## Depth and cost
 
-在两批共 40 场中，新版执行 6,342 次决策，其中 4,707 次产生跨回合棋盘记录。4,284 次达到至少 3 层，1,682 次达到至少 4 层，680 次达到至少 5 层，29 次达到 6 层。长预算下也要兼顾候选数、抽样、对手回应和局面规模，达到上限的只是少数。
+Across the 40 games, the new version made 6,342 decisions. Of these, 4,707 logged multi-turn search, 4,284 reached at least 3 plies, 1,682 reached at least 4, 680 reached at least 5 and 29 reached 6. Even with longer budgets, candidate count, sampling, opponent replies and board size compete for time. Few decisions reached the cap.
 
-| 40 场合并统计 | 旧版 | 新版 |
+| Across 40 games | Previous | Multi-turn |
 | --- | ---: | ---: |
-| 开局首步最长 | 49 ms | 51 ms |
-| 后续回合首步最长 | 110 ms | 1,764 ms |
-| 普通步中位用时 | 20 ms | 179 ms |
-| 普通步 P95 | 42 ms | 342 ms |
-| 普通步最长 | 235 ms | 431 ms |
-| 平均每步消耗的 CLI CPU 时间 | 8.6 ms | 181.3 ms |
-| 单局最高进程工作集 | 52.7 MiB | 74.8 MiB |
+| Longest game opener | 49 ms | 51 ms |
+| Longest later turn opener | 110 ms | 1,764 ms |
+| Median ordinary step | 20 ms | 179 ms |
+| Ordinary step P95 | 42 ms | 342 ms |
+| Longest ordinary step | 235 ms | 431 ms |
+| Mean CLI CPU time per step | 8.6 ms | 181.3 ms |
+| Highest process working set in a game | 52.7 MiB | 74.8 MiB |
 
-两批均未发现超时、回退或跳步。脚本逐条检查 10,000、5,000、1,000 毫秒三档限时。耗时包括读盘和回传，不计动画。运行多场测试并行时有调度波动，工作集只统计单个 Solver CLI 进程，不含游戏进程。普通步 P95 使用排序后第 ⌈0.95 × N⌉ 个观测值。
+Neither batch recorded a timeout, fallback or skipped step. The scripts checked each step against its 10,000, 5,000 or 1,000 ms limit. Times include reading the board and sending the response and exclude animations. Concurrent tests introduce scheduling variability. Working set covers one Solver CLI process and excludes the game process. Ordinary-step P95 is the observation at rank ⌈0.95 × N⌉ in sorted order.
 
-40 局中完成 12,596,813 次单方回合模拟、283,646 次信息集推演，置换表命中 1,466,058 次，复用前一步的访问统计 22,221 次。Star1 在 94,056 处提早停止机会分支，易变局面触发 3,144,501 次延伸。
+Across 40 games, the search performed 12,596,813 single-side turn simulations and 283,646 information set simulations, recorded 1,466,058 transposition table hits and reused previous visit statistics 22,221 times. Star1 stopped 94,056 chance branches early. Volatile positions triggered 3,144,501 extensions.
 
-`depth` 是当前回合的行动序列长度，`plies` 是完成的跨回合搜索层数，1 层为一方行动，包含当前我方。3 层表示当前计划、敌方应对、我方下一轮。各深度统计只计最后一层完整结果，模拟次数和缓存命中数也包含最后被限时中断的工作。唯一动作、征兵、强制避险、结束回合等可能直接执行，没有深层搜索记录。
+`depth` is the action sequence length within the current turn. `plies` counts completed multi-turn layers. One ply represents one side's turn, starting with ours. A 3-ply search covers our plan, the enemy response and our next turn. Depth statistics use the deepest completed layer. Simulation and cache hit counts include work interrupted by the deadline. A sole legal action, recruitment, forced escape or end-turn command may execute directly without a deep search record.
 
-- **同回合与跨回合**　先用概率卷积、束搜索和分层 UCT 筛选计划。以单位的增援距离划分战区，每条回复改变一个区域的作战偏好，其余单位也行动。对手最小化、我方最大化评分。机会节点使用分层抽样，Star1 仅依据抽样分布和有界评分剪枝。
-- **关键分支**　交战时普通决策最多 5 层、长预算最多 6 层。所有候选完成 3 层后，没有失联敌军时依次缩到前 3 和前 2 个。发现低血、升级机会或重要角色遇险，静态搜索（quiescence search）可再延伸 1–2 层。关键角色计入最差 5% 结果的额外损失，避免重复惩罚确定伤害。
-- **迷雾和缓存**　只从过去三回合目击过的敌人推演位置，单个敌人最多重采样 128 次，排除已探明的空格和冲突位置。ISMCTS 在相同观察下复用统计，奖励侦察，并只从本步引擎提供的合法候选中选择。置换表只缓存本次完整节点，下一步匹配局面、回合和请求号后仅复用访问次数。
-- **模型限制**　模拟器近似移动、控制区、战斗、经验、昼夜、治疗、收入、维护和招募。敌方存款及后续补员根据可见兵力和已知村庄估算。多敌方合并为一方。模型没有逐项复现特殊技能、攻击与反击相关性、真实升级类型和 WML 剧情。大图、超长通信包与时间不足可退回浅层决策。
+- **Within and across turns.** Probability convolution, beam search and hierarchical UCT shortlist plans. Reinforcement distance groups units into sectors. Each response changes tactical preferences in one sector, while units elsewhere also act. The opponent minimizes the score and our side maximizes it. Chance nodes use stratified sampling. Star1 prunes only from the sampled distribution and bounded scores.
+- **Critical branches.** Combat search goes up to 5 plies for ordinary decisions or 6 for longer budgets. Once all candidates finish 3 plies, a search with no missing enemies narrows to the best 3 and then the best 2. Low HP, possible advancement or threats to key characters can trigger 1–2 more plies of quiescence search. Scoring includes extra losses for key characters in the worst 5% of outcomes and avoids penalizing certain damage twice.
+- **Fog and caching.** Solver estimates positions only for enemies seen within the last three turns. It resamples up to 128 times per enemy, excluding known empty hexes and conflicting positions. ISMCTS shares statistics across identical observations, rewards scouting and selects only legal candidates supplied by the engine for this step. The transposition table stores completed nodes for the current decision. Only visit counts carry over after the position, turn and request number match.
+- **Model limits.** The simulator approximates movement, zones of control, combat, experience, time of day, healing, income, upkeep and recruitment. Visible forces and known villages inform estimates of enemy gold and reinforcements. Multiple opponents share one model. Special abilities, correlations between attacks and retaliation, exact advancements and WML events are only partially represented. Large maps, oversized messages and tight deadlines may trigger a shallower decision.
 
-### 在同一局面上改变了哪些选择
+### Move changes on identical positions
 
-在[同局面回放](horizon-choices.csv)中，分别向交付版提供完整请求和去掉跨回合棋盘的请求。保留相同的行动、预算、集火估值、卷积、束搜索、UCT 和权重。每组先运行无棋盘版本，清除上一次的访问统计。328 帧中，33 帧的首选发生变化，其中 13 帧完成至少 5 层。这是决策差异计数，不能判定每次选择的优劣。采集帧来自训练局，受计时波动影响，独立胜率仍以完整对局为准。
+In the [position replays](horizon-choices.csv) the release build received each full request and a version with the multi-turn board removed. Both kept identical actions, budgets, concentrated attack estimates, convolution, beam search, UCT and weights. Each pair ran the version without the board first, with previous visit counts cleared. The first choice changed in 33 of 328 frames, including 13 that completed at least 5 plies. These counts measure differences only. They cannot show which move was better. Training frames are subject to timing variability. Independent win rates come from full games.
 
-## 战役首关
+## Campaign openings
 
-交付构建在《王位继承人》普通难度 3 局全部到达出口，两位关键角色都存活。《死水》困难难度 12 局通关 4 局，其余 8 局遇险交还，交还均按未通关计算。[旧版在同样种子上重跑](horizon-campaign-before.csv)，《王位继承人》3 胜，《死水》2 胜、8 次交还、2 负。新版还无法稳定通关《死水》困难首关。
+The release build reached the exit with both key characters alive in all 3 Normal games of Heir to the Throne. In Dead Water on Hard it won 4 of 12 games. The remaining 8 ended in danger handoffs, all counted as non-wins. [The earlier build on the same seeds](horizon-campaign-before.csv) won 3 games of Heir to the Throne and recorded 2 wins, 8 handoffs and 2 losses in Dead Water. The new version still struggles to clear the Dead Water opening on Hard consistently.
 
-[交付版逐局记录](horizon-campaign.csv)共 4,048 次决策、392 次招募，开局首步、其余回合首步、普通步最长为 42、1,944、644 毫秒，未超时或跳步。
+The [release game records](horizon-campaign.csv) include 4,048 decisions and 392 recruits. Maximum times for game openers, later turn openers and ordinary steps were 42, 1,944 and 644 ms. No timeouts or skips occurred.
 
-[开发期记录](horizon-campaign-trials.csv)另列 18 局。《死水》第一次 3 局试跑中 2 次交还，1 次 Cylanna 阵亡。补充堡外掩护和致死概率检查后 2 胜 1 次交还。继续加深后 3 次交还。最后加入回堡伤害上限检查，防止轻微袭扰一直阻止招募。前三轮结果不计入交付版战绩。各轮有随机性，无法只靠这 3 个种子确定因果。
+[Development trials](horizon-campaign-trials.csv) list another 18 games. The first 3 Dead Water trials produced 2 handoffs and 1 death of Cylanna. Adding cover outside the keep and a lethal-risk check produced 2 wins and 1 handoff. Deeper search then yielded 3 handoffs. Finally, we added a damage limit for returning to the keep so minor harassment would no longer prevent recruitment indefinitely. The release totals exclude the first three rounds. With random variation, these 3 seeds alone cannot establish cause and effect.
 
-测试脚本把安装目录中的原版关卡复制到独立目录，并改为支持双 AI 的入口，保留地图、原关卡事件和难度经济。只统计 Solver 仍在控制时的结果。《死水》要求引擎宣布我方胜利且敌首领死亡，《王位继承人》要求科纳德抵达出口、德法多存活且关卡正常结束。交还后引擎自行推进的胜负不计入成绩。测试只覆盖这两个首关，不能推断整部战役通关率。
+The test scripts copied installed mainline scenarios into an isolated directory and adapted them for two AI sides, preserving maps, events and difficulty-specific economies. Results counted only while Solver retained control. Dead Water required a reported victory and the enemy leader's death. Heir to the Throne required Konrad at the exit, Delfador alive and normal scenario completion. Results after handoff were excluded. These two opening scenarios cannot establish full campaign completion rates.
 
-## 参数训练和独立验证
+## Parameter training and independent validation
 
-在小村、破败通路和自由之地采集 12 局前 15 回合的可见信息。六个阵营各交换先后手，种子为 294101–294106。共采集 328 帧，其中 311 帧可比较至少两种行动方案。训练采集使用原版对手，含开雾样本，只用于生成局面。
+We captured visible information from the first 15 turns of 12 games on Hamlets, Ruined Passage and The Freelands. Each of six factions played both seats with seeds 294101–294106. Of 328 frames, 311 allowed comparison of at least two plans. Training games against the stock opponent included some fog samples and served only to generate positions.
 
-CMA-ES 使用完整协方差矩阵，随机种子 903，200 代，每代 14 组参数。每代在 32 个共享情景上比较方案。固定候选集合并用局部线性近似评估权重变化，目标是改善抽样后续局面的预期收益。累计 6,400 个抽样情景和 31,964 次计划推演。相同采样文件重复训练两次，200 行中心记录的 SHA-256 一致。此过程不使用神经网络，推演次数不计为实际对局。
+CMA-ES used a full covariance matrix, seed 903, 200 generations and 14 weight sets per generation. Each generation compared plans across 32 shared scenarios. With candidate sets fixed, a local linear approximation estimated how weight changes affected expected returns across sampled futures. The run covered 6,400 sampled scenarios and 31,964 plan simulations. Two runs on identical input files produced matching SHA-256 hashes for the 200-row record of distribution centers. No neural network was used. Simulations are excluded from game counts.
 
-| 选择阶段 | 原版 AI，双方关雾 | 参考 AI，双方开雾 | 合计 |
+| Selection stage | Stock AI, fog off for both | Reference AI, fog on for both | Total |
 | --- | --- | --- | --- |
-| 现有对战权重 | 7/8 | 4/4 | 11/12 |
-| 200 代候选 | 7/8 | 2/4 | 9/12 |
+| Existing duel weights | 7/8 | 4/4 | 11/12 |
+| Generation 200 candidate | 7/8 | 2/4 | 9/12 |
 
-参数对照使用新种子 294701–294706，分组交换先后手。该阶段在最后一次搜索加深及战役保护改动前进行。候选没有显示优势，保留原对战默认值。战役的六项乘数保持为 1。详见[采集场次](horizon-frames.csv)、[逐代结果](horizon-centers.csv)、[候选权重](horizon-candidate.txt)和[24 场独立对照](horizon-profiles.csv)。
+The comparison used new seeds 294701–294706 with seats swapped within groups. It preceded the final search deepening and campaign protection changes. The candidate showed no advantage, so we kept the existing duel defaults. All six campaign multipliers remain at 1. See the [capture games](horizon-frames.csv), [generation results](horizon-centers.csv), [candidate weights](horizon-candidate.txt) and [24 independent comparison games](horizon-profiles.csv).
 
-## 复测
+## Reproduction
 
-在项目根目录使用 PowerShell 7。游戏路径可通过 `WESNOTH_EXE` 指定。复测可使用当前构建，输出需使用新目录。换成旧版对照时用旧版自己的批测脚本和 `verify-search.ps1`。重新编译的 EXE 哈希可能不同。
+Use PowerShell 7 at the repository root. Set `WESNOTH_EXE` to specify the game path. Use the current build with a fresh output directory for each rerun. For the earlier build, use its own batch scripts and `verify-search.ps1`. Recompiled executables may have different hashes.
 
 ```powershell
 .\scripts\tests\test-horizon.ps1
@@ -101,19 +101,19 @@ foreach ($seed in 321,627,931,301,607,911,73,101,167,1213,1511,1811) {
 }
 ```
 
-[采集和离线训练命令](../README.md#离线调参)
+[Capture and offline training commands](../README.md#offline-tuning)
 
-### 构建 SHA-256
+### Build SHA-256 hashes
 
-下表记录当时测试使用的构建。当前发行版的文件哈希见 [release/build.json](../release/build.json)。
+These hashes identify the builds used at the time of testing. See [release/build.json](../release/build.json) for the current release hashes.
 
-| 用途 | SHA-256 |
+| Build | SHA-256 |
 | --- | --- |
-| 旧版 CLI | `74BBBE82EE7FD37CCBD488886F72F122BBD70CABAA0F1F599EF4A4433E4DDF25` |
-| 训练及参数对照 CLI | `2A2D6F0B5984DA9D44E082F01F9A0F21C212B9F231BF35494208D70A48BBEBD1` |
-| A 组新版 CLI | `487E71E3266E02E06880A73D96141035F9D7E5EFC75C75A3012BE22E01EC452D` |
-| B 组及当时交付的 CLI | `FBFABAEA076101BBF5D06DFFFB083BFAF3693CB34034E2671BB2B57233B38A4E` |
-| 旧版战役 GUI | `EAFDD93F01DB97FE7E9B39B615641CD91086440868EE6CA8F2D222903CE2CB02` |
-| 战役及当时交付的 GUI | `6B34CB8913D182B7A3B9315E3CBB383A291A2072AA1EB1DEA33CFF0CF63A05B2` |
+| Previous CLI | `74BBBE82EE7FD37CCBD488886F72F122BBD70CABAA0F1F599EF4A4433E4DDF25` |
+| Training and parameter comparison CLI | `2A2D6F0B5984DA9D44E082F01F9A0F21C212B9F231BF35494208D70A48BBEBD1` |
+| Batch A new CLI | `487E71E3266E02E06880A73D96141035F9D7E5EFC75C75A3012BE22E01EC452D` |
+| Batch B and released CLI | `FBFABAEA076101BBF5D06DFFFB083BFAF3693CB34034E2671BB2B57233B38A4E` |
+| Previous campaign GUI | `EAFDD93F01DB97FE7E9B39B615641CD91086440868EE6CA8F2D222903CE2CB02` |
+| Campaign and released GUI | `6B34CB8913D182B7A3B9315E3CBB383A291A2072AA1EB1DEA33CFF0CF63A05B2` |
 
-A、B 两个新版对战构建使用相同的搜索代码。两者内嵌资源逐项比较，只有战役专用的 `campaign.lua` 有变化。交付 CLI 和 GUI 的 11 个共用资源一致，接管脚本也和源码匹配。
+Both new duel builds in batches A and B used the same search code. Comparing the embedded resources showed that only the campaign-specific `campaign.lua` changed. The release CLI and GUI had 11 identical shared resources. The takeover script also matched the source.

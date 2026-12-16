@@ -63,9 +63,9 @@ jobs:
           fi
           hash=$(sha256sum "$asset" | cut -d ' ' -f1)
           printf '%s\n\n' 'Windows x64 · Wesnoth 1.18.8 · .NET Framework 4.8' \
-            "[下载 ZIP / Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)" \
-            '解压运行 WesnothSolver.exe，接管前请先存档。中英文使用说明见 QUICKSTART.txt。' \
-            'Extract and run WesnothSolver.exe on a local human turn. Save first. Run WesDuel.exe --help for the CLI.' \
+            "[Download ZIP](https://github.com/$repo/releases/download/$tag/$asset)" \
+            'Extract the ZIP and run **WesnothSolver.exe** on your turn in a local game. Save before taking control. See QUICKSTART.txt for instructions or run **WesDuel.exe --help** for CLI options.' \
+            "[Engine protocol](https://github.com/$repo/blob/$GITHUB_SHA/docs/ENGINES.md) · [Source](https://github.com/$repo/tree/$GITHUB_SHA)" \
             "SHA-256 $hash" > notes.md
           gh release create "$tag" "$asset" --repo "$repo" --target "$GITHUB_SHA" --latest \
             --title "Wesnoth Solver $tag" --notes-file notes.md

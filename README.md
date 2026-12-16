@@ -1,145 +1,141 @@
 # Wesnoth Solver
 
-**[下载最新版 Windows x64 ZIP](https://github.com/t66sun/wesnothSolver/releases/latest/download/WesnothSolver-win-x64.zip)** · [全部版本](https://github.com/t66sun/wesnothSolver/releases) · [中英快速说明](docs/QUICKSTART.txt)
+**[Download the latest Windows x64 ZIP](https://github.com/t66sun/wesnothSolver/releases/latest/download/WesnothSolver-win-x64.zip)** · [All releases](https://github.com/t66sun/wesnothSolver/releases) · [Quick start](docs/QUICKSTART.txt)
 
-解压后双击 `WesnothSolver.exe`。本地对局先点 **初始化**，就绪后再点 **接管当前方**。命令行版为 `WesDuel.exe`。下载包里的两个程序可直接运行，以下开发命令以仓库根目录为基准。
+Extract the ZIP and double-click `WesnothSolver.exe`. For local games, click **Initialize**, then **Take control** when ready. Use `WesDuel.exe` for the command line. Both programs run directly from the extracted folder. Run the development commands below from the repository root.
 
-Windows x64 本地对战程序，已用 Steam 版《韦诺之战》1.18.8 测试。图形版和命令行版均可独立运行，各自包含决策程序、Lua 插件和参考对手 JonAi。需要本机安装游戏和 .NET Framework 4.8，无需安装 Python 或向游戏目录写文件。
+Wesnoth Solver runs on Windows x64 and was tested with the Steam edition of The Battle for Wesnoth 1.18.8. The desktop and command-line programs each include the decision engine, Lua adapter and JonAi reference opponent. Install Wesnoth and .NET Framework 4.8 locally. Solver requires neither Python nor write access to the game installation.
 
-[限时突围实测](verification/MISSIONS.md) · [跨回合搜索实测](verification/HORIZON.md) · [上一版回合搜索](verification/SEARCH.md) · [旧版小村测试](#小村-1v1-同等视野测试) · [三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md) · [逐局成绩](archive/verification/final/results.csv) · [图形版](release/WesnothSolver.exe) · [命令行版](release/WesDuel.exe)
+[Timed escapes](verification/MISSIONS.md) · [Multi-turn search](verification/HORIZON.md) · [Earlier turn search](verification/SEARCH.md) · [Earlier Hamlets tests](#hamlets-1v1-with-equal-visibility) · [Three-way comparison](verification/ROLLOUT.md) · [Historical report](archive/verification/REPORT.md) · [Game results](archive/verification/final/results.csv) · [Desktop](release/WesnothSolver.exe) · [CLI](release/WesDuel.exe)
 
-## 算法设置
+## Engine settings
 
-点击接管窗口或练习窗口右上角的齿轮。默认 **Wesnoth Classic** 使用原有全回合搜索和 UCT。**Rollout** 使用单步抽样，**Baseline** 使用基础评分。点“完成”保存。接管或练习期间设置锁定，下一次启动决策时应用选择。
+Click the gear in the upper right of the takeover or practice window. **Wesnoth Classic**, the default, uses the original full-turn search and UCT. **Rollout** samples individual actions. **Baseline** uses basic scoring. Click **Done** to save your choice. Settings are locked during takeover and practice. Your selection takes effect the next time the engine starts.
 
-[一致性与性能实测](verification/ENGINES.md) · [英文设置界面](docs/engine-settings-en.png)
+[Decision parity and performance](verification/ENGINES.md) · [Settings in Simplified Chinese](docs/engine-settings-zh.png)
 
-![中文算法设置](docs/engine-settings-zh.png)
+![Engine settings](docs/engine-settings-en.png)
 
-第三方引擎按[标准引擎协议 v1](docs/ENGINES.md)读取本方可见局面，可自行决定招募、移动和攻击，也可以批量查询寻路、招募合法性和战斗概率。点“打开引擎目录”，放入包含 `engine.json` 和引擎程序的子目录后刷新。模型文件由相应引擎处理。只安装可信的外部程序。外部引擎失效时默认切回 Classic，也可以关闭回退以交还控制。
+Third-party engines use [engine protocol v1](docs/ENGINES.md) to read the position visible to your side. They can choose recruits, moves and attacks and submit batches of queries about paths, recruitment legality and combat odds. Click **Open folder**, add a subfolder containing `engine.json` and the engine executable, then click **Refresh**. The selected engine handles its own model files. Install only trusted programs. If an external engine fails, Solver switches to Classic by default. Disable fallback to regain control instead.
 
-命令行通过 `./release/WesDuel.exe engines` 列出引擎，`play --engine rollout` 选择算法。命令行默认值独立于桌面偏好。开发验证可运行 `./scripts/tests/test-plugins.ps1 -WithGame` 和 `./scripts/tests/test-engine-settings.ps1`。用 `./scripts/tests/test-engine-replay.ps1` 与发布版 `5e197a3` 对照相同局面，先校验固定搜索进度下的指令，再计时真实 EXE 的同一批搜索输入。
+Run `./release/WesDuel.exe engines` to list engines and use `play --engine rollout` to select one. CLI defaults are independent of desktop preferences. Developers can run `./scripts/tests/test-plugins.ps1 -WithGame` and `./scripts/tests/test-engine-settings.ps1`. To compare identical positions against release `5e197a3`, run `./scripts/tests/test-engine-replay.ps1`. It checks actions at fixed search progress, then times the actual executables on the same search inputs.
 
-## 原版窗口接管（实验性）
+## Stock game takeover (experimental)
 
-1. 用平时的方式打开 Wesnoth 1.18.8，进入允许 AI 的原版对局。只保留一个可见游戏窗口。
-2. 打开 [WesnothSolver.exe](release/WesnothSolver.exe)，开启 **免调试多人模式**，选择 **原版窗口**。升级后如果记住的是 **独立客户端**，先切换一次。
-3. 在自己的回合关掉弹窗和聊天框，点击 **接管当前方**。无需初始化。保持游戏在前台，接管时不要同时操作。点击 **停止接管** 可随时收回控制。
+1. Open Wesnoth 1.18.8 as usual and enter a standard game that allows AI. Keep only one game window visible.
+2. Open [WesnothSolver.exe](release/WesnothSolver.exe), enable **Multiplayer** and select **Stock game**. After an upgrade, switch from **Separate client** if Solver remembers that selection.
+3. On your turn, close any dialogs and chat, then click **Take control**. Skip initialization. Keep Wesnoth in front and leave the controls to Solver. Click **Release control** at any time to resume manual play.
 
-Solver 会在下达指令前核对游戏侧栏的坐标。途中遇敌停下后，它会按单位 ID 确认落点，清除残留选择，再决定下一步。招募框打开时和确认前，Solver 都会复核目标格。坐标不符就取消并重试一次，招募完成后再核对新兵的阵营、兵种和落点。标准升级框连续两帧识别成功时，Solver 会接受默认的第一项并继续接管。其他提示仍需手动处理，之后可重新接管。请保留默认字体和字号。
+Solver checks the coordinates in the game sidebar before issuing a command. If an encounter interrupts movement, Solver finds the unit's actual location by ID and clears the previous selection before deciding again. It checks the recruit hex when the dialog opens and again before confirming. A coordinate mismatch triggers one cancellation and retry. After recruitment, Solver checks the new unit's side, type and position. When it recognizes the standard advancement dialog in two consecutive frames, it accepts the first option and continues. Handle other prompts yourself and resume takeover afterwards. Keep the default fonts and font size.
 
-<img src="docs/stock-zh.jpg" alt="免调试多人模式下的原版窗口入口" width="576">
+[Stock game controls in Simplified Chinese](docs/stock-zh.jpg)
 
-原版窗口接管期间请把鼠标留在游戏内。指针在窗口外时，游戏可能忽略选中单位和定位招募格的操作。接管时 Solver 会在必要时把指针移入游戏一次。停止接管时，如果指针仍在该位置，就恢复到原位。
+Keep the pointer inside Wesnoth during takeover. If the pointer is outside, the game may ignore unit selection and recruit placement. Solver moves the pointer inside once if needed. On release, it restores the original position if you have left the pointer where Solver placed it.
 
-原版窗口通过游戏的 `:w` 命令创建随机命名的本地临时存档，读取快照后删除本次文件。使用视野遮罩和小地图核对可见单位，由 Solver 搜索下一步，再用窗口内的鼠标和键盘操作。无需开启调试、加载 Solver Lua、更改游戏文件或启动第二个客户端。两种多人模式均禁用战役作弊。原版窗口的“保留最后一步”针对估计可能击杀敌方首领的攻击。
+Stock game uses Wesnoth's `:w` command to create randomly named local saves. It deletes each temporary file after reading the snapshot. Solver checks visible units against the visibility mask and minimap, searches for the next move and sends mouse and keyboard input to the game. This works in the existing window without debug mode, Solver Lua, game file changes or a second client. Both multiplayer modes disable campaign cheats. In Stock game, **Finish manually** applies to attacks that Solver estimates could kill an enemy leader.
 
-请使用默认主题与快捷键，显示小地图单位和阵营色，启用 gzip 或未压缩存档。地图必须能在最小缩放下完整显示。已测试 1152×768 窗口、小村 1v1、简中和英文。Solver 会缩小地图，停止时若焦点已离开游戏或弹窗阻挡，可能需手动按 `0` 恢复默认缩放。首选原版时代，特殊地形、技能、模组兵种和剧情目标可能无法准确还原。请遵守房间和服务器规则。**原版窗口仅在本地离线测试，未验证官方服务器或他人的联网房间。**
+Use the default theme and shortcuts, show units and side colors on the minimap, and enable gzip or uncompressed saves. The entire map must fit at minimum zoom. We tested a 1152×768 window on Hamlets 1v1 in Simplified Chinese and English. Solver zooms out. If the game loses focus or a dialog blocks input when takeover ends, press `0` to restore default zoom. Use the Default era for best results. Custom terrain, abilities, add-on units and scripted objectives may be modeled incorrectly. Follow the room and server rules. **We tested Stock game offline only. The official server and other players' online rooms remain untested.**
 
-**独立客户端** 保留旧入口。选中后点 **启动游戏**，在新窗口加入允许 AI 的对局。在自己的回合点 **接管当前方**，必要时在地图上按 F8。它使用独立的核心、配置和存档，目录为 `%LOCALAPPDATA%\WesnothSolver\Multiplayer118`。旧的独立客户端存档请用相同入口读取。
+**Separate client** keeps the previous setup available. Select it, click **Launch game** and join a game that allows AI in the new window. On your turn, click **Take control** and press F8 on the map if needed. This mode keeps its own core, settings and saves in `%LOCALAPPDATA%\WesnothSolver\Multiplayer118`. Use it to open earlier saves from the separate client.
 
-**English** — Enable **Multiplayer → Stock game** to control an already open vanilla game. On your turn, close dialogs, click **Take control** and keep the game in front. Solver uses temporary saves, screen checks and normal input. No debug, Solver Lua or second client is needed. Keep the default theme, fonts and shortcuts, with side-colored minimap units visible. Solver checks the selected unit and recruit hex and accepts the first option in a recognized unit advancement dialog. Handle other prompts manually. Tested offline only. **Separate client → Launch game** keeps the previous isolated profile available.
+[Stock game against JonAi](verification/JONAI.md) · [Coverage and limits of the three approaches](verification/STOCK.md)
 
-[原版窗口对阵 JonAi](verification/JONAI.md) · [三条路线的实测范围和限制](verification/STOCK.md) · `./scripts/tests/test-stock.ps1 -Selection -Recruit -Advance -Weapons -Match` 运行隔离的选中单位、招募错格、中英升级、武器选择回放和双席位接管测试。加 `-Compare` 可测试三种识别路线。独立客户端的回归测试为 `./scripts/tests/test-multiplayer.ps1`。这些测试会打开游戏窗口并使用前台焦点。
+Run `./scripts/tests/test-stock.ps1 -Selection -Recruit -Advance -Weapons -Match` for isolated tests of unit selection, incorrect recruit placement, advancement dialogs in both languages, weapon selection replay and takeover from both seats. Add `-Compare` to compare all three recognition approaches. Run `./scripts/tests/test-multiplayer.ps1` for Separate client regression tests. These tests open game windows and take foreground focus.
 
-## 接管已打开的本地对局
+## Taking over an open local game
 
-1. 自己打开《韦诺之战》1.18.8，进入本地对局。等到要交给 Solver 的人类方行动，关掉目标说明、聊天框等弹窗，停留在地图上。
-2. 先存档。打开 [WesnothSolver.exe](release/WesnothSolver.exe)，关闭 **免调试多人模式**，点击 **初始化**。Solver 会检查调试模式和本局的 Lua 入口，按需开启调试、载入脚本。看到“本地对局已就绪”后，你仍可以自己行动。重复初始化会复用已有连接。
-3. 想交给 Solver 时点击 **接管当前方**，让游戏保持在前台，保留默认的 F8 快捷键。Solver 会自动读取地图、当前席位、阵营、金币和单位，调用游戏原生招募、移动和攻击接口，结束本方回合。之后只在该席位行动时继续决策。热座模式下，另一方仍由原玩家操作。
-4. 点击 **停止接管** 或关闭 Solver。同一窗口、同一局可直接再点 **接管当前方**。读档、换关、关闭调试或重启 Solver 后，请重新点 **初始化**。游戏保持运行，已经交给引擎的动作可能仍会完成。若要退出调试模式，在游戏里输入 `:nodebug` 并回车。
+1. Open The Battle for Wesnoth 1.18.8 and enter a local game. Wait for the human side you want Solver to control. Dismiss objectives, chat and other dialogs so the map has focus.
+2. Save first. Open [WesnothSolver.exe](release/WesnothSolver.exe), turn off **Multiplayer** and click **Initialize**. Solver checks debug mode and the game's Lua handler, enables debug and loads the script as needed. You still have control when Solver reports that the local game is ready. Repeating initialization reuses the connection.
+3. Click **Take control** when ready. Keep the game in front and leave the default F8 shortcut available. Solver reads the map, current seat, faction, gold and units. It uses the game's native recruitment, movement and attack interfaces, then ends the turn. It resumes only on that seat's turns. In hotseat games, the other player keeps control of their side.
+4. Click **Release control** or close Solver. In the same window and game you can click **Take control** again directly. Click **Initialize** again after loading a save, changing scenarios, turning off debug or restarting Solver. Wesnoth stays open, and actions already submitted to the game may finish. To leave debug mode, type `:nodebug` in the game and press Enter.
 
-<img src="docs/initialize-zh.png" alt="本地对局初始化完成，等待玩家接管" width="576">
+[Local game ready for takeover in Simplified Chinese](docs/initialize-zh.png)
 
-| 简体中文 | English |
+| English | Simplified Chinese |
 | --- | --- |
-| ![接管当前方](docs/takeover-zh.png) | ![Playing a live turn](docs/takeover-en.png) |
+| ![Playing a live turn](docs/takeover-en.png) | ![Taking control of the active side](docs/takeover-zh.png) |
 
-**English** — Save first. With **Multiplayer** off, close dialogs in a local game and click **Initialize**. This checks debug and Lua, loads the local handler if needed and leaves you in control. On your turn, click **Take control**. Keep the map focused and F8 available. After **Release control**, you can resume in the same game. Initialize again after a reload, scenario change, restarting Solver or using `:nodebug`.
+### Mainline single-player campaigns
 
-### 原版单人战役
+Start the scenario and Solver as described above. Solver enables campaign strategy automatically and detects the campaign and side. Confirm story dialogs, rewards and branch choices yourself. After moving to the next scenario or reloading a save, click **Initialize** and then **Take control**.
 
-按上面的方式进入战役关卡并启动 Solver。它会自动启用战役策略，无需选择战役或阵营。游戏中的剧情对话、奖励和分支仍由你确认。进入下一关或重新读档后，请先点 **初始化**，就绪后再点 **接管当前方**。
+**Campaign cheat** is optional and off by default. Make a separate save. Release any active session, turn on the switch and click **Take control**. The switch resets after each session. This feature is limited to local single-player campaigns. Normal takeover leaves the roll script unloaded. Standalone practice and the CLI also run without it.
 
-**可选的「战役作弊」开关**　先另存游戏。在接管前打开开关，再点 **接管当前方**。已经接管时请先停止。开关只在本次接管期间生效，结束后自动关闭。仅限本地单人战役，普通接管不会安装投点脚本，独立陪练和 CLI 也不启用它。
+**Switching modes mid-campaign.** In the same Solver window, click **Release control**, change the setting and click **Take control**. On your turn you can resume immediately. If another side is still playing, Solver waits for your original side's next turn and leaves units and rolls alone while waiting. Cancel at any time. The wait expires after 5 minutes. If you load a save or change scenarios while waiting, cancel, initialize again and resume.
 
-**中途切换模式**　在同一个 Solver 窗口点 **停止接管**，切换开关，再点 **接管当前方**。我方回合内可以直接继续。如果停止时正在等待其他阵营行动，Solver 会等到原阵营下一回合再接管，等待时不操作单位或干预投点。可以随时取消。等待超过 5 分钟会过期。若等待期间读档或换关，请取消等待，重新初始化后再接管。
+In Wesnoth 1.18.8's default mode, each [synchronized action](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/synced_context.cpp#L244-L252) can receive a fresh seed. The optional script reads the current sequence through [mathx.random](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/scripting/lua_mathx.cpp#L32-L38) and skips unfavorable rolls according to the [standard hit rules](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/actions/attack.cpp#L969-L1001). This favors hits for the controlled side and misses for enemies, including retaliation on both sides. The planner still evaluates risk using normal probabilities.
 
-在 1.18.8 的默认模式下，每次[同步行动](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/synced_context.cpp#L244-L252)都可能取得新种子。可选脚本通过 [mathx.random](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/scripting/lua_mathx.cpp#L32-L38) 取得当前序列，按[原版命中规则](https://github.com/wesnoth/wesnoth/blob/1.18.8/src/actions/attack.cpp#L969-L1001)跳过不利投点，让接管方命中、敌方落空，包括双方反击。规划器仍按普通概率评估风险。
+We verified default and deterministic modes in a headless single-player test scenario. Fixed 0% and 100% chances still apply. The `biased` mode is unsupported. Story scripts may change outcomes. Solver recalibrates after each roll mismatch and returns control on the fifth mismatch in a session. Committed combat still resolves. Replays may desynchronize, and subsequent random events may change in deterministic mode.
 
-默认和确定性模式已用无界面单人测试关验证。固定的 0% 和 100% 不变，不支持 `biased` 模式。剧情脚本可能改变结果。每次接管内，投点不符会重新校准，累计第 5 次交还控制，已提交的战斗仍会结算。回放可能失步，确定性模式中的后续随机事件也可能变化。
+**Finish manually** starts off and works independently of **Campaign cheat**. Select it before clicking **Take control**. It stays selected for subsequent takeovers until you clear it or close the window.
 
-**保留最后一步**　默认关闭，独立于「战役作弊」。在接管前勾选，再点 **接管当前方**。直到关闭窗口或手动取消勾选，本次窗口中后续接管也沿用这一选择。
+- Solver stops before moving or attacking and displays the target coordinates if the attack could kill a recognized target, the last visible enemy leader or, with both fog and shroud off, the last enemy. Even a very small kill chance counts. Your manual attack uses normal rolls.
+- Solver also returns control before reaching a recognized exit or signpost or ending the final turn of a survival mission. Retaliation during enemy turns, allied actions, hidden objectives under fog and special story triggers can bypass this pause.
 
-- 当选中的攻击有机会击杀已识别的目标、最后一名可见敌方首领或无雾无遮罩时的最后一个敌人，程序会在移动和攻击前停下，显示目标坐标。即使击杀概率很低也会保留。交还后手动攻击使用游戏原有投点。
-- 到达已识别的出口、路标或结束坚守任务的最后一回合前也会交还。敌方回合的反击、盟友行动、迷雾下的隐藏目标及特殊剧情触发无法可靠预留。
+#### Campaign strategy
 
-**Campaign cheat** is off by default. Save separately, turn it on before takeover and click **Take control**. It favors your strikes and dodges in local single-player campaigns, including retaliation. The switch resets after each session. Fixed odds still apply. Biased RNG is unsupported. Replays may desync and later deterministic events may change.
+- **Recruitment and recall.** At each step Solver reads the current side's and leader's recruit options and compares their costs, current force size and veterans' levels and experience. Wesnoth validates each recruit or recall. Solver tries alternatives if the first choice is restricted. After leaving a keep it looks for a safe, usable keep nearby.
+- **Concentrated attacks.** Solver uses the game's single-combat damage distribution to estimate the remaining HP and kill probability after several attacks on one target. It keeps at most 12 sequences per layer, looks ahead up to 6 attacks and excludes repeated units and destination hexes. It reads the board again after each real attack. This estimate supplies a prior score for multi-turn planning. Later attacks only approximate advancement, status changes and scripted events. Targets with more than 160 HP, more than 12 damage outcomes or missing probabilities use the previous scoring method.
+- **Key characters.** Solver protects leaders, units marked as heroes, characters named in defeat conditions and some fixed-name story units. It usually allows only low-risk attacks from their current hex. On escort missions, companions such as Delfador can move and attack enemies blocking the route if retaliation and next-turn concentrated attacks pose little risk. Solver tries to send regular troops to cover threatened characters outside the keep or to defend the keep as enemies approach.
+- **Characters in danger.** Solver tries to shield the character or retreat and continues playing even if the threat remains lethal.
+- **Scenario objectives.** Alongside standard matches, Solver handles leaderless sides, some survival missions and signpost objectives. It has 8 predefined exit rules and recognizes some single-signpost and survival goals from English and Simplified Chinese objective text. With fog and shroud off, if Solver sees no enemy, recognized objective or higher-priority action, it waits for the outcome without ending the turn. If no end event arrives within 3 seconds, it asks you to continue manually.
+- **Timed escapes.** Solver estimates time remaining from known terrain and the designated character's movement costs. It compares advancing, detouring, retreating and clearing the way with escorts. It accepts more risk near the deadline and prioritizes a reachable exit. Multi-turn simulation checks the character, exit and remaining turns. See the [opening scenario of Heir to the Throne on Challenging](verification/MISSIONS.md).
+- **Keep defense.** In the first scenario of Dead Water, Solver favors recruiting magic users and sends experienced units back to defend. Priestesses can move and cast near the leader at low risk. The main force concentrates on enemies approaching the keep.
+- **Limitations.** Scripts can change terrain, enemies or victory conditions mid-action. Complex escorts, hidden objectives, item puzzles and multi-stage events may still require manual play. Risk estimates cannot guarantee survival. Save before takeover.
 
-- **征兵和召回**　每一步读取当前阵营和首领能招募的兵种，比较费用、现有部队数量及老兵等级与经验。游戏引擎会核验每次招募或召回。首选兵种受限时尝试其他选择，离开主堡后会寻找附近可用的安全主堡。
-- **围攻决策**　战役中根据游戏提供的单次战斗伤害分布，估算同一目标遭受多次攻击后的剩余血量和击杀概率。每层保留最多 12 条候选攻击序列，最多看 6 次攻击，排除重复单位和落脚格。每次实际出手后读盘重算。这个局部计算为跨回合规划提供先验评分，后续攻击估计没有完整模拟升级、状态变化和脚本事件。目标超过 160 血、伤害结果超过 12 种或概率列不可用时，该目标沿用原有评分。
-- **关键角色**　保护首领、英雄标记单位、匹配失败条件的角色，以及部分不可改名的剧情单位。通常只允许这些角色在原地低风险攻击。护送任务中，德法多等随行角色也可以移动后攻击挡路敌军，前提是反击和下一轮集火风险较低。敌人靠近主堡或重要角色在堡外遇险时，会尝试调普通部队掩护。
-- **角色遇险**　仍会尝试掩护和撤退。即使关键角色仍面临致命威胁，Solver 也会继续接管。
-- **关卡目标**　除常规对战外，支持无首领队伍、部分坚守任务和前往路标的任务。内置 8 个固定出口规则，另用中英文目标文字识别部分单一路标和生存目标。无雾无遮罩、没有可识别的敌人或目标且没有优先行动时，先等待游戏结算。3 秒内未收到终局事件才提示手动推进，等待期间不结束回合。
-- **限时突围**　根据已知地形和指定角色的移动消耗估算时间余量，比较前进、绕路、撤退和护卫开路。期限临近时会接受更高风险。指定角色能直接抵达就优先前往出口。跨回合推演会核对角色、出口和剩余回合。见[《王位继承人》挑战难度首关对照](verification/MISSIONS.md)。
-- **主堡防守**　《死水》首关会优先招募法术单位，安排有等级的部队回防。祭司可以在首领附近低风险移动施法，主力优先集火逼近主堡的敌军。
-- **限制**　脚本可能在行动过程中改变地形、敌军或胜负条件。复杂护送、隐蔽目标、物品解谜和多阶段事件仍可能需要你接手。风险估计不能保证角色存活。接管前建议先存档。
+### How local takeover works
 
-**English** — Open a local campaign on your turn and use the same **Take control** button. Solver recruits and recalls available units, protects identified story characters, and handles some escape and survival objectives. Confirm story prompts yourself. Initialize again after loading or changing scenarios. Save before takeover, especially for scripted missions.
+- This mode supports local human turns where debug commands are allowed. Standard matches require a friendly leader. Enemy leaders can be under fog. Campaigns support leaderless sides. Solver displays a message and stops if debug commands are unavailable, multiple game windows are open or the current output log is missing. This mode is unavailable in ordinary online matches.
+- Initialization uses the default [colon command bar](https://wiki.wesnoth.org/CommandMode) to check and enable debug as needed and load local Lua. Takeover wakes the existing handler through a request file and F8. The desktop app requires default shortcuts and file logging. If the command bar fails to open, dismiss game dialogs and check the shortcuts. Solver leaves the existing controllers and game installation intact. It neither starts a second game nor reads process memory.
+- Lua mode temporarily places scripts and reply files under `data/add-ons/WS…` in the current user data folder. It reads messages with the session ID from `logs/*.out.log`. A normal disconnect removes session files. The game log retains the board and units visible to the seat, objective text and action data. Review it before sharing.
+- Local initialization and actions can affect undo and replay. Initialize again after loading a save or changing scenarios. Standard advancement branches default to the first choice. Some story choices and confirmation dialogs still require manual input.
+- Timing starts when Solver reads the board and includes candidate generation, action selection in the EXE and the response. It stops before submission to Wesnoth, excluding movement and combat animations. The first decision on turn 1 has 10 seconds. The first decision of each later turn, including a mid-game takeover, has 5 seconds. Each other decision has 1 second. Solver discards a late action and reads the board again. It returns control after 10 timeouts in one session or one decision that takes at least 10 times its budget. Both timeout and roll mismatch counters reset on each takeover.
+- The desktop app uses WinForms with custom GDI+ drawing and sans-serif headings and body text. Switch between Simplified Chinese and English in the upper right.
 
-### 工作方式和限制
+### Campaign tests
 
-- 支持允许调试命令的本地人类回合。标准对战需要己方首领，敌方首领可在雾内，单人战役可识别无首领队伍。游戏不允许调试命令、出现多个游戏窗口或缺少本场输出日志时，程序会提示并停止接管。普通联网对局不支持此模式。
-- 初始化使用游戏默认的 [冒号命令栏](https://wiki.wesnoth.org/CommandMode) 检查并按需开启调试模式、载入本地 Lua。接管只通过请求文件和 F8 唤醒已有入口。窗口版需要默认快捷键和文件日志。如果未能打开命令栏，请先关闭游戏弹窗并检查快捷键。Solver 不会启动第二个游戏、替换任何一方的控制器、读取进程内存或修改游戏安装文件。
-- Lua 模式在当前用户数据目录的 `data/add-ons/WS…` 中临时放置脚本与应答文件，读取 `logs/*.out.log` 中带有本次会话标识的消息。正常断开时清理会话文件。游戏日志会保留该席位可见的棋盘、单位、任务文字和动作数据，分享日志前请先检查内容。
-- 本地初始化和操作可能影响撤销和回放。读档、切换场景后需重新初始化。标准分支升级默认选择游戏给出的第一项。部分剧情选项和必须由玩家确认的对话框仍需自行处理。
-- 计时从读盘开始，包含候选动作计算、EXE 选招和回传，在提交动作给引擎前结束。移动和战斗动画不计时。第 1 回合接管首步限 10 秒，此后每回合首步限 5 秒（包括中途接管的首步），其余每步限 1 秒。决策超时会丢弃本次动作并重新读盘。一次接管内累计超时 10 次，或单次耗时达到该步时限的 10 倍，才因超时交还控制。重新接管时，超时与投点不符两个计数器均归零。
-- 程序使用 WinForms 和 GDI+ 自绘，标题与正文使用无衬线字体。右上角可切换 **中文 / EN**。
+The [campaign action log](verification/campaign-actions.csv) covers two runs in the stock game during development. Positions use `x-y`. Timing stops before action submission. A tester advanced dialogs. The measurements exclude dialog waits and animations.
 
-### 战役实测
-
-[战役逐步记录](verification/campaign-actions.csv) 来自开发期间两次原版游戏测试。表中的位置用 `x-y` 表示，计时结束于提交动作之前。对话由测试者推进，等待对话和播放动画均不计时。
-
-| 原版关卡 | 测试范围和结果 |
+| Mainline scenario | Scope and outcome |
 | --- | --- |
-| 《死水》第一关「入侵！」 | 在 NIGHTMARE 存档副本中，旧版前四回合招募 0 个单位。改进后首回合招募 6 个、前四回合共 12 个。首领第 12 回合撤离主堡，累计招募 24 个。该次测试在第 15 回合战败。 |
-| 《王位继承人》第一关「受困的精灵」 | 首回合招募 8 个单位，第 11 回合科纳德到达 (1,1)，德法多存活，游戏判定胜利。 |
+| Dead Water opening, Invasion! | On a copy of a NIGHTMARE save, the original version recruited 0 units in the first four turns. The revised version recruited 6 on the first turn and 12 over the first four turns. The leader left the keep on turn 12. Solver recruited 24 units in total and lost on turn 15. |
+| Heir to the Throne opening, The Elves Besieged | Solver recruited 8 units on the first turn. On turn 11, Konrad reached (1,1) with Delfador alive. Wesnoth declared victory. |
 
-上述记录采集后新增了遇险交还功能。用同一份第 15 回合危局存档复测，程序在 (16,4) 标出风险并停止，没有提交结束回合。此项验证仅说明能在该局交还控制，未验证能从该局翻盘。
+**Historical behavior.** A later build introduced a handoff when a key character was in danger. On the same turn 15 save, that build flagged the danger at (16,4) and stopped before ending the turn. The test established that control returned to the player. Whether the position could be won remained open. Current builds keep playing when a character is in danger.
 
-### 当前默认策略 search
+### Default search policy
 
-接管、陪练和 CLI 共用 `search`。本地对战默认双方开雾，接管遵循当前对局已有的视野设置。所有策略都按己方视野读取单位，地图遮罩下的地形不进入棋盘，村庄使用最后观察到的归属。失联的敌军只依据最后一次观测推测，无法直接作为真实攻击目标。旧的 `--vision full` 会报参数错误。
+Takeover, practice and the CLI share `search`. Standalone games default to fog for both sides. Takeover follows the game's existing visibility settings. All policies read units from the player's perspective, omit terrain under shroud and use the last observed owner of each village. Estimates for enemies lost from sight rely on their last observation. They cannot be targeted directly. The former `--vision full` option now returns an argument error.
 
-用 `./scripts/tests/test-engine.ps1` 检查两个 EXE 的决策接口。安装 Wesnoth 且本地 Git 历史包含 `e1e3081` 时，可以运行 `./scripts/tests/test-parity.ps1` 和 `./scripts/tests/test-parity.ps1 -Campaign`。这两项无窗口测试让旧版 Lua 和新版 C# 观察同一局小村，逐步比较送入搜索器的数据，仅忽略随耗时变化的预算，并检查实际动作是否在旧版候选中。`-Campaign` 使用战役规则，正式战役关卡请用下方的独立测试。
+Run `./scripts/tests/test-engine.ps1` to check the decision interface in both executables. If Wesnoth is installed and local Git history includes `e1e3081`, run `./scripts/tests/test-parity.ps1` and `./scripts/tests/test-parity.ps1 -Campaign`. These headless tests feed the earlier Lua and current C# implementations the same Hamlets game. They compare search inputs step by step, ignoring only the time-dependent budget, and check whether the actual move was among the older candidates. `-Campaign` applies campaign rules. Use the separate tests below for mainline campaign scenarios.
 
-所有入口调用同一套 [C# 决策引擎](src/Decision.cs)。[棋盘和规则接口](src/Position.cs) 提供可见状态、招募合法性、路径及战斗分布。Lua 模式向游戏查询这些数据。原版窗口通过存档和画面重建棋盘，用[本地规则](gui/StockAdapter.cs)和[战斗模拟](gui/StockCombat.cs)估算。罕见地形、技能、脚本、召回和屏幕识别会造成输入差异。普通对局中途接管时，如果已知地图公开的出生主堡，Solver 会把它当作回防目标。战役沿用角色和任务规则。
+All entry points use the same [C# decision engine](src/Decision.cs). The [position and rules interface](src/Position.cs) provides visible state, recruitment legality, paths and combat distributions. Lua mode queries Wesnoth directly. Stock game reconstructs the board from saves and the screen and estimates outcomes with [local rules](gui/StockAdapter.cs) and [combat simulation](gui/StockCombat.cs). Rare terrain, abilities, scripts, recalls and screen recognition can change the inputs. When taking over a standard game in progress, Solver uses the map's public starting keep as the fallback defense point if known. Campaigns retain their character and objective rules.
 
-- **回合规划**　C# 生成招募、召回、移动和攻击候选，在轻量棋盘上搜索多单位行动序列，限制同一单位和目标格的使用。按可用单位、威胁和预算调整束宽，上限为 160。常规和长预算决策的同回合展开上限分别为 42,000 和 90,000。实际执行第一步后重新观察，处理战斗随机性和新出现的敌军。
-- **双方集火**　己方攻击读取引擎给出的伤害分布。敌方回复按可见单位的下回合可达格、武器、地形防御、抗性和昼夜估算。卷积合并连续命中，死亡概率保留在生命耗尽的格子。对同一目标，攻击者和相邻攻击位置都不能重复使用。
-- **分层蒙特卡洛树搜索**　UCT 依次选择战术目标、整套行动和对手的集火目标，再抽样战斗结果。评分结合兵力差、伤亡、经济、回合数、任务进度和迷雾风险。敌方选招时倾向于降低我方得分。
-- **跨回合搜索**　按单位能否互相支援划分战区。模拟双方整轮行动、昼夜、治疗、占村、收入、维护费和招募。Expectiminimax 交替选择双方的区域策略，并对抽样结果取期望。Star1 根据剩余概率的评分上下界提前结束无望的分支。
-- **选择性加深**　普通交战最多推演 5 个半回合，长预算交战最多 6 个，包括我方当前行动。没有失联敌军时，先让所有入选方案算完 3 层，再逐步收窄到前 3 和前 2 个方案。可能斩杀、升级或危及重要角色的局面额外延伸 1 到 2 层。关键角色按最差 5% 结果的额外风险计分。
-- **迷雾推理**　根据最近三回合最后可见的移动力和地形代价推测位置，每个敌人最多重采样 128 次。己方探明空地后立即排除相应位置。信息集蒙特卡洛树搜索（ISMCTS）最多对 12 个失联单位联合采样，比较侦察、交战和避险的收益。
-- **复用**　每次选招用 Zobrist 哈希缓存至多 16,384 个完整节点。下一步只有在同回合、连续请求、实盘符合预期且候选仍合法时，才用上一次的访问次数引导新搜索。
-- **限时**　强制招募、救援或唯一候选可直接执行。搜索根据可用时间和交战复杂度分配预算，时间紧张时使用最近一层完整方案。候选数据超过通信上限或缺少关键概率时保留较浅的决策。动画不计入接管思考时间。
+- **Turn planning.** C# generates recruit, recall, move and attack candidates and searches sequences of actions by multiple units on a lightweight board. It limits reuse of units and destination hexes. Beam width adapts to available units, threats and time, up to 160. Same-turn expansion is capped at 42,000 for ordinary decisions and 90,000 for longer budgets. After executing the first step, Solver reads the board again to account for random outcomes and newly visible enemies.
+- **Concentrated attacks on both sides.** Friendly attacks use the engine's damage distributions. Enemy responses depend on visible units' next-turn reach, weapons, terrain defense, resistances and time of day. Convolution combines successive hits and keeps lethal probability in the zero-HP bin. Against one target, each attacker and adjacent attack hex can be used only once.
+- **Hierarchical Monte Carlo tree search.** UCT selects a tactical objective, a complete sequence of actions and a target for the enemy's concentrated attack, then samples combat results. Scoring combines relative force strength, casualties, economy, turn count, mission progress and fog risk. Enemy choices favor lower scores for our side.
+- **Multi-turn search.** Units that can support each other form sectors. The simulation covers full turns for both sides, time of day, healing, village capture, income, upkeep and recruitment. Expectiminimax alternates between the sides' sector strategies and averages sampled outcomes. Star1 uses upper and lower score bounds on the remaining probability to prune unpromising branches.
+- **Selective deepening.** Ordinary engagements look ahead up to 5 plies, longer searches up to 6, including our current action. When all known enemies are in sight, each shortlisted plan goes through 3 plies. The search then narrows to the top 3 and finally the top 2. Potential kills, advancements or threats to key characters extend the search by 1 to 2 plies. Scoring adds a risk penalty for the worst 5% of outcomes for key characters.
+- **Fog inference.** Solver infers enemy positions from movement last observed within three turns and terrain costs. It resamples up to 128 times per enemy and immediately excludes hexes confirmed empty. Information set Monte Carlo tree search (ISMCTS) jointly samples up to 12 enemies lost from sight to compare scouting, fighting and avoiding danger.
+- **Reuse.** Zobrist hashing caches up to 16,384 complete nodes per decision. The next search uses previous visit counts only for consecutive requests in the same turn when the actual board matches the expected state and the candidates remain legal.
+- **Deadlines.** Forced recruits, rescues and sole candidates can proceed immediately. Solver allocates search time by budget and engagement complexity and uses the last complete layer when time runs short. If candidate data exceeds the communication limit or key probabilities are missing, it keeps the shallower decision. Takeover timing excludes animations.
 
-模拟采用本步可生成的候选和敌方可达范围。临时让路后才出现的走法需要下次读盘才能发现。对方的存款和可招单位由可见信息估算，多个敌对阵营合并建模。区域策略和战斗抽样没有穷举全部走法、特殊技能和剧情事件。历史战绩使用的不同视野及算法见各自报告。
+The simulation uses currently available candidates and enemy reach. A move that becomes possible only after another unit vacates a hex appears on the next board read. Solver estimates enemy gold and recruit options from visible information and models multiple hostile sides together. Sector strategies and combat samples cover a subset of moves, abilities and story events. Each historical report documents its own visibility rules and algorithms.
 
-[战役与小村回归](verification/MISSIONS.md) · [跨回合搜索逐局记录](verification/HORIZON.md) · [复测及调参方法](#离线调参)
+[Campaign and Hamlets regression tests](verification/MISSIONS.md) · [Multi-turn search results](verification/HORIZON.md) · [Retesting and tuning](#offline-tuning)
 
-### 早期 rollout 策略
+### Earlier rollout policy
 
-CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原有全图读取已经移除。
+Use `--policy rollout` for CLI comparisons. This section describes the earlier scoring and sampling method. Full-map access has since been removed.
 
-- 局面评分结合单位价值、剩余生命、村庄归属、我方金币和剩余回合。在有路标任务时，评分还会考虑护送进度。护送路径使用地形代价、敌方可达范围及敌方驻守主堡的位置。护卫的集结点随角色前进。
-- 每次从原策略中取最多 12 个高分候选。先为每个候选抽样 16 次，再用 UCB1 把余下的模拟次数分给有潜力或尚未充分探索的选项，每步总计最多 768 次。程序只执行第一步，行动结束后重读棋盘。
-- 每次模拟包含本次行动、至多一次可行的友军补击，以及根据威胁图估算的敌方下一轮反扑。抽样使用单独的伪随机数流，不消耗游戏的随机数。双方的单次战斗结果分别抽样，未建模全部相关性。敌军反扑没有逐个枚举真实走法。
-- 只有一个候选、强制招募或救援时直接沿用原有选择。缺失关键概率或消息过长时回到原评分。日志中的 `rollout_inputs` 统计带有模拟数据的决策请求，不能用它推算改变了多少次选招。
+- Position scores combine unit value, remaining HP, village ownership, friendly gold and turns left. Signpost missions also reward escort progress. Escort routes account for terrain costs, enemy reach and enemy-held keeps. Escort rally points advance with the character.
+- Solver takes up to 12 high-scoring candidates from the original policy. It samples each 16 times, then uses UCB1 to allocate remaining simulations to promising or underexplored options, up to 768 simulations per decision. It executes only the first step and reads the board again.
+- Each simulation includes the current action, up to one feasible allied follow-up and an estimate of the next enemy response from the threat map. Sampling uses a separate pseudorandom stream and leaves Wesnoth's random sequence untouched. The two sides' combat outcomes are sampled separately, so some correlations are omitted. The response model approximates enemy moves.
+- A sole candidate, forced recruit or rescue retains the original choice. Missing key probabilities or oversized messages cause a return to the original score. The `rollout_inputs` log field counts decision requests carrying simulation data. It cannot measure how often sampling changed a move.
 
-[本轮无界面对照](verification/ROLLOUT.md) · [逐局数据](verification/rollout.csv)
+[Headless comparison](verification/ROLLOUT.md) · [Game results](verification/rollout.csv)
 
-以下为复测示例。请先构建两个 EXE，或使用本分支中的版本。战役脚本需要本地原版游戏数据。设置 `WESNOTH_EXE` 可以指定安装路径。
+Build both executables or use the versions on this branch before running the examples. Campaign scripts need local game data. Set `WESNOTH_EXE` to specify the installation path.
 
 ```powershell
 .\scripts\benchmarks\bench-campaign.ps1 -Scenario DW -Difficulty HARD -Seed 301 -Label old -Baseline
@@ -152,75 +148,73 @@ CLI 可用 `--policy rollout` 对照。以下介绍旧版评分与抽样，原�
 .\archive\scripts\bench.ps1 -Maps hamlets -Seed 18713 -Policy rollout -Output verification/run-hamlets-new
 ```
 
-战役脚本的 `-Baseline` 保留上一版的束搜索，同时关闭蒙特卡洛评分和护送改进。`-ExpectedDamageOnly` 还会关闭概率束搜索。小村 1v1 的 `-Policy baseline` 使用对战原评分。批测请为每轮选择新输出目录。
+For campaign scripts, `-Baseline` keeps the previous beam search and turns off Monte Carlo scoring and escort improvements. `-ExpectedDamageOnly` also disables the probability beam search. For Hamlets 1v1, `-Policy baseline` selects the original duel scoring. Use a new output directory for each batch.
 
-### 历史战役束搜索实测
+### Historical campaign beam search tests
 
-在 Wesnoth 1.18.8 的《死水》第一关「入侵！」中，分别测试每档难度的 6 个种子。对手是这关的亡灵阵营，由原版 AI 控制。测试在独立的本地无界面进程中进行，沿用已安装的地图、剧情事件、征兵上限和难度配置。为使用引擎的无界面入口，脚本在临时目录把这关转换为双 AI 场景。电脑控制、升级选择和随机过程可能与游戏窗口中的人类回合有差异。
+We tested 6 seeds per difficulty in Invasion!, the opening scenario of Dead Water in Wesnoth 1.18.8. The stock AI controlled the opposing Undead side. Isolated headless processes used the installed map, story events, recruitment limits and difficulty settings. To use the headless interface, the script converted the scenario to a two-AI game in a temporary folder. Computer control, advancement choices and random events can differ from a human turn in the game window.
 
-| 难度 | 原策略通关 | 束搜索通关 |
+| Difficulty | Original wins | Beam search wins |
 | --- | ---: | ---: |
 | EASY | 6/6 | 6/6 |
 | NORMAL | 5/6 | 6/6 |
 | HARD | 1/6 | 5/6 |
 | NIGHTMARE | 0/6 | 0/6 |
-| 合计 | 12/24 | 17/24 |
+| Total | 12/24 | 17/24 |
 
-[逐局数据](verification/strength.csv) 中，`base` 使用 `cb9f80a` 的 Lua 候选和原有期望伤害算法，`beam` 使用 `dbe71b3` 的概率束搜索。每档种子均为 73、101、167、211、281、353。只有引擎报告第 1 方获胜且记录敌方首领死亡才计为通关。其余各局都因关键角色遇险交还控制，记为 `handoff`，后续引擎结果不计入。相同种子下观察到不同的敌军行动。样本仅覆盖一关，无法推算其他战役的胜率。
+In the [per-game data](verification/strength.csv), `base` uses the Lua candidates and original expected-damage method from `cb9f80a`. The `beam` runs use the probability beam search from `dbe71b3`. Each difficulty used seeds 73, 101, 167, 211, 281 and 353. A win required both a side 1 victory reported by Wesnoth and a recorded enemy leader death. Every other game returned control when a key character was in danger. We recorded these as `handoff` and ignored subsequent game outcomes. Enemy actions varied even with the same seed. These results cover a single scenario and cannot predict win rates in other campaigns.
 
-束搜索版共提交 8,925 次决策，开局首步、后续回合首步、普通步最长分别为 36、54、67 毫秒，未记录超时或跳过。以下命令可在当前源码和对应的图形版 EXE 上复测。加 `-ExpectedDamageOnly` 可关闭概率列，使用原评分方式。`-Trace` 会在结束后用最多 128 组相同候选比较两种算法的选择。原始日志位于 `scratch/strength/`，相同难度、标签和种子的复测会覆盖该份日志。
+The beam search build submitted 8,925 decisions. Maximum times for the opening decision, later turn openers and ordinary decisions were 36, 54 and 67 ms respectively. No timeouts or skips were recorded. Use the following commands with the current source and matching desktop executable. Add `-ExpectedDamageOnly` to disable probability columns and use the original scoring. After the run, `-Trace` compares both algorithms on up to 128 identical candidate sets. Reusing the same difficulty, label and seed overwrites the corresponding raw log in `scratch/strength/`.
 
 ```powershell
 .\scripts\benchmarks\bench-campaign.ps1 -Difficulty HARD -Seed 73 -Label beam -Trace
 .\scripts\benchmarks\bench-campaign.ps1 -Difficulty HARD -Seed 73 -Label base -ExpectedDamageOnly
 ```
 
-### 接管实测
+### Live takeover test
 
-在 Steam 版 1.18.8 的「破败通路」上，先打开本地对局，再启动 Solver。第 1 方亡灵军团对第 2 方保王党人（原版 AI），游戏在第 27 回合判定我方获胜。[逐步记录](verification/live-takeover.csv) 包含 21 次招募、120 次移动、62 次攻击和 26 次结束回合。229 次决策都有对应的引擎执行记录，超时和跳过均为 0。本局仅验证接管流程，对参考 AI 的独立测试见[三组对照](verification/ROLLOUT.md) · [历史对局报告](archive/verification/REPORT.md)。
+We opened a local game on Ruined Passage in the Steam edition of Wesnoth 1.18.8, then started Solver. Side 1 (Undead) defeated side 2 (stock AI Loyalists) on turn 27. The [action log](verification/live-takeover.csv) records 21 recruits, 120 moves, 62 attacks and 26 end-turn commands. All 229 decisions had matching execution records, with 0 timeouts and 0 skips. This test covered takeover. For separate reference AI results, see the [three-way comparison](verification/ROLLOUT.md) and [historical report](archive/verification/REPORT.md).
 
-| 决策 | 次数 | 最长用时 | 限时 |
+| Decision | Count | Maximum | Limit |
 | --- | ---: | ---: | ---: |
-| 开局首步 | 1 | 51 ms | 10,000 ms |
-| 后续回合首步 | 26 | 261 ms | 5,000 ms |
-| 普通步 | 202 | 45 ms | 1,000 ms |
+| Game opener | 1 | 51 ms | 10,000 ms |
+| Later turn openers | 26 | 261 ms | 5,000 ms |
+| Ordinary decisions | 202 | 45 ms | 1,000 ms |
 
-## 独立陪练模式
+## Standalone practice
 
-只有显式指定 `--duel` 才会打开旧的陪练配置窗口。这个入口会在启动对局后另外打开无窗口的游戏进程。
+Pass `--duel` to open the original practice setup window. Starting a match launches a separate headless game process.
 
 ```powershell
 .\release\WesnothSolver.exe --duel
 ```
 
-| 简体中文 | English |
+| English | Simplified Chinese |
 | --- | --- |
-| ![中文设置](docs/gui-zh.jpg) | ![English setup](docs/gui-en.jpg) |
+| ![Practice setup in English](docs/gui-en.jpg) | ![Practice setup in Simplified Chinese](docs/gui-zh.jpg) |
 
-- 右上角的 **中文 / EN** 随时切换语言，保留本局的配置和进度。首次启动默认中文。语言和游戏路径保存在 `%LOCALAPPDATA%\WesnothSolver\settings.txt`。
-- 点击左下角的状态文字可选择游戏安装目录里的 `wesnoth.exe`。地图来自本机游戏数据，八个场景选项中，蛇怪之穴的两个版本使用同一张地形图。
-- 通过地图下方的左右箭头切换场景，选择双方阵营、JonAi 或原版 AI、先后手。默认设置与 CLI 一致，种子为 1，回合上限为 60。可用 Tab 移动焦点，上下键切换选项，F4 展开菜单。
-- 点击 **开始对局** 后，蓝色代表我方，红色代表敌方，菱形标记首领。地图与部队、村庄、金币数据来自我方最近一次决策前的可见局面。敌方行动期间和终局可能仍显示上一个快照，胜负以引擎判定为准。[查看对局截图](docs/match-zh.jpg)
-- 点击 **停止对局** 或关闭窗口会终止本局启动的游戏进程并清理临时文件。结束后可以返回设置再开一局。
+- Switch languages at any time in the upper right without losing the match settings or progress. The first launch defaults to Simplified Chinese. Choose **EN** in the title bar to switch to English. Solver saves the language and game path in `%LOCALAPPDATA%\WesnothSolver\settings.txt`.
+- Click the status text in the lower left to locate `wesnoth.exe` in the installation directory. Maps come from the local game data. Of the eight scenario options, both versions of Caves of the Basilisk share the same terrain map.
+- Use the arrows below the map to switch scenarios. Select the factions, JonAi or stock AI, and turn order. Defaults match the CLI, with seed 1 and a 60-turn limit. Use Tab to move focus, the up and down arrow keys to change a choice and F4 to expand a menu.
+- Click **Start match**. Blue marks your side, red marks enemies and diamonds mark leaders. The map, units, villages and gold reflect the visible position before your most recent decision. During enemy turns and after the game ends, the previous snapshot may remain on screen. Wesnoth determines the outcome. [Match screenshot in Simplified Chinese](docs/match-zh.jpg)
+- Click **Stop match** or close the window to terminate the game process for this match and clean up its temporary files. Return to setup to start another game.
 
-**English** — To run separate practice matches, start `WesnothSolver.exe --duel` and choose **EN** in the title bar. Click the bottom-left status to locate `wesnoth.exe` if needed. Select a scenario, factions, opponent and turn order, then choose **Start match**. The map shows units visible to your side at the latest decision. **Stop match** ends the local game.
+### Hamlets 1v1 with equal visibility
 
-### 小村 1v1 同等视野测试
+On 2026-12-13, we ran Wesnoth 1.18.8 headless with the then-current `rollout` policy and a 60-turn limit. Each group included two mirror matches per faction for Loyalists, Rebels, Northerners, Undead and Drakes. Solver played once from each seat. The corresponding seeds were 261213 through 261217.
 
-2026-12-13，Wesnoth 1.18.8 无界面运行，当时的 Solver 使用 `rollout` 策略，回合上限 60。每组用保王党人、精灵、北方民族、亡灵、龙族各打两场。双方使用相同阵营，Solver 先后手各一次。对应种子为 261213 至 261217。
-
-| 对手 | 战争迷雾 | 先手胜场 | 后手胜场 | 总计 | 胜率 |
+| Opponent | Fog of war | First-seat wins | Second-seat wins | Total | Win rate |
 | --- | --- | ---: | ---: | --- | ---: |
-| 交付包参考 AI | 双方开启 | 4/5 | 5/5 | 9 胜 1 负 | 90% |
-| 原版 RCA | 双方关闭 | 5/5 | 5/5 | 10 胜 0 负 | 100% |
+| Bundled reference AI | On for both | 4/5 | 5/5 | 9 wins, 1 loss | 90% |
+| Stock RCA | Off for both | 5/5 | 5/5 | 10 wins, 0 losses | 100% |
 
-参考 AI 按己方视野读取单位。该组 10 场 Solver 首次决策时均看不到敌军。根据 [Wesnoth 的 SideWML 文档](https://wiki.wesnoth.org/SideWML)，原版 AI 忽略战争迷雾，所以对阵 RCA 时双方都关闭迷雾。两组都关闭地图遮罩。Solver 在两组都按己方可见性读取单位，雾内村庄使用上次观察到的归属，未见敌方首领时用地图上的城堡估计方向。
+The reference AI reads units visible to its side. Solver saw no enemies on the first decision in any of those 10 games. The [Wesnoth SideWML documentation](https://wiki.wesnoth.org/SideWML) states that the stock AI ignores fog, so we disabled fog for both sides against RCA. Shroud was off in both groups. Solver read units visible to its side, used last-known village ownership under fog and inferred direction from castles when the enemy leader was unseen.
 
-共 3,274 次决策，开局首步、后续回合首步和普通步的最大用时依次为 76、72、79 毫秒。没有超时、回退或跳过。唯一一负发生在龙族先手第 23 回合。每组只有 10 局，两个对手的迷雾条件不同。此前 11/12 使用全图信息和自动选阵营，不能据此单独推算视野带来的收益。
+Across 3,274 decisions, the maximum times for game openers, later turn openers and ordinary decisions were 76, 72 and 79 ms respectively. There were no timeouts, fallbacks or skips. The only loss came on turn 23 with Drakes moving first. Each group had just 10 games, with different fog settings for the two opponents. The earlier 11/12 result used full visibility and automatic faction selection, so it cannot isolate the benefit of visibility.
 
-[逐局数据](verification/vision.csv) · [开局和判胜日志摘录](verification/vision-evidence.txt) · [上轮测试](verification/ROLLOUT.md)
+[Game results](verification/vision.csv) · [Opening and outcome log excerpts](verification/vision-evidence.txt) · [Previous tests](verification/ROLLOUT.md)
 
-复跑需要 PowerShell 7。每次运行使用新的输出目录，脚本在结束时自动校验结果。保留原 EXE 和输出目录即可再次核对日志。
+Reproduction requires PowerShell 7. Use a fresh output directory for each run. The script checks the results automatically when it finishes. Keep the original executable and output directory to verify the logs again.
 
 ```powershell
 $run = "scratch/vision-$(Get-Date -Format yyyyMMdd-HHmmss)"
@@ -228,78 +222,78 @@ $run = "scratch/vision-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\scripts\benchmarks\verify-vision.ps1 -Directory $run
 ```
 
-## 命令行版
+## Command line
 
-在本目录打开 PowerShell，运行一场 1 对 1 对局。
+Open PowerShell in the repository root and start a 1v1 match.
 
 ```powershell
 .\release\WesDuel.exe play
 ```
 
-默认在自由之地先手对战 JonAi，敌方为保王党人（Loyalists）。下例将我方放在第 2 席，显示每一步。
+By default, Solver moves first on The Freelands against JonAi playing Loyalists. The following example puts Solver in seat 2 and traces each decision.
 
 ```powershell
 .\release\WesDuel.exe play --map ruined --side 2 --enemy Rebels --seed 42 --trace
 ```
 
-若游戏不在程序自动查找的路径，可用 `--wesnoth` 指定文件，也可以设置当前 PowerShell 会话的环境变量。
+If Solver cannot find the game automatically, specify the file with `--wesnoth` or set the environment variable for the current PowerShell session.
 
 ```powershell
 $env:WESNOTH_EXE = 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 .\release\WesDuel.exe play --map basilisk --enemy Knalgan --faction Undead
 ```
 
-程序启动一个无窗口的本地游戏进程。它不能接管已打开的对局，也不连接联机服务器。每局在系统临时目录单独解包，结束时清理。用 Ctrl+C 中止当前对局。
+The CLI launches a local headless game process. It cannot take over an open game or connect to an online server. Each match uses a separate system temporary folder that is cleaned up afterwards. Press Ctrl+C to stop the current match.
 
-## 参数
+## Options
 
-| 参数 | 含义 |
+| Option | Meaning |
 | --- | --- |
-| `--map` | `freelands`、`ruined`、`basilisk`、`statues`、`weldyn`、`hamlets`、`sullas`、`den` |
-| `--side` | 我方席位 1 或 2，默认 1 |
-| `--enemy` | 对手阵营，默认 `Loyalists` |
-| `--faction` | 我方阵营，默认 `auto`。对 `Rebels` 选 `Drakes`，其余选 `Undead` |
-| `--opponent` | `JonAi` 对交付包中的参考 AI，`default` 对游戏自带 RCA。旧参数 `teacher` 仍可用，结果行保留 `opponent=teacher` |
-| `--vision` | `fog` 默认双方开雾，`open` 双方关雾。两种模式都按己方视野读取单位，独立对局要求双方关闭地图遮罩 |
-| `--policy` | `search` 默认进行回合搜索和 UCT，`rollout` 使用单步抽样，`baseline` 使用早期对战评分 |
-| `--weights` | `search` 的六个权重，逗号分隔，详见下方离线调参 |
-| `--capture` | 每回合最多输出两组己方视野内的数字局面供离线训练，`--quiet` 会关闭输出 |
-| `--turns` | 回合上限，默认 60。到上限时按引擎判定和棋 |
-| `--seed` | 传给引擎的随机种子，默认 1。同一种子仍可能得到不同的首领、战斗结果和行动序列 |
-| `--trace` | 输出加载记录、每步用时、坐标和攻击结果 |
-| `--quiet` | 正常情况仅输出一行 `RESULT` |
-| `--help` | 列出用法，例如 `.\release\WesDuel.exe --help` |
+| `--map` | `freelands`, `ruined`, `basilisk`, `statues`, `weldyn`, `hamlets`, `sullas`, `den` |
+| `--side` | Solver's seat, 1 or 2. Defaults to 1. |
+| `--enemy` | Opponent's faction. Defaults to `Loyalists`. |
+| `--faction` | Solver's faction. The default `auto` selects `Drakes` against `Rebels` and `Undead` otherwise. |
+| `--opponent` | `JonAi` selects the bundled reference AI. `default` selects the game's RCA. The legacy `teacher` alias still works and the result line retains `opponent=teacher`. |
+| `--vision` | `fog` (default) enables fog for both sides. `open` disables it for both. Each side reads the units it can see. Standalone matches require shroud off for both sides. |
+| `--policy` | `search` (default) uses turn search and UCT, `rollout` samples single actions and `baseline` uses the original duel scoring. |
+| `--weights` | Six comma-separated weights for `search`. See [Offline tuning](#offline-tuning). |
+| `--capture` | Output up to two numeric positions per turn from the player's perspective for offline training. `--quiet` suppresses this output. |
+| `--turns` | Turn limit, default 60. Wesnoth declares a draw at the limit. |
+| `--seed` | Random seed passed to Wesnoth, default 1. The same seed can yield different leaders, combat outcomes and action sequences. |
+| `--trace` | Print loading details, decision times, coordinates and attack results. |
+| `--quiet` | Normally print a single `RESULT` line. |
+| `--help` | Show usage, for example `.\release\WesDuel.exe --help`. |
 
-双方阵营支持 `Undead`、`Loyalists`、`Rebels`、`Northerners`、`Drakes`、`Knalgan`。采用游戏默认时代和地图开局设置。
+Both sides support `Undead`, `Loyalists`, `Rebels`, `Northerners`, `Drakes` and `Knalgan`. Matches use the Default era and the map's starting settings.
 
-原版蛇怪洞穴有一个只放置石像的隐藏第 3 方。交付包按阵营数选择算法，原图会触发混战分支。`statues` 保留原图原场景。`basilisk` 使用原图的地形、昼夜和后手初始村庄，去掉石像及第 3 方，使参考 AI 进入 `duel` 分支。`ruined` 直接运行原版 Ruined Passage。
+The original Caves of the Basilisk scenario has a hidden third side containing only statues. The bundled opponent selects its algorithm by side count, so the original map triggers its free-for-all branch. Use `statues` to keep the original scenario. The `basilisk` variant preserves the terrain, time of day and starting villages for the second player. Removing the statues and third side selects the reference AI's `duel` branch. The `ruined` option runs the stock Ruined Passage scenario directly.
 
-## 命令行和独立陪练模式的运行方式
+## How the CLI and standalone practice work
 
-- EXE 通过 `--multiplayer` 和 `--ai-config` 启动引擎。Lua 发送可见棋盘。EXE 按需批量查询规则，最后返回动作和坐标。每批带步骤和批次序号，应答只作为数据解析。
-- 独立陪练和 CLI 默认双方开启战争迷雾。`--vision open` 在创建独立对局时对双方关闭迷雾，无法用来更改已打开的游戏。程序没有改写金钱、生命值、战斗结果、敌方代码或胜负判定。
-- Lua 调用原生寻路、战斗模拟和动作检查。EXE 评估集火、夺村、治疗、掩护和首领风险，用六个相邻格的位掩码排除重复的攻击者或站位。游戏确认动作合法后执行，下一步重新读盘。
-- 每次候选动作的评估与执行合并计时。招募、移动、移动后攻击、结束回合各计一次。首步限 10 秒，之后每回合第一步 5 秒，其他步 1 秒。游戏加载、敌方思考不计入我方步时。普通步为通信、执行和系统调度预留时间，在剩余预算内搜索，常规交战给 EXE 最多 460 毫秒，涉及关键单位安全时最多 680 毫秒。回合首步的搜索预算可放宽至 3 秒，开局首步至 6.5 秒。超时丢弃动作。外层计时器在动作卡死时中止该局，记为错误。Windows 调度无法提供硬实时保证。
-- 制胜攻击可能令引擎在 Lua 回调返回前直接结束，此时使用 EXE 收到动作开始和胜负消息之间的时间，日志标记为 `terminal`。
+- The executable starts Wesnoth with `--multiplayer` and `--ai-config`. Lua sends the visible board. The executable submits rule queries in batches as needed and returns the action and coordinates. Each batch includes a step and batch number. Replies are parsed strictly as data.
+- Standalone practice and the CLI enable fog for both sides by default. `--vision open` turns fog off for both sides when creating a standalone match. It cannot change an existing game. These modes leave gold, HP, combat outcomes, opponent code and victory conditions untouched.
+- Lua uses native pathfinding, combat simulation and action validation. The executable evaluates concentrated attacks, village captures, healing, cover and leader risk. A bitmask of the six adjacent hexes helps exclude repeated attackers or positions. Wesnoth checks legality and executes the action. Solver reads the board again for the next step.
+- Timing covers evaluation and execution together. Each recruit, move, move-and-attack or end-turn command counts as one step. The game opener has 10 seconds, each later turn opener 5 seconds and each other step 1 second. Game loading and opponent thinking time are excluded. Ordinary steps reserve time for communication, execution and scheduling. Search can use up to 460 ms in ordinary combat and up to 680 ms when key units are at risk. The search budget can reach 3 seconds for a turn opener and 6.5 seconds for the game opener. Solver discards late actions. An outer timer aborts a stalled game and records an error. Windows scheduling offers no hard real-time guarantee.
+- A winning attack can end the game before the Lua callback returns. In that case the executable measures the interval between receiving the action-start message and the outcome message. The log marks the step as `terminal`.
 
-## 看懂结果
+## Reading the results
 
-`RESULT win`、`loss`、`draw` 表示引擎判定的胜、负、和。正常完成退出码为 0。参数、引擎、对手身份校验或限时异常返回 2。对战参考 AI 时必须同时看到配置加载成功以及 `arena_bot` 动作实际执行的记录。
+`RESULT win`, `loss` and `draw` report Wesnoth's verdict. Normal completion returns exit code 0. Argument, engine, opponent verification and timing errors return 2. For reference AI games, the log must confirm both successful configuration loading and actual execution of `arena_bot` actions.
 
-| 字段 | 含义 |
+| Field | Meaning |
 | --- | --- |
-| `turn`、`steps` | 引擎结束回合编号和我方决策次数。到达回合上限时，结束编号可能是上限加 1 |
-| `first_ms`、`turn_ms`、`step_ms` | 对局首步、后续回合首步、普通步各自的最大用时 |
-| `over`、`fallback`、`skipped` | 超时、旧版 Lua 回退（保留字段，现为 0）、未产生状态变化的执行次数 |
-| `wall_s`、`elapsed_ms` | 游戏进程持续秒数、我方步时总和（毫秒） |
-| `cli_cpu_ms`、`cli_peak_mb` | EXE 的 CPU 时间和进程峰值工作集（MiB） |
-| `game_peak_mb` | 每回合读取的游戏进程峰值工作集最大值（MiB），包括双方 Lua 和引擎，可能漏掉最后一次采样后的峰值 |
-| `policy`、`weights` | 实际搜索策略及权重。`none` 表示该策略不用这组参数 |
-| `teacher_actions` | 引擎记录的参考 AI 动作次数 |
+| `turn`, `steps` | Final turn number reported by Wesnoth and Solver's decision count. The final turn number can be 1 above the turn limit. |
+| `first_ms`, `turn_ms`, `step_ms` | Maximum times for game openers, later turn openers and ordinary steps, respectively. |
+| `over`, `fallback`, `skipped` | Timeouts, legacy Lua fallbacks (retained field, now 0) and executions with no state change. |
+| `wall_s`, `elapsed_ms` | Duration of the game process in seconds and total Solver decision time in milliseconds. |
+| `cli_cpu_ms`, `cli_peak_mb` | CPU time of the executable and its peak working set in MiB. |
+| `game_peak_mb` | Highest per-turn sample of the game process's peak working set in MiB, including both sides' Lua and the engine. A later peak may be missed. |
+| `policy`, `weights` | Active search policy and weights. `none` means the policy does not use these parameters. |
+| `teacher_actions` | Number of reference AI actions recorded by Wesnoth. |
 
-## 离线调参
+## Offline tuning
 
-推荐先采集局面并用轻量模拟器做 CMA-ES 搜索。可选的 `compare-horizon.ps1` 在相同候选列表上比较有无跨回合棋盘的选招差异。每个局面固定一组候选，局部线性近似六个权重对评分的影响，在相同的抽样未来中比较候选。最后用另外的种子在游戏引擎里验证两个参数组，各跑 12 局。离线训练分数仅用于筛选。本轮保留原默认值，详见[参数对照](verification/HORIZON.md)。
+Start by collecting positions and running CMA-ES with the lightweight simulator. The optional `compare-horizon.ps1` compares choices with and without multi-turn simulation on identical candidate lists. For each position, the tuner fixes the candidates, approximates the effect of the six weights on scores with a local linear model and compares candidates across the same sampled futures. Validate both weight sets in Wesnoth with fresh seeds, 12 games each. Offline scores are for screening only. This run retained the previous defaults. See the [parameter comparison](verification/HORIZON.md).
 
 ```powershell
 $tag = Get-Date -Format yyyyMMdd-HHmmss
@@ -309,11 +303,11 @@ $tag = Get-Date -Format yyyyMMdd-HHmmss
 .\scripts\tuning\compare-profiles.ps1 -Jobs 2 -Weights (Get-Content "scratch/fit-$tag/weights.txt") -Output "scratch/compare-$tag"
 ```
 
-也可以直接在引擎中训练。
+You can also train directly in Wesnoth.
 
-`tune.ps1` 在独立的无界面对局上运行 CMA-ES，使用完整协方差矩阵，训练代码不打包进游戏进程。六个权重依次影响敌方损失、村庄收益、我方损失、原始动作分、路线进度和雾区风险。每项允许 0.4 到 2.4。普通对战默认使用[已测试的六项系数](verification/duel-weights.txt)，战役保留六项均为 1 的配置。CLI 可用 `--weights 1,1,1,1,1,1` 复测原始权重。每代候选在相同场景交换先后手，以胜负为主，兼顾获胜速度和落败前坚持的回合数。训练后另换种子对照全 1 权重和最后一代中心。
+`tune.ps1` runs CMA-ES with a full covariance matrix in independent headless matches. The training code runs outside the game process. The six weights control enemy losses, village gains, friendly losses, original action score, route progress and fog risk, in that order. Each ranges from 0.4 to 2.4. Ordinary duels default to the [six tested coefficients](verification/duel-weights.txt). Campaigns keep all six at 1. Pass `--weights 1,1,1,1,1,1` to retest the original values in the CLI. Each generation plays candidates from both seats on the same scenarios. Scoring prioritizes the result and also considers how quickly a win came or how long the side survived a loss. After training, compare the final generation's center against the all-ones profile on new seeds.
 
-以下命令生成独立目录。调参结果只会写入目录，加载时显式指定 `--weights`。训练时的随机首领及战斗结果会影响成绩。
+The following commands create separate directories. Tuning writes its results only to the output directory. Pass `--weights` explicitly to load them. Random leaders and combat outcomes can affect training results.
 
 ```powershell
 $dir = "scratch/cma-$(Get-Date -Format yyyyMMdd-HHmmss)"
@@ -325,28 +319,28 @@ $panel = "scratch/check-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\scripts\benchmarks\verify-horizon.ps1 -Directory $panel
 ```
 
-`SEARCH` 中的 `depth` 是同一回合内的行动数，`plies` 是跨回合完整搜索层数。`turns`、`nodes`、`hits`、`cuts`、`extensions` 记录模拟的单方行动轮数、展开的节点、缓存命中、剪枝和战术延伸次数，包含耗尽预算前做过的部分计算。`ismcts` 记录迷雾推演次数，`reused` 记录上一步引导新搜索的次数。只在完成搜索选招时写入这行。
+In `SEARCH`, `depth` counts actions within a turn and `plies` counts completed multi-turn search layers. The `turns`, `nodes`, `hits`, `cuts` and `extensions` fields count simulated single-side turns, expanded nodes, cache hits, prunes and tactical extensions respectively. These counters include partial work before the deadline. The `ismcts` field counts fog simulations and `reused` counts uses of the previous decision to guide a new search. Solver writes this line only when search finishes selecting an action.
 
-## 目录与发布
+## Repository layout and releases
 
-| 目录 | 用途 |
+| Directory | Contents |
 | --- | --- |
-| [release/](release/) | 当前图形版、命令行版和构建校验文件 |
-| [scripts/](scripts/) | 构建和发布入口，测试、基准对局、调参工具分别在 `tests/`、`benchmarks/`、`tuning/` |
-| [src/](src/) · [gui/](gui/) · [tests/](tests/) | 决策引擎、桌面接管及测试源文件 |
-| [delivery/](delivery/) | 构建依赖的参考 AI |
-| [verification/](verification/) · [archive/](archive/) | 对照报告及历史脚本、早期对局证据 |
+| [release/](release/) | Current desktop and CLI executables and the build verification manifest |
+| [scripts/](scripts/) | Build and release scripts, with tests in `tests/`, benchmarks in `benchmarks/` and tuning tools in `tuning/` |
+| [src/](src/) · [gui/](gui/) · [tests/](tests/) | Decision engine, desktop takeover and test source files |
+| [delivery/](delivery/) | Reference AI required for the build |
+| [verification/](verification/) · [archive/](archive/) | Comparison reports, historical scripts and early match records |
 
-使用 PowerShell 7.2 或更高版本。构建脚本核对源码和两份 EXE 的 SHA-256，输入变化或文件缺失时重新编译。发布脚本只打包两个 EXE 和 `QUICKSTART.txt`。不带参数时执行本地验证并清理临时包。
+Use PowerShell 7.2 or later. The build script checks SHA-256 hashes of the source and both executables. It recompiles if inputs change or files are missing. The release script packages only the two executables and `QUICKSTART.txt`. With no arguments it verifies the package locally and removes the temporary ZIP.
 
 ```powershell
 .\scripts\build.ps1 -IfNeeded
 .\scripts\publish.ps1
 ```
 
-程序更新推送到 `main` 后，[工作流](.github/workflows/release.yml) 自动测试并创建 GitHub Release。分支需要提前发版时，先提交并推送已验证的构建，再运行 `.\scripts\publish.ps1 -Publish`。同一提交复用同一标签。下载地址保持不变，历史版本保留在 GitHub。
+When product updates reach `main`, the [workflow](.github/workflows/release.yml) automatically tests the build and creates a GitHub Release. To publish from a branch before merging, first commit and push the verified build, then run `.\scripts\publish.ps1 -Publish`. The same commit reuses its tag. The latest download URL stays stable and GitHub retains previous releases.
 
-## 构建和验证
+## Building and testing
 
 ```powershell
 .\scripts\tests\test-horizon.ps1
@@ -356,29 +350,29 @@ $panel = "scratch/check-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\scripts\tests\test-tuning.ps1
 ```
 
-构建图形版后，可在单独的测试对局中验证实际接管。测试会推进对局，需先进入本地人类对电脑的测试局并关闭目标提示。请使用测试专用的游戏窗口。此测试检查同一个游戏进程中的跨回合操作、切换语言和停止接管。
+After building the desktop app, verify live takeover in a dedicated test game. This test advances the game. Start a local human-versus-AI match in a separate test window and dismiss the objectives dialog first. The test checks actions across turns in the same game process, language switching and release of control.
 
 ```powershell
 .\scripts\build.ps1 -Gui
 .\scripts\tests\test-live.ps1 -GameId (Get-Process -Name wesnoth).Id
 ```
 
-用单人战役测试存档分别加上 `-Reconnect SameTurn`、`-Reconnect DuringWait` 或 `-Reconnect AfterWait`，可验证同回合反复切换、对方行动时重连、轮回我方后再重连。每次测试前重新载入存档，确保有足够的可执行动作。`./scripts/tests/test-fortune-live.ps1` 还会无界面检查切换前后的攻击、反击和取消重连。
+With a single-player campaign test save, add `-Reconnect SameTurn`, `-Reconnect DuringWait` or `-Reconnect AfterWait` to test repeated switches on one turn, reconnection during another side's turn or reconnection once your turn resumes. Reload the save before each test and make sure enough actions remain. `./scripts/tests/test-fortune-live.ps1` also runs headless checks for attacks, retaliation before and after switching, and cancellation of reconnection.
 
-战役回归测试在独立的引擎进程中运行，覆盖 11 部战役的代表性兵种组合、召回、角色保护、主堡防守、路标和坚守目标。测试使用同一张地图逐项验证，不代表完整通关。游戏路径也可通过 `WESNOTH_EXE` 指定。
+Campaign regression tests run in a separate game process. They cover representative unit combinations from 11 campaigns, recalls, character protection, keep defense, signposts and survival objectives. Each check runs on the same map. These tests do not establish full campaign completion. You can also set the game path with `WESNOTH_EXE`.
 
 ```powershell
 .\scripts\tests\test-campaign.ps1 -Game 'D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe'
 ```
 
-以下为独立陪练模式的实机测试。默认用三回合的短局验证对战和清理流程，`-Full` 使用正常的 60 回合上限。测试会把窗口截图放进 `scratch/`，使用独立的临时偏好设置。
+The standalone practice tests use a short three-turn match by default to check gameplay and cleanup. Use `-Full` for the normal 60-turn limit. The tests save screenshots in `scratch/` and use isolated temporary preferences.
 
 ```powershell
 .\scripts\tests\test-gui.ps1
 .\scripts\tests\test-gui.ps1 -Full
 ```
 
-以下为 CLI 构建和历史对局验证。构建使用 Windows 自带的 .NET Framework x64 C# 编译器，测试脚本使用 PowerShell 7。构建时对照原交付说明校验 `delivery/search_teacher_20261107/selected_teacher.zip` 的 SHA-256。
+The following commands verify the CLI build and historical games. The build uses the .NET Framework x64 C# compiler included with Windows. The tests use PowerShell 7. The build checks the SHA-256 of `delivery/search_teacher_20261107/selected_teacher.zip` against the original delivery notes.
 
 ```powershell
 .\scripts\tests\test.ps1
@@ -386,7 +380,7 @@ $panel = "scratch/check-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\archive\scripts\verify.ps1
 ```
 
-`verify.ps1` 对照二进制哈希、原始日志和汇总表检查每局及每步。默认面板从 Git 提交 `59dd259` 流式读取原 CLI 以校验哈希，需保留相应 Git 历史。指定新面板目录时校验当前的 `release/WesDuel.exe`。重新生成的二进制可能有不同的哈希。
+`verify.ps1` checks each game and step against executable hashes, raw logs and summary tables. For the default test set it streams the original CLI from Git commit `59dd259` to verify its hash, so keep the relevant Git history. For a new test directory it checks the current `release/WesDuel.exe`. A rebuilt executable may have a different hash.
 
 ```powershell
 .\scripts\build.ps1
@@ -394,4 +388,4 @@ $panel = "scratch/check-$(Get-Date -Format yyyyMMdd-HHmmss)"
 .\archive\scripts\verify.ps1 -Directory verification/run-new
 ```
 
-默认批测用两张地图、六个敌方阵营和两个席位共 24 局。输出目录应使用新名称。默认一次开一局，增加 `-Jobs` 会同时运行多个游戏进程，每局都需要独立的 CPU 和内存。
+The default batch covers two maps, six enemy factions and both seats for 24 games. Choose a new output directory. The default runs one match at a time. Increasing `-Jobs` runs more game processes concurrently, each with its own CPU and memory requirements.

@@ -1,37 +1,37 @@
-# 通用搜索对照记录
+# Comparing search across scenarios
 
-2026-12-12，在 Windows x64、Wesnoth 1.18.8 中无界面运行。下表统计两个版本各 27 场，另有探索性试跑、短局回归和调试，不计入表内。每个版本的地图、难度、种子和席位配置相同。相同种子下仍观察到不同的领袖、招募和战斗过程。样本较小，不能从中推断总体胜率或单独归因于蒙特卡洛搜索。
+We ran the tests headless on 2026-12-12 with Windows x64 and Wesnoth 1.18.8. The table covers 27 games per version. Exploratory runs, short regression games and debugging sessions are excluded. Both versions used identical maps, difficulties, seeds and seats. Leaders, recruits and combat still varied with the same seed. This small sample cannot establish an overall win rate or isolate the effect of Monte Carlo search.
 
-| 场景 | 原版程序成功局数 | 新版程序成功局数 | 新版未成功原因 |
+| Scenario | Original successes | Revised successes | Revised outcomes |
 | --- | ---: | ---: | --- |
-| 《死水》第一关 HARD | 3/6 | 3/6 | 3 局交还控制 |
-| 《死水》第一关 NIGHTMARE | 0/3 | 0/3 | 3 局交还控制 |
-| 《王位继承人》第一关 NORMAL | 1/3 | 3/3 | 全部到达路标 |
-| 《王位继承人》第一关 HARD | 1/3 | 1/3 | 2 局用完 12 回合 |
-| 小村 Hamlets 1v1 | 10/12 | 11/12 | 对精灵先手失利 |
+| Dead Water opening, HARD | 3/6 | 3/6 | 3 handoffs |
+| Dead Water opening, NIGHTMARE | 0/3 | 0/3 | 3 handoffs |
+| Heir to the Throne opening, NORMAL | 1/3 | 3/3 | All reached the signpost |
+| Heir to the Throne opening, HARD | 1/3 | 1/3 | 2 games ran out of time after 12 turns |
+| Hamlets 1v1 | 10/12 | 11/12 | Lost going first against Rebels |
 
-[逐局 CSV](rollout.csv) 的 `base` 对应提交 `09664cd` 时的战役束搜索和保留的 CLI 对战版本。`new` 对应提交 `25d8b2c` 构建的两个 EXE。新版默认启用局面评分和蒙特卡洛搜索，路标关卡还使用新的护送寻路。两个 EXE 的 SHA-256 如下。
+In the [game records](rollout.csv), `base` denotes the campaign beam search at `09664cd` and the retained CLI duel build. The `new` rows use both executables built from `25d8b2c`. The revised version enables position scoring and Monte Carlo search by default, with new escort routing for signpost scenarios. The following SHA-256 hashes identify the two executables.
 
 - `WesnothSolver.exe` · `5FD4A72DA2EE432B56052683146E7094BEA1F360165A8A6E638914F80FA28A4D`
 - `WesDuel.exe` · `CE5FF51B9281707192C0467D43BD34B991A83DAAD0EA23B9B83BF3FD7CFB136F`
 
-## 关卡和对手
+## Scenarios and opponents
 
-- 两个战役均使用本地安装的第一关。脚本将地图、阵营、剧情触发和难度配置加载到独立的无界面多人引擎。控制方由 Lua 收集行动并调用图形版 EXE 中的规划器。其余阵营由游戏 AI 操作。测试没有打开接管窗口，AI 控制和升级等细节与人类存档可能有差异。
-- 每组使用种子 301、607、911。《死水》HARD 前三组原版程序 3/3、新版 2/3，随后追加 1213、1511、1811，全部保留。通关须同时记录 Mal-Kevek 死亡和第 1 方获胜。
-- 《王位继承人》检查三方敌人、两方精灵盟友和主角所在的一方。到达出口会直接触发脚本胜利，有时引擎不输出胜方编号。测试在胜利事件中确认科纳德位于 (1,1)、德法多仍在场、同回合游戏结束且没有失败标记。新版普通难度分别于第 9、10、9 回合抵达。困难难度下，旧版的两次失败是科纳德阵亡，新版两次均为未按时到达。
-- `handoff` 表示角色遇险后停止，未计作胜利。无界面引擎可能在停止后自行推进回合，这部分结果已排除。原关卡的回合耗尽按未完成任务计为 `defeat`，即使多人引擎在日志里同时输出和棋。
-- 小村使用原版 `multiplayer_Hamlets`。对手是用户提供的冻结参考 AI，六个阵营各先后手一局，种子从 18713 到 18718，回合上限 60。我方自动选阵营，对精灵使用龙族，其他对手使用亡灵。程序读取完整棋盘，参考 AI 沿用自身视野逻辑。每局都核对配置加载、参考 AI 实际行动及引擎胜方。新版 12 局共记录对手 1,508 次行动。
+- Both campaigns used the opening scenario from the local installation. The script loaded the map, factions, story triggers and difficulty settings into an isolated headless multiplayer engine. Lua collected available actions for our side and called the planner in the desktop executable. Wesnoth's AI controlled the other sides. These tests ran with the takeover window closed. AI control and advancement choices may differ from human saves.
+- Each group used seeds 301, 607 and 911. In the first three Dead Water HARD games, the original version won 3/3 and the revised version won 2/3. We added 1213, 1511 and 1811 and retained all results. A win required both Mal-Kevek's death and a victory for side 1.
+- In Heir to the Throne we checked three enemy sides, two allied Elvish sides and the protagonist's side. Reaching the exit triggers a scripted victory, and the engine sometimes omits the winning side number. We checked the victory event for Konrad at (1,1), Delfador still on the map, game completion on that turn and no defeat flag. The revised version arrived on turns 9, 10 and 9 on Normal. On Hard, Konrad died in both original losses. Both revised losses missed the deadline.
+- `handoff` means Solver stopped when a character was in danger. Such games count as non-wins. We excluded results from turns the headless engine played after takeover ended. Exceeding the scenario turn limit counts as `defeat` even when the multiplayer engine also reports a draw.
+- Hamlets used the original `multiplayer_Hamlets` scenario. The opponent was the fixed reference AI supplied by the user. Each of six factions played once per seat with seeds 18713 to 18718 and a 60-turn limit. Solver automatically chose Drakes against Rebels and Undead otherwise. This historical build read the entire board while the reference AI retained its own visibility rules. We checked configuration loading, actual reference AI actions and the reported winner for every match. Across the revised build's 12 matches, the opponent executed 1,508 actions.
 
-## 资源和时间
+## Resources and timing
 
-| 新版场景 | 决策数 | 带抽样数据的请求 | 开局最大 ms | 后续回合首步最大 ms | 普通步最大 ms |
+| Revised scenario | Decisions | Requests with sampling data | Max game opener (ms) | Max later turn opener (ms) | Max ordinary step (ms) |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| 死水 | 2,883 | 2,292 | 81 | 172 | 231 |
-| 王位继承人 | 582 | 403 | 89 | 119 | 122 |
-| 小村 | 1,936 | 1,472 | 123 | 124 | 127 |
-| 合计或峰值 | 5,401 | 4,167 | 123 | 172 | 231 |
+| Dead Water | 2,883 | 2,292 | 81 | 172 | 231 |
+| Heir to the Throne | 582 | 403 | 89 | 119 | 122 |
+| Hamlets | 1,936 | 1,472 | 123 | 124 | 127 |
+| Total or peak | 5,401 | 4,167 | 123 | 172 | 231 |
 
-战役计时取引擎提交动作前的 `PICK`。小村用无动画 CLI 的 `WD!` 及终局确认。三类时限为 10,000、5,000、1,000 毫秒。所有对照局均未记录决策超时或跳过。小村新版 CLI 进程工作集峰值最高 32.5 MiB，游戏进程另计。战役测试的 PowerShell 宿主内存不代表 WinForms 接管时的内存。
+Campaign timing used the engine's `PICK` record before action submission. Hamlets used the CLI's `WD!` records with animations off and final result confirmation. The limits were 10,000, 5,000 and 1,000 ms. No comparison game recorded a timeout or skipped decision. The revised Hamlets CLI process reached a peak working set of 32.5 MiB. We measured the game separately. The PowerShell host's memory use during campaign tests cannot predict WinForms takeover memory.
 
-可按 [README](../README.md#早期-rollout-策略) 中的命令切换基线和新版。另有 40 项原生战役回归、选招测试、8 张地图短局，以及旧二进制的历史日志核验。
+Use the commands in the [README](../README.md#earlier-rollout-policy) to switch between the baseline and revised versions. Additional checks covered 40 native campaign regressions, move selection, short games on 8 maps and verification of historical logs against earlier binaries.
