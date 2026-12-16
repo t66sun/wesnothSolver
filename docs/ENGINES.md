@@ -82,3 +82,5 @@ The engine writes the first and third lines. The host returns the second line, w
 - `combat` takes the same fields as `attack` and returns `attacker` and `defender`. Each includes mean remaining hit points (`average`), the probabilities of being slowed (`slowed`) or poisoned (`poisoned`) and an `hp` array of `[hit points, probability]` pairs. Probabilities range from 0 to 1.
 
 Run `./scripts/tests/test-plugins.ps1 -WithGame` to check communication and actions in an offline game. The test engine [EngineProbe.cs](../tests/EngineProbe.cs) communicates over standard input and output and has no dependency on Solver.
+
+For a complete C++ example using these observations, see [Neural action scoring](NEURAL.md). Its versioned feature and weight formats are optional conventions for external engines. The host treats the selected model as a filename.

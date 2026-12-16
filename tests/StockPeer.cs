@@ -5,7 +5,7 @@ using Board=StockBoard;
 
 class StockPeer
 {
-    static int Main() {
+    static int Main(string[] args) {
         var game=Environment.GetEnvironmentVariable("WESNOTH_EXE");
         var types=new StockRules(Path.GetDirectoryName(string.IsNullOrEmpty(game)?
             @"D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe":game),"en");
@@ -20,10 +20,13 @@ class StockPeer
         b.Ours.Add(chief);
         b.Units.Add(chief.Pos,chief);
         types.Resolve(b);
-        File.WriteAllText("engines/probe/mode","recruit");
-        using(var engine=new SolverSession("probe","test.bin",false)){
+        bool probe=args.Length==0;
+        if(probe) File.WriteAllText("engines/probe/mode","recruit");
+        using(var engine=new SolverSession(probe?"probe":args[0],probe?"test.bin":args[1],false)){
             var a=new StockAdapter(b,types,new HashSet<int>(),true,false,10000,0,new Dictionary<string,int>()).ReadOrder(engine);
-            if(a.Name!="recruit" || a.RecruitType!="Skeleton" || a.To!=1002 || engine.Failure!=null) return 1;
+            if(engine.Failure!=null || a.Name!="recruit" || a.To!=1002 ||
+                (a.RecruitType!="Skeleton" && (probe || a.RecruitType!="Ghost"))) return 1;
+            Console.WriteLine("PASS "+engine.EngineId+" selected "+a.RecruitType+" on "+a.To);
         }
         Console.WriteLine("PASS stock adapter external recruitment");
         return 0;

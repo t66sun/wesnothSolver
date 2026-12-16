@@ -40,6 +40,34 @@ class EngineSettingsTests
             Check(!tick.Enabled,"Opened settings");
         }
     }
+    static void WaitFor(Func<bool> ready, string label) {
+        var timer=System.Diagnostics.Stopwatch.StartNew();
+        while(!ready()){
+            if(timer.Elapsed.TotalSeconds>60) throw new TimeoutException(label);
+            Application.DoEvents();
+            System.Threading.Thread.Sleep(15);
+        }
+    }
+    static object Read(object owner,string field) {
+        return owner.GetType().GetField(field,Fields).GetValue(owner);
+    }
+    static void Play(Form form,string id){
+        // The offscreen harness pumps events without Application.Run. Give
+        // async practice callbacks the UI context the normal message loop supplies.
+        System.Threading.SynchronizationContext.SetSynchronizationContext(new WindowsFormsSynchronizationContext());
+        var start=(Button)form.Controls["primary"];
+        WaitFor(()=>start.Enabled,"Map loading");
+        start.PerformClick();
+        var game=Read(form,"game");
+        var match=Read(form,"match");
+        Check(game!=null && (string)Read(game,"engineId")==id && (bool)Read(game,"strictEngine"),
+            "Practice started the selected engine in strict mode");
+        WaitFor(()=>Read(form,"game")==null && start.Text=="Back to setup","Practice match");
+        string result=(string)Read(match,"Result");
+        Check((result=="win" || result=="draw" || result=="loss") &&
+            !(bool)Read(form,"fellBack") && !(bool)Read(match,"TimedOut") && (int)Read(match,"Steps")>0,
+            "Practice completed with "+id+" in "+Read(match,"Steps")+" decisions");
+    }
     [STAThread]
     static int Main(string[] args){
         SetProcessDPIAware();
@@ -47,6 +75,8 @@ class EngineSettingsTests
         Application.SetCompatibleTextRenderingDefault(false);
         var a=Assembly.LoadFrom(args[0]);
         var path=Path.GetFullPath("preferences");
+        string expectedEngine=args.Length>1?args[1]:"Test Engine";
+        string expectedModel=args.Length>2?args[2]:"test.bin";
         try {
             foreach(string type in new[]{"LiveDesktop","Desktop"}){
                 using(var form=(Form)Activator.CreateInstance(a.GetType(type),Fields,null,
@@ -64,24 +94,25 @@ class EngineSettingsTests
                             Check(engine.Text=="Wesnoth Classic" && !model.Enabled,"Classic default");
                             Save(f,"settings-zh");
                             Down(engine);Down(engine);Down(engine);
-                            Check(engine.Text=="Test Engine" && model.Enabled,"Discovered peer");
+                            Check(engine.Text==expectedEngine && model.Enabled,"Discovered peer");
                             Down(model);
                             ((Button)f.Controls["refresh"]).PerformClick();
-                            Check(model.Text=="test.bin","Refresh keeps selected model");
+                            Check(model.Text==expectedModel,"Refresh keeps selected model");
                             ((CheckBox)f.Controls["fallback"]).Checked=false;
                             ((Button)f.Controls["done"]).PerformClick();
                         });
                         ((Button)form.Controls["en"]).PerformClick();
                     }else{
                         Open(form,f=>{
-                            Check(f.Controls["done"].Text=="Done" && f.Controls["engine"].Text=="Test Engine"
-                                && f.Controls["model"].Text=="test.bin" && !((CheckBox)f.Controls["fallback"]).Checked,
+                            Check(f.Controls["done"].Text=="Done" && f.Controls["engine"].Text==expectedEngine
+                                && f.Controls["model"].Text==expectedModel && !((CheckBox)f.Controls["fallback"]).Checked,
                                 "Duel window restored live preferences in English");
                             Save(f,"settings-en");
                             Down(f.Controls["engine"]);
                             ((Button)f.Controls["cancel"]).PerformClick();
                         });
-                        Open(form,f=>Check(f.Controls["engine"].Text=="Test Engine","Cancel leaves selection intact"));
+                        Open(form,f=>Check(f.Controls["engine"].Text==expectedEngine,"Cancel leaves selection intact"));
+                        if(args.Length>3) Play(form,args[3]);
                     }
                     form.Close();
                 }
