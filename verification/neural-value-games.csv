@@ -1,0 +1,127 @@
+panel,actor,opponent,seed,seat,faction,leader,opponent_faction,opponent_leader,result,turns,orders,opponent_orders,terminal,max_open_ms,max_turn_ms,max_step_ms,host_max_ms,log_sha256
+prior,ppo.wsnn,classic,90000,1,Undead,Revenant,Undead,Revenant,loss,21,125,194,0,1343,52,47,1343,56cd0cd21d873ad03eb5b57af150f85679e40d7b47c9e375ab6d94c700854b6d
+prior,ppo.wsnn,classic,90000,2,Undead,Revenant,Undead,Revenant,win,19,159,140,1,1155,69,60,1155,035660c245784f721c806a488e91262d2d4f91a9ea00d778747ac6f6dc862b88
+prior,ppo.wsnn,classic,90001,1,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,21,121,165,0,1374,61,48,1374,bd8547ccb52c16df60a61e1a334bbb564db14d53409ccc6ca95a4a71a8d2044c
+prior,ppo.wsnn,classic,90001,2,Loyalists,Lieutenant,Loyalists,Lieutenant,win,25,204,145,1,163,79,155,163,a0ad7205c7ed3a5babd752bc370968bc8f650bca0d624b6a53e40eb42f5ccb9d
+prior,ppo.wsnn,classic,90002,1,Drakes,Drake Flare,Drakes,Drake Flare,loss,23,126,143,0,316,247,176,316,18a9c352666f558c590487b64d9a536a2b8197b94a8e94c655c0a0141fe80231
+prior,ppo.wsnn,classic,90002,2,Drakes,Drake Flare,Drakes,Drake Flare,loss,12,57,85,0,195,122,140,195,6b6ec359a043fd3262feaafb3260b31df661a287f7b688ecd7a9e36b81615d04
+prior,ppo.wsnn,classic,90003,1,Rebels,Elvish Captain,Rebels,Elvish Captain,win,19,139,111,1,230,69,62,230,8aa3ba1e19fdf791c8546c97f9f63226da19d1de85a4dddc8ec3d95321a635cb
+prior,ppo.wsnn,classic,90003,2,Rebels,Elvish Captain,Rebels,Elvish Captain,win,32,253,201,1,222,77,67,222,2f3fa11090fcf3b421e9ce05cbf5aa3773e13c2c84c3ae08281f317da5915e70
+prior,ppo.wsnn,classic,90004,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,34,238,366,0,221,120,85,221,01f1c0eeabf24d1255e7e27c1d77e5af0ba1541e796492831f5759d01c046257
+prior,ppo.wsnn,classic,90004,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,23,134,243,0,166,91,89,166,eb7eefe12dd81709f7d65a5a13cfb6cbe440bc2cea2f5e056353c14212f512cc
+prior,ppo.wsnn,classic,90005,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,42,348,365,0,281,119,97,281,19b1ae12c836489381977bb3336fcc734743e2f6ebfca5d4f3eea66890dfde0b
+prior,ppo.wsnn,classic,90005,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,win,26,217,197,1,261,106,105,261,818de5aa122d288a8f5946ce34a99a3a1a58872637eaf13034a0575dac50f6ea
+prior,ppo.wsnn,classic,90006,1,Undead,Revenant,Undead,Revenant,draw,61,502,468,0,251,118,98,251,07e0c9dc470a59d128d93c485cd8d80315c14b75d18237057c9c97aa4a38cfd8
+prior,ppo.wsnn,classic,90006,2,Undead,Revenant,Undead,Revenant,loss,33,197,322,0,178,94,85,178,f485829a852d2e79f3acc288a013024d745aed6b4c0d6d27c1b7f3b5a4e98824
+prior,ppo.wsnn,classic,90007,1,Loyalists,Lieutenant,Loyalists,Lieutenant,win,35,249,218,1,219,93,101,219,8dca1c3bde1d830c9d35df68c9bfdc2a7d778f0d267195302631d5a48a0fee78
+prior,ppo.wsnn,classic,90007,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,29,142,208,0,160,67,78,160,cb174f8480b9c009f199cc81991f9632133fb1c86d5d83ca18ecf67536817767
+prior,ppo.wsnn,classic,90008,1,Drakes,Drake Flare,Drakes,Drake Flare,loss,13,66,86,0,193,62,65,193,9697266334e7ecef92dd1af07db956620067a980b952e736162a99d6f1081b81
+prior,ppo.wsnn,classic,90008,2,Drakes,Drake Flare,Drakes,Drake Flare,win,13,89,69,1,138,74,63,138,2dd63101cc641fcd2b51d060b4bfb72ddaa71274f4261a584f33a6b6d839d4d0
+prior,ppo.wsnn,classic,90009,1,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,19,103,146,0,196,98,83,196,12cac2256426855312f88fcd95748a68275f0d5b739d0ec8c641bfcc9149c2b9
+prior,ppo.wsnn,classic,90009,2,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,21,93,181,0,151,95,90,151,36a17f5c22d0584a93a10a07451ea1810fa19a9144bf638d5c17ca98f8084b8a
+prior,ppo.wsnn,classic,90010,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,24,154,236,0,226,162,161,226,18cbab8273bbc0b80d6788347613d8e755875d5edbe34e2e5acb0bf8a85d9042
+prior,ppo.wsnn,classic,90010,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,29,183,274,0,483,102,97,483,7289f55a0a652153f57db34e45e5bc55c75665617b9a227962346f7b47adfbc4
+prior,ppo.wsnn,classic,90011,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,29,186,262,0,341,75,63,341,5e6095b8dbcf3ad8e9c7d450c4f8045edfee5851c240d5460b64325e595f6a64
+prior,ppo.wsnn,classic,90011,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,30,188,268,0,182,93,93,182,1244eaf20f625198124d383e6876b60be6e17af6b2f9291912cb0028d7135d11
+prior,ppo.wsnn,classic,90012,1,Undead,Revenant,Undead,Revenant,loss,34,217,302,0,454,136,93,454,6ed278e83bee3f95000f75db7de099d79315afe83ab6edc65295d4d65313dfd5
+prior,ppo.wsnn,classic,90012,2,Undead,Revenant,Undead,Revenant,loss,23,127,212,0,274,106,81,274,52b31ba3726e6b6ea349ec97361502afb2e95b9a75a3f83100cec7c2a29f4fb7
+prior,ppo.wsnn,classic,90013,1,Loyalists,Lieutenant,Loyalists,Lieutenant,win,32,231,255,1,352,108,111,352,bc2ca9f962525a59f1e1616a918f7bc9962ff6bd02c1e4a547dfb428a07714b2
+prior,ppo.wsnn,classic,90013,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,26,141,196,0,169,65,57,169,191b0484a23be5276f33e942dc5d81ad799f48fea59b0335b1715ab68ad68428
+prior,ppo.wsnn,classic,90014,1,Drakes,Drake Flare,Drakes,Drake Flare,win,20,138,96,1,225,130,109,225,a14fda31d4bc0642aefba5d8a0dd8e829362822fa6f9b28c382ce92e9d8730c8
+prior,ppo.wsnn,classic,90014,2,Drakes,Drake Flare,Drakes,Drake Flare,win,21,124,131,1,182,97,95,182,5ad69c56e8d7238dc0290e05d6aebed71de5e7c267065cb8084a46ca8cdc6902
+prior,ppo.wsnn,classic,90015,1,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,45,303,373,0,315,95,89,315,9755625a8941a08ef937e9cb8fc723c6844c8c26c66877982bba8766e2227cdf
+prior,ppo.wsnn,classic,90015,2,Rebels,Elvish Captain,Rebels,Elvish Captain,win,42,300,248,1,175,103,83,175,6dba23d7e5a0a70601221db51db688a8930ba1a2e3008b94b4e6a3ecbe02ba07
+prior,ppo.wsnn,classic,90016,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,19,131,185,0,242,77,95,242,400b90e15fe1aa8472dd5f345167cee218d01e2eb88c8ebba89f8fc8392ca8ad
+prior,ppo.wsnn,classic,90016,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,win,33,333,275,1,182,121,113,182,9c8c0854b2d69ad59c72c181569f55f9d8c301c17c2db6d9b8d9710121546e28
+prior,ppo.wsnn,classic,90017,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,win,16,146,98,1,224,128,120,224,c074c69a1e9aea534341e9bede4f18dea1e3b4ec75acdceca77f4ba003013bea
+prior,ppo.wsnn,classic,90017,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,24,124,249,0,242,86,85,242,72221da17302c09692c7581fffb06b0abc8957c1a97c243afd2966d1991b5fad
+candidate,value.wsnn,classic,90000,1,Undead,Revenant,Undead,Revenant,loss,30,181,235,0,321,81,84,321,25aedb80ea1892bc900f0ed56c9304dc8b7bf570722700d248c961642493f45f
+candidate,value.wsnn,classic,90000,2,Undead,Revenant,Undead,Revenant,loss,18,87,162,0,216,80,63,216,9501e66c9ff36923e14d37f0144c4e474eb3db172b4cc0d797902de5df542e43
+candidate,value.wsnn,classic,90001,1,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,20,136,169,0,309,93,100,309,6b349a11dd7ec26505b2888af8bac4a930d0ecc66f88280f9c9b28f60662f05c
+candidate,value.wsnn,classic,90001,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,16,76,132,0,217,89,85,217,d98a20ca0a419e0b3a7a498573aa983a83795837d5b61c22bf610dbf4ebfa204
+candidate,value.wsnn,classic,90002,1,Drakes,Drake Flare,Drakes,Drake Flare,loss,12,68,86,0,194,82,47,194,fe41a30d16e6d0d94be9e3f10d6a2630616712e19cd262380af351814673a1ac
+candidate,value.wsnn,classic,90002,2,Drakes,Drake Flare,Drakes,Drake Flare,win,12,89,57,1,157,68,69,157,23ac2018e67d78c79526c09c61b1bea27a828c87ae94911a5710f3ee269c2f4a
+candidate,value.wsnn,classic,90003,1,Rebels,Elvish Captain,Rebels,Elvish Captain,win,32,274,207,1,213,93,108,213,07473a5757a51bea001e08abce07efb6e22b559217a01e24e1a87ca2085d7bf2
+candidate,value.wsnn,classic,90003,2,Rebels,Elvish Captain,Rebels,Elvish Captain,win,29,233,202,1,172,83,115,172,8b9543dc3214ed10dbee7e42edb0f71c54f0b89e55e33ef377c85fef1f1f716b
+candidate,value.wsnn,classic,90004,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,22,131,235,0,197,70,63,197,132388e4e2a6b7c48f18086ffea98f21f224ff763465eec5b52bf797a179f83b
+candidate,value.wsnn,classic,90004,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,25,180,237,0,155,80,75,155,bf898cb4a4fd007d1f10f36eb57f7b23d7f6aa92ede0fe497e16eeb389dc9555
+candidate,value.wsnn,classic,90005,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,33,188,326,0,199,158,221,221,848fb4b8da26303cf3e8fa2b019beb4d86c64834cdffdf50ae7ba56efcb49da5
+candidate,value.wsnn,classic,90005,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,win,37,440,176,1,209,111,194,209,c0447bf2ec1623e43617f5ca357a148812363a6435427ebe9cb4c9047b897df9
+candidate,value.wsnn,classic,90006,1,Undead,Revenant,Undead,Revenant,win,31,277,187,1,267,188,173,267,47f86d64358edb8672550d1a94cce19d5231d5b7d827aba7df911742bb2277fc
+candidate,value.wsnn,classic,90006,2,Undead,Revenant,Undead,Revenant,loss,24,144,233,0,179,142,114,179,7673223188c6fa88a3b8dc1727d5cc353b5d2cfbe814a855e3a33025d930f76f
+candidate,value.wsnn,classic,90007,1,Loyalists,Lieutenant,Loyalists,Lieutenant,win,20,167,118,1,223,111,69,223,765e907aa5389493bd6734390c9cc7464e3adb3a988cfa6c8613f1064d52fea0
+candidate,value.wsnn,classic,90007,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,23,145,206,0,181,118,112,181,7b260f616f48fea4c71729b371017366e729b4130525e09b9f4d1b0e66d04ae2
+candidate,value.wsnn,classic,90008,1,Drakes,Drake Flare,Drakes,Drake Flare,loss,18,93,128,0,205,69,59,205,1a4906be53324229ec91dc23e3997375eda88eba27dafbeaa36a58202d3a3214
+candidate,value.wsnn,classic,90008,2,Drakes,Drake Flare,Drakes,Drake Flare,loss,16,77,118,0,182,80,55,182,ae0e5cad1fb749aa1a30dab0c029cb81e9f67c4a417ab19e3555cdc05cb9bb87
+candidate,value.wsnn,classic,90009,1,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,18,115,117,0,404,118,99,404,17cb50c3faa910428a3df3152f68dbeb65abc32a662873eec41fe75de7fdb6ed
+candidate,value.wsnn,classic,90009,2,Rebels,Elvish Captain,Rebels,Elvish Captain,win,36,278,225,1,229,134,110,229,9c0c1062f88d7d8eb1d1357a826b4c538e0aec8d0fec524e8cb188e60e1379c7
+candidate,value.wsnn,classic,90010,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,win,18,156,112,1,291,122,145,291,c0cc103557e8287dc911b1ce156055efe4085656f0a03e7520f2225222cd9735
+candidate,value.wsnn,classic,90010,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,win,30,335,213,1,232,137,143,232,64f7f815e5e1a9fa5f98474881dd79eeeffd248bcdd6512f7d785fae243082b2
+candidate,value.wsnn,classic,90011,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,24,135,215,0,247,65,65,247,efe23420f38baf10246be20849104fcb7157b3e930e2a9776839953f608b2cec
+candidate,value.wsnn,classic,90011,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,27,158,282,0,175,80,63,175,9ce19b3497006e49aecc221a5e8a8425dba18fd5849db3b6c98caf361710d47c
+candidate,value.wsnn,classic,90012,1,Undead,Revenant,Undead,Revenant,loss,33,233,287,0,224,96,103,224,6f7f25e517399c500db476972c6675859e323434cbe34f626970ac25ad19b691
+candidate,value.wsnn,classic,90012,2,Undead,Revenant,Undead,Revenant,loss,22,133,195,0,178,111,81,178,ca76d3074d3d04883db338de009458337f8fe24c24013685fea86c197bdf1dbf
+candidate,value.wsnn,classic,90013,1,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,25,172,210,0,223,112,94,223,9e2dfe964bd38472b6746ebaea3654a72a01119c8977a5cd27371f25b8e3ebd9
+candidate,value.wsnn,classic,90013,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,25,128,215,0,196,93,82,196,ae31c4c369e62485da413e1ce80d142c4bbcb273acc51eb156f639a35cf92a61
+candidate,value.wsnn,classic,90014,1,Drakes,Drake Flare,Drakes,Drake Flare,win,12,88,52,1,239,127,95,239,f13ed78758416ce2a14d4eb57b42e3d3cd8cb0a31747de5e62c75926efbd7969
+candidate,value.wsnn,classic,90014,2,Drakes,Drake Flare,Drakes,Drake Flare,loss,21,98,150,0,171,62,52,171,d9c2924336eac8b8105f076c6fe91fa24b6434eb093ff2da46aec8eb4ecc42c9
+candidate,value.wsnn,classic,90015,1,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,17,99,135,0,159,61,50,159,8c7f122f66d70edfd09e21b8054da762f74736009f3ae4faf944f0bc725be096
+candidate,value.wsnn,classic,90015,2,Rebels,Elvish Captain,Rebels,Elvish Captain,win,40,307,277,1,228,134,112,228,69887710797b4956e9a668b064ab9e5871528a43a28d3a343fde5b93b2bdc1d2
+candidate,value.wsnn,classic,90016,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,42,343,465,0,219,112,139,219,cee97743430b66960a60a12e198651b04a3714ae38e31e8671262340288640a9
+candidate,value.wsnn,classic,90016,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,29,207,293,0,228,109,108,228,87680cecd17673a2f912e062a9223aaf16429812613b625be15ec65cea1502b3
+candidate,value.wsnn,classic,90017,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,win,13,111,80,1,226,84,66,226,bca1026f794e11846c41eb7b99e5e4b63cffa23501b2c3b2d5694d1e4614927e
+candidate,value.wsnn,classic,90017,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,30,167,330,0,164,122,109,164,6c458774ca99556950442554241afd9abebb08bd10656245adba9244192aff00
+duel,value.wsnn,old0.wsnn,90300,1,Undead,Revenant,Undead,Revenant,win,18,145,106,1,349,141,156,349,0b1385d6e15171035e7f06154076df955b22ee8bbe02c7ca327bc3d7c3a953bc
+duel,value.wsnn,old0.wsnn,90300,2,Undead,Revenant,Undead,Revenant,loss,27,158,238,0,348,122,167,348,a135479d165c57ea0f412d74320b0a62d0a02195a15480f3e3dcda3ce2668b5f
+duel,value.wsnn,old0.wsnn,90301,1,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,20,111,160,0,228,63,60,228,033717a320d412dd6a21e7fd351b2bd277096c174d4e2805a283c3dc1f850d5f
+duel,value.wsnn,old0.wsnn,90301,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,13,60,102,0,152,55,48,152,c1d664eafa76f11f69c8f81cc5aa2ca289845e0494abea65e38ab034930dff76
+duel,value.wsnn,old0.wsnn,90302,1,Drakes,Drake Flare,Drakes,Drake Flare,win,12,86,50,1,213,64,48,213,72b936b889a61cc1a04e8f9d2b18b4fb5727bf1cf586ac38361ad45143a604b8
+duel,value.wsnn,old0.wsnn,90302,2,Drakes,Drake Flare,Drakes,Drake Flare,win,27,181,133,1,156,81,61,156,c031b1c243bb0e142461d13490a3c7ccae46f6e4a38e1d21e1073d58955cd6b3
+duel,value.wsnn,old0.wsnn,90303,1,Rebels,Elvish Captain,Rebels,Elvish Captain,win,27,202,135,1,239,88,67,239,64a67cf9d4df889dbe733ce6f58221b4a0dd8f818d9b5fc0e7e120232ce1e31e
+duel,value.wsnn,old0.wsnn,90303,2,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,39,240,308,0,167,77,63,167,c9f78a8accbc639e8321a02df83a4ecd71d549b3737bfb0b14095593a6d6d1d3
+duel,value.wsnn,old0.wsnn,90304,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,win,53,532,413,1,234,153,153,234,f322b7e5ca5fe566bcf147d41950cb837d7f24347be4cfc24ef26c8c59927471
+duel,value.wsnn,old0.wsnn,90304,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,43,300,438,0,121,156,115,156,2f880a5a1dc6f0fc1b27b9dbcc370d944a3d2a9682bd0161a694bb1c6c044b4e
+duel,value.wsnn,old0.wsnn,90305,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,29,174,266,0,364,123,108,364,47dc9ae05d576508d79619125668e270777deef2db6c4d5eff1f3b2eba3f911f
+duel,value.wsnn,old0.wsnn,90305,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,win,29,258,186,1,219,83,84,219,c3900c4dd39e960dc76b4177f8aaa90fb87d6de038ca3bf8b3f7b4efcd322d35
+duel,value.wsnn,old0.wsnn,90306,1,Undead,Revenant,Undead,Revenant,loss,44,325,364,0,240,77,61,240,ffc7b1c79e75714f84cce11e8635c6c51196a7cf3ffb8b7aaeeeab077d9655c6
+duel,value.wsnn,old0.wsnn,90306,2,Undead,Revenant,Undead,Revenant,win,30,248,215,1,148,74,74,148,6d90983687173c793dfd208a64406d23523ee2889acb63b1b3c6b807d3bee0a0
+duel,value.wsnn,old0.wsnn,90307,1,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,27,187,181,0,239,77,52,239,412e6fc29abf36b0a466b2aa115ecf9f7ee87b6e3587426973d46dc74c33a6c3
+duel,value.wsnn,old0.wsnn,90307,2,Loyalists,Lieutenant,Loyalists,Lieutenant,loss,25,105,221,0,134,65,67,134,b58b4322b0a852ddc14092e2de13cac1f465e9060f55a67b6e642eba99fd1fef
+duel,value.wsnn,old0.wsnn,90308,1,Drakes,Drake Flare,Drakes,Drake Flare,loss,18,127,108,0,211,66,62,211,89be1fa91d9aef5adf50e92112a23f59e98260d1b9a569bf39d9b6364b114290
+duel,value.wsnn,old0.wsnn,90308,2,Drakes,Drake Flare,Drakes,Drake Flare,win,11,84,52,1,147,79,63,147,6d85dcfe6a1ee24246270075ee78c376e469f6d37e23b6a13adb879020adc2ff
+duel,value.wsnn,old0.wsnn,90309,1,Rebels,Elvish Captain,Rebels,Elvish Captain,loss,17,99,112,0,237,76,54,237,2528b619b848d404897b45c41674d8a9e0c072e5749cbeb806f68a5eb7fa35c3
+duel,value.wsnn,old0.wsnn,90309,2,Rebels,Elvish Captain,Rebels,Elvish Captain,win,47,343,384,1,133,108,112,133,3e2de09815dfbd21700fbbec90bb94bfc2052cc7de10e13ca7e8ba1ce34cc478
+duel,value.wsnn,old0.wsnn,90310,1,Northerners,Orcish Warrior,Northerners,Orcish Warrior,loss,23,151,246,0,242,125,112,242,d74f7e33a0a511d885c4a9142521abeb35203df91cd7e8a0aeb2b5806a147ac0
+duel,value.wsnn,old0.wsnn,90310,2,Northerners,Orcish Warrior,Northerners,Orcish Warrior,win,52,476,396,1,147,114,95,147,9a6147ac7b818a13d72562d0efd706fdfb5d79b0277a8fedc82caec1a7554c3f
+duel,value.wsnn,old0.wsnn,90311,1,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,29,220,259,0,222,100,80,222,b4a3ad23eeb1bfaf0364b28da399fdbee8a65ddc0773db09f9759d9d4e637f83
+duel,value.wsnn,old0.wsnn,90311,2,Knalgan Alliance,Dwarvish Steelclad,Knalgan Alliance,Dwarvish Steelclad,loss,35,195,343,0,139,79,72,139,e5aa7de09a7dc37d3496ac28035e8022b52680533bcaf460cd01923141cab9ef
+duelCross,value.wsnn,old0.wsnn,90450,1,Undead,Revenant,Loyalists,Lieutenant,win,18,153,91,1,221,87,71,221,29eb018c152a17717b5432c28fa992fabddc92a385502168701d5e67d7258596
+duelCross,value.wsnn,old0.wsnn,90450,2,Loyalists,Lieutenant,Undead,Revenant,loss,18,104,162,0,154,66,60,154,95cad2f0c6b64d8f532633ba7336c0794e8fc25b17140bcd18219ad85404c725
+duelCross,value.wsnn,old0.wsnn,90451,1,Undead,Revenant,Drakes,Drake Flare,win,16,120,71,1,233,86,64,233,13c85ce8f94db1f6d47e6cd6103d4cad8cc6c951e70377a31671343dc925b4c3
+duelCross,value.wsnn,old0.wsnn,90451,2,Drakes,Drake Flare,Undead,Revenant,loss,17,81,145,0,138,61,48,138,a8662e8938b2f26bc5d4d8b16458993825710ec93eac47b1cb4baa90f65d48e4
+duelCross,value.wsnn,old0.wsnn,90452,1,Undead,Revenant,Rebels,Elvish Captain,win,24,184,137,1,248,80,73,248,bad4960b0f673341f2554318cfd1e5e5803dc9807011f23d3654931992a091b0
+duelCross,value.wsnn,old0.wsnn,90452,2,Rebels,Elvish Captain,Undead,Revenant,loss,19,90,158,0,141,63,53,141,325e9928e2167dfdca0ee652ce3b1a157400203c1dc5d0b83921a7c226862aac
+duelCross,value.wsnn,old0.wsnn,90453,1,Undead,Revenant,Northerners,Orcish Warrior,loss,25,143,255,0,229,69,62,229,3fb32f82f0b4c2bb831fb341d5a8cb6a590697d1bb48f731174a20330eacca30
+duelCross,value.wsnn,old0.wsnn,90453,2,Northerners,Orcish Warrior,Undead,Revenant,loss,16,90,139,0,149,64,52,149,c47b773a051a4528bfaffac6062e90dd62f931a040ba1a8606fb5f0ef11fbebc
+duelCross,value.wsnn,old0.wsnn,90454,1,Undead,Revenant,Knalgan Alliance,Dwarvish Steelclad,loss,18,101,149,0,208,76,69,208,3ea6a6a8ffaed446c3ed15e8024c53f1bad9930a37ea7c9b07e5ca9bf496e85e
+duelCross,value.wsnn,old0.wsnn,90454,2,Knalgan Alliance,Dwarvish Steelclad,Undead,Revenant,loss,18,96,146,0,155,113,91,155,14cb80ff53db0a38ff1186b29ccfeb2306812aad7705ef272e4579c11c686f20
+duelCross,value.wsnn,old0.wsnn,90455,1,Loyalists,Lieutenant,Drakes,Drake Flare,loss,16,98,96,0,385,92,108,385,6fe562952a318867c68630d38e34b357dc1184268bab13ddb175f8a5693436bc
+duelCross,value.wsnn,old0.wsnn,90455,2,Drakes,Drake Flare,Loyalists,Lieutenant,win,18,141,93,1,184,129,126,184,9599691a9c8d880da050d28de1671ebdc8a4415aacb511fcc69f7129449cf189
+duelCross,value.wsnn,old0.wsnn,90456,1,Loyalists,Lieutenant,Rebels,Elvish Captain,loss,23,117,196,0,245,85,78,245,61f1fe0700a95502811c81d81721b11d385a007ec62156de316769298a087f6d
+duelCross,value.wsnn,old0.wsnn,90456,2,Rebels,Elvish Captain,Loyalists,Lieutenant,win,43,331,262,1,137,94,75,137,94bc090f53c73924d4b9b1b43c228b4a3527c9c7ab6f593cdb0e6663847ff8c6
+duelCross,value.wsnn,old0.wsnn,90457,1,Loyalists,Lieutenant,Northerners,Orcish Warrior,win,28,237,164,1,257,81,404,404,258ef8c9a96d7eb62216ab4137fb0d3e4acd26c99505b904089f730b734499bc
+duelCross,value.wsnn,old0.wsnn,90457,2,Northerners,Orcish Warrior,Loyalists,Lieutenant,win,37,373,220,1,137,81,71,137,83c0b06e14795959e3026f35af3eee4a9b9e0e133ea6fb0b25f91cb8266817e0
+duelCross,value.wsnn,old0.wsnn,90458,1,Loyalists,Lieutenant,Knalgan Alliance,Dwarvish Steelclad,win,32,275,198,1,198,80,64,198,8964f3cd214fe8af1ae3eeac62dd076c188afddc36544878e4f4f941ef51b50e
+duelCross,value.wsnn,old0.wsnn,90458,2,Knalgan Alliance,Dwarvish Steelclad,Loyalists,Lieutenant,loss,27,151,219,0,138,67,55,138,ba4b88e29f86e488f5782ffa6659044631732f48fb2a04d3863340c336cba699
+duelCross,value.wsnn,old0.wsnn,90459,1,Drakes,Drake Flare,Rebels,Elvish Captain,win,27,202,156,1,160,66,65,160,9e677664eff4302d6a425bcf786d64293171edd26c1e607c21a5895db5e7efe9
+duelCross,value.wsnn,old0.wsnn,90459,2,Rebels,Elvish Captain,Drakes,Drake Flare,loss,17,92,130,0,125,62,52,125,2e14fadd08efa63e1bb07138442257971706ce47a864c8ef21cddf427dcf5883
+duelCross,value.wsnn,old0.wsnn,90460,1,Drakes,Drake Flare,Northerners,Orcish Warrior,loss,23,122,232,0,175,67,63,175,64ccfd0f655a1eba03161fb90a591e2a23f72467896af36a9d8644a9895362e9
+duelCross,value.wsnn,old0.wsnn,90460,2,Northerners,Orcish Warrior,Drakes,Drake Flare,win,25,199,150,1,102,72,64,102,ecd67347bc6b3131651cebc46b9129e86fc6aa80592ab7491b1488cb6f283da5
+duelCross,value.wsnn,old0.wsnn,90461,1,Drakes,Drake Flare,Knalgan Alliance,Dwarvish Steelclad,win,13,85,89,1,150,70,55,150,acdf474790714792a6578d01156f7044bc4cc5244f37cccd618d973a9e2b1923
+duelCross,value.wsnn,old0.wsnn,90461,2,Knalgan Alliance,Dwarvish Steelclad,Drakes,Drake Flare,win,15,118,75,1,126,68,62,126,fb9071c9539e7c330a024e0c559fcdbb3d515f3e15842d5ea2be69e61df80160
+duelCross,value.wsnn,old0.wsnn,90462,1,Rebels,Elvish Captain,Northerners,Orcish Warrior,loss,25,170,225,0,149,65,59,149,c6393798b5e2ab96f6e555e9abca5716a1991f7daed1c813d4cf44f193767607
+duelCross,value.wsnn,old0.wsnn,90462,2,Northerners,Orcish Warrior,Rebels,Elvish Captain,loss,25,161,204,0,131,66,58,131,c37bf0ba2f7b3092a19458c3a3831d8a811ee9e9a2420598b78851928bda0f59
+duelCross,value.wsnn,old0.wsnn,90463,1,Rebels,Elvish Captain,Knalgan Alliance,Dwarvish Steelclad,loss,18,100,138,0,150,62,47,150,4805d9c0df75ad7cba045a9edbf59aa310f8f3601914d5ec4e7396b93f9a8fd8
+duelCross,value.wsnn,old0.wsnn,90463,2,Knalgan Alliance,Dwarvish Steelclad,Rebels,Elvish Captain,win,18,152,94,1,127,68,55,127,f9c6fa3fffd791aa0de7d0cd005b3cb3dd97f27a738a32e38497d7ae9f0473bb
+duelCross,value.wsnn,old0.wsnn,90464,1,Northerners,Orcish Warrior,Knalgan Alliance,Dwarvish Steelclad,win,19,181,104,1,161,76,68,161,c2b86ec382d7642e6525df24526f90d36e406e7490f195317a2ba0f8861a7f68
+duelCross,value.wsnn,old0.wsnn,90464,2,Knalgan Alliance,Dwarvish Steelclad,Northerners,Orcish Warrior,loss,30,176,281,0,116,69,53,116,fd38b1a798ffc3e2d20e3a5362756f73d1caa06cfdf76371d9a76bcd441c8ecc
