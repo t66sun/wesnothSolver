@@ -32,7 +32,7 @@ internal sealed class StockBoard
     internal int Width,Height,Side,Turn,Gold,Light,Turns;
     internal string Scenario,Name,Faction,Color;
     internal string[] Recruits;
-    internal bool Campaign,CanEnd,Fog,Shroud;
+    internal bool Campaign,CanEnd,Fog,Shroud,SplitRound;
     internal int Experience,Income,VillageGold,VillageSupport;
     internal string Objectives;
     internal int[] Cycle;
@@ -242,6 +242,8 @@ internal sealed class StockBoard
             bool us=n==b.Side;
             bool ally=!us && t.Team.Get("team_name").Split(',').Intersect(own.Get("team_name").Split(',')).Any(x=>x!="");
             if(ally) b.Allies.Add(n);
+            if(!b.Campaign && b.Side>1 && n>b.Side && !ally && t.Team.Get("controller")!="null")
+                b.SplitRound=true;
             foreach(int k in t.Villages) {
                 Cell c;
                 if(b.Map.TryGetValue(k,out c) && (us || c.Visible)) c.Owner=n;

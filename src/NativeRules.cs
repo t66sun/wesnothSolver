@@ -35,7 +35,7 @@ internal sealed class NativeRules : IGameRules
                     b.Gold=Num(f[5]); b.Last=Num(f[6]); b.Tod=Num(f[7]); b.NextTod=Num(f[8]);
                     int mode=Num(f[9]);
                     b.Campaign=(mode&1)!=0; b.ReserveFinish=(mode&2)!=0; b.Fog=(mode&4)!=0;
-                    b.Shroud=(mode&8)!=0; b.Baseline=(mode&16)!=0; b.Rollout=(mode&32)!=0;
+                    b.Shroud=(mode&8)!=0; b.Baseline=(mode&16)!=0; b.Rollout=(mode&32)!=0; b.SplitRound=(mode&64)!=0;
                     b.Limit=Num(f[10]); b.Elapsed=Num(f[11]); b.Spawn=Num(f[12]);
                     b.BaseIncome=Num(f[13]); b.VillageGold=Num(f[14]); b.Support=Num(f[15]);
                     b.Cycle=Vector(f[16]); b.Signpost=Num(f[17]); b.Objectives=Decode(f[18]); b.Scenario=Decode(f[19]);
@@ -56,6 +56,7 @@ internal sealed class NativeRules : IGameRules
                     var a=new Piece{At=b.Map[Num(f[1])],Side=Num(f[2]),Leader=(flags&1)!=0,
                         Hero=(flags&2)!=0,Poison=(flags&4)!=0,Slow=(flags&8)!=0,Heals=(flags&16)!=0,
                         Skirmish=(flags&32)!=0,Regen=(flags&64)!=0,Statue=(flags&128)!=0,Fixed=(flags&256)!=0,
+                        AfterWrap=(flags&512)!=0,
                         Hp=Num(f[4]),Max=Num(f[5]),Moves=Num(f[6]),Speed=Num(f[7]),Attacks=Num(f[8]),
                         Level=Num(f[9]),Cost=Num(f[10]),Xp=Num(f[11]),Need=Num(f[12]),Align=Num(f[13]),
                         Type=Decode(f[14]),Id=Decode(f[15]),Name=Decode(f[16]),ObservationOrder=Num(f[17]),

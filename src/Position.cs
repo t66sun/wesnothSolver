@@ -37,7 +37,7 @@ internal sealed class Piece
     internal string Type,Id,Name;
     internal Cell At;
     internal int Side,Hp,Max,Moves,Speed,Attacks,Level,Cost,Xp,Need,Align,ObservationOrder;
-    internal bool Leader,Hero,Fixed,Poison,Slow,Heals,Skirmish,Regen,Statue,Protected,Guarding;
+    internal bool Leader,Hero,Fixed,Poison,Slow,Heals,Skirmish,Regen,Statue,Protected,Guarding,AfterWrap;
     internal int[] Res,Move,Defense;
     internal readonly List<Arm> Weapons=new List<Arm>();
     internal readonly List<Cell> Reach=new List<Cell>();
@@ -101,7 +101,7 @@ internal sealed class Position
     internal int Width,Height,Side,Turn,Gold,Last,Tod,NextTod,Spawn,BaseIncome,VillageGold,Support,Limit,Elapsed,Sequence;
     internal int[] Cycle;
     internal int SetupMs { get; set; }
-    internal bool Campaign,Fog,Shroud,ReserveFinish,Baseline,Rollout;
+    internal bool Campaign,Fog,Shroud,ReserveFinish,Baseline,Rollout,SplitRound;
     internal string Scenario="",Objectives="";
     internal int Signpost;
     internal readonly Stopwatch Clock=Stopwatch.StartNew();

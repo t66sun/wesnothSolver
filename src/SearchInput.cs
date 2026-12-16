@@ -105,7 +105,7 @@ internal sealed partial class Decision
     }
     static string Profile(Piece u,int side,int at,int[] types) {
         int status=(u.Leader?1:0)+(u.Protected?2:0)+(u.Poison?4:0)+(u.Slow?8:0)+
-            (u.Heals?16:0)+(u.Skirmish?32:0)+(u.Regen?64:0);
+            (u.Heals?16:0)+(u.Skirmish?32:0)+(u.Regen?64:0)+(u.AfterWrap?Battlefield.AfterWrap:0);
         return string.Join(",",at,side,u.Hp,u.Max,u.Cost,u.Level,u.Speed,u.Align,status,u.Need,
             Weapon(u,false),Weapon(u,true),string.Join("|",u.Res.Take(6)),
             string.Join("|",types.Select(t=>u.Move[t])),string.Join("|",types.Select(t=>u.Defense[t])));
@@ -114,7 +114,7 @@ internal sealed partial class Decision
         if(space<300 || b.Ours.Count+b.Enemies.Count>96 || b.Width*b.Height>16000) return null;
         int left=b.Last>0?Math.Max(1,b.Last-b.Turn+1):12;
         int projected=Math.Min(22,Math.Max(0,2+b.Theirs*2-b.Enemies.Count));
-        var rows=new StringBuilder(Row(b.Width,b.Height,b.Side==1?1:-1,b.Gold,projected,b.BaseIncome,
+        var rows=new StringBuilder(Row(b.Width,b.Height,b.Side==1 || b.SplitRound?1:-1,b.Gold,projected,b.BaseIncome,
             b.VillageGold,left,string.Join("|",b.Cycle),b.Sequence,b.Support));
         var types=b.Tiles.Select(h=>h.Terrain).Distinct().ToArray();
         var layout=new int[b.Width*b.Height];

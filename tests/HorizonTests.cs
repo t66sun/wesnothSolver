@@ -82,6 +82,22 @@ static class HorizonTests
         second.Begin(night,-1);
         Check(night.Phase==1 && second.Bonus(night,night.Units[2])==-25,
             "when playing second the enemy reply already uses the next time of day");
+        // The middle seat fights the third player at dawn and the first by day.
+        // Two isolated pairs guarantee both attacks and both counterattacks.
+        var split=new Battlefield("4,1,1,0,0,2,2,6,0|25|25|0|-25|-25;1,1|1|1|1;"+
+            "3,1001,-1,80,80,12,1,0,1,0,0,12,1,0,0,0,0,0,1,0;"+
+            "3,2001,1,80,80,12,1,0,-1,0,0,8,1,0,0,0,0,0,1,0;"+
+            "3,3001,1,80,80,12,1,0,-1,0,0,8,1,0,0,0,0,0,1,0;"+
+            "3,4001,-1,80,80,12,1,0,1,256,0,16,1,0,0,0,0,0,1,0;");
+        var multi=split.Start.Copy();
+        split.AssignZones(multi);
+        split.Begin(multi,-1);
+        split.Play(multi,-1,0,0,2,false);
+        Check(multi.Units[1].Hp==68 && multi.Units[0].Hp==72 &&
+            multi.Units[2].Hp==60 && multi.Units[3].Hp==74,
+            "mixed enemy turns use the attacker's light for both strikes");
+        split.Begin(multi,1);
+        Check(multi.Phase==1,"next own move advances exactly once across a split reply");
         var blocked=new Battlefield(Fixture().Replace("2,2002,2,0","2,7004,2,0"));
         Check(blocked.Recruit(blocked.Start.Copy(),1)==0,"a detached castle is unavailable for recruiting");
         var fight=map.Start.Copy();

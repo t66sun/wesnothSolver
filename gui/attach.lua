@@ -153,7 +153,9 @@ local function start(session)
             if previous then previous(event) end
             if not active then return end
             local name=event:gsub('_',' ')
-            if name=='victory' or name=='defeat' or name=='time over' or name=='scenario end' then
+            -- A time limit can start a new phase or extend the current one.
+            -- Wait for the campaign to actually resolve the scenario.
+            if name=='victory' or name=='defeat' or name=='scenario end' then
                 stop('finished')
                 return
             end

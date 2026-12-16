@@ -200,6 +200,8 @@ internal sealed partial class Battlefield
         b.Units[i]=a; b.Units[j]=e;
         FinishCombat(b,i,j);
     }
+    internal const int AfterWrap=256;
+
     // Option zero is balanced. The next options switch between attacking
     // high-value targets and conserving units / taking villages per region.
     internal int Play(State b,int side,int option,int sample,int strata,bool noisy) {
@@ -217,15 +219,22 @@ internal sealed partial class Battlefield
             int strength=Math.Max(u.Stats.Melee.Power*u.Stats.Melee.Count,u.Stats.Ranged.Power*u.Stats.Ranged.Count);
             int rank=(option==0?strength:u.Hp)-(u.Important?60:0);
             int at=count++;
-            while(at>0 && priority[at-1]<rank) {
+            // Players later in the same round act before the earlier seats
+            // in the next round. Preserve the tactical order within each group.
+            while(at>0 && ((b.Units[order[at-1]].Flags&AfterWrap)==(u.Flags&AfterWrap) ?
+                  priority[at-1]<rank : (u.Flags&AfterWrap)==0)) {
                 priority[at]=priority[at-1]; order[at]=order[at-1]; at--;
             }
             priority[at]=rank; order[at]=i;
         }
-        int acted=0;
+        int acted=0,phase=b.Phase;
         for(int n=0;n<count;n++) {
             int i=order[n];
             if(!b.Units[i].Alive) continue;
+            if((b.Units[i].Flags&AfterWrap)!=0) {
+                if(phase+1>=Remaining) break;
+                b.Phase=phase+1;
+            }
             int region=option==0?0:(option+1)/2;
             int style=option==0 || zone[i]!=region ? 0 : 2-option%2;
             var action=Decide(b,i,style,noisy);
@@ -242,6 +251,7 @@ internal sealed partial class Battlefield
                 if(Terminal(b,out result)) break;
             }
         }
+        b.Phase=phase; // Begin will advance the round once before our next move.
         if(Escaping && side==1 && !noisy) b.TurnsUsed++;
         return acted;
     }

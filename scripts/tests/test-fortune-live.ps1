@@ -1,5 +1,5 @@
 #Requires -Version 7.2
-param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme','kill','fairKill','exit','hold','peril','reconnect','switchOff','cancelResume'))
+param([string]$Game=$env:WESNOTH_EXE,[string[]]$Cases=@('off','default','deterministic','biased','four','five','settle','retry','ten','extreme','kill','fairKill','exit','hold','peril','reconnect','switchOff','cancelResume','extend'))
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 if(!$Game) { $Game='D:\SteamLibrary\steamapps\common\wesnoth\wesnoth.exe' }
@@ -17,7 +17,7 @@ foreach($mode in $Cases) {
     $null=New-Item -ItemType Directory -Path "$room/saves","$room/data/add-ons/Trial" -Force
     $target.GetType().GetField('Root',$hidden).SetValue($target,$room)
     $reserve=$mode -in 'kill','fairKill','exit','hold'
-    $cheat=$mode -notin 'off','fairKill','peril','switchOff'
+    $cheat=$mode -notin 'off','fairKill','peril','switchOff','extend'
     $session=[Activator]::CreateInstance($type,$hidden,$null,@($target,$cheat,$reserve),$null)
     $token=$type.GetField('token',$hidden).GetValue($session)
     $previous=$null
@@ -64,6 +64,34 @@ foreach($mode in $Cases) {
             @'
                 wesnoth.scenario.turns=1
                 wesnoth.sides[1].objectives='<span foreground="#00ff00">Survive until turns run out</span>'
+'@
+        }
+        'extend' {
+            # Campaigns such as Eastern Invasion start a second phase at the turn limit.
+            $extension=@'
+        name=side 2 turn 1 refresh
+        [lua]
+            code=<<wesnoth.wml_actions.end_turn{}>>
+        [/lua]
+    [/event]
+    [event]
+        name=time over
+        [modify_turns]
+            value=-1
+        [/modify_turns]
+        [lua]
+            code=<<std_print('TRIAL EXTENDED')>>
+        [/lua]
+    [/event]
+    [event]
+        name=side 2 turn 2 refresh
+'@
+            $scenario=$save.Replace('turns=2','turns=1').Replace('        name=side 2 turn refresh',$extension)
+            @'
+                local leader=wesnoth.units.get('One')
+                leader.moves,leader.attacks_left=0,0
+                -- Keep the no-op headless delay in the second refresh as well.
+                delay=wesnoth.interface.delay
 '@
         }
         'peril' {
@@ -213,6 +241,10 @@ end
         if($mode -eq 'cancelResume') {
             $bad=$bad -or $log -notcontains "$oldToken STOP released" -or ($log -match "^$token |^STRIKE") -or
                 (Test-Path "$room/data/add-ons/$oldToken") -or (Test-Path "$room/data/add-ons/$token")
+        } elseif($mode -eq 'extend') {
+            $bad=$bad -or $log -notcontains 'TRIAL EXTENDED' -or $log -notcontains "$token WAIT 1" -or
+                $log -notcontains "$token WAIT 2" -or $log -notcontains "$token STOP finished" -or
+                $log.IndexOf("$token STOP finished") -lt $log.IndexOf("$token WAIT 2")
         } elseif($reserve) {
             $expected=switch($mode) { 'exit' {'finish_move 1,2'} 'hold' {'finish_turn'} default {'finish_attack 3,2'} }
             $bad=$bad -or $log -notcontains "$token STOP $expected" -or ($log -match ' WAIT | PICK .* end$|^STRIKE 2')
