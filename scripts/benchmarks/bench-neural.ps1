@@ -11,6 +11,7 @@ param(
     [string]$Game=$env:WESNOTH_EXE,
     [string]$Model='hamlets.wsnn',
     [string]$Faction='Undead', [string]$Leader='Revenant',
+    [string]$SecondFaction, [string]$SecondLeader,
     [int[]]$Seeds=@(17011,17012,17013,17014),
     [ValidateRange(1,100)][int]$Turns=60,
     [ValidateRange(1,6)][int]$Parallel=2
@@ -29,13 +30,29 @@ if($Collect -or $Classic){
     if($id -in 'classic','baseline','rollout' -or $Model -notmatch '^[\w.-]+\.wsnn$'){throw 'Expected a neural package and model'}
 }
 $cfgs=Get-ChildItem "$(Split-Path -Parent $Game)/data/multiplayer/factions/*-default.cfg"
-$cfg=$cfgs | Where-Object { Select-String -LiteralPath $_.FullName -Quiet -Pattern ('^\s*id='+[regex]::Escape($Faction)+'\s*$') } | Select-Object -First 1
-if(!$cfg){throw 'Unknown default faction'}
-$source=Get-Content -LiteralPath $cfg.FullName -Raw
-$choices=[regex]::Match($source,'(?m)^    leader=(.+)$').Groups[1].Value.Trim().Split(',')
-if($Leader -cnotin $choices){throw 'Expected a leader of the selected faction'}
-$roster=[regex]::Match($source,'(?m)^    recruit=(.+)$').Groups[1].Value.Trim()
-$fixed=$source -replace '(?m)^    (type|leader|random_leader)=.*$',('    $1='+$Leader)
+function Get-ArenaRoster([string]$Name,[string]$Chief){
+    $cfg=$cfgs | Where-Object { Select-String -LiteralPath $_.FullName -Quiet -Pattern ('^\s*id='+[regex]::Escape($Name)+'\s*$') } | Select-Object -First 1
+    if(!$cfg){throw 'Unknown default faction'}
+    $source=Get-Content -LiteralPath $cfg.FullName -Raw
+    $choices=[regex]::Match($source,'(?m)^    leader=(.+)$').Groups[1].Value.Trim().Split(',')
+    if($Chief -cnotin $choices){throw 'Expected a leader of the selected faction'}
+    $list=[regex]::Match($source,'(?m)^    recruit=(.+)$').Groups[1].Value.Trim()
+    $text=$source -replace '(?m)^    (type|leader|random_leader)=.*$',('    $1='+$Chief)
+    return @{text=$text; roster=$list}
+}
+$primary=Get-ArenaRoster $Faction $Leader
+$fixed=$primary.text
+$roster=$primary.roster
+$config=@{game=$Game; faction=$Faction; leader=$Leader; roster=$roster; engine=$id}
+if($SecondFaction -or $SecondLeader){
+    if(!$SecondLeader -or !$SecondFaction -or $SecondFaction -eq $Faction){throw 'Expected a different second faction and its leader'}
+    $other=Get-ArenaRoster $SecondFaction $SecondLeader
+    $config.second=@{faction=$SecondFaction;leader=$SecondLeader;roster=$other.roster}
+    $fixed+=[Environment]::NewLine+$other.text
+    $Faction+='|'+$SecondFaction
+    $Leader+='|'+$SecondLeader
+    $roster+='|'+$other.roster
+}
 $opening=''
 if($DefaultAI -or $Prepare){
     $opening=@"
@@ -81,8 +98,7 @@ function New-ArenaDirectory([string]$Name){
 }
 if($Prepare){
     $null=New-ArenaDirectory 'template'
-    @{game=$Game; faction=$Faction; leader=$Leader; roster=$roster; engine=$id} |
-        ConvertTo-Json | Set-Content -LiteralPath "$work/arena.json" -Encoding utf8NoBOM
+    $config | ConvertTo-Json | Set-Content -LiteralPath "$work/arena.json" -Encoding utf8NoBOM
     if($TemplateOnly){return}
 }
 $bin=(New-Item -ItemType Directory -Path "$work/bin").FullName

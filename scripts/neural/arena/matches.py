@@ -42,7 +42,10 @@ class Arena:
         template, c = self.templates[seed % len(self.templates)]
         shutil.copytree(template / "template", folder)
         log = folder / "game.log"
-        command = [self.host, c["game"], folder, c["faction"], c["leader"], c["roster"], str(seed),
+        other = c.get("second", c)
+        players = [c, other] if "second" in c else [c]
+        fields = ["|".join(player[name] for player in players) for name in ("faction", "leader", "roster")]
+        command = [self.host, c["game"], folder, *fields, str(seed),
                    str(seat), c["engine"], model, str(turns)]
         if opponent == "default":
             command.append("@default")
@@ -65,8 +68,10 @@ class Arena:
             for i in ((seat,) if opponent == "classic" else (1, 2)):
                 if not (folder / f"policy-{i}.wsrt").is_file():
                     raise RuntimeError(f"Missing side {i} rollout in {folder}")
+        us, them = (c, other) if seat == 1 else (other, c)
         result = dict(seed=seed, seat=seat, model=model, opponent=opponent, result=m[1], turns=int(m[4]),
-                      faction=c["faction"], leader=c["leader"], log_sha256=digest(log),
+                      faction=us["faction"], leader=us["leader"], log_sha256=digest(log),
+                      opponent_faction=them["faction"], opponent_leader=them["leader"],
                       replies=[int(m[5]), int(m[6])], max_ms=[int(m[7]), int(m[8])],
                       elapsed=round(time.monotonic() - start, 2))
         (folder / "result.json").write_text(json.dumps(result), encoding="ascii")

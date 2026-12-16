@@ -15,12 +15,18 @@ internal sealed class NeuralArena
     readonly Stopwatch clock = Stopwatch.StartNew();
     readonly long[] start = new long[3], peak = new long[3];
     readonly int[] answers = new int[3];
-    string reply, leader, roster;
+    string reply;
+    string[] leaders, rosters;
     int winner, endTurn;
     bool draw, invalid, mirrorVerified;
 
     static void Check(bool ok, string why) {
         if (!ok) throw new InvalidDataException(why);
+    }
+    static string[] Pair(string value) {
+        string[] values=value.Split('|');
+        Check(values.Length<=2 && values.All(v=>v.Length>0 && !v.Contains("\"")), "Invalid faction pair");
+        return values.Length==1 ? new[]{value,value} : values;
     }
     static string Decode(string hex) {
         var bytes = new byte[hex.Length/2];
@@ -37,7 +43,7 @@ internal sealed class NeuralArena
         var actual = Decode(unit[14]);
         var types = string.Join(",",rows.Where(r => r[0] == "H").Select(r => Decode(r[1])).OrderBy(x => x,StringComparer.Ordinal));
         Console.WriteLine("OPEN side={0} leader={1} gold={2} roster={3} fog=true",side,actual,header[5],types);
-        Check(actual == leader && types == roster, "Unexpected leader or roster");
+        Check(actual == leaders[side-1] && types == rosters[side-1], "Unexpected leader or roster");
         Check(!rows.Any(r => r[0] == "U" && r[2] == "-1"), "Opponent unexpectedly visible at spawn");
         opened[side] = true;
     }
@@ -56,7 +62,7 @@ internal sealed class NeuralArena
     void Receive(string line) {
         if (line.StartsWith("MIRROR ")) {
             Console.WriteLine(line);
-            Check(line == "MIRROR " + leader + " / " + leader + " fog=true,true shroud=false,false",
+            Check(line == "MIRROR " + leaders[0] + " / " + leaders[1] + " fog=true,true shroud=false,false",
                   "Unexpected stock arena opening");
             mirrorVerified = true;
             return;
@@ -101,9 +107,10 @@ internal sealed class NeuralArena
     }
 
     void Run(string[] args) {
-        string game = args[0], root = args[1], faction = args[2];
-        leader = args[3];
-        roster = string.Join(",",args[4].Split(',').OrderBy(x => x,StringComparer.Ordinal));
+        string game = args[0], root = args[1];
+        var factions = Pair(args[2]);
+        leaders = Pair(args[3]);
+        rosters = Pair(args[4]).Select(s=>string.Join(",",s.Split(',').OrderBy(x=>x,StringComparer.Ordinal))).ToArray();
         int side = int.Parse(args[6]);
         seats[side] = new SolverSession(args[7],args[8],false);
         bool stock = args.Length == 11 && args[10] == "@default";
@@ -120,7 +127,7 @@ internal sealed class NeuralArena
             + " --era neural_mirror --log-info=ai/testing,ai/config --userdata-dir \"" + root
             + "\" --userconfig-dir \"" + root + "\" --usercache-dir \"" + root + "\\cache\""
             + " --scenario multiplayer_Hamlets --rng-seed " + args[5] + " --turns " + args[9]
-            + " --controller 1:ai --controller 2:ai --side \"1:" + faction + "\" --side \"2:" + faction + "\""
+            + " --controller 1:ai --controller 2:ai --side \"1:" + factions[0] + "\" --side \"2:" + factions[1] + "\""
             + " --parm 1:fog:yes --parm 2:fog:yes";
         for (int i=1; i<=2; ++i)
             if (seats[i] != null) command += " --ai-config " + i + ":~add-ons/WesDuel/ai.cfg";

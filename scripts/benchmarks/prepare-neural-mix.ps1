@@ -7,6 +7,7 @@ param(
     [string]$Game=$env:WESNOTH_EXE,
     [ValidateRange(1,3)][int]$LeaderSet=1,
     [switch]$AllLeaders,
+    [switch]$CrossFactions,
     [switch]$IncludeDunefolk
 )
 $ErrorActionPreference='Stop'
@@ -22,12 +23,18 @@ $rosters=@(
 $leaders=if($AllLeaders){1..3}else{$LeaderSet}
 $index=0
 foreach($leader in $leaders){
-    foreach($row in $rosters){
-        if($row[0] -eq 'Dunefolk' -and !$IncludeDunefolk){continue}
-        $dest=if($index -eq 0){$Output}else{Join-Path $Output ('variants/{0:D2}' -f $index)}
-        & "$PSScriptRoot/bench-neural.ps1" -Game $Game -Package $Package -Model $Model -Prepare -Output $dest -Faction $row[0] -Leader $row[$leader] -TemplateOnly:($index -gt 0)
-        if($LASTEXITCODE){throw 'Could not prepare the mixed arena'}
-        $index++
+    $count=if($IncludeDunefolk){7}else{6}
+    for($i=0;$i -lt $count;$i++){
+        $row=$rosters[$i]
+        for($j=$i;$j -lt $count;$j++){
+            if($CrossFactions -eq ($i -eq $j)){continue}
+            $other=@{}
+            if($CrossFactions){$other=@{SecondFaction=$rosters[$j][0]; SecondLeader=$rosters[$j][$leader]}}
+            $dest=if($index -eq 0){$Output}else{Join-Path $Output ('variants/{0:D2}' -f $index)}
+            & "$PSScriptRoot/bench-neural.ps1" -Game $Game -Package $Package -Model $Model -Prepare -Output $dest -Faction $row[0] -Leader $row[$leader] -TemplateOnly:($index -gt 0) @other
+            if($LASTEXITCODE){throw 'Could not prepare the mixed arena'}
+            $index++
+        }
     }
 }
 "Prepared $index roster templates for --mix under $Output"
