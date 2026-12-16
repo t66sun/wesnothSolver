@@ -24,6 +24,7 @@ public sealed class SolverSession : IDisposable
     public string EngineId { get { return engine.Id; } }
     public void Dispose() { engine.Dispose(); }
     internal int Home,EnemyHome,Turn,Sequence;
+    internal readonly HashSet<int> Landmarks=new HashSet<int>();
     internal readonly HashSet<int> Reserved=new HashSet<int>();
     internal readonly Dictionary<string,Track> Tracks=new Dictionary<string,Track>();
     internal readonly Dictionary<int,int> Owners=new Dictionary<int,int>();
@@ -64,6 +65,8 @@ public sealed class SolverSession : IDisposable
         string key=board.Scenario+"/"+board.Width+"/"+board.Height+"/"+board.Side+"/"+board.Campaign;
         if(key!=identity || Turn>board.Turn) {
             Home=EnemyHome=Turn=Sequence=0;
+            Landmarks.Clear();
+            Reserved.Clear();
             Tracks.Clear();
             Owners.Clear();
             identity=key;
@@ -186,7 +189,7 @@ internal sealed partial class Decision
         var list=new List<Order>();
         if(leader==null) { Stop="leader_gone"; return null; }
         Order opening;
-        if(SouthGuardOrders(out opening)) return opening;
+        if(SouthGuardOrders(out opening) || HeirOrders(out opening)) return opening;
         if(courier!=null && courier.Moves>0 && courier.Reach.Contains(objective))
             list.Add(new Order{Actor=courier,To=objective,Goal=objective,Score=500});
         if(list.Count==0 && !Expired) {
