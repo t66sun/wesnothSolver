@@ -1,6 +1,10 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([string]$Package="$PSScriptRoot/../../scratch/neural-demo/engines/neural-demo")
+param([string]$Package,[switch]$Tactics,[switch]$Plans)
+$variant=if($Tactics){'neural-hamlets'}else{'neural-demo'}
+if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/$variant"}
+if($Plans -and !$Tactics){throw '-Plans requires -Tactics'}
+$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'})
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -21,11 +25,18 @@ $lib="$kits/Lib/$($sdk.Name)"
 $dir=(New-Item -ItemType Directory -Force -Path $Package).FullName
 $obj=Join-Path $dir ([guid]::NewGuid().ToString('N')+'.obj')
 try {
-    & "$vc/bin/Hostx64/x64/cl.exe" /nologo /std:c++17 /permissive- /utf-8 /MT /O2 /EHsc /W4 /WX /external:W0 /DNOMINMAX @includes "/Fo$obj" "/Fe$dir\NeuralDemo.exe" "$root\neural\main.cpp" /link "/LIBPATH:$vc/lib/x64" "/LIBPATH:$lib/ucrt/x64" "/LIBPATH:$lib/um/x64" windowsapp.lib
+    & "$vc/bin/Hostx64/x64/cl.exe" /nologo /std:c++17 /permissive- /utf-8 /MT /O2 /EHsc /W4 /WX /external:W0 /DNOMINMAX @defines @includes "/Fo$obj" "/Fe$dir\NeuralDemo.exe" "$root\neural\main.cpp" /link "/LIBPATH:$vc/lib/x64" "/LIBPATH:$lib/ucrt/x64" "/LIBPATH:$lib/um/x64" windowsapp.lib
     if($LASTEXITCODE){throw 'C++ build failed'}
 } finally {
     if(Test-Path -LiteralPath $obj){Remove-Item -LiteralPath $obj}
 }
-Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"
+if($Tactics){
+    $manifest=Get-Content -LiteralPath "$root/neural/engine.json" -Raw | ConvertFrom-Json
+    $manifest.name='Neural Hamlets (C++)'
+    $manifest.version='2.0'
+    $manifest | ConvertTo-Json | Set-Content -LiteralPath "$dir/engine.json" -Encoding utf8NoBOM
+}else{
+    Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"
+}
 $null=New-Item -ItemType Directory -Force -Path "$dir/models"
 Get-Item -LiteralPath "$dir/NeuralDemo.exe" | Select-Object FullName,Length

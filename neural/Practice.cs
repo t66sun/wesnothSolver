@@ -10,6 +10,12 @@ static class NeuralPractice
 {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
 
+#if HAMLETS
+    const string Engine = "neural-hamlets", Model = "hamlets.wsnn";
+#else
+    const string Engine = "neural-demo", Model = "demo.wsnn";
+#endif
+
     [STAThread]
     static int Main() {
         SetProcessDPIAware();
@@ -18,12 +24,12 @@ static class NeuralPractice
         try {
             string dir=AppDomain.CurrentDomain.BaseDirectory;
             string settings=Path.Combine(dir,"practice.txt");
-            string package=Path.Combine(dir,"engines","neural-demo");
-            foreach(var path in new[]{"NeuralDemo.exe","engine.json",@"models\demo.wsnn"})
+            string package=Path.Combine(dir,"engines",Engine);
+            foreach(var path in new[]{"NeuralDemo.exe","engine.json",Path.Combine("models",Model)})
                 if(!File.Exists(Path.Combine(package,path))) throw new FileNotFoundException("Missing "+path);
             var gui=Assembly.LoadFrom(Path.GetFullPath(Path.Combine(dir,@"..\..\release\WesnothSolver.exe")));
             if(!File.Exists(settings+".engine"))
-                File.WriteAllLines(settings+".engine",new[]{"neural-demo","demo.wsnn","0"});
+                File.WriteAllLines(settings+".engine",new[]{Engine,Model,"0"});
             var type=gui.GetType("Desktop",true);
             using(var form=(Form)Activator.CreateInstance(type,BindingFlags.NonPublic|BindingFlags.Instance,
                                                         null,new object[]{settings,60},null)) {

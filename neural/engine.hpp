@@ -1,5 +1,8 @@
 #pragma once
 #include "model.hpp"
+#ifdef WSNN_PLANS
+#include "plans.hpp"
+#endif
 
 namespace wsnn {
 inline JsonObject request() {
@@ -18,9 +21,17 @@ inline Action select(const Scorer& model, const Board& position, int& id) {
     auto rows = candidates(position);
     struct Rated { float value; Action action; };
     Rated best{model.score(rows[0].x),rows[0].action};
+#ifdef WSNN_PLANS
+    Plans plans(position);
+    const float stop = best.value;
+    best.value = 0;
+#endif
     std::vector<Rated> hires;
     for (size_t i=1; i<rows.size(); ++i) {
         Rated current{model.score(rows[i].x),rows[i].action};
+#ifdef WSNN_PLANS
+        current.value = plans.rank(position,rows[i],current.value-stop);
+#endif
         if (current.action.hire) hires.push_back(current);
         else if (current.value > best.value) best = current;
     }
@@ -60,7 +71,11 @@ inline void serve() {
         int id = requestId(data);
         require(id > last,"Stale decision");
         std::wstring name(data.GetNamedString(L"model"));
+#ifdef WSNN_TACTICS
+        if (name.empty()) name = L"hamlets.wsnn";
+#else
         if (name.empty()) name = L"demo.wsnn";
+#endif
         if (active.empty()) {
             const std::filesystem::path file(name);
             require(name.find_first_of(L"/\\:") == std::wstring::npos &&

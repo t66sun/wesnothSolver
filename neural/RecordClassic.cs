@@ -44,6 +44,13 @@ internal sealed class RecordClassic : IDecisionEngine
         return order;
     }
 
+    internal static RecordClassic Install(SolverSession session, TextWriter output) {
+        if (session.EngineId != "classic") throw new InvalidOperationException("Expected Classic");
+        var recorder = new RecordClassic(output);
+        typeof(SolverSession).GetField("engine", PrivateInstance).SetValue(session, recorder);
+        return recorder;
+    }
+
     static int Main(string[] args) {
         try {
             var app = new Program();
@@ -51,10 +58,8 @@ internal sealed class RecordClassic : IDecisionEngine
             // Only the recorder knows about private host fields. Fail the run
             // if the CLI no longer installs the expected Classic session.
             var session = (SolverSession)typeof(Program).GetField("engine", PrivateInstance).GetValue(app);
-            if (session.EngineId != "classic") throw new InvalidOperationException("Expected Classic");
             using (var file = new StreamWriter(new FileStream(args[0], FileMode.CreateNew), new UTF8Encoding(false))) {
-                var recorder = new RecordClassic(file);
-                typeof(SolverSession).GetField("engine", PrivateInstance).SetValue(session, recorder);
+                var recorder = Install(session,file);
                 Console.CancelKeyPress += (s,e) => { e.Cancel = true; app.Cancel(); };
                 int result = app.Run();
                 if (result != 0 || recorder.count == 0) return 2;

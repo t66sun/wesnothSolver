@@ -4,6 +4,7 @@ param([string]$Game=$env:WESNOTH_EXE, [ValidateRange(1,2147483647)][int]$Seed=41
       [ValidateRange(1,32)][int]$Turns, [ValidatePattern('^[a-zA-Z0-9_-]+$')][string]$Label='run',
       [ValidateSet('EASY','NORMAL','HARD','NIGHTMARE')][string]$Difficulty,
       [ValidateSet('DW','HTTT')][string]$Scenario='DW',
+      [string]$NeuralPackage, [ValidatePattern('^[a-zA-Z0-9_-]+\.wsnn$')][string]$Model='hamlets.wsnn',
       [string]$Solver=(Join-Path $PSScriptRoot '../../release/WesnothSolver.exe'),
       [string]$Source=(Join-Path $PSScriptRoot '../../src'), [switch]$Baseline, [switch]$ExpectedDamageOnly, [switch]$Trace)
 $ErrorActionPreference='Stop'
@@ -137,28 +138,76 @@ $opt=@('--wnoconsole','--no-log-to-file','--nogui','--nodelay','--nosound','--ex
     '--turns',$Turns,
     '--rng-seed',$Seed,'--ai-config','1:~add-ons/WesDuel/ai.cfg')
 for ($i=1;$i -le $rosters.Count;$i++) { $opt+=@('--controller',"${i}:ai",'--side',"${i}:Trial$i") }
-$asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $Solver)))
-$choose=$asm.GetType('Planner').GetMethod('Choose')
-$engine=[Activator]::CreateInstance($asm.GetType('SolverSession'))
-$engine.ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent
+$peer=$null
+$engineName='classic'
+if($NeuralPackage){
+    if($Baseline -or $ExpectedDamageOnly -or $Trace){throw 'Planner diagnostics require a built-in engine'}
+    $engineName=Split-Path -Leaf (Get-Item -LiteralPath $NeuralPackage).FullName
+    if($engineName -in 'classic','baseline','rollout'){throw 'Expected an external engine'}
+    $bin=(New-Item -ItemType Directory -Path "$root/host-$([guid]::NewGuid().ToString('N'))").FullName
+    $pkg=(New-Item -ItemType Directory -Path "$bin/engines/$engineName").FullName
+    $null=New-Item -ItemType Directory -Path "$pkg/models"
+}else{
+    $asm=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path $Solver)))
+    $choose=$asm.GetType('Planner').GetMethod('Choose')
+    $engine=[Activator]::CreateInstance($asm.GetType('SolverSession'))
+    $engine.ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent
+}
 # Strip only the optional probability column to replay the original planner
 # with the exact same candidate generator. Compare up to 128 decisions
 # after the game so the second search cannot consume the live time budget.
 $distribution=',\d+:\d+(?:\|\d+:\d+)*(?=;)'
 $probes=[Collections.Generic.List[string]]::new()
 $rollouts=0
-$log=& $Game @opt 2>&1 | ForEach-Object {
-    $line="$_"
-    if($line -match '^WD\? (\d+(?:\.\d+)?) (.*)$'){
-        $step=$matches[1]
-        $pick=$engine.Reply($matches[2])
-        $message=[string]$engine.Payload
-        if ($message.Contains('#')) { $rollouts++ }
-        if ($Trace -and $probes.Count -lt 128 -and ($message.Contains(':') -or $message.Contains('#'))) { $probes.Add($message) }
-        [IO.File]::WriteAllText("$addon/answer.txt","$step $pick`n")
-    } else { $line }
+try {
+    if($NeuralPackage){
+        Copy-Item -LiteralPath "$NeuralPackage/engine.json","$NeuralPackage/NeuralDemo.exe" -Destination $pkg
+        Copy-Item -LiteralPath "$NeuralPackage/models/$Model" -Destination "$pkg/models"
+        Copy-Item -LiteralPath $Solver -Destination "$bin\WesnothSolver.exe"
+        & "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /platform:x64 /optimize+ "/r:$bin\WesnothSolver.exe" "/out:$bin\CampaignPeer.exe" "$repoRoot\tests\CampaignPeer.cs"
+        if($LASTEXITCODE){throw 'Campaign host build failed'}
+        $info=[Diagnostics.ProcessStartInfo]::new("$bin\CampaignPeer.exe")
+        $info.UseShellExecute=$false
+        $info.CreateNoWindow=$true
+        $info.RedirectStandardInput=$info.RedirectStandardOutput=$true
+        $info.ArgumentList.Add($engineName)
+        $info.ArgumentList.Add($Model)
+        $peer=[Diagnostics.Process]::Start($info)
+        if($peer.StandardOutput.ReadLine() -cne "READY $engineName"){throw 'Unexpected campaign engine'}
+    }
+    $log=& $Game @opt 2>&1 | ForEach-Object {
+        $line="$_"
+        if($line -match '^WD\? (\d+(?:\.\d+)?) (.*)$'){
+            $step=$matches[1]
+            if($peer){
+                $peer.StandardInput.WriteLine($matches[2])
+                $pick=$peer.StandardOutput.ReadLine()
+                if(!$pick){throw 'Campaign engine stopped'}
+                $message=''
+            }else{
+                $pick=$engine.Reply($matches[2])
+                $message=[string]$engine.Payload
+            }
+            if ($message.Contains('#')) { $rollouts++ }
+            if ($Trace -and $probes.Count -lt 128 -and ($message.Contains(':') -or $message.Contains('#'))) { $probes.Add($message) }
+            [IO.File]::WriteAllText("$addon/answer.txt","$step $pick`n")
+        } else { $line }
+    }
+    $exitCode=$LASTEXITCODE
+}finally{
+    if($peer){
+        $peer.StandardInput.Close()
+        if(!$peer.WaitForExit(3000)){$peer.Kill();$peer.WaitForExit()}
+        $peerExit=$peer.ExitCode
+        $peer.Dispose()
+    }
+    if($NeuralPackage){
+        foreach($item in "$bin/WesnothSolver.exe","$bin/CampaignPeer.exe","$pkg/NeuralDemo.exe"){
+            if(Test-Path -LiteralPath $item){Remove-Item -LiteralPath $item}
+        }
+    }
 }
-$exitCode=$LASTEXITCODE
+if($NeuralPackage -and $peerExit){throw 'Strict neural campaign session failed'}
 $log | Set-Content "$root/game.log"
 if ($Trace) {
     $changed=0
@@ -216,6 +265,6 @@ $result=if ($stop -like 'peril *') { 'handoff' }
                 ($turn -eq $limit -and $log -contains 'TRIAL DEFEAT')) { 'defeat' }
         else { 'unresolved' }
 [pscustomobject]@{
-    Scenario=$Scenario; Label=$Label; Baseline=$Baseline.IsPresent; ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent; Difficulty=$Difficulty; Seed=$Seed; Result=$result; Turn=$turn; Recruits=$recruits
+    Scenario=$Scenario; Engine=$engineName; Label=$Label; Baseline=$Baseline.IsPresent; ExpectedDamageOnly=$ExpectedDamageOnly.IsPresent; Difficulty=$Difficulty; Seed=$Seed; Result=$result; Turn=$turn; Recruits=$recruits
     Rollouts=$rollouts; Steps=$steps; MaxOpeningMs=$maxOpening; MaxTurnMs=$maxTurn; MaxRegularMs=$maxMs; Timeouts=$timeouts; Skipped=$skipped
 }

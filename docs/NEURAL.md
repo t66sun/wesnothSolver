@@ -2,6 +2,56 @@
 
 Neural Demo is a development example of [engine protocol v1](ENGINES.md). It learns to rank individual actions from Classic demonstrations. It uses the same C++ feature extractor in training, evaluation and play. The production hosts, Classic search and Windows release package are unchanged. The demo runs on the CPU.
 
+## Neural Hamlets
+
+[Neural Hamlets](../neural/models/hamlets.wsnn) is a second developer package with a trained model. It uses the same CPU toolchain and protocol as Neural Demo. The C++ executable does inference. Solver still launches an external process and validates its orders. No changes to the installed game, host settings or release files are required.
+
+```powershell
+./scripts/neural/hamlets.ps1
+./scratch/neural-hamlets/NeuralPractice.exe
+```
+
+The local launcher uses `scratch/neural-hamlets/engines/neural-hamlets/` and starts with fallback disabled on first use. The package contains `engine.json`, `NeuralDemo.exe` and `models/hamlets.wsnn`. Keep all three together. Run `./scripts/neural/hamlets.ps1 -NetworkOnly` to rebuild this package with just the learned ranking. Rerun the default command to restore the assisted variant. Close the test session before rebuilding.
+
+### What it learned
+
+We recorded 34 Classic games against stock AI and both sides of 10 Classic mirror games on Hamlets. Every training side used Undead. Each board has a separate teacher label. The model has 72 inputs, 40 tanh neurons and one linear score per action. The weights contain 2,960 parameters in the existing `wesnoth.mlp.v1` file format. The tactical input schema `wesnoth.action.v2` belongs to the provider. The host protocol remains v1. A mismatched schema fails to load.
+
+The first 32 inputs match the original feature table below. The additional inputs are defined in [tactics.hpp](../neural/tactics.hpp). Run `NeuralDemo.exe --schema` to see their exact order.
+
+| Indices | Information |
+| --- | --- |
+| 32–39 | Kill and death estimates, expected damage, retaliation, cost exchange, available attackers and attack range |
+| 40–47 | Alignment now and next turn, advancement, poison, regeneration, missing health, scout role and speed |
+| 48–55 | Village ownership, healing, departure, enemy adjacency, terrain-weighted progress and competition for villages |
+| 56–63 | Enemy distance, pursuit, movement toward home, keep, exposure, local support, front and fog |
+| 64–71 | Composition, recruitment lane, scout coverage, legal candidates before native validation, leader threat, army size and goal distance |
+
+The neural score comes from a single observation. Combat estimates use hit probabilities, damage resistances and a capped binomial distribution. They approximate the exchange and can miss specials, strike order and early kills. The default engine adds [planning rules](../neural/plans.hpp) to the score relative to ending the turn. These account for routes, support, combat exposure, critical characters and a marked escape hex. The early duel opening uses the network alone. The code assumes a single marked campaign exit belongs to the leader. Other objectives and multiple exits require caution. No campaign was in the training set. The off-line `--score` and `--evaluate` commands always report raw neural scores.
+
+### Reproduce a training run
+
+Use a fresh output directory. `-Collect` creates new games and a data directory. Omit it to reuse previously collected JSONL files. The published model was trained with Adam for ten epochs with seed 3418. Fitting preserves the selected action and tactical alternatives and samples up to 96 ordinary move negatives on large boards. Validation scores every candidate. The [training script](../scripts/neural/train-hamlets.ps1) records separate metrics for stock and mirror demonstrations. Fresh game collection can give different labels with the same seed.
+
+```powershell
+./scripts/neural/build.ps1 -Tactics
+./scripts/neural/train-hamlets.ps1 -Collect -Data scratch/hamlets-data -Output scratch/hamlets-fit -Game $env:WESNOTH_EXE
+```
+
+To repeat the matches, run the default build and use the package directory. The mirror harness swaps seats for each seed. Its private era fixes the commander while keeping the installed faction roster. Each side chooses its own recruits. Campaign tests adapt only the opening scenario to a local headless match. They retain that scenario's victory events, gold, other sides and turn limit. They do not advance the campaign or carry units forward.
+
+```powershell
+./scripts/neural/hamlets.ps1
+$package = './scratch/neural-hamlets/engines/neural-hamlets'
+./scripts/benchmarks/bench-neural.ps1 -Package $package -Output scratch/hamlets-repeat -Game $env:WESNOTH_EXE -Seeds (17201..17204)
+foreach ($seed in 19201..19205) {
+    ./scripts/benchmarks/bench-campaign.ps1 -NeuralPackage $package -Scenario DW -Difficulty NIGHTMARE -Seed $seed -Label Repeat
+    ./scripts/benchmarks/bench-campaign.ps1 -NeuralPackage $package -Scenario HTTT -Difficulty HARD -Seed $seed -Label Repeat
+}
+```
+
+See the [match report](../verification/NEURAL-HAMLETS.md) for test conditions, individual results, limits and reproducibility checks.
+
 ## Run the demo
 
 Use Windows x64, PowerShell 7.2 or later, .NET Framework 4.8, MSVC x64 Build Tools with desktop C++ support, a Windows SDK with C++/WinRT and a local Wesnoth installation. The tested setup used Visual Studio 2022 Build Tools and Wesnoth 1.18.8. Set `WESNOTH_EXE` if the installation is outside the usual locations. Run from the repository root.

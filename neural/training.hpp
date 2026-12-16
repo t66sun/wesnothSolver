@@ -20,7 +20,24 @@ inline Action label(const JsonObject& j) {
     return {Kind::attack,from,to,field(j,L"target"),field(j,L"weapon")};
 }
 
-inline std::vector<Example> dataset(int count, wchar_t** files) {
+#ifdef WSNN_TACTICS
+// Keep all tactical and economic alternatives. Limit ordinary walking
+// negatives per training position. Evaluation always uses the full board.
+inline void sampleMoves(std::vector<Candidate>& options, const Action& answer, std::mt19937& rng) {
+    if (options.size() <= 128) return;
+    auto start = std::stable_partition(options.begin(),options.end(),[&](const Candidate& c) {
+        return c.action.kind != Kind::move || c.action == answer || c.x[20] || c.x[12];
+    });
+    if (options.end()-start <= 96) return;
+    std::shuffle(start,options.end(),rng);
+    options.erase(start+96,options.end());
+}
+#endif
+
+inline std::vector<Example> dataset(int count, wchar_t** files, std::mt19937* sampler) {
+#ifndef WSNN_TACTICS
+    (void)sampler;
+#endif
     std::vector<Example> examples;
     size_t total = 0;
     for (int i=0; i<count; ++i) {
@@ -34,6 +51,9 @@ inline std::vector<Example> dataset(int count, wchar_t** files) {
                 auto j = parse(line);
                 auto answer = label(j.GetNamedObject(L"choice"));
                 auto options = candidates(board(j));
+#ifdef WSNN_TACTICS
+                if (sampler) sampleMoves(options,answer,*sampler);
+#endif
                 total += options.size();
                 require(total <= 2000000,"Dataset too large for the demonstration trainer");
                 Example ex{{},options.size()};
@@ -158,13 +178,19 @@ inline void trainOrEvaluate(bool fit, int argc, wchar_t** argv) {
     const int offset = fit ? 5 : 3;
     Mlp model;
     if (!fit) model = load(path);
-    auto samples = dataset(argc-offset,argv+offset);
+    const int seed = fit ? option(argv[4],2147483647) : 0;
+    std::mt19937 sampler(seed);
+    auto samples = dataset(argc-offset,argv+offset,fit ? &sampler : nullptr);
     double initial = 0;
     if (fit) {
         const int epochs = option(argv[3],1000);
-        std::mt19937 rng(option(argv[4],2147483647));
+        std::mt19937 rng(seed);
         std::uniform_real_distribution<float> init(-0.35f,0.35f);
+#ifdef WSNN_TACTICS
+        model.hidden.resize(40);
+#else
         model.hidden.resize(16);
+#endif
         for (auto& unit : model.hidden) {
             for (float& w : unit.weights) w = init(rng);
             unit.output = init(rng);
