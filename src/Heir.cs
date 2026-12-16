@@ -44,6 +44,17 @@ internal sealed partial class Decision
             courier=leader;
         }
         if(chapter==Chapter.Pearls) {
+            // A takeover can start after the freed prisoners have left their villages.
+            foreach(var unit in b.Ours) {
+                switch(unit.Id) {
+                    case "Gwimli": case "Jarla": case "Gwarloa": session.Landmarks.Add(5038); break;
+                    case "Kaba": case "Kwaboo": session.Landmarks.Add(7035); break;
+                    case "Mabooa": case "Earooa": case "Nethuns": case "Gwoama": session.Landmarks.Add(11033); break;
+                    case "Gwaba": case "Nepba": case "Triram": case "Mriram": session.Landmarks.Add(OffshoreCage); break;
+                    case "Heldaga": case "Apalala": case "Oceania": case "Elcmar": case "Aigaion": case "Tini":
+                        session.Landmarks.Add(NorthwestCage); break;
+                }
+            }
             foreach(int p in Cages) {
                 var h=b.Hex(p);
                 if(h!=null && h.Unit!=null && h.Unit.Own) session.Landmarks.Add(p);
@@ -161,7 +172,7 @@ internal sealed partial class Decision
         if(chapter==Chapter.Peninsula && b.Turn>=3) return null;
         if(chapter==Chapter.Blackwater && (remaining>2 || !home.Threat || b.Ours.Count>=5)) return null;
         if(chapter==Chapter.Alduin && b.Turn>=9 && b.Ours.Count>Math.Max(15,b.Enemies.Count*2+1)) return null;
-        if(chapter==Chapter.Pearls && b.Turn>5 && !home.Threat) return null;
+        if(chapter==Chapter.Pearls && b.Ours.Count(u=>!Marine(u.Type))>=13 && !home.Threat) return null;
         if(chapter==Chapter.Damned && b.Ours.Count>=7) return null;
         if(leader.At!=home || !home.Keep || b.Gold<8 || remaining==0) return null;
         // Do not buy troops that cannot reach the front before the deadline.
@@ -185,6 +196,7 @@ internal sealed partial class Decision
             foreach(var h in a.Reach) {
                 if(a.Leader && h!=a.At) continue;
                 if(chapter==Chapter.Pearls && NorthwestRescue(a)) continue;
+                if(chapter==Chapter.Pearls && CoastGuard(a) && h.Key/1000>3 && h!=a.At) continue;
                 if(chapter==Chapter.Pearls && Marine(a.Type) && h!=a.At && h.Key%1000>a.At.Key%1000+2) continue;
                 if(chapter==Chapter.Blackwater && !home.Threat && h.Threat) continue;
                 if(chapter==Chapter.Peninsula && (!Marine(a.Type) || Dist(h,rally)>3)) continue;
@@ -234,9 +246,15 @@ internal sealed partial class Decision
         }
         return best;
     }
+    // One defeated leader suffices if Konrad survives until time runs out.
+    // Hold the west bank and let the orcs fight from the shallows.
+    bool CoastGuard(Piece a) {
+        return !Marine(a.Type) && a.Speed<8 &&
+            (a.At.Key/1000<=3 || a.Reach.Any(h=>h.Key/1000<=3));
+    }
     bool NorthwestRescue(Piece a) {
         return b.Turn<=9 && !session.Landmarks.Contains(NorthwestCage)
-            && (a.Id=="Mabooa" || a.Id=="Jarla");
+            && Marine(a.Type);
     }
     Cell MarchGoal(Piece a) {
         if(chapter==Chapter.Crossroads && b.Turn<=8) return b.Hex(7013);
@@ -263,15 +281,17 @@ internal sealed partial class Decision
                 Cell h=b.Hex(key);
                 if(h!=null && !session.Landmarks.Contains(key) && a.Reach.Contains(h)) return h;
             }
-            if(!Marine(a.Type)) return rally;
+            if(CoastGuard(a)) return fort;
+            if(!Marine(a.Type)) return a.Speed>=8?b.Hex(30006):rally;
             var water=b.Enemies.FirstOrDefault(e=>e.Id=="Dwaba-Kukai");
 
             // Approach the guards from two directions to leave a path to the prisoners.
             if(NorthwestRescue(a)) {
-                if(a.Id=="Mabooa" && a.At.Key%1000>15) return b.Hex(8014);
+                if(a.Id=="Mabooa" && a.At.Key%1000>15) return b.Hex(7015);
+                if(a.Id!="Jarla" && a.At.Key%1000>20) return b.Hex(3014);
                 return b.Hex(NorthwestCage);
             }
-            if(!session.Landmarks.Contains(OffshoreCage) && b.Turn<8) return b.Hex(OffshoreCage);
+            if(!session.Landmarks.Contains(OffshoreCage) && b.Turn<8 && a.At.Key%1000>=20) return b.Hex(OffshoreCage);
             if(water!=null) return water.At;
         }
         return rally;
@@ -324,9 +344,20 @@ internal sealed partial class Decision
                         if(Dist(h,home)>6) score-=50;
                         if(a.Heals || a.Type=="Elvish Marshal") score+=3*(Support(a,h)-Support(a,a.At));
                     }
+                    if(chapter==Chapter.Pearls && CoastGuard(a)) {
+                        if(h.Key/1000>3) continue;
+                        score=(a.At.Castle && h.Key/1000!=2?25:0)+.5*(a.Def(h)-40)-danger*.3-Dist(h,home);
+                        if(a.At.Key/1000>3) score+=30;
+                        if(h.Key/1000==3 && a.At.Key/1000!=3 && !a.Heals) score+=4;
+                    }
                     if(chapter==Chapter.Pearls && Marine(a.Type)) {
                         score+=2*(initial-after);
-                        if(NorthwestRescue(a)) score=10*(initial-after)-danger*.1;
+                        if(NorthwestRescue(a)) {
+                            // Stage west of the guards, one move away from the cage.
+                            score=10*(initial-after)-danger*.1;
+                            if(a.Id=="Jarla" && b.Hex(NorthwestCage)!=null && Dist(h,b.Hex(NorthwestCage))<=a.Speed && h.Key/1000<4)
+                                score+=50-Math.Min(48,danger*1.3);
+                        }
                     }
                     if(chapter==Chapter.Peninsula && Marine(a.Type)) score=10*(initial-after)-.2*danger+(a.Def(h)-a.Def(a.At))*.3;
                     if(initial<=1 && after>1) score-=8;

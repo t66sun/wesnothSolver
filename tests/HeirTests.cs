@@ -82,6 +82,36 @@ static class HeirTests
             Place(b,3037,"vanguard",1,false,5038,6036);
             m=Choose(session,b);
             Check(m!=null && m.To.Key==5038,"open reachable cages before recruiting");
+            b=Board("04_The_Bay_of_Pearls",3);
+            b.Gold=0;
+            Place(b,2037,"Konrad",1,true);
+            Place(b,16017,"Dwaba-Kukai",-1,true);
+            Place(b,30014,"Managa'Gwin",-1,true);
+            var swimmer=Place(b,6026,"Gwimli",1,false,3021,11024);
+            swimmer.Type="Merman Fighter";
+            m=Choose(session,b);
+            Check(m!=null && m.Actor==swimmer && m.To.Key==3021,"send the swimmers together to the western prisoners");
+
+            using(var coast=new SolverSession()) {
+                b=Board("04_The_Bay_of_Pearls",12);
+                b.Gold=0;
+                Place(b,2037,"Konrad",1,true);
+                Place(b,30014,"Managa'Gwin",-1,true);
+                Place(b,3038,"guard",1,false,4037,7037);
+                m=Choose(coast,b);
+                Check(m==null,"after the sea leader falls the garrison can hold the shore to win");
+            }
+            using(var reconnect=new SolverSession()) {
+                b=Board("04_The_Bay_of_Pearls",8);
+                b.Gold=0;
+                Place(b,2037,"Konrad",1,true);
+                Place(b,16017,"Dwaba-Kukai",-1,true);
+                swimmer=Place(b,7011,"Oceania",1,false,3010,12014);
+                swimmer.Type="Mermaid Initiate";
+                m=Choose(reconnect,b);
+                Check(m!=null && m.To.Key==12014,"after a takeover freed prisoners do not revisit their empty cage");
+            }
+
             b=Board("05a_Muff_Malals_Peninsula",4);
             Place(b,7001,"Konrad",1,true,5001,6001);
             Place(b,9024,"Muff Malal",-1,true);
