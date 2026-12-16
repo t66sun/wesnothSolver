@@ -10,7 +10,9 @@ static class NeuralPractice
 {
     [DllImport("user32.dll")] static extern bool SetProcessDPIAware();
 
-#if ARENA
+#if VALUE
+    const string Engine = "neural-value", Model = "value.wsnn";
+#elif ARENA
     const string Engine = "neural-arena", Model = "arena.wsnn";
 #elif HAMLETS
     const string Engine = "neural-hamlets", Model = "hamlets.wsnn";

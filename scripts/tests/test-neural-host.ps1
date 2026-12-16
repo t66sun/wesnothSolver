@@ -1,15 +1,15 @@
 #Requires -Version 7.2
 [CmdletBinding()]
 param([string]$Package,
-      [switch]$WithDesktop,[switch]$Tactics,[switch]$Deep)
+      [switch]$WithDesktop,[switch]$Tactics,[switch]$Deep,[switch]$Value)
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $run=Join-Path $root ('scratch/neural-host/'+[guid]::NewGuid().ToString('N'))
-$id=if($Deep){'neural-arena'}elseif($Tactics){'neural-hamlets'}else{'neural-demo'}
+$id=if($Value){'neural-value'}elseif($Deep){'neural-arena'}elseif($Tactics){'neural-hamlets'}else{'neural-demo'}
 if(!$Package){$Package="$root/scratch/$id/engines/$id"}
 $Package=(Resolve-Path -LiteralPath $Package).Path
-$model=if($Deep){'arena.wsnn'}elseif($Tactics){'hamlets.wsnn'}else{'demo.wsnn'}
-$label=if($Deep){'Neural Arena (C++)'}elseif($Tactics){'Neural Hamlets (C++)'}else{'Neural Demo (C++)'}
+$model=if($Value){'value.wsnn'}elseif($Deep){'arena.wsnn'}elseif($Tactics){'hamlets.wsnn'}else{'demo.wsnn'}
+$label=if($Value){'Neural Value (C++)'}elseif($Deep){'Neural Arena (C++)'}elseif($Tactics){'Neural Hamlets (C++)'}else{'Neural Demo (C++)'}
 $pkg=(New-Item -ItemType Directory -Path "$run/engines/$id").FullName
 $null=New-Item -ItemType Directory -Path "$pkg/models"
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'

@@ -9,9 +9,10 @@ import re
 import numpy as np
 import torch
 
-from dataset import WIDTH
+from dataset import SCHEMAS
 from matches import digest
 from policy import restore, export, setup
+from critic import COLUMNS, FrozenValue
 
 
 @dataclass
@@ -29,7 +30,10 @@ class Step:
 
 
 def trajectory(raw):
-    if len(raw) < 40 or struct.unpack_from("<4sI", raw) != (b"WSR1", WIDTH):
+    if len(raw) < 40:
+        raise ValueError("Invalid trajectory header")
+    magic, width = struct.unpack_from("<4sI", raw)
+    if magic != b"WSR1" or width not in SCHEMAS.values():
         raise ValueError("Invalid trajectory header")
     offset, previous = 8, 0
     while offset < len(raw):
@@ -37,11 +41,11 @@ def trajectory(raw):
             raise ValueError("Incomplete trajectory")
         turn, n, pick, villages, material, gold, hp, temp = struct.unpack_from("<IIIfffff", raw, offset)
         offset += 32
-        cells = n * (WIDTH + 2)
+        cells = n * (width + 2)
         if (turn < max(previous, 1) or n > 32 or pick >= max(n, 1) or offset+cells*4 > len(raw)
                 or not .049 <= temp <= 4 or not np.isfinite([villages, material, gold, hp]).all()):
             raise ValueError("Invalid recorded decision")
-        rows = np.frombuffer(raw, dtype="<f4", count=cells, offset=offset).reshape(n, WIDTH+2)
+        rows = np.frombuffer(raw, dtype="<f4", count=cells, offset=offset).reshape(n, width+2)
         if not np.isfinite(rows).all():
             raise ValueError("Nonfinite rollout")
         yield Step(turn, pick, villages, material, gold, hp, temp, rows[:, 0], rows[:, 1], rows[:, 2:])
@@ -133,7 +137,28 @@ def scoreboard(log, seat, count):
     return potential
 
 
-def training_rows(directory, sha):
+def temporal_credit(turns, values, end, outcome, gamma=.969, decay=.8):
+    """Generalized advantages over successive sampled decisions by the same seat."""
+    if (not 0 <= decay <= 1 or not 0 < gamma <= 1 or len(turns) != len(values) or not len(turns)
+            or turns[0] < 1 or turns[-1] > end or any(a > b for a, b in zip(turns, turns[1:]))
+            or not np.isfinite(values).all()):
+        raise ValueError("Invalid value trajectory")
+    result = np.zeros(len(turns), "f")
+    carry = 0.
+    for i in reversed(range(len(turns))):
+        terminal = i+1 == len(turns)
+        elapsed = (end if terminal else turns[i+1]) - turns[i]
+        following = outcome if terminal else float(values[i+1])
+        discount = gamma**elapsed
+        delta = discount*following - float(values[i])
+        # Decay the trace a little for each action within a turn. Discount
+        # outcomes only by game turns so long turns do not erase rewards.
+        carry = delta + discount*decay**max(.125, elapsed)*carry
+        result[i] = carry
+    return result
+
+
+def training_rows(directory, sha, critic=None, decay=.8):
     schedule = json.loads((directory / "schedule.json").read_text("utf8"))
     results = [json.loads(line) for line in (directory / "results.jsonl").read_text("utf8").splitlines()]
     expected = {tuple(game) for game in schedule["games"]}
@@ -166,21 +191,26 @@ def training_rows(directory, sha):
                 log = (game_dir / "game.log").read_text(encoding="utf8", errors="replace")
                 potential = scoreboard(log, side, len(own))
             targets = returns(potential, outcome)
-            for step in trace:
-                if not len(step.x):
-                    continue
+            selected = [step for step in trace if len(step.x)]
+            if critic is not None and selected:
+                predictions = critic(np.stack([s.x[0, COLUMNS] for s in selected]))
+                credit = temporal_credit([s.turn for s in selected], predictions, game["turns"], outcome, decay=decay)
+            for i, step in enumerate(selected):
                 # Only side-visible pre-decision features feed the control variate.
                 z = step.x[0, [5, 6, 7, 9, 10, 69, 73, 75, 76, 78, 79, 80, 82, 85, 86, 88, 89]]
                 if step.turn > len(targets):
                     raise ValueError("Nonconsecutive turns")
-                yield step, targets[step.turn-1], z, seed
+                row = step, targets[step.turn-1], z, seed
+                yield row if critic is None else (*row, credit[i])
 
 
-def tensor_batch(rows, device):
-    steps, target, context, groups = zip(*rows)
+def tensor_batch(rows, device, value_mix=0.):
+    steps, target, context, groups, *extra_credit = zip(*rows, strict=True)
+    if not 0 <= value_mix <= 1 or (value_mix > 0) != bool(extra_credit):
+        raise ValueError("Expected a matching critic and value mixing coefficient")
     n = len(steps)
     k = max(len(step.x) for step in steps)
-    x = np.zeros((n, k, WIDTH), "f")
+    x = np.zeros((n, k, steps[0].x.shape[1]), "f")
     scores = np.zeros((n, k), "f")
     extra = np.zeros_like(scores)
     valid = np.zeros_like(scores, dtype=bool)
@@ -193,11 +223,16 @@ def tensor_batch(rows, device):
     temp = np.asarray([s.temperature for s in steps], dtype="f")[:, None]
     taken = np.asarray([s.pick for s in steps], dtype=np.int64)
     adv = advantages(context, target, groups)
+    if value_mix:
+        td = np.asarray(extra_credit[0], dtype="f")
+        td = np.clip((td - td.mean()) / max(.05, td.std()), -3., 3.)
+        adv = (1-value_mix)*adv + value_mix*td
     return tuple(torch.from_numpy(a).to(device) for a in (x, scores, extra, valid, temp, taken, adv))
 
 
 def update(model, anchor, directory, output, *, seed=51, device=None, epochs=5, lr=1.8e-5,
-           batch=512, clip=.16, kl_limit=.012, anchor_weight=.05, entropy=.003):
+           batch=512, clip=.16, kl_limit=.012, anchor_weight=.05, entropy=.003,
+           critic=None, decay=.8, value_mix=.6):
     device = setup(device, seed)
     net, schema, tuning = restore(model)
     ref, ref_schema, _ = restore(anchor)
@@ -205,10 +240,11 @@ def update(model, anchor, directory, output, *, seed=51, device=None, epochs=5, 
         raise ValueError("Cannot anchor a policy with a different schema")
     net.to(device).train()
     ref.to(device).eval()
-    rows = list(training_rows(directory, digest(model)))
+    estimate = FrozenValue(critic) if critic else None
+    rows = list(training_rows(directory, digest(model), estimate, decay))
     if not rows:
         raise ValueError("No policy samples")
-    x, scores, extra, mask, temp, pick, adv = tensor_batch(rows, device)
+    x, scores, extra, mask, temp, pick, adv = tensor_batch(rows, device, value_mix if critic else 0.)
     del rows
     n = len(x)
     old = masked_log_probs(scores, mask, temp)
@@ -257,6 +293,8 @@ def update(model, anchor, directory, output, *, seed=51, device=None, epochs=5, 
                  samples=n, games=len(json.loads((directory / "schedule.json").read_text("utf8"))["games"]),
                  max_logit_error=err, seed=seed, epochs=epochs, lr=lr, batch=batch, clip=clip, kl_limit=kl_limit,
                  anchor_weight=anchor_weight, entropy=entropy, updates=steps)
+    if critic:
+        stats.update(critic=digest(critic), decay=decay, value_mix=value_mix)
     (directory / "update.json").write_text(json.dumps(stats, indent=2), encoding="utf8")
     print(f"PPO {n} samples, error={err:.6f}, {len(steps)} epochs, KL={kl:.5f}, changed={change:.3%}", flush=True)
     return stats
@@ -272,4 +310,7 @@ if __name__ == "__main__":
     p.add_argument("--lr", type=float, default=1.8e-5)
     p.add_argument("--epochs", type=int, default=5)
     p.add_argument("--device")
+    p.add_argument("--critic", type=Path)
+    p.add_argument("--decay", type=float, default=.8)
+    p.add_argument("--value-mix", type=float, default=.6)
     update(**vars(p.parse_args()))

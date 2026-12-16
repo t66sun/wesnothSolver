@@ -1,13 +1,14 @@
 #Requires -Version 7.2
 [CmdletBinding()]
-param([string]$Package,[switch]$Tactics,[switch]$Plans,[switch]$Deep,[switch]$Rollout)
+param([string]$Package,[switch]$Tactics,[switch]$Plans,[switch]$Deep,[switch]$Rollout,[switch]$Value)
+if($Value){$Deep=$true}
 if($Rollout -and (!$Deep -or !$Package)){throw '-Rollout requires -Deep and a separate -Package path'}
 if($Deep){$Tactics=$Plans=$true}
 $entry=if($Deep){'deep\main.cpp'}else{'main.cpp'}
-$variant=if($Deep){'neural-arena'}elseif($Tactics){'neural-hamlets'}else{'neural-demo'}
+$variant=if($Value){'neural-value'}elseif($Deep){'neural-arena'}elseif($Tactics){'neural-hamlets'}else{'neural-demo'}
 if(!$Package){$Package="$PSScriptRoot/../../scratch/$variant/engines/$variant"}
 if($Plans -and !$Tactics){throw '-Plans requires -Tactics'}
-$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'}; if($Deep){'/DWSNN_DEEP'}; if($Rollout){'/DWSNN_LEARNING'})
+$defines=@(if($Tactics){'/DWSNN_TACTICS'}; if($Plans){'/DWSNN_PLANS'}; if($Deep){'/DWSNN_DEEP'}; if($Rollout){'/DWSNN_LEARNING'}; if($Value){'/DWSNN_VALUE'})
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $vswhere=Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
@@ -35,8 +36,8 @@ try {
 }
 if($Tactics){
     $manifest=Get-Content -LiteralPath "$root/neural/engine.json" -Raw | ConvertFrom-Json
-    $manifest.name=if($Deep){'Neural Arena (C++)'}else{'Neural Hamlets (C++)'}
-    $manifest.version=if($Deep){'3.0'}else{'2.0'}
+    $manifest.name=if($Value){'Neural Value (C++)'}elseif($Deep){'Neural Arena (C++)'}else{'Neural Hamlets (C++)'}
+    $manifest.version=if($Value){'4.0'}elseif($Deep){'3.0'}else{'2.0'}
     $manifest | ConvertTo-Json | Set-Content -LiteralPath "$dir/engine.json" -Encoding utf8NoBOM
 }else{
     Copy-Item -LiteralPath "$root/neural/engine.json" -Destination "$dir/engine.json"

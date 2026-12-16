@@ -66,6 +66,10 @@ inline Board board(const JsonObject& j) {
         u.hero = p.GetNamedBoolean(L"hero",false) || p.GetNamedBoolean(L"fixedName",false);
 #ifdef WSNN_DEEP
         u.essential = p.GetNamedBoolean(L"hero",false);
+#ifdef WSNN_VALUE
+        u.healer = p.GetNamedBoolean(L"heals",false);
+        u.skirmisher = p.GetNamedBoolean(L"skirmisher",false);
+#endif
 #endif
         u.alignment = field(p,L"alignment");
         u.needed = integer(p.GetNamedNumber(L"needed",0));

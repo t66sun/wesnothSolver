@@ -8,7 +8,7 @@ from reinforce import update
 
 
 def run(args):
-    arena = Arena(args.arena)
+    arena = Arena(args.arena, mix=args.mix)
     args.output.mkdir(parents=True, exist_ok=False)
     if not re.fullmatch(r"[\w-]+", args.prefix):
         raise ValueError("Invalid checkpoint prefix")
@@ -29,7 +29,8 @@ def run(args):
         arena.series(directory, games, args.jobs, args.turns, dict(options(args), both=selfplay))
         update(arena.models / previous, arena.models / anchor, directory, output,
                seed=first, lr=args.lr, epochs=args.epochs, kl_limit=args.kl_limit,
-               anchor_weight=args.anchor_weight, entropy=args.entropy)
+               anchor_weight=args.anchor_weight, entropy=args.entropy, critic=args.critic,
+               decay=args.decay, value_mix=args.value_mix)
         previous = checkpoint
     print(f"Saved {previous}", flush=True)
 
@@ -46,4 +47,7 @@ if __name__ == "__main__":
     p.add_argument("--anchor-weight", type=float, default=.05)
     p.add_argument("--entropy", type=float, default=.003)
     p.add_argument("--alternate", action="store_true")
+    p.add_argument("--critic", type=Path, help="Frozen side-visible critic for temporal credit")
+    p.add_argument("--decay", type=float, default=.8, help="Trace decay per turn")
+    p.add_argument("--value-mix", type=float, default=.6, help="Weight on normalized temporal advantages")
     run(p.parse_args())

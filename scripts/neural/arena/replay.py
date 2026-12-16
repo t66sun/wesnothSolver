@@ -62,7 +62,8 @@ def blend(a, b, ratio):
     left, right = a.linear(), b.linear()
     if len(left) != len(right) or not 0 <= ratio <= 1:
         raise ValueError("Expected matching depths and a convex mixing coefficient")
-    net = Policy([l.out_features+r.out_features for l, r in zip(left[:-1], right[:-1])])
+    net = Policy([l.out_features+r.out_features for l, r in zip(left[:-1], right[:-1])],
+                 inputs=left[0].in_features)
     for i, (l, r, out) in enumerate(zip(left, right, net.linear(), strict=True)):
         if i+1 == len(left):
             out.weight.copy_(torch.cat([l.weight * (1-ratio), r.weight * ratio], 1))

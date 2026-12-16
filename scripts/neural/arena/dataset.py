@@ -11,21 +11,26 @@ import tempfile
 import numpy as np
 
 WIDTH = 160
+SCHEMAS = {"wesnoth.action.v3": WIDTH, "wesnoth.action.v4": 224}
+HEADERS = {b"WSN3": WIDTH, b"WSN4": 224}
 
 
 def boards(raw):
-    if len(raw) <= 8 or struct.unpack_from("<4sI", raw) != (b"WSN3", WIDTH):
+    if len(raw) <= 8:
         raise ValueError("Invalid or empty cache")
+    header, width = struct.unpack_from("<4sI", raw)
+    if HEADERS.get(header) != width:
+        raise ValueError("Unknown action cache layout")
     offset = 8
     while offset < len(raw):
         if len(raw) - offset < 8:
             raise ValueError("Incomplete header")
         n, y = struct.unpack_from("<II", raw, offset)
         offset += 8
-        if not 0 <= y < n <= 32768 or len(raw) - offset < n * WIDTH * 4:
+        if not 0 <= y < n <= 32768 or len(raw) - offset < n * width * 4:
             raise ValueError("Invalid decision")
-        x = np.frombuffer(raw, dtype="<f4", count=n * WIDTH, offset=offset).reshape(n, WIDTH)
-        offset += n * WIDTH * 4
+        x = np.frombuffer(raw, dtype="<f4", count=n * width, offset=offset).reshape(n, width)
+        offset += n * width * 4
         yield x, y
 
 
@@ -56,10 +61,10 @@ def cache_game(path, examples):
         np.savez(out, features=np.rint(raw * 127.).astype("i1"), sizes=sizes, labels=np.asarray(labels, "i"))
 
 
-def load_game(path):
+def load_game(path, width=WIDTH):
     with np.load(path, allow_pickle=False) as data:
         x, sizes, y = data["features"], data["sizes"], data["labels"]
-    if (x.shape != (sizes.sum(), WIDTH) or y.shape != sizes.shape or
+    if (x.shape != (sizes.sum(), width) or y.shape != sizes.shape or
             not np.all((0 <= y) & (y < sizes)) or x.dtype != np.int8):
         raise ValueError(f"Invalid game {path}")
     return x, sizes, y
@@ -77,13 +82,15 @@ def build(exe, source, output, seed, cap):
         total, rows = map(int, proc.stdout.split())
         temp = Path(tmp) / "packed.npz"
         cache_game(temp, (subset(x, y, cap, rng) for x, y in boards(raw.read_bytes())))
-        _, sizes, _ = load_game(temp)
+        with raw.open("rb") as stream:
+            width = HEADERS[stream.read(4)]
+        _, sizes, _ = load_game(temp, width)
         if len(sizes) != total:
             raise ValueError(f"Unexpected position count in {source}")
         temp.rename(target)
         with source.open("rb") as f:
             digest = hashlib.file_digest(f, "sha256").hexdigest()
-        return dict(seed=seed, positions=total, full=rows, stored=int(sizes.sum()), cap=cap,
+        return dict(seed=seed, positions=total, full=rows, stored=int(sizes.sum()), cap=cap, width=width,
                     sha256=digest)
 
 

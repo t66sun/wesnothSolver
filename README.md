@@ -22,6 +22,8 @@ Run `./release/WesDuel.exe engines` to list engines and use `play --engine rollo
 
 ### Neural engine example for developers
 
+[Neural Value](docs/NEURAL-VALUE.md) combines a six-faction policy and an independent board evaluator. Run `./scripts/neural/arena.ps1 -Value` and start `scratch/neural-value/NeuralPractice.exe`. The [paired games and campaign checks](verification/NEURAL-VALUE.md) compare it with Classic and the previous PPO checkpoint. This experimental engine stays outside the release package.
+
 [Neural Arena](docs/NEURAL-ARENA.md) is the experimental deep policy. Run `./scripts/neural/arena.ps1` and start `scratch/neural-arena/NeuralPractice.exe`. The C++ provider runs on the CPU. Training and self-play stay outside the release package. See the [evaluation](verification/NEURAL-ARENA.md).
 
 For the trained Hamlets model, run `./scripts/neural/hamlets.ps1` and open `scratch/neural-hamlets/NeuralPractice.exe`. This CPU-only test package combines a learned policy with movement and combat planning. The `-NetworkOnly` switch builds the pure neural variant. Both use the same weights. See [training and usage](docs/NEURAL.md#neural-hamlets) and the [held-out results](verification/NEURAL-HAMLETS.md).

@@ -19,9 +19,18 @@ def digest(path):
 
 
 class Arena:
-    def __init__(self, path):
+    def __init__(self, path, mix=False):
         self.root = Path(path).resolve()
         self.cfg = json.loads((self.root / "arena.json").read_text(encoding="utf8"))
+        self.templates = [(self.root, self.cfg)]
+        if mix:
+            for config in sorted((self.root / "variants").glob("*/arena.json")):
+                spec = json.loads(config.read_text("utf8"))
+                if spec["engine"] != self.cfg["engine"] or spec["game"] != self.cfg["game"]:
+                    raise ValueError("Mixed arenas must share one provider and game")
+                self.templates.append((config.parent, spec))
+            if len(self.templates) < 2:
+                raise ValueError("No alternate rosters found")
         self.host = self.root / "bin" / "NeuralArena.exe"
         self.package = self.root / "bin" / "engines" / self.cfg["engine"]
         self.models = self.package / "models"
@@ -30,12 +39,17 @@ class Arena:
 
     def play(self, output, model, opponent, seed, seat, turns, rollout):
         folder = output / f"{seed}-{seat}"
-        shutil.copytree(self.root / "template", folder)
+        template, c = self.templates[seed % len(self.templates)]
+        shutil.copytree(template / "template", folder)
         log = folder / "game.log"
-        c = self.cfg
-        command = [self.host, c["game"], folder, c["faction"], c["leader"], c["roster"], str(seed),
+        other = c.get("second", c)
+        players = [c, other] if "second" in c else [c]
+        fields = ["|".join(player[name] for player in players) for name in ("faction", "leader", "roster")]
+        command = [self.host, c["game"], folder, *fields, str(seed),
                    str(seat), c["engine"], model, str(turns)]
-        if opponent != "classic":
+        if opponent == "default":
+            command.append("@default")
+        elif opponent != "classic":
             command.append(opponent)
         env = {k: v for k, v in os.environ.items() if not k.startswith("WSNN_")}
         if rollout:
@@ -54,7 +68,10 @@ class Arena:
             for i in ((seat,) if opponent == "classic" else (1, 2)):
                 if not (folder / f"policy-{i}.wsrt").is_file():
                     raise RuntimeError(f"Missing side {i} rollout in {folder}")
+        us, them = (c, other) if seat == 1 else (other, c)
         result = dict(seed=seed, seat=seat, model=model, opponent=opponent, result=m[1], turns=int(m[4]),
+                      faction=us["faction"], leader=us["leader"], log_sha256=digest(log),
+                      opponent_faction=them["faction"], opponent_leader=them["leader"],
                       replies=[int(m[5]), int(m[6])], max_ms=[int(m[7]), int(m[8])],
                       elapsed=round(time.monotonic() - start, 2))
         (folder / "result.json").write_text(json.dumps(result), encoding="ascii")
@@ -63,7 +80,11 @@ class Arena:
     def series(self, output, games, jobs, turns=40, rollout=None):
         output = Path(output).resolve()
         output.mkdir(parents=True, exist_ok=False)
-        files = {m for pair in games for m in pair[:2] if m != "classic"}
+        if not games or any(g[0] in ("classic", "default") or g[3] not in (1, 2) for g in games):
+            raise ValueError("Expected an external learner and valid seats")
+        if rollout and any(g[1] == "default" or (rollout["both"] and g[0] != g[1]) for g in games):
+            raise ValueError("A rollout needs two sessions and dual sampling requires self-play")
+        files = {m for pair in games for m in pair[:2] if m not in ("classic", "default")}
         if any(not re.fullmatch(r"[\w.-]+\.wsnn", name) for name in files):
             raise ValueError("Expected a model filename")
         if len(set(g[2:] for g in games)) != len(games):
@@ -71,6 +92,7 @@ class Arena:
         if not 1 <= jobs <= 6 or not 1 <= turns <= 100:
             raise ValueError("Expected 1..6 workers and 1..100 turns")
         config = dict(arena=self.cfg, hashes=self.identity | {m: digest(self.models / m) for m in sorted(files)},
+                      templates={str(g[2]): self.templates[g[2] % len(self.templates)][1] for g in games},
                       games=games, rollout=rollout, turns=turns)
         (output / "schedule.json").write_text(json.dumps(config, indent=2), encoding="utf8")
         start = time.monotonic()
@@ -102,6 +124,7 @@ def match_args(p):
     p.add_argument("--turns", type=int, default=40)
     p.add_argument("--jobs", type=int, default=3)
     p.add_argument("--both", action="store_true")
+    p.add_argument("--mix", action="store_true", help="Rotate prepared roster templates by seed")
     p.add_argument("--temperature", type=float, default=.75)
     p.add_argument("--rate", type=float, default=.55)
     p.add_argument("--top", type=int, default=16)
@@ -116,4 +139,5 @@ if __name__ == "__main__":
         parser.error("A dual rollout requires the same model on both seats")
     schedule = [(args.model, args.opponent, seed, side)
                 for seed in range(args.seed, args.seed + args.pairs) for side in (1, 2)]
-    Arena(args.arena).series(args.output, schedule, args.jobs, args.turns, options(args) if args.rollout else None)
+    Arena(args.arena, mix=args.mix).series(args.output, schedule, args.jobs, args.turns,
+                                           options(args) if args.rollout else None)
