@@ -37,8 +37,9 @@ internal sealed partial class StockAdapter : IGameRules
         bool hire,bool reserveFinish,int limit,int elapsed,Dictionary<string,int> terrain,int setupMs=0)
     {
         board=stock; types=catalog;
-        b=new Position{Width=board.Width,Height=board.Height,Side=board.Side,Turn=board.Turn,
-            Gold=board.Gold,Last=board.Turns,Tod=board.Light,NextTod=board.Side==2 && board.Turn<board.Turns?
+        bool wraps=board.Campaign?board.Side==2:board.Side>1 && !board.SplitRound;
+        b=new Position{SplitRound=board.SplitRound,Width=board.Width,Height=board.Height,Side=board.Side,Turn=board.Turn,
+            Gold=board.Gold,Last=board.Turns,Tod=board.Light,NextTod=wraps && board.Turn<board.Turns?
                 board.Cycle[1]:board.Light,BaseIncome=board.Income,VillageGold=board.VillageGold,
             Support=board.VillageSupport,Limit=limit,Elapsed=elapsed,SetupMs=setupMs,ReserveFinish=reserveFinish,
             Cycle=board.Cycle.Take(board.Turns>0?Math.Max(1,board.Turns-board.Turn+1):7).ToArray(),
@@ -59,6 +60,7 @@ internal sealed partial class StockAdapter : IGameRules
             var a=new Piece{Type=u.Type,Id=u.Id,Name=u.Name,At=b.Map[u.Pos],Side=Relative(u.Side),Hp=u.Hp,Max=u.Max,
                 Moves=spent.Contains(u.Pos)?0:u.Moves,Speed=u.Speed,Attacks=u.Attacks,Level=t.Level,Cost=u.Cost,
                 Xp=u.Xp,Need=u.Need,Align=t.Alignment=="lawful"?1:t.Alignment=="chaotic"?-1:t.Alignment=="liminal"?2:0,
+                AfterWrap=board.SplitRound && u.Side<board.Side && !board.Allies.Contains(u.Side),
                 Leader=u.Leader,Hero=u.Hero,Fixed=u.Fixed,Statue=u.Statue,Poison=u.Poisoned,Slow=u.Slow,
                 Heals=t.Heals,Skirmish=t.Skirmisher,Regen=t.Regen,
                 Move=new int[terrain.Count],Defense=new int[terrain.Count],

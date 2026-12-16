@@ -34,7 +34,18 @@ function B.capture(data)
     data.owners=data.owners or {}
     local s={board=board,campaign=data.live and data.live.campaign,side=side,turn=turn,team=wesnoth.sides[side],ours={},enemies={},occ={},units={},owner={},count=0,theirs=0,ready={},bank=wesnoth.sides[side].gold}
     s.tod=wesnoth.schedule.get_time_of_day(nil).lawful_bonus
-    local nextTurn=turn+(side==2 and 1 or 0)
+    -- A middle seat can face replies on both sides of a schedule change.
+    local wraps=side==2
+    if not s.campaign and side>1 and #wesnoth.sides>2 then
+        for i=side+1,#wesnoth.sides do
+            if wesnoth.sides[i].controller~='null' and wesnoth.sides.is_enemy(side,i) then
+                s.splitRound=true
+                break
+            end
+        end
+        wraps=not s.splitRound
+    end
+    local nextTurn=turn+(wraps and 1 or 0)
     s.nextTod=nextTurn<=wesnoth.scenario.turns and wesnoth.schedule.get_time_of_day(nil,nextTurn).lawful_bonus or s.tod
     for _,h in ipairs(board.villages) do
         local owner
@@ -96,6 +107,7 @@ local function unit_record(s,a,types,kinds)
         arms[i]=table.concat({w.damage,w.number,kinds[w.type],w.range=='ranged' and 1 or 0,hit},':')
     end
     local side=rel(s,u.side)
+    if s.splitRound and side==-1 and u.side<s.side then flags=flags+512 end
     if not a.statue and (side==-1 or (a.own and a.moves>0)) then
         local proxy=u
         if side==-1 then proxy=u:clone();proxy.moves=u.max_moves end
@@ -181,7 +193,7 @@ function B.observe(data,s)
     end
     local start=map.special_locations[s.side]
     local flags=(s.campaign and 1 or 0)+(data.live and data.live.reserveFinish and 2 or 0)
-        +(team.fog and 4 or 0)+(team.shroud and 8 or 0)+(data.baseline and 16 or 0)+(data.rollout and 32 or 0)
+        +(team.fog and 4 or 0)+(team.shroud and 8 or 0)+(data.baseline and 16 or 0)+(data.rollout and 32 or 0)+(s.splitRound and 64 or 0)
     rows[1]=table.concat({'B',map.width,map.height,s.side,s.turn,s.bank,last,s.tod,s.nextTod,flags,
         data.limit,wesnoth.ms_since_init()-data.began,start and key(start[1],start[2]) or 0,
         team.base_income or 2,team.village_gold or 2,team.village_support or 1,table.concat(cycle,'|'),

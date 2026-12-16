@@ -154,8 +154,9 @@ internal sealed partial class Decision
                 if(h.Unit==null || !h.Unit.Own)
                     foreach(var n in h.Near) if(seen.Add(n)) n.Threats.Add(e);
             }
+            int light=e.AfterWrap && b.Cycle.Length>1 ? b.Cycle[1] : b.NextTod;
             foreach(var w in e.Weapons) {
-                double mult=(1+e.Bonus(b.NextTod)/100.0)*(e.Slow?.5:1);
+                double mult=(1+e.Bonus(light)/100.0)*(e.Slow?.5:1);
                 w.Power=w.Damage*w.Count*mult*(e.Type=="Horseman"?1.65:1);
                 w.Magical=w.Ranged && (e.Type.Contains("Mage") || e.Type=="Dark Adept" || e.Type=="Saurian Augur");
             }
