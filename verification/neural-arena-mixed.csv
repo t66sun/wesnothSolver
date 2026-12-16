@@ -1,0 +1,97 @@
+panel,engine,opponent,seed,seat,leader,outcome,turn,orders,first_ms,turn_ms,regular_ms,terminal_without_callback,max_reply_ms,overruns,skipped,log_sha256,hires_with_callback
+Drakes,Neural Arena,Default,54101,1,Drake Flare,win,16,101,262,57,59,1,249,0,0,ace9481d0cb19a3bd91cc2fda92cba48ffc77075bf38bc94d8d78e26aa9c054f,12
+Drakes,Neural Arena,Default,54101,2,Drake Flare,win,11,81,257,56,52,1,247,0,0,47384f7093e5cec48bc3451bd98546f31a238affb2d87f288f8c6c55e63614c6,11
+Drakes,Neural Arena,Default,54102,1,Drake Flare,win,12,73,251,58,46,1,239,0,0,5663ffab070f123527b5ded26c4811940fafd9b2c95a8e1227608a9424d2c1bc,11
+Drakes,Neural Arena,Default,54102,2,Drake Flare,loss,12,48,252,57,46,0,243,0,0,719837f1269f3f1f9e93d409c8382aaa961e140831ea0f27a6d5040b09aacae0,9
+Drakes,Neural Arena,Default,54103,1,Drake Flare,win,11,82,260,80,67,1,249,0,0,74f8583209f2ff96705d64f472f8a142038388531bccf19353c7ff9628f44385,10
+Drakes,Neural Arena,Default,54103,2,Drake Flare,win,12,69,247,58,56,1,235,0,0,db9cf0f8953d5a27993ed14021463487699afb1c076dd78344889827ed2119d9,11
+Drakes,Neural Arena,Default,54104,1,Drake Flare,win,13,77,283,57,52,1,271,0,0,45f6df0e499a8da8146813bd9cd864aa18411081ed6c7602529ea293359b3631,11
+Drakes,Neural Arena,Default,54104,2,Drake Flare,win,22,126,304,57,55,1,292,0,0,7217ed60f057300a918557fc5a2830dda944b56f6637130b4685fd1ac9b6322c,15
+Drakes,Classic,Default,54101,1,Drake Flare,win,30,172,94,1462,360,1,1452,0,0,18ee8ebefe30308881133f8f4166d397fc36ab0c728f7070e25d9416d7fc77bd,20
+Drakes,Classic,Default,54101,2,Drake Flare,win,13,79,87,1439,365,1,1428,0,0,ceefcd6ae44ffb8dc7575ebf52f2bf0773dce58dd699ff841bcaf3e2db38605b,12
+Drakes,Classic,Default,54102,1,Drake Flare,win,13,87,93,1611,362,1,1608,0,0,2204adcbaacd0ca633d430a61f0c9d4193e66b4859c9ea5603c595d5845de66a,11
+Drakes,Classic,Default,54102,2,Drake Flare,win,13,90,88,1444,342,1,1441,0,0,a1301d34f94c8ab181b8e3387e494a47bd1e863b57d110afdd39ec791502686c,12
+Drakes,Classic,Default,54103,1,Drake Flare,win,23,134,94,1627,384,1,1619,0,0,3be027d8135051a66d7cec980205330ea28a595281967b69569ebbd67113e618,18
+Drakes,Classic,Default,54103,2,Drake Flare,win,16,101,90,1616,379,1,1613,0,0,5302e59af0371441de5021ac894ea3e87a2b990f9f7783e32d771f4c4fa40f9f,15
+Drakes,Classic,Default,54104,1,Drake Flare,win,11,73,91,1404,394,1,1394,0,0,79b0b48cd337ad0f415a2b4ebcd26476905420de4d0ed356313826e2b956b533,11
+Drakes,Classic,Default,54104,2,Drake Flare,win,17,116,66,1450,373,1,1448,0,0,aab91fdec3c83d18908ad85ffbd8e0433103b4e8b844a44105b17c696088c25a,16
+Dunefolk,Neural Arena,Default,54101,1,Dune Explorer,win,19,140,353,81,71,1,344,0,0,d534adb34d0d7662e6d67dd9baef7b93186d6030fe9931a4206992967126c0ca,17
+Dunefolk,Neural Arena,Default,54101,2,Dune Explorer,win,18,146,326,84,81,1,318,0,0,42a3e7be90f9402c1408e4beecdd61c410d2e47c7cb1fae24bf02e87c20183df,19
+Dunefolk,Neural Arena,Default,54102,1,Dune Explorer,win,30,211,355,85,70,1,345,0,0,8d70961c21a7011f560a7010637627b32290ef2a0abe47fadba20d05e39a948e,22
+Dunefolk,Neural Arena,Default,54102,2,Dune Explorer,win,14,98,327,84,69,1,318,0,0,5d27c54f9dd54ae67f7fd48b7c7b7423e8456b0666f55a3a3821a64c7a26fabc,13
+Dunefolk,Neural Arena,Default,54103,1,Dune Explorer,win,19,133,331,115,70,1,322,0,0,371ea90260ae36c51cff2de7e957a7968ddf6b29c4bdf5e6277573b147175205,17
+Dunefolk,Neural Arena,Default,54103,2,Dune Explorer,win,15,102,347,82,72,1,339,0,0,accf62f82f3dc853ba2650f9f38582cb59a6192f669361b9bc0d3a0a72dac008,14
+Dunefolk,Neural Arena,Default,54104,1,Dune Explorer,win,32,248,370,83,81,1,362,0,0,8b94b405e945f695d43ad9eeffb2ad6c39a60c2cbb0154fadbf257e860727e2c,27
+Dunefolk,Neural Arena,Default,54104,2,Dune Explorer,win,25,195,306,91,82,1,297,0,0,6464a3f07750f6cf1e6c5c1eb95c7b609b99e92a857c556ae12a6a70ad2f93b2,23
+Dunefolk,Classic,Default,54101,1,Dune Explorer,loss,8,10,75,179,20,0,170,0,0,867e83d778fad29fee53b529615356e8913969eefa35128175d417b32469dbe2,0
+Dunefolk,Classic,Default,54101,2,Dune Explorer,loss,8,9,86,253,19,0,247,0,0,354357801ceeab97e12964bf66b38f04342b7324746188b6cb4f56b442fdb137,0
+Dunefolk,Classic,Default,54102,1,Dune Explorer,loss,7,7,96,28,0,0,92,0,0,5df1a446a310b2a64f3d82c3bba5ef677ff08634e76b75a9671b27036806c1d6,0
+Dunefolk,Classic,Default,54102,2,Dune Explorer,loss,9,10,86,254,20,0,252,0,0,6047a57ce15242462e03233e3868857f42274e364bd660ccf5444e9f6545186f,0
+Dunefolk,Classic,Default,54103,1,Dune Explorer,loss,7,7,101,29,0,0,92,0,0,39cbb7ae22973d835ec7cab9b767fc4ea4d147ce56bc4200cd06f0713cbc416b,0
+Dunefolk,Classic,Default,54103,2,Dune Explorer,loss,8,7,75,142,0,0,131,0,0,191aee9bcf710fb508ff802791c354fb06064080e4fd6915a40989ddba403516,0
+Dunefolk,Classic,Default,54104,1,Dune Explorer,loss,9,12,100,373,16,0,368,0,0,e6569df28806da3085225a037d802cefe73a9396247d22a90ed21d751370539d,0
+Dunefolk,Classic,Default,54104,2,Dune Explorer,loss,8,7,96,29,0,0,92,0,0,e00e52c1a0c8df80abaf931f31afe41d7beec949cd5b5ecaa1ca0e1fb02571ee,0
+Knalgan Alliance,Neural Arena,Default,54101,1,Dwarvish Steelclad,win,17,131,372,90,84,1,362,0,0,3dac6e5dce627ed819b79d8e660f2d7ab79fb2f56cfb799e9a9388e4beb4d2ab,17
+Knalgan Alliance,Neural Arena,Default,54101,2,Dwarvish Steelclad,win,17,140,341,87,86,1,332,0,0,c91e8fd854c257bb0395924290b4ec802381c6e962969d4157ab3d3fd312b163,18
+Knalgan Alliance,Neural Arena,Default,54102,1,Dwarvish Steelclad,win,18,146,236,76,67,1,226,0,0,aa64e8fa8feccaf0bd6d176e6cb570937bdc26cdae789bb36977ab7bcbb7dffb,16
+Knalgan Alliance,Neural Arena,Default,54102,2,Dwarvish Steelclad,win,20,142,222,66,57,1,213,0,0,90f5cabe785685368d64777068ece317f79bd8c5b1b47050d73a847adcaa753e,17
+Knalgan Alliance,Neural Arena,Default,54103,1,Dwarvish Steelclad,win,24,217,234,78,69,1,224,0,0,5d1be57b40be15e213f7e191c1223cc1a7203568bd211dc27a8bef720ca41b2f,22
+Knalgan Alliance,Neural Arena,Default,54103,2,Dwarvish Steelclad,win,16,123,231,65,56,1,222,0,0,2a7b00c39d38a9db32e1fe34ab2087d5d6fbc176c0698e9df20fc5fe747e7411,16
+Knalgan Alliance,Neural Arena,Default,54104,1,Dwarvish Steelclad,win,23,162,281,58,55,1,270,0,0,ca99ac2a2e5e2ae1f21d3ff418a81288fbb1b16d434ae51c17dd1447b5efdcb8,20
+Knalgan Alliance,Neural Arena,Default,54104,2,Dwarvish Steelclad,win,13,112,244,70,66,1,236,0,0,8a60231278ae9db99a6400dac774d772f88ad1537b24a338139d6637b8a0a341,14
+Knalgan Alliance,Classic,Default,54101,1,Dwarvish Steelclad,win,16,125,90,1492,388,1,1490,0,0,485ecdc0b53327fd488a9243a86c0918e2ec5d2542a4f409e87a2e7f735fa702,16
+Knalgan Alliance,Classic,Default,54101,2,Dwarvish Steelclad,win,22,174,87,1576,372,1,1574,0,0,eae5226fe1f2be8321acdd0dfcf3d1e9778d0d3bffa7ca7bb814fe1c93fe45e6,20
+Knalgan Alliance,Classic,Default,54102,1,Dwarvish Steelclad,loss,31,142,94,1524,358,0,1519,0,0,a551dba207f86b3d8f70e7202b4c6c2ba767d01e3c66c7459d4a959da9fe6abc,15
+Knalgan Alliance,Classic,Default,54102,2,Dwarvish Steelclad,win,16,128,78,1443,373,1,1435,0,0,0cac64b1bcc94bd492dcb0540cfa6db65d55e54cfbd6ac031305e14da9339f06,17
+Knalgan Alliance,Classic,Default,54103,1,Dwarvish Steelclad,win,14,101,71,1620,378,1,1613,0,0,f56966e6b7e98c8b98314ebe78d89455fe867c2fd54e2691a60de44305b85319,13
+Knalgan Alliance,Classic,Default,54103,2,Dwarvish Steelclad,win,15,131,88,348,362,1,357,0,0,39f37234e3c309d19ab56ee03334a7faae7d195503ecf364ff8df639f52de2f1,17
+Knalgan Alliance,Classic,Default,54104,1,Dwarvish Steelclad,win,19,148,80,1424,361,1,1412,0,0,f75578d08b5db8e5a39230d627bd1f92c3ccedcd11853b20da560f983514bdc2,18
+Knalgan Alliance,Classic,Default,54104,2,Dwarvish Steelclad,win,17,137,64,1467,374,1,1463,0,0,db404b727611fbdb8026ae9d03790d7775998038c16a35c168d61f659f1dd9c0,16
+Loyalists,Neural Arena,Default,54101,1,Lieutenant,win,12,93,270,68,55,1,260,0,0,752e3cc5c6cc85b4884bdb2a350535e3eefa6f829c35f118ef4cd2302f25cd3f,14
+Loyalists,Neural Arena,Default,54101,2,Lieutenant,win,13,103,247,67,55,1,237,0,0,1c0798532b04457fb836f493c262a3f0bdf72b283e5d77e912170806ba2e3279,14
+Loyalists,Neural Arena,Default,54102,1,Lieutenant,win,14,99,270,56,56,1,261,0,0,eed17a507533bbfec76f973648f9c8f51e29fd968aaa77c383690ebf1a1d18c5,14
+Loyalists,Neural Arena,Default,54102,2,Lieutenant,win,13,98,267,67,56,1,259,0,0,08568c657f837aab5e3806ddde0d4c955ef42a880e89d7ef156294f2f75653a1,13
+Loyalists,Neural Arena,Default,54103,1,Lieutenant,win,13,103,214,65,54,1,205,0,0,061d1fb1f1005c1c4da066f0633015ea7fa0e94a0d6808df1bb59edb08410a8e,13
+Loyalists,Neural Arena,Default,54103,2,Lieutenant,win,23,141,231,59,46,1,222,0,0,f70dd0f61ef96d3df2fd830df1ed31d17621f961162d5a621eb8802a5ee592b5,18
+Loyalists,Neural Arena,Default,54104,1,Lieutenant,win,8,52,216,59,45,1,206,0,0,87a51e214771a4fe0c6ebea52de9dd87adc2c51602a9febee5dc55c665e9bd91,9
+Loyalists,Neural Arena,Default,54104,2,Lieutenant,win,27,160,221,70,55,1,213,0,0,d4c3699a7637ac963f2857a585c07434a318b214c673809c3c699856da3eb53e,21
+Loyalists,Classic,Default,54101,1,Lieutenant,win,14,109,80,1433,337,1,1421,0,0,2d73263bcdc022bfc73ca2e66a963d2697f51931c37bd2306bf3a307ce525d7e,14
+Loyalists,Classic,Default,54101,2,Lieutenant,win,25,171,96,1510,382,1,1504,0,0,2b92a7e44d04e38537c299b49f3842ce809977279f36e55f53a9a413f8be6055,22
+Loyalists,Classic,Default,54102,1,Lieutenant,win,13,95,79,1423,388,1,1411,0,0,192d65194878a054f638900326d05d03dea2f30b1d579cdadfbe7d0275e70b09,13
+Loyalists,Classic,Default,54102,2,Lieutenant,win,19,148,88,1733,380,1,1724,0,0,3734abf1c31a5b27274b7ad8592319c4b1007bd39e84c5b8d800fca1e888c04d,16
+Loyalists,Classic,Default,54103,1,Lieutenant,win,10,71,104,566,318,1,561,0,0,35489a591108c82ac7e199e8ada3f52fc93badc86ae61aeb3a9ce679b8f7794b,11
+Loyalists,Classic,Default,54103,2,Lieutenant,win,13,104,99,1433,377,1,1430,0,0,5b1d4a1f8a337dfb0415569203042e25f363cacf517fe44625fe2eefd8012e43,13
+Loyalists,Classic,Default,54104,1,Lieutenant,win,13,87,107,1635,364,1,1628,0,0,1f5ff4a567b560fb84db60e4925415e8fa66b3126a7fa0e1d541626ead5f4d1c,12
+Loyalists,Classic,Default,54104,2,Lieutenant,win,11,85,87,1414,322,1,1410,0,0,cd1e0ec48f31cad690cd98c704986b6c97337e7afcad72a9dee66c6ccc0fac6b,11
+Northerners,Neural Arena,Default,54101,1,Orcish Warrior,win,30,262,274,77,71,1,265,0,0,2c22ff5ecb5038cdc5c545eaa0e178aa45aed19f800c3092605a5b0f282a8066,24
+Northerners,Neural Arena,Default,54101,2,Orcish Warrior,win,20,185,278,78,70,1,270,0,0,a204a3c39f7964cd7a46bb2a9a6bf0c4f74577c7c78df1ee0e77a81e2c337ea9,17
+Northerners,Neural Arena,Default,54102,1,Orcish Warrior,win,17,171,309,90,88,1,298,0,0,dd993fa162444eb23eecfae1597170d4c11563f7463e969e57bf7f44b2d9eb79,18
+Northerners,Neural Arena,Default,54102,2,Orcish Warrior,win,20,189,283,84,79,1,273,0,0,8c466573f6ca5dda216e1f0396204a7360b624ed6686a3b3b600425f2e374e2b,20
+Northerners,Neural Arena,Default,54103,1,Orcish Warrior,win,13,120,301,84,73,1,291,0,0,dd0d9c9450b7092cf98b454893e151ebc504385bd4f77c3e71aaafbba763b6b9,16
+Northerners,Neural Arena,Default,54103,2,Orcish Warrior,loss,20,100,294,75,58,0,284,0,0,6f93f148f303dfb4d4d84e25ea3b08f96d0574327c50a732a9a3545dd16d122b,11
+Northerners,Neural Arena,Default,54104,1,Orcish Warrior,win,23,204,324,85,93,1,314,0,0,ea5e2d08d6a756df00b6a35b1dbb0ef00d854326eefbdf63849dda3826d45103,22
+Northerners,Neural Arena,Default,54104,2,Orcish Warrior,win,16,143,280,82,68,1,272,0,0,10d4135414e76254b9e3d395c19ec5dc9ccd731473ae7710fee72a985236f8bf,15
+Northerners,Classic,Default,54101,1,Orcish Warrior,win,13,117,119,1513,337,1,1506,0,0,cbc19a366b9808acb0e94ed96a630bbe82a6cbf5b3b187c406eb0bbef3f6eb73,15
+Northerners,Classic,Default,54101,2,Orcish Warrior,win,15,148,111,1481,350,1,1474,0,0,6f012db51abfc831f11fda2f91cee6a7463b274580f5b4a19ff2c101fc39de8a,18
+Northerners,Classic,Default,54102,1,Orcish Warrior,win,17,159,125,119,404,1,393,0,0,cc87e8d9ae3584e45a1ae7ac40cdd7230831d6677bff3f50973cac5c9e86fb54,19
+Northerners,Classic,Default,54102,2,Orcish Warrior,win,20,187,114,1421,388,1,1410,0,0,49c9f46655b32cc8d672c4f559fec66dc85d51827f5df08d2bb36c4e7ca29f94,22
+Northerners,Classic,Default,54103,1,Orcish Warrior,win,20,189,64,1347,389,1,1340,0,0,b8a5a5c4fa80836589740252cb79045f997afa680ae6c215cfb2bcc3db48c2ba,22
+Northerners,Classic,Default,54103,2,Orcish Warrior,win,28,265,62,1618,384,1,1616,0,0,39478a7c9e8d258ceed2d5186cf94ceed49150ebd610486fe091287cd8077ec9,24
+Northerners,Classic,Default,54104,1,Orcish Warrior,win,17,168,92,1598,380,1,1588,0,0,046d634dd65976885ed9f6309b25d696699ef3ea0ec76400b3ab3a59acfd09f0,19
+Northerners,Classic,Default,54104,2,Orcish Warrior,win,24,196,74,1582,365,1,1580,0,0,d39a725836fc71abee009a2e5a6b05a05640a8179b877c9d154c8933c15a665a,23
+Rebels,Neural Arena,Default,54101,1,Elvish Captain,win,14,114,258,78,68,1,248,0,0,0048ccc7f819b31607b8904749bcfb0401a203515fabf1257e5079442052b693,14
+Rebels,Neural Arena,Default,54101,2,Elvish Captain,win,20,151,269,76,70,1,260,0,0,4d3bb48b511a062be600f4c09d84feea1d9d255be8441f9ee91c7930b9a8806f,19
+Rebels,Neural Arena,Default,54102,1,Elvish Captain,win,12,89,267,51,53,1,256,0,0,8826fffa1918d244c0d09afe3869945f3d666fec50e1f547e019c067a9f0b26a,12
+Rebels,Neural Arena,Default,54102,2,Elvish Captain,win,12,93,252,53,54,1,245,0,0,e9519b9d7cfb9653265e35b5ae8bf7ec5f6fab380fa7c0068272243c0398c5fe,13
+Rebels,Neural Arena,Default,54103,1,Elvish Captain,win,15,115,213,46,44,1,203,0,0,ba825e5ebaff279c0ab77dcd1a56c3621a1c84a93d4002b9b37cc51859e861f6,15
+Rebels,Neural Arena,Default,54103,2,Elvish Captain,win,21,150,221,79,98,1,211,0,0,802653cabeaf81f05d7e8cdf140b4435b5fc318e09e0b665f20cb52b9acba141,19
+Rebels,Neural Arena,Default,54104,1,Elvish Captain,win,14,107,248,62,56,1,237,0,0,c285e8219624b9208b2330baad1823f6560b92200eb044878ffe25d31afebe7e,14
+Rebels,Neural Arena,Default,54104,2,Elvish Captain,win,13,93,232,54,54,1,224,0,0,e8eaecae6622df341f811a5d96c16a2fa61e4c380e93f435cd791da49bf76ed2,12
+Rebels,Classic,Default,54101,1,Elvish Captain,win,15,108,69,1523,313,1,1514,0,0,d401a2af4751434e062c28be721bc9d449fda24288d361632e9d66d2a221c69a,15
+Rebels,Classic,Default,54101,2,Elvish Captain,win,18,123,53,1530,343,1,1526,0,0,eba9eb17bd30c59d86a57ce9b093c882ae235e17849873d2d079f989b7e52b12,16
+Rebels,Classic,Default,54102,1,Elvish Captain,win,13,105,63,1423,367,1,1421,0,0,9a192e58272cbb3a1d1d93ad7d488b4647f51fd7cfdfb67ccaef9c04b71cff10,12
+Rebels,Classic,Default,54102,2,Elvish Captain,win,13,109,73,1628,361,1,1625,0,0,0996cc5595865bcc15d65ad28a8a56b8700221e36dfb2166be3a08d15fcd515c,14
+Rebels,Classic,Default,54103,1,Elvish Captain,win,17,136,66,1581,366,1,1578,0,0,4276d8adee07ec041292d4d256550a5ccc00fc52143926f7108b6132e3f38ec2,16
+Rebels,Classic,Default,54103,2,Elvish Captain,win,14,106,84,1541,315,1,1528,0,0,1dbfbe8aba12146e12258862d39fe0c7b1c994ab822d2b4f2fc2b9460e6de7af,13
+Rebels,Classic,Default,54104,1,Elvish Captain,win,13,95,68,1421,333,1,1416,0,0,1150dffce6b71cea39d60086b73f72f0ec4307608d7dd821a7532987f7017aa4,12
+Rebels,Classic,Default,54104,2,Elvish Captain,win,15,113,49,1509,354,1,1504,0,0,9ea8378e52b2c6887acd8ba926a521e9947efaf3ffc9c7575458314367ad41fd,14

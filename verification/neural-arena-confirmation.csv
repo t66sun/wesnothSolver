@@ -1,0 +1,17 @@
+panel,engine,opponent,seed,seat,leader,outcome,turn,orders,first_ms,turn_ms,regular_ms,terminal_without_callback,max_reply_ms,overruns,skipped,log_sha256,hires_with_callback,opponent_hires_with_callback
+Confirmation,B10,Classic,55001,1,Revenant,loss,22,138,224,56,47,0,208,0,0,82980efcd3366bffd95694a44fda91e78708054a8db2ef1c9a5ed8bd6cb83765,14,18
+Confirmation,B10,Classic,55001,2,Revenant,win,13,92,196,70,54,1,185,0,0,36a19dd9d88d3096625024cb317b363eb979dcb0c70d1b652c1504237a97f863,13,10
+Confirmation,B10,Classic,55002,1,Revenant,draw,61,502,246,79,67,0,232,0,0,c55476f14f3beb3044e1c333386f25b40c93667dea1d39c344cedd9a406ca9a6,32,35
+Confirmation,B10,Classic,55002,2,Revenant,win,29,224,186,66,57,1,175,0,0,731856525b2c551ea7a422c5cfcde866b26d8fbacf64aa03db597f8c93f7ec46,22,18
+Confirmation,B10,Classic,55003,1,Revenant,loss,36,239,261,55,57,0,246,0,0,154878dad6f8dff9fdf5de675d80b66443e4ada1681885acb124daccc15da100,18,27
+Confirmation,B10,Classic,55003,2,Revenant,loss,25,143,188,70,54,0,176,0,0,07368a4b45087c433c3c6138e286081112643e267e5b5c3c260911ee435ec9f8,14,20
+Confirmation,B10,Classic,55004,1,Revenant,win,46,450,220,73,72,1,207,0,0,7caef3494796f36f69e67532a4f0f3e5ae7d3a23fa76a1ac305ac9482ffc895f,30,23
+Confirmation,B10,Classic,55004,2,Revenant,loss,18,109,184,61,46,0,174,0,0,74ba0f426f1a7a9b4c05a7d76b5eeec90186384ba6385b8aaaa816adb56bfb7e,11,16
+Confirmation,B10,Classic,55005,1,Revenant,loss,34,228,249,80,59,0,232,0,0,f904d9182b9a4d77bd539cdfc26d24895f16d21cfd6df7186f9b80a6800b151e,18,27
+Confirmation,B10,Classic,55005,2,Revenant,win,22,183,188,78,74,1,177,0,0,7030012b74b6a1ad3ba3aadc9df5bc10640066c75694719852aa78af935f8b37,18,14
+Confirmation,B10,Classic,55006,1,Revenant,loss,28,203,246,67,59,0,230,0,0,dfaf6601297dfb01ad8e72759af43116b52c76baeed2ea74a8058ee94b56f194,15,23
+Confirmation,B10,Classic,55006,2,Revenant,loss,14,87,188,66,64,0,176,0,0,011c6151462199fca49e5c3d84292cb6aa2566114c11a537f7dc57bc172aae4b,10,13
+Confirmation,B10,Classic,55007,1,Revenant,win,14,95,258,62,61,1,241,0,0,952b8a59844d4280620be87966c21590992ba58762365ba1e28728cc4602f3e0,12,10
+Confirmation,B10,Classic,55007,2,Revenant,win,21,163,197,56,53,1,186,0,0,2a0b87f905bf231cc4eceb2e0ee1e4a29ca256ea71d5c136650ab0363844fe3f,19,14
+Confirmation,B10,Classic,55008,1,Revenant,loss,20,107,208,57,43,0,195,0,0,cfd084ba28915691b01fc02c658961a1a6a5a0195dce6fbed47d7f132a5781b7,11,19
+Confirmation,B10,Classic,55008,2,Revenant,loss,34,183,148,52,41,0,138,0,0,9d1ee67f31553319d64b650628367e75b3b2a0037cc9271eb04ad47f48d3e657,19,28

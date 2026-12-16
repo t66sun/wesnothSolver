@@ -1,0 +1,81 @@
+panel,engine,opponent,seed,seat,leader,outcome,turn,orders,first_ms,turn_ms,regular_ms,terminal_without_callback,max_reply_ms,overruns,skipped,log_sha256
+Matched control,Neural Hamlets v2,Classic,51001,1,Revenant,loss,21,148,192,57,58,0,177,0,0,aced70cd6518f15fbf8dfdf2ab06a94d4a05a40d062618f5b78718a3d85bea61
+Matched control,Neural Hamlets v2,Classic,51001,2,Revenant,loss,16,91,142,52,46,0,131,0,0,982b170b7815170fa196d6c86ffa3c38ad729fb1c7e2fdbd81cadaa1ae7e5ac4
+Matched control,Neural Hamlets v2,Classic,51002,1,Revenant,loss,30,235,171,71,57,0,156,0,0,35fcdcfce278a02a1d98aa272b664fc31a87f5beac2872cc141c3a024152faff
+Matched control,Neural Hamlets v2,Classic,51002,2,Revenant,loss,22,156,133,63,59,0,122,0,0,f292e3590be2d6ce98a0065c4d7a1b219a2b07a0be7cb8c8ca78449d9e618ba3
+Matched control,Neural Hamlets v2,Classic,51003,1,Revenant,loss,12,80,196,59,44,0,179,0,0,62f0baac5f2b8fe9072f9b470b799c204c3997a20545979e9484201b358941e2
+Matched control,Neural Hamlets v2,Classic,51003,2,Revenant,loss,26,193,145,58,55,0,133,0,0,74080ec0619935d67af595d2f77f19ce9da9d3da45f057191103ad8ef7ef097b
+Matched control,Neural Hamlets v2,Classic,51004,1,Revenant,loss,23,137,179,77,50,0,164,0,0,0192300f15d6c5c122976efe694d803029deb8b18da0e7778a623547ea287686
+Matched control,Neural Hamlets v2,Classic,51004,2,Revenant,loss,14,76,178,58,56,0,167,0,0,6cd34416f508496d0a80d59c4906fee85b278f3601ae7dd937e7dad57f959a25
+Matched control,Neural Hamlets v2,Classic,51005,1,Revenant,loss,20,137,204,72,57,0,189,0,0,3d383b38dcc9f57da3cb75a72698f2d23c5eab52e013a2b747415d0879219704
+Matched control,Neural Hamlets v2,Classic,51005,2,Revenant,loss,28,223,167,68,62,0,157,0,0,1c07044cf4090ef85e55e896f0faae27af43a3eec9e0fc3f5e3d1846de112c6c
+Matched control,Neural Hamlets v2,Classic,51006,1,Revenant,loss,23,154,224,71,61,0,208,0,0,f5c42809ba23016d38688c380e981561ae1e1e95fbb0bda1be76567e5340b109
+Matched control,Neural Hamlets v2,Classic,51006,2,Revenant,loss,23,158,118,58,54,0,108,0,0,ae2ab4e84d802321ef0ba4f35c88b90b5a838082bd0e911c26b36585152acf41
+Matched control,Neural Hamlets v2,Classic,51007,1,Revenant,loss,32,275,178,67,64,0,164,0,0,ccae346f26f37fc3c5fbb3ab932c412fc6f7e8373c6596e8cf6f932552a6133b
+Matched control,Neural Hamlets v2,Classic,51007,2,Revenant,loss,17,96,131,56,59,0,121,0,0,d958197826b54d9755b78d57025f238b4c34eaa517f6742fd03314b3bf2f2d49
+Matched control,Neural Hamlets v2,Classic,51008,1,Revenant,loss,16,106,267,56,48,0,252,0,0,5a7b5ed54000239a9634615454c036a280f537a7fbf860769654266e047896de
+Matched control,Neural Hamlets v2,Classic,51008,2,Revenant,loss,12,81,129,56,55,0,119,0,0,9498c8e5305ab10fddd64833511a428a2b8dbab6aaa64c3b066978a6f7b34b78
+Matched control,Neural Hamlets v2,Classic,51009,1,Revenant,loss,17,123,198,74,65,0,183,0,0,61133edc0e75bd0e1650d1403e12b3345b852734f17fd020e9deb5a6b321e236
+Matched control,Neural Hamlets v2,Classic,51009,2,Revenant,loss,39,262,144,69,62,0,133,0,0,0ee1335074c7f129d229c5050ddaa310b27771b08579ea26fdb88225aa488d51
+Matched control,Neural Hamlets v2,Classic,51010,1,Revenant,loss,35,268,167,68,70,0,153,0,0,1e9b2ce72438823036bc4dfe2446b3519aa6fea286fce22f9ebd5f811e6bb359
+Matched control,Neural Hamlets v2,Classic,51010,2,Revenant,loss,22,156,123,55,59,0,112,0,0,637f4ef937f33915388f0ad2cc263612b3a2d0a48641bad7e38db7ff18f5f79b
+Matched control,Neural Hamlets v2,Classic,51011,1,Revenant,loss,14,96,228,68,71,0,212,0,0,3c4c620a1771eff299783477e7f9bafe148db0b1c3eb3a51a6157e42a1cfc521
+Matched control,Neural Hamlets v2,Classic,51011,2,Revenant,loss,22,159,170,66,66,0,159,0,0,321e496b4b7cc08a13deb5b3810ef79599bab7647770b3b88c80f6aec319bab5
+Matched control,Neural Hamlets v2,Classic,51012,1,Revenant,loss,31,235,235,71,65,0,218,0,0,6256a4615d2f61569932f22f8694ac4a10daef3e536001f53bbd058e07ff18a5
+Matched control,Neural Hamlets v2,Classic,51012,2,Revenant,loss,35,335,167,61,65,0,157,0,0,d24f8b427c62e162533dd2164c4b617f12589039df3cad2c3502e47b09f22152
+Matched control,Neural Hamlets v2,Classic,51013,1,Revenant,loss,18,129,174,55,47,0,160,0,0,4e940aeaed5d8d91ef22386aa655878e586a20b73310678cad09f2324a1d5409
+Matched control,Neural Hamlets v2,Classic,51013,2,Revenant,loss,30,236,133,58,60,0,122,0,0,8cfa4cb59bec9f6a90c8b588a3f9fb902ec6306a5970a8cac745e5ea2c043282
+Matched control,Neural Hamlets v2,Classic,51014,1,Revenant,loss,19,132,184,55,63,0,168,0,0,af993e08ceb16bd4b42c03d68f2b46012968ba18fd25046523ca493897b08bde
+Matched control,Neural Hamlets v2,Classic,51014,2,Revenant,loss,24,149,131,52,60,0,121,0,0,0592f23147edd46f53db49427466daae20f48ceecacb63427e00dc7a71812847
+Matched control,Neural Hamlets v2,Classic,51015,1,Revenant,loss,34,276,193,78,75,0,178,0,0,d56eec5239606271f903c27dad71119857253b5068de345303803e19220b5d39
+Matched control,Neural Hamlets v2,Classic,51015,2,Revenant,loss,17,104,204,66,74,0,194,0,0,403c50bdb733ca7a9ba16c3ccadb3f37ac4cfe6630b76f2f465d59a9846b8779
+Matched control,Neural Hamlets v2,Classic,51016,1,Revenant,loss,14,90,206,65,56,0,190,0,0,3ef755a61feb9ab5beec3567b2786ece15ea05dc664187e62319993dd7264ddd
+Matched control,Neural Hamlets v2,Classic,51016,2,Revenant,loss,31,267,169,59,55,0,158,0,0,357391964b26b64c85345e8c9bd3922e49d59dbd7fc3858209a29204eb7a7cda
+Matched control,Neural Hamlets v2,Classic,51017,1,Revenant,loss,18,140,167,62,55,0,153,0,0,e681ccce51d023db9e427be6897ad14064d03e1d4a3e9901658ca09432e0546a
+Matched control,Neural Hamlets v2,Classic,51017,2,Revenant,loss,38,262,122,69,60,0,111,0,0,4f84006a0c2e45c87524c8452e54c27cf2fa69bceeb09aa071d623837096fe26
+Matched control,Neural Hamlets v2,Classic,51018,1,Revenant,loss,13,98,195,60,61,0,179,0,0,1532200b994f422c7e32cca1b91a6b93679b4a63119f441804c3678301b27a3c
+Matched control,Neural Hamlets v2,Classic,51018,2,Revenant,loss,18,106,166,57,48,0,156,0,0,a17caf75546fddca630906732d53bee0cd2e6c71e47073316bee684c8dea2da9
+Matched control,Neural Hamlets v2,Classic,51019,1,Revenant,loss,24,173,228,61,61,0,210,0,0,c0a4983c14b3d7da94b933f7ad00e606e6826963620aafda7ed51ab837880373
+Matched control,Neural Hamlets v2,Classic,51019,2,Revenant,win,23,214,157,84,73,1,146,0,0,7616a2d4773e5142b01001f80947c336d43e711f5a6a40ca72142ee77a2ac305
+Matched control,Neural Hamlets v2,Classic,51020,1,Revenant,loss,23,161,189,60,58,0,174,0,0,0e2d620586d5235e4f6b19963e24e7d97a4f802bf441a7ed868d61fb9b1c424d
+Matched control,Neural Hamlets v2,Classic,51020,2,Revenant,loss,16,103,155,52,45,0,144,0,0,aba03e169560496cf53229dad5260ba3e7fbc886b249ea1930a3a6aafa3be0f8
+Matched control,Supervised v3,Classic,51001,1,Revenant,win,18,145,223,67,58,1,207,0,0,183a48218d83270c45c87dbbcad94cf01dcbdafe2f0986d3ad7a6e9ce84f6f08
+Matched control,Supervised v3,Classic,51001,2,Revenant,win,53,455,185,72,70,1,174,0,0,39548c73d7e0d67715fd0225b3ecf7978aeccd9197a6e5358d58a23ca4f83c0b
+Matched control,Supervised v3,Classic,51002,1,Revenant,win,31,244,240,71,55,1,223,0,0,5e8a475cbc6c01da9c36303b666e030c69eb338bbc634fc28a49754b2e443ed2
+Matched control,Supervised v3,Classic,51002,2,Revenant,loss,22,123,196,64,59,0,186,0,0,6a02c8e7094d9031df4b10438d597d757b8d78cd78055166cadf191e56937c20
+Matched control,Supervised v3,Classic,51003,1,Revenant,loss,27,172,275,79,61,0,261,0,0,9c7c464741880c94e520a8480d3a1f9ddd9a8b963b80a167635fd78c735fe3eb
+Matched control,Supervised v3,Classic,51003,2,Revenant,loss,22,121,199,63,58,0,188,0,0,39f8687f17c2e779b897b48e456a24b3e1911a769c810264a8f325d6435e0738
+Matched control,Supervised v3,Classic,51004,1,Revenant,loss,24,155,281,73,61,0,264,0,0,c758f21bc99f2e7661632e5894126503fd83a79c8a0883205550f6a604905ebb
+Matched control,Supervised v3,Classic,51004,2,Revenant,loss,26,150,244,77,63,0,234,0,0,fc3c9bd0abebe30a5c373bf1662eca4084ba441d3b62853a49ce98fc1ec90a76
+Matched control,Supervised v3,Classic,51005,1,Revenant,loss,24,145,387,74,61,0,369,0,0,36561884221bb6e5a3ba87b9854003fc6af1f3eb8d8c77c8d221df916488fef6
+Matched control,Supervised v3,Classic,51005,2,Revenant,win,26,189,208,71,72,1,198,0,0,b138bf44c4217632909f3380455450cda96d81dc6ddaff02de4ffde6b5257a68
+Matched control,Supervised v3,Classic,51006,1,Revenant,win,20,180,246,67,69,1,232,0,0,4113c7c9cf3dc69cfb59dd583aec46730155fe0b789c5dac92c60e0cefbffd27
+Matched control,Supervised v3,Classic,51006,2,Revenant,loss,22,107,210,82,80,0,200,0,0,1d30cccf9200efb65f3ef7f18fe6cf3f573237684e290e35d24d340d1bca228e
+Matched control,Supervised v3,Classic,51007,1,Revenant,draw,61,449,248,90,80,0,233,0,0,3cf0b9580bc4226ea00945fb188ee17ea7c0e9ff54de15464c84b7a32de5b835
+Matched control,Supervised v3,Classic,51007,2,Revenant,win,37,288,210,88,81,1,200,0,0,c14a1b7c182112c808347efe686a7e180c3ae48a2ff06c8eb69ee9381c4a5485
+Matched control,Supervised v3,Classic,51008,1,Revenant,loss,28,165,248,63,61,0,231,0,0,abbb1066753ab64604ec25657b96fc308f5c2031ac7150b8adf3d0bdc1b5cfac
+Matched control,Supervised v3,Classic,51008,2,Revenant,win,33,292,196,84,81,1,185,0,0,ee5accc00292dc3d77ba714bb732581f3b0d4413d73b4e4d185eb176f3ba1a1a
+Matched control,Supervised v3,Classic,51009,1,Revenant,loss,46,276,293,80,62,0,277,0,0,00ce357a4f0d76081c803b9d1e5a63910eb0cf71cfa0ddfb4bb964e469da3ccb
+Matched control,Supervised v3,Classic,51009,2,Revenant,loss,32,200,244,77,72,0,234,0,0,f91159210aba785fd32f07193c85a334d08d0b3ef53600c567b6fab2191109be
+Matched control,Supervised v3,Classic,51010,1,Revenant,win,24,200,243,70,69,1,229,0,0,85cdd0b527b231090d9051f5419bfdb8c8e79b4ebc0d0e0cca5ef0887306ae00
+Matched control,Supervised v3,Classic,51010,2,Revenant,loss,28,167,189,67,59,0,178,0,0,ff5fe5dc29a24fc9392da9d88719f1c71e05521a02dfb8a50e5b83a7133e1a18
+Matched control,Supervised v3,Classic,51011,1,Revenant,win,34,276,247,67,58,1,232,0,0,4245be0d76b8f9dd231784095719a668cd5d72b1c22339c01ac6cbfbd11e5f0b
+Matched control,Supervised v3,Classic,51011,2,Revenant,loss,11,63,198,55,46,0,187,0,0,23ffc76631d1db8a5ae198a6295cc593efb3fe1449103379d2942bab4b779603
+Matched control,Supervised v3,Classic,51012,1,Revenant,loss,15,93,249,73,64,0,234,0,0,f1cbccfe490a31fca7ced48c74547840e489dc9f3a866f2956565525416cc933
+Matched control,Supervised v3,Classic,51012,2,Revenant,win,23,165,199,74,84,1,187,0,0,73be1029d4a6473bcb0124135d532f7df3f86750ca740938584bb93b8a6e806b
+Matched control,Supervised v3,Classic,51013,1,Revenant,win,17,132,316,86,74,1,300,0,0,d08cad44a9c165879e91f2322017ead8d3cc8b3ea26515019e3ff03a90e3758d
+Matched control,Supervised v3,Classic,51013,2,Revenant,loss,33,206,249,78,77,0,238,0,0,709a894904858b08c6aaa75614ebd85b7c2799f439a7ed4c1c6e95de66ba3cd8
+Matched control,Supervised v3,Classic,51014,1,Revenant,loss,31,209,297,83,56,0,280,0,0,ec12b3e5d2fe9cc78c45066c512766ca9638b616f6fa6f126b0fc1fff3104729
+Matched control,Supervised v3,Classic,51014,2,Revenant,win,21,193,231,78,63,1,221,0,0,977f73ed85727bd43c95c13a26528c8990233d8d83977bb177d089a347379d1f
+Matched control,Supervised v3,Classic,51015,1,Revenant,loss,55,376,243,79,76,0,230,0,0,1823bf73517258f5aa4fca2bbe20f5aa64bdb7cd056334686169b3a810a796fc
+Matched control,Supervised v3,Classic,51015,2,Revenant,loss,22,127,245,75,69,0,235,0,0,ce1fb031f08976a6b1d204248a034b5c48d73d5a793add30331cdc4dde6f41e9
+Matched control,Supervised v3,Classic,51016,1,Revenant,loss,22,134,298,77,73,0,282,0,0,edca231c643ef1059ca69931f075aa5d26b5805058904f23b3f27d466c8625d1
+Matched control,Supervised v3,Classic,51016,2,Revenant,loss,26,140,198,66,50,0,188,0,0,36c91a72f06e0dc6830c3d22496d28db033a81d6cb0b2d491dc303eb9eb6fb96
+Matched control,Supervised v3,Classic,51017,1,Revenant,loss,52,316,261,75,58,0,245,0,0,7ab3c8f6a30a5bff86e2a639b835e603397b9992e6d9a2e793176172245d2e4c
+Matched control,Supervised v3,Classic,51017,2,Revenant,loss,27,182,218,67,60,0,208,0,0,59c3ce23fd35589707fcdd2d4bac274536748fdd1f0b11ff78617d3a74674018
+Matched control,Supervised v3,Classic,51018,1,Revenant,win,31,253,282,92,106,1,266,0,0,0273c0fb3e42102106e12d9b9097019d2864755f51894b6941fc62cc0f78fcac
+Matched control,Supervised v3,Classic,51018,2,Revenant,win,18,125,235,83,72,1,223,0,0,18fc62283b81f04478dfed1e4b17298243d2ebdabca7a7de6ec57c724dcb6444
+Matched control,Supervised v3,Classic,51019,1,Revenant,loss,27,169,305,109,66,0,288,0,0,405bd8fac563282248883e393117916927b46914e70bdc945cd1f0ec44dc1b77
+Matched control,Supervised v3,Classic,51019,2,Revenant,loss,47,317,183,72,56,0,173,0,0,0540ce84fe06f101bee8c3c1aac9f1af66f9071e1c1a269a808e70095f09ee6f
+Matched control,Supervised v3,Classic,51020,1,Revenant,win,41,314,231,67,69,1,216,0,0,ebcc292d431dbb6be8176f6d7af92b14baa0f41c0cf9f6ff7c7dc6351316242d
+Matched control,Supervised v3,Classic,51020,2,Revenant,loss,26,179,187,61,45,0,175,0,0,8966d95c9cc219502c8abd8b611fd2467f9233a01796fdad475a30a9be77ede9

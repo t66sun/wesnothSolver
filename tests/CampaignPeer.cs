@@ -6,7 +6,14 @@ internal static class CampaignPeer
 {
     static int Main(string[] args) {
         try {
+#if COLLECT
+            using (var examples = new System.IO.StreamWriter(
+                new System.IO.FileStream(args[2],System.IO.FileMode.CreateNew),new System.Text.UTF8Encoding(false)))
+#endif
             using (var session = new SolverSession(args[0],args[1],false)) {
+#if COLLECT
+                RecordClassic.Install(session,examples);
+#endif
                 Console.WriteLine("READY " + session.EngineId);
                 string frame;
                 while ((frame = Console.ReadLine()) != null) {

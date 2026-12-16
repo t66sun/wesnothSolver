@@ -2,6 +2,9 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory,ParameterSetName='Evaluate')][string]$Package,
+    [Parameter(ParameterSetName='Evaluate')][switch]$Prepare,
+    [Parameter(ParameterSetName='Evaluate')][Parameter(Mandatory,ParameterSetName='Control')][switch]$DefaultAI,
+    [Parameter(Mandatory,ParameterSetName='Control')][switch]$Classic,
     [Parameter(Mandatory,ParameterSetName='Collect')][switch]$Collect,
     [Parameter(Mandatory)][string]$Output,
     [string]$Game=$env:WESNOTH_EXE,
@@ -14,7 +17,8 @@ param(
 $ErrorActionPreference='Stop'
 $root=(Resolve-Path "$PSScriptRoot/../..").Path
 $Game=(Get-Item -LiteralPath $Game).FullName
-if($Collect){
+if($Prepare -and $DefaultAI){throw 'The reusable learning arena requires two managed seats'}
+if($Collect -or $Classic){
     $id='classic'
     $Model=''
 }else{
@@ -30,6 +34,24 @@ $choices=[regex]::Match($source,'(?m)^    leader=(.+)$').Groups[1].Value.Trim().
 if($Leader -cnotin $choices){throw 'Expected a leader of the selected faction'}
 $roster=[regex]::Match($source,'(?m)^    recruit=(.+)$').Groups[1].Value.Trim()
 $fixed=$source -replace '(?m)^    (type|leader|random_leader)=.*$',('    $1='+$Leader)
+$opening=''
+if($DefaultAI){
+    $opening=@"
+    [event]
+        name=prestart
+        [lua]
+            code=<<
+                local a,b=wesnoth.sides[1],wesnoth.sides[2]
+                local function chief(i)
+                    return wesnoth.units.find_on_map{side=i,canrecruit=true}[1].type
+                end
+                std_print(string.format('MIRROR %s / %s fog=%s,%s shroud=%s,%s',
+                    chief(1),chief(2),tostring(a.fog),tostring(b.fog),tostring(a.shroud),tostring(b.shroud)))
+            >>
+        [/lua]
+    [/event]
+"@
+}
 $era=@"
 #ifdef MULTIPLAYER
 [era]
@@ -38,6 +60,7 @@ $era=@"
     type=hybrid
 $fixed
     {QUICK_4MP_LEADERS}
+$opening
 [/era]
 #endif
 "@
@@ -47,34 +70,51 @@ $bot=$bot.Replace("local prefix=id..' '","local prefix=wesnoth.current.side..'/'
 $work=(New-Item -ItemType Directory -Path $Output).FullName
 $bin=(New-Item -ItemType Directory -Path "$work/bin").FullName
 $hostFile="$bin\NeuralArena.exe"
+$prepared=$false
+function New-ArenaDirectory([string]$Name){
+    $dir=(New-Item -ItemType Directory -Path "$work/$Name").FullName
+    $addon=(New-Item -ItemType Directory -Path "$dir/data/add-ons/WesDuel").FullName
+    Copy-Item -LiteralPath "$root/src/board.lua","$root/src/ai.cfg" -Destination $addon
+    Set-Content -LiteralPath "$addon/_main.cfg" -Value $era -Encoding utf8NoBOM
+    Set-Content -LiteralPath "$addon/bot.lua" -Value $bot -Encoding utf8NoBOM
+    return $dir
+}
 try {
     if($Collect){
         $refs=@('/define:COLLECT','/main:NeuralArena','/r:System.IO.Compression.dll',"$root\src\*.cs","$root\neural\RecordClassic.cs")
     }else{
-        $engine=(New-Item -ItemType Directory -Path "$bin/engines/$id/models").FullName
-        Copy-Item -LiteralPath "$Package/NeuralDemo.exe","$Package/engine.json" -Destination (Split-Path -Parent $engine)
-        Copy-Item -LiteralPath "$Package/models/$Model" -Destination $engine
+        $hashFiles=@("$bin/WesDuel.exe")
+        if(!$Classic){
+            $engine=(New-Item -ItemType Directory -Path "$bin/engines/$id/models").FullName
+            Copy-Item -LiteralPath "$Package/NeuralDemo.exe","$Package/engine.json" -Destination (Split-Path -Parent $engine)
+            Copy-Item -LiteralPath "$Package/models/$Model" -Destination $engine
+            $hashFiles+="$engine/$Model","$bin/engines/$id/NeuralDemo.exe"
+        }
         Copy-Item -LiteralPath "$root/release/WesDuel.exe" -Destination $bin
-        Get-FileHash -LiteralPath "$engine/$Model","$bin/engines/$id/NeuralDemo.exe","$bin\WesDuel.exe" |
+        Get-FileHash -LiteralPath $hashFiles |
             ForEach-Object { "$($_.Hash)  $(Split-Path -Leaf $_.Path)" } | Set-Content -LiteralPath "$work/hashes.txt"
         $refs=@("/r:$bin\WesDuel.exe")
     }
     & "$env:WINDIR/Microsoft.NET/Framework64/v4.0.30319/csc.exe" /nologo /optimize+ /platform:x64 /codepage:65001 "/out:$hostFile" @refs "$root\tests\NeuralArena.cs"
     if($LASTEXITCODE){throw 'Arena build failed'}
+    if($Prepare){
+        $null=New-ArenaDirectory 'template'
+        @{game=$Game; faction=$Faction; leader=$Leader; roster=$roster; engine=$id} |
+            ConvertTo-Json | Set-Content -LiteralPath "$work/arena.json" -Encoding utf8NoBOM
+        $prepared=$true
+        return
+    }
     $sides=if($Collect){1}else{1,2}
     $games=foreach($seed in $Seeds){
         foreach($side in $sides){
-            $dir=(New-Item -ItemType Directory -Path "$work/$seed-$side").FullName
-            $addon=(New-Item -ItemType Directory -Path "$dir/data/add-ons/WesDuel").FullName
-            Copy-Item -LiteralPath "$root/src/board.lua","$root/src/ai.cfg" -Destination $addon
-            Set-Content -LiteralPath "$addon/_main.cfg" -Value $era -Encoding utf8NoBOM
-            Set-Content -LiteralPath "$addon/bot.lua" -Value $bot -Encoding utf8NoBOM
+            $dir=New-ArenaDirectory "$seed-$side"
             [pscustomobject]@{Dir=$dir;Seed=$seed;Side=$side}
         }
     }
     $games | ForEach-Object -Parallel {
         $log="$($_.Dir)/game.log"
-        & $using:hostFile $using:Game $_.Dir $using:Faction $using:Leader $using:roster $_.Seed $_.Side $using:id $using:Model $using:Turns *> $log
+        $extra=@(if($using:DefaultAI){'@default'})
+        & $using:hostFile $using:Game $_.Dir $using:Faction $using:Leader $using:roster $_.Seed $_.Side $using:id $using:Model $using:Turns @extra *> $log
         if($LASTEXITCODE){throw "Invalid game. See $log"}
         Get-Content -LiteralPath $log -Tail 1
     } -ThrottleLimit $Parallel | Tee-Object -FilePath "$work/results.txt"
@@ -83,6 +123,6 @@ try {
     }
 } finally {
     foreach($path in "$bin\WesDuel.exe","$bin/engines/$id/NeuralDemo.exe",$hostFile){
-        if(Test-Path -LiteralPath $path){Remove-Item -LiteralPath $path}
+        if(!$prepared -and (Test-Path -LiteralPath $path)){Remove-Item -LiteralPath $path}
     }
 }

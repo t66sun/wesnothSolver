@@ -64,6 +64,9 @@ inline Board board(const JsonObject& j) {
 #ifdef WSNN_TACTICS
         u.type = winrt::to_string(p.GetNamedString(L"type"));
         u.hero = p.GetNamedBoolean(L"hero",false) || p.GetNamedBoolean(L"fixedName",false);
+#ifdef WSNN_DEEP
+        u.essential = p.GetNamedBoolean(L"hero",false);
+#endif
         u.alignment = field(p,L"alignment");
         u.needed = integer(p.GetNamedNumber(L"needed",0));
         u.poisoned = p.GetNamedBoolean(L"poison",false);

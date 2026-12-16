@@ -17,7 +17,7 @@ internal sealed class NeuralArena
     readonly int[] answers = new int[3];
     string reply, leader, roster;
     int winner, endTurn;
-    bool draw, invalid;
+    bool draw, invalid, mirrorVerified;
 
     static void Check(bool ok, string why) {
         if (!ok) throw new InvalidDataException(why);
@@ -54,6 +54,13 @@ internal sealed class NeuralArena
     }
 
     void Receive(string line) {
+        if (line.StartsWith("MIRROR ")) {
+            Console.WriteLine(line);
+            Check(line == "MIRROR " + leader + " / " + leader + " fog=true,true shroud=false,false",
+                  "Unexpected stock arena opening");
+            mirrorVerified = true;
+            return;
+        }
         if (!line.StartsWith("WD1 ") && !line.StartsWith("WD2 ")) {
             if (line.StartsWith("WD# ")) Console.WriteLine(line);
             else Log(line);
@@ -99,7 +106,10 @@ internal sealed class NeuralArena
         roster = string.Join(",",args[4].Split(',').OrderBy(x => x,StringComparer.Ordinal));
         int side = int.Parse(args[6]);
         seats[side] = new SolverSession(args[7],args[8],false);
-        seats[3-side] = new SolverSession("classic","",false);
+        bool stock = args.Length == 11 && args[10] == "@default";
+        if (!stock) seats[3-side] = args.Length == 11
+            ? new SolverSession(args[7],args[10],false)
+            : new SolverSession("classic","",false);
 #if COLLECT
         RecordClassic.Install(seats[1],examples);
         RecordClassic.Install(seats[2],examples);
@@ -111,7 +121,9 @@ internal sealed class NeuralArena
             + "\" --userconfig-dir \"" + root + "\" --usercache-dir \"" + root + "\\cache\""
             + " --scenario multiplayer_Hamlets --rng-seed " + args[5] + " --turns " + args[9]
             + " --controller 1:ai --controller 2:ai --side \"1:" + faction + "\" --side \"2:" + faction + "\""
-            + " --parm 1:fog:yes --parm 2:fog:yes --ai-config 1:~add-ons/WesDuel/ai.cfg --ai-config 2:~add-ons/WesDuel/ai.cfg";
+            + " --parm 1:fog:yes --parm 2:fog:yes";
+        for (int i=1; i<=2; ++i)
+            if (seats[i] != null) command += " --ai-config " + i + ":~add-ons/WesDuel/ai.cfg";
         var info = new ProcessStartInfo(game,command) {
             UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = Path.GetDirectoryName(game),
             RedirectStandardOutput = true, RedirectStandardError = true
@@ -134,6 +146,11 @@ internal sealed class NeuralArena
             }
         }
         for (int i=1; i<=2; ++i) {
+            if (stock && i != side) {
+                Check(mirrorVerified && requests[i] == 0, "Expected a verified default AI seat");
+                Console.WriteLine("CHECK side={0} engine=default",i);
+                continue;
+            }
             // Killing the last leader can end the game before the Lua callback returns.
             int missing = pending[i] == 0 ? 0 : 1;
             Check(opened[i] && answers[i] == requests[i] && steps[i] + missing == requests[i] &&

@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Capture with limited exposure",
+    "gain": 1.25,
+    "bias": 0,
+    "weights": {
+      "capture": 1,
+      "take_enemy": 0.45,
+      "risk": -1.9
+    }
+  },
+  {
+    "name": "Advance toward reachable villages",
+    "gain": 0.92,
+    "bias": -1.02,
+    "weights": {
+      "move": 1,
+      "village_progress": 0.55,
+      "within_turn": 0.22,
+      "competition": -0.48,
+      "leader": -2,
+      "wound": -0.45,
+      "risk": -1.4,
+      "leave_village": -0.35
+    }
+  },
+  {
+    "name": "Preserve forward villages",
+    "gain": -0.68,
+    "bias": -1,
+    "weights": {
+      "leave_village": 1,
+      "town_defended": 0.65,
+      "attack": -1.3,
+      "capture": -1.5,
+      "actor_wounded": -0.8
+    }
+  },
+  {
+    "name": "Move fresh reserves",
+    "gain": 0.95,
+    "bias": -1,
+    "weights": {
+      "move": 1,
+      "leader": -2,
+      "lane_gain": 0.5,
+      "cover": 0.2,
+      "leave_village": -0.65,
+      "risk": -0.85,
+      "wound": -0.55,
+      "origin_exposure": -0.75
+    }
+  },
+  {
+    "name": "Use ghosts against exposed units",
+    "gain": 1.55,
+    "bias": -1.65,
+    "weights": {
+      "attack": 1,
+      "ghost": 1,
+      "damage_fraction": 0.55,
+      "kill": 0.22,
+      "risk": -1.25,
+      "death": -1.5
+    }
+  },
+  {
+    "name": "Send scouts to weak flanks",
+    "gain": 0.68,
+    "bias": -1.93,
+    "weights": {
+      "move": 1,
+      "ghost": 1,
+      "village_progress": 0.5,
+      "within_turn": 0.32,
+      "take_enemy": 0.5,
+      "leave_village": -0.55,
+      "risk": -1.45
+    }
+  }
+]

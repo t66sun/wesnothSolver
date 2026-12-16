@@ -2,6 +2,10 @@
 
 Neural Demo is a development example of [engine protocol v1](ENGINES.md). It learns to rank individual actions from Classic demonstrations. It uses the same C++ feature extractor in training, evaluation and play. The production hosts, Classic search and Windows release package are unchanged. The demo runs on the CPU.
 
+## Neural Arena
+
+[Neural Arena](NEURAL-ARENA.md) adds a 160-feature observation, a deeper CPU policy and offline training with recorded self-play. Its `wesnoth.deep.v1` checkpoints require the Arena build. The earlier providers keep their own schemas. See [evaluation details](../verification/NEURAL-ARENA.md).
+
 ## Neural Hamlets
 
 [Neural Hamlets](../neural/models/hamlets.wsnn) is a second developer package with a trained model. It uses the same CPU toolchain and protocol as Neural Demo. The C++ executable does inference. Solver still launches an external process and validates its orders. No changes to the installed game, host settings or release files are required.
