@@ -13,6 +13,9 @@ internal sealed class LiveDesktop : Form
     readonly float scale;
     readonly Font body,small,heading,title,action;
     readonly InkButton zh,en,mini,exit,initialize,primary,stock,isolated;
+    readonly InkButton engines;
+    readonly ToolTip engineHint=new ToolTip();
+    EnginePreferences prefs;
     readonly CampaignSwitch fortune,reserveFinish,multiplayer;
     readonly string profile,modeFile;
     Process launched;
@@ -36,6 +39,7 @@ internal sealed class LiveDesktop : Form
     internal LiveDesktop(string settings)
     {
         this.settings=settings;
+        prefs=EnginePreferences.Read(settings);
         profile=MultiplayerProfile.Root(settings);
         modeFile=settings+".multiplayer";
         try {
@@ -60,6 +64,11 @@ internal sealed class LiveDesktop : Form
         heading=new Font(face,D(24),FontStyle.Bold,GraphicsUnit.Pixel);
         action=new Font(face,D(18),FontStyle.Bold,GraphicsUnit.Pixel);
         title=new Font("Segoe UI Semibold",D(22),GraphicsUnit.Pixel);
+        engines=Button("settings",Kind.Settings,298,6,44,44,body,()=>{
+            EngineSettings.Edit(this,settings,english,scale);
+            prefs=EnginePreferences.Read(settings);
+            UpdateView();
+        });
         zh=Button("zh",Kind.Language,352,6,50,44,small,()=>Switch(false));
         en=Button("en",Kind.Language,403,6,44,44,small,()=>Switch(true));
         mini=Button("minimize",Kind.Minimize,466,6,44,44,body,()=>WindowState=FormWindowState.Minimized);
@@ -117,7 +126,7 @@ internal sealed class LiveDesktop : Form
             var next=session.Snapshot();
             if(next.Phase!=info.Phase || next.Turn!=info.Turn || next.Steps!=info.Steps ||
                next.Gold!=info.Gold || next.Units!=info.Units || next.Completed!=info.Completed ||
-               next.Timeouts!=info.Timeouts || next.Mismatches!=info.Mismatches) {
+               next.Timeouts!=info.Timeouts || next.Mismatches!=info.Mismatches || next.FellBack!=info.FellBack) {
                 info=next;
                 UpdateView();
             }
@@ -189,6 +198,7 @@ internal sealed class LiveDesktop : Form
             info=new LiveState {Phase="needs_init"}; UpdateView(); return;
         }
         session=new LiveSession(game,!prepare && fortune.Checked,!prepare && reserveFinish.Checked) {
+            Preferences=prefs,
             InitializeOnly=prepare, Pending=prepare || multiplayer.Checked?null:pending,
             Stock=StockMode, MultiplayerRoot=ProfileMode?profile:null
         };
@@ -234,6 +244,9 @@ internal sealed class LiveDesktop : Form
                 Initialized?T("本地对局已就绪","Local game ready"):T("已找到游戏窗口","Game detected");
             case "initializing": return T("正在检查本地对局…","Checking your game…");
             case "initialized": return T("本地对局已就绪","Local game ready");
+            case "engine_missing": return T("找不到引擎或模型","Missing engine or model");
+            case "engine_error": return T("引擎异常，已交还控制","Engine error. Control released.");
+            case "engine_stop": return T("引擎已交还控制","Engine released control");
             case "needs_init": return T("请重新初始化","Initialize this game again");
             case "ready": return T("等待我方可操作","Waiting for a playable turn");
             case "mp_profile": return T("请使用多人模式","Use the multiplayer client");
@@ -314,6 +327,9 @@ internal sealed class LiveDesktop : Form
                     ? T("目标在 ("+hex+")，请手动攻击。","Attack the target at ("+hex+") yourself.")
                     : T("请将目标单位移到 ("+hex+")。","Move the required unit to ("+hex+").");
             case "finish_turn": return T("已交还控制，请确认阵型后结束回合。","Check your formation before ending the turn.");
+            case "engine_missing": case "engine_error":
+                return T("请在右上角算法设置中检查引擎和模型。","Check the selected engine and model in settings.");
+            case "engine_stop": return T("可继续手动操作。","You can continue playing manually.");
             case "objective": return T("请推进剧情或移动到目标处，再重新接管。","Advance the story or reach the objective, then reconnect.");
             case "released": return T("游戏保持打开，可继续手动操作。","Your game is still open. Continue playing manually.");
             case "late": return T("累计超时 10 次或单次用时达到时限的 10 倍。","10 timeouts or one decision at 10× its budget.");
@@ -324,6 +340,10 @@ internal sealed class LiveDesktop : Form
     void UpdateView()
     {
         zh.Selected=!english; en.Selected=english;
+        engines.Enabled=session==null;
+        engines.Selected=prefs.Id!="classic";
+        engines.AccessibleName=T("算法设置","Engine settings")+" · "+prefs.Label;
+        engineHint.SetToolTip(engines,engines.AccessibleName);
         mini.AccessibleName=T("最小化","Minimize");
         exit.AccessibleName=T("关闭","Close");
         reserveFinish.Enabled=multiplayer.Enabled=session==null;
@@ -376,7 +396,7 @@ internal sealed class LiveDesktop : Form
         base.OnPaint(e);
         var g=e.Graphics;
         Theme.Crest(g,Box(20,11,34,34));
-        Theme.Label(g,Text,title,Theme.Gold,Box(65,0,274,55));
+        Theme.Label(g,Text,title,Theme.Gold,Box(65,0,230,55));
         using(var p=new Pen(Theme.Brass)) {
             g.DrawLine(p,0,D(56),Width,D(56));
             g.DrawLine(p,D(26),D(271),D(550),D(271));
@@ -433,7 +453,8 @@ internal sealed class LiveDesktop : Form
             found?"Wesnoth  ·  PID "+game.Id:T("尚未连接","Disconnected");
         if(info.Timeouts>0 || info.Mismatches>0)
             status=T("超时 ","Late ")+info.Timeouts+"/10  ·  "+T("偏差 ","RNG ")+info.Mismatches+"/5";
-        Theme.Label(g,status,small,Theme.Muted,Box(46,449,180,49));
+        if(info.FellBack) status=T("已切换至 Classic","Using Classic");
+        Theme.Label(g,status,small,info.FellBack?Theme.Error:Theme.Muted,Box(46,449,180,49));
     }
 
     protected override void OnFormClosing(FormClosingEventArgs e)
@@ -455,6 +476,7 @@ internal sealed class LiveDesktop : Form
     {
         if(disposing && !IsDisposed) {
             timer.Dispose();
+            engineHint.Dispose();
             if(launched!=null) launched.Dispose();
             body.Dispose(); small.Dispose(); heading.Dispose(); action.Dispose(); title.Dispose();
         }

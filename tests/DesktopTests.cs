@@ -117,6 +117,7 @@ class DesktopTests
             Process.GetCurrentProcess().WorkingSet64/1048576.0);
         Click("primary");
         object match=Read(window,"match");
+        Check(!Control("settings").Enabled,"Engine selection locked during a match");
         await Until(()=>(int)Read(match,"Turn")>=(full?5:2) || Read(match,"Result")!=null,40);
         Check((int)Read(match,"Steps")>0 && ((IList)Read(match,"Units")).Count>2,"Live board and decision telemetry");
         Capture("match-zh");
@@ -238,7 +239,8 @@ class DesktopTests
                 var connection=Activator.CreateInstance(session,Hidden,null,new object[]{game,enabled,finish.Checked},null);
                 live.GetField("session",Hidden).SetValue(window,connection);
                 live.GetMethod("UpdateView",Hidden).Invoke(window,null);
-                    Check(!init.Enabled && !toggle.Enabled && !finish.Enabled && !multiplayer.Enabled,"Modes are locked during takeover");
+                    Check(!init.Enabled && !toggle.Enabled && !finish.Enabled && !multiplayer.Enabled &&
+                        !Control("settings").Enabled,"Modes and engine are locked during takeover");
                 session.GetMethod("Install",Hidden).Invoke(connection,null);
                 string folder=(string)Read(connection,"folder");
                 try {

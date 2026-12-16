@@ -91,7 +91,7 @@ internal sealed class CampaignSwitch : CheckBox
     }
 }
 
-internal enum Kind { Field, Segment, Language, Primary, Secondary, Previous, Next, Minimize, Close, Status }
+internal enum Kind { Field, Segment, Language, Primary, Secondary, Previous, Next, Minimize, Close, Status, Settings }
 
 // Keep native tab order, keyboard activation, default-button and accessibility
 // behaviour. Only the drawing of each button is replaced.
@@ -161,6 +161,19 @@ internal class InkButton : Button
         using(var pen=new Pen(hot?Theme.Text:Theme.Gold,Math.Max(1.4f,u*1.55f))) {
             pen.LineJoin=LineJoin.Round;
             switch(kind) {
+                case Kind.Settings:
+                    pen.Color=!Enabled?Theme.Border:hot?Theme.Text:Theme.Gold;
+                    var points=new PointF[24];
+                    for(int i=0;i<points.Length;i++) {
+                        double angle=Math.PI*(i*15-7.5)/180;
+                        float r=i%4<2?11*u:8*u;
+                        points[i]=new PointF(x+r*(float)Math.Cos(angle),y+r*(float)Math.Sin(angle));
+                    }
+                    g.DrawPolygon(pen,points);
+                    g.DrawEllipse(pen,x-3.5f*u,y-3.5f*u,7*u,7*u);
+                    if(selected) using(var dot=new SolidBrush(Theme.Green))
+                        g.FillEllipse(dot,x+10*u,y-14*u,5*u,5*u);
+                    break;
                 case Kind.Previous:
                 case Kind.Next:
                     float dir=kind==Kind.Previous?-1:1;
@@ -217,9 +230,14 @@ internal sealed class Choice : InkButton
     string[] values;
     string caption;
     int index;
+    internal event Action Changed;
     internal int Index {
         get { return index; }
-        set { index=value; Text=values[index]; AccessibleName=caption+"  "+Text; }
+        set {
+            bool changed=value!=index;
+            index=value; Text=values[index]; AccessibleName=caption+"  "+Text;
+            if(changed && Changed!=null) Changed();
+        }
     }
 
     internal Choice() : base(Kind.Field)
@@ -233,7 +251,7 @@ internal sealed class Choice : InkButton
     {
         caption=title;
         values=names;
-        Index=index;
+        Index=Math.Min(index,values.Length-1);
     }
 
     protected override void OnClick(EventArgs e)

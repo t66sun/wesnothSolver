@@ -5,8 +5,17 @@ https://github.com/t66sun/wesnothSolver/releases/latest
 
 需要本机安装《韦诺之战》和 .NET Framework 4.8。已测试游戏版本为 1.18.8。
 解压到任意可写目录。程序已内置 AI 和脚本，不需要下载源码或安装 PowerShell。
-所有入口共用同一个 C# 决策引擎。原版窗口根据本地数据估算路径和战斗概率，
+所有入口默认使用内置 Classic。原版窗口根据本地数据估算路径和战斗概率，
 特殊技能、地形或未识别的单位可能影响选招。普通对局中途接管会优先识别出生主堡。
+
+选择算法
+1. 点击右上角的齿轮。可选 Classic（默认搜索）、Rollout 或 Baseline。
+2. 要安装外部引擎，点“打开引擎目录”，放入独立的引擎文件夹，再点“刷新”。
+   每个文件夹需有 engine.json 和对应 EXE。可选模型放在该文件夹的 models 里。
+   模型由所选引擎加载。外部程序使用你的系统账户运行，请仅安装可信程序。
+3. 点击“完成”保存。接管和练习窗口共用选择。停止接管或退出对局后才能切换。
+   外部引擎出错时默认切换到 Classic。关闭回退后会交还控制。
+4. 命令行单独使用 WesDuel.exe engines 列出引擎，play --engine ID 选择引擎。
 
 免调试多人模式（实验性，原版时代）
 1. 照常打开 Wesnoth，进入允许 AI 的对局。只留一个游戏窗口。
@@ -66,8 +75,18 @@ English
 
 Install Battle for Wesnoth (tested on 1.18.8) and .NET Framework 4.8.
 Extract this ZIP to a writable folder. The AI and scripts are embedded.
-All modes use the same C# decision engine. Stock game estimates routes
+All modes default to Classic. Stock game estimates routes
 and combat odds locally. Terrain, abilities and visibility can affect moves.
+
+Engine settings
+1. Use the gear at the top right to choose Classic, Rollout or Baseline.
+2. Open folder, add one folder per trusted engine and click Refresh. Each
+   package needs engine.json and a local EXE. Optional models belong in its
+   models folder. The engine loads the model and runs as your Windows user.
+3. Done saves the selection for both desktop windows. End the current
+   session before switching. On failure Solver uses Classic for the rest of
+   the session, or releases control if fallback is disabled.
+4. CLI selection is separate. Use WesDuel.exe engines and play --engine ID.
 
 Multiplayer without debug (experimental, Default era)
 1. Open Wesnoth normally and enter an AI-friendly game. Keep one game window.

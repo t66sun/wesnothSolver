@@ -14,3 +14,4 @@
 /archive/local/
 /release/*.zip
 /release/*.sha256
+/release/engines/

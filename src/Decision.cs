@@ -2,8 +2,27 @@ using System;
 using System.Linq;
 using System.Collections.Generic;
 
-public sealed class SolverSession
+public sealed class SolverSession : IDisposable
 {
+    IDecisionEngine engine;
+    readonly bool fallback;
+    public SolverSession():this("classic") { }
+    public SolverSession(string engineId):this(engineId,"",true) { }
+    public SolverSession(string engineId,string model,bool fallback) {
+        this.fallback=fallback;
+        if(engineId=="classic" || engineId=="rollout" || engineId=="baseline") {
+            if(!string.IsNullOrEmpty(model)) throw new ArgumentException("Built-in engines do not take a model");
+            engine=new ClassicEngine(engineId);
+        } else {
+            var item=new EngineCatalog().Find(engineId);
+            if(item==null || item.BuiltIn) throw new ArgumentException("Unknown engine: "+engineId);
+            if(!string.IsNullOrEmpty(model) && !item.Models.Contains(model)) throw new ArgumentException("Unknown model");
+            engine=new ExternalEngine(item,model??"");
+        }
+    }
+    public string Failure { get; private set; }
+    public string EngineId { get { return engine.Id; } }
+    public void Dispose() { engine.Dispose(); }
     internal int Home,EnemyHome,Turn,Sequence;
     internal readonly HashSet<int> Reserved=new HashSet<int>();
     internal readonly Dictionary<string,Track> Tracks=new Dictionary<string,Track>();
@@ -56,9 +75,19 @@ public sealed class SolverSession
         Unseen=current.Unseen;
     }
     Order Select() {
-        var order=current.Select();
+        Order order;
+        try { order=engine.Choose(current); }
+        catch(Exception e) {
+            if(!(engine is ExternalEngine)) throw;
+            Failure=engine.Id+" ("+e.GetBaseException().GetType().Name+")";
+            engine.Dispose();
+            if(!fallback) { current.Stop="engine_error"; return null; }
+            engine=new ClassicEngine("classic");
+            current.RestartScan();
+            order=current.Rules.Pending?null:engine.Choose(current);
+        }
         Payload=current.Payload;
-        return order;
+        return current.Rules.Pending?null:current.Complete(order);
     }
 }
 
@@ -67,7 +96,10 @@ internal sealed partial class Decision
     readonly Position b;
     readonly SolverSession session;
     readonly IGameRules rules;
-    readonly int cutoff;
+    internal Position Board { get { return b; } }
+    internal IGameRules Rules { get { return rules; } }
+    int cutoff;
+    internal void RestartScan() { cutoff=Math.Min(b.Limit-370,b.Used+(b.Campaign?3100:1150)); }
     Piece leader,king,courier,intruder;
     Cell home,enemyHome,objective,via,vanguard;
     bool siege,hold,siegeDefense,anyCourier;
@@ -149,7 +181,7 @@ internal sealed partial class Decision
 
     // A native query can suspend this method. The next pass shares the same
     // observation, deadline and memory. Only a complete pass enters Planner.
-    internal Order Select() {
+    internal Order ChooseClassic() {
         var list=new List<Order>();
         if(leader==null) { Stop="leader_gone"; return null; }
         if(courier!=null && courier.Moves>0 && courier.Reach.Contains(objective))
@@ -197,7 +229,13 @@ internal sealed partial class Decision
         Payload=Describe(list);
         int picked=Planner.Choose(session.ExpectedDamageOnly?
             System.Text.RegularExpressions.Regex.Replace(Payload,@",\d+:\d+(?:\|\d+:\d+)*(?=;)",""):Payload);
-        var action=picked==0?null:list[picked-1];
+        return picked==0?null:list[picked-1];
+    }
+
+    // Every engine respects the user's last-action handoff. Only a completed
+    // decision may reserve a destination, never an intermediate query batch.
+    internal Order Complete(Order action) {
+        if(Stop!=null) return null;
         if(b.ReserveFinish) Finisher(action);
         if(Stop!=null) return null;
         if(action!=null && action.Actor!=null && action.Actor.At!=action.To && action.Goal!=null &&

@@ -57,6 +57,24 @@ foreach($binary in 'WesDuel.exe','WesnothSolver.exe') {
     $game=[Activator]::CreateInstance($engine)
     $null=$game.Reply($case)
     if($game.Payload -notmatch ',2003,2007,0,1660,0;'){throw "Wounded village score changed: $($game.Payload.Split('~')[0])"}
+    $two=$head+$map+$stationary.Replace('8:3:0:0:0','8:3:0:0:0|7:3:0:1:0')+$enemy
+    $both='R 40|0|0|40:1,0|0|0|0:1;40|0|0|40:1,0|0|0|0:1'
+    $game=[Activator]::CreateInstance($engine)
+    $null=$game.Reply($two)
+    $null=$game.Reply($both)
+    $expected=$game.Payload.Split('@')[0]
+    foreach($profile in 'classic','rollout','baseline'){
+        $selected=[Activator]::CreateInstance($engine,[object[]]@($profile))
+        try {
+            Assert-Order 'Q C,1001,1001,1002,1;C,1001,1001,1002,2' ($selected.Reply($two))
+            $choice=$selected.Reply($both)
+            if($selected.EngineId -ne $profile -or !$choice){throw "No order for $profile"}
+            if($profile -eq 'classic' -and $selected.Payload.Split('@')[0] -cne $expected){throw 'Changed classic scores'}
+            if($profile -eq 'rollout' -and (!$selected.Payload.Contains('#') -or $selected.Payload.Contains('@'))){throw 'Wrong rollout input'}
+            if($profile -eq 'baseline' -and $selected.Payload.Contains('#')){throw 'Wrong baseline input'}
+            "PASS $binary $profile selection"
+        } finally { $selected.Dispose() }
+    }
     if($assembly.GetManifestResourceNames() -match '^(campaign|forecast|mission|movement|recruit|tactics|turn)\.lua$'){
         throw 'A legacy Lua policy was embedded'
     }
